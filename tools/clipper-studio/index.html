@@ -63,7 +63,15 @@ details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .msg{font-size:14px;color:var(--mute);margin-top:10px;min-height:20px}
 .msg.ok{color:var(--lime)}.msg.err{color:var(--red)}
-@media(max-width:700px){.dgrid{grid-template-columns:1fr}.player{position:relative;max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.score{font-size:24px}.title{font-size:14px}.camp{margin-left:0;width:100%}.two{grid-template-columns:1fr}}
+.camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px}
+.camps:empty{display:none}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.cc b{display:block;font-size:15px}.cc span{color:var(--mute);font-size:13px}
+.pill{border-radius:999px;padding:3px 10px;font:700 12px Inter,sans-serif;white-space:nowrap;color:#111;background:#d7dae0}
+.pill.proses{background:var(--blue)}.pill.siap{background:var(--lime)}.pill.ralat{background:var(--red)}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.three{grid-template-columns:1fr 1fr}#newc{width:100%}.dgrid{grid-template-columns:1fr}.player{position:relative;max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.score{font-size:24px}.title{font-size:14px}.camp{margin-left:0;width:100%}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -73,7 +81,9 @@ details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px
       <h1>Clipper Studio</h1>
       <p class="sub" id="sub">Klip ClippersFarm yang dah siap edit. Tekan klip untuk tengok, lulus untuk post guna Zernio.</p>
     </div>
+    <button class="btn go" id="newc">+ Kempen baru</button>
   </header>
+  <div id="camps" class="camps"></div>
   <div class="bar" id="bar"></div>
   <div id="grid" class="grid"></div>
 </div>
@@ -137,7 +147,80 @@ function renderGrid(state) {
   }).join('');
 }
 
-function render() { renderBar(); renderGrid(); if (openId) renderDrawer(); }
+let campaigns = [];
+const CST = {baru: 'Baru', proses: 'Diproses', siap: 'Siap', ralat: 'Perlu tindakan'};
+function renderCamps() {
+  $('#camps').innerHTML = campaigns.slice().sort((a, b) => String(b.created || '').localeCompare(String(a.created || ''))).slice(0, 6).map(c => {
+    const n = clips.filter(x => x.campaign === c.name).length;
+    return `<div class="cc"><div><b>${esc(c.name)}</b><span>${n} klip · ${esc(c.progress || (c.videos || []).length + ' video sumber')}</span></div><span class="pill ${esc(c.status || 'baru')}">${esc(CST[c.status] || c.status || 'Baru')}</span></div>`;
+  }).join('');
+}
+
+function openNew() {
+  openId = null;
+  const d = $('#drawer');
+  d.dataset.for = 'new';
+  d.innerHTML = `
+    <button class="ib close" id="x" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="dtitle">Kempen baru</p>
+    <p class="meta">Isi apa yang client bagi. Claude baca brief, potong video jadi klip, dan klip muncul di sini untuk kau semak.</p>
+    <form id="nf" style="max-width:640px">
+      <label for="n_name">Nama kempen</label>
+      <input id="n_name" required placeholder="cth. Podcast XYZ Disember">
+      <label for="n_videos">Link video (Google Drive / YouTube), satu baris satu link</label>
+      <textarea id="n_videos" required placeholder="https://drive.google.com/file/d/...&#10;https://drive.google.com/drive/folders/..."></textarea>
+      <p class="hint">Link Drive mesti "Anyone with the link". Link YouTube perlu PC kau hidup (cloud disekat YouTube).</p>
+      <label for="n_brief">Brief kempen (tampal teks, atau link Google Doc / PDF)</label>
+      <textarea id="n_brief" required placeholder="Syarat kempen: panjang klip, apa mesti disebut, hashtag, larangan, CTA..."></textarea>
+      <div class="three">
+        <div><label for="n_count">Berapa klip</label><input id="n_count" type="number" min="1" max="30" value="8"></div>
+        <div><label for="n_min">Min saat</label><input id="n_min" type="number" min="5" max="180" value="20"></div>
+        <div><label for="n_max">Max saat</label><input id="n_max" type="number" min="10" max="600" value="75"></div>
+      </div>
+      <div class="two">
+        <div><label for="n_style">Gaya caption</label><select id="n_style"><option value="pop">Pop (perkataan aktif warna)</option><option value="box">Kotak warna</option><option value="bold">Bold besar (Anton)</option><option value="clean">Bersih (tanpa highlight)</option></select></div>
+        <div><label for="n_accent">Warna aksen</label><input id="n_accent" type="color" value="#ffe600" style="height:44px;padding:4px"></div>
+      </div>
+      <label for="n_tags">Hashtag / mention wajib</label>
+      <input id="n_tags" placeholder="#podcastxyz @podcastxyz">
+      <label for="n_notes">Nota lain (pilihan)</label>
+      <input id="n_notes" placeholder="cth. bahasa Melayu, fokus topik bisnes, deadline Jumaat">
+      <div class="actions"><button class="btn go" type="submit" id="n_go">Hantar ke Claude</button></div>
+      <p class="msg" id="msg"></p>
+    </form>`;
+  d.hidden = false; $('#dim').hidden = false;
+  $('#x').onclick = closeDrawer;
+  $('#nf').onsubmit = submitNew;
+}
+
+async function submitNew(e) {
+  e.preventDefault();
+  if (!db) { setMsg('Tak boleh simpan: pangkalan data tiada dalam paparan ini.', 'err'); return; }
+  const v = id => $('#' + id).value.trim();
+  const name = v('n_name'), videos = v('n_videos').split(/\s+/).filter(u => /^https?:\/\//.test(u));
+  if (!videos.length) { setMsg('Masukkan sekurang-kurangnya satu link video (bermula https://).', 'err'); return; }
+  const min = +v('n_min') || 20, max = +v('n_max') || 75;
+  if (min >= max) { setMsg('Min saat mesti kurang dari max saat.', 'err'); return; }
+  const slug = (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'kempen') + '-' + Date.now().toString(36);
+  const doc = { name, videos, brief: v('n_brief'), clips_wanted: +v('n_count') || 8, min_sec: min, max_sec: max,
+    caption_style: v('n_style'), accent: v('n_accent'), tags: v('n_tags'), notes: v('n_notes'),
+    status: 'baru', progress: 'Menunggu Claude', created: new Date().toISOString() };
+  $('#n_go').disabled = true;
+  try { await db.doc('campaigns/' + slug).set(doc); }
+  catch (er) { setMsg('Gagal simpan: ' + (er && er.code || 'ralat'), 'err'); $('#n_go').disabled = false; return; }
+  const text = `[Clipper Studio · Kempen baru · campaigns/${slug}] ${name}. ${doc.clips_wanted} klip, ${min}-${max} s, caption ${doc.caption_style} ${doc.accent}. Video: ${videos.join(' ')}. Hashtag: ${doc.tags || '-'}. Nota: ${doc.notes || '-'}. Brief: ${doc.brief}`;
+  let sent = false;
+  try {
+    if (comments && await comments.canSendToClaude() === 'available') {
+      await comments.sendToClaude({ anchor: await comments.anchorFor($('#nf')), text: text.slice(0, 3900) });
+      sent = true;
+    }
+  } catch (er) { sent = false; }
+  setMsg(sent ? 'Dihantar. Claude akan buka chat baru untuk kempen ini; status muncul di atas.'
+              : 'Disimpan. Tiada sesi Claude yang memantau sekarang: buka chat Claude dan taip "semak kempen baru dalam Clipper Studio".', sent ? 'ok' : '');
+}
+
+function render() { renderCamps(); renderBar(); renderGrid(); if (openId) renderDrawer(); }
 
 function renderDrawer() {
   const c = clips.find(x => x.id === openId);
@@ -238,9 +321,10 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-f]'); if (t) { filter = t.dataset.f; try { localStorage.setItem('cs.filter', filter); } catch (x) {} render(); return; }
   const o = e.target.closest('[data-open]'); if (o) { openDrawer(o.dataset.open); return; }
   if (e.target.id === 'dim') closeDrawer();
+  if (e.target.id === 'newc') openNew();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && openId) closeDrawer();
+  if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer();
   if (e.key === 'Enter' && e.target.matches('.frame[data-open]')) openDrawer(e.target.dataset.open);
 });
 document.addEventListener('change', e => { if (e.target.id === 'camp') { camp = e.target.value; try { localStorage.setItem('cs.camp', camp); } catch (x) {} render(); } });
@@ -257,6 +341,7 @@ renderGrid(['Memuatkan klip…', '']);
     clips = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() }));
     render();
   }, err => { clearTimeout(timer); renderGrid(['Ralat memuatkan', String(err && err.code || '')]); });
+  db.collection('campaigns').onSnapshot(snap => { campaigns = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() })); renderCamps(); }, () => {});
   db.doc('settings/main').onSnapshot(s => { accounts = (s.exists && Array.isArray(s.data().accounts)) ? s.data().accounts : []; if (openId) renderDrawer(); });
 })();
 }
