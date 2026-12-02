@@ -18,6 +18,9 @@ Everything lives in the work folder:
 import argparse, json, math, os, re, shutil, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import stylefx  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 FONTS = SKILL / "fonts"
@@ -514,13 +517,19 @@ STYLES = {
 }
 
 
-def build_ass(words, segs, dur, clip, brief, layout, out):
+def build_ass(words, segs, dur, clip, brief, layout, out, pack=None):
     st_name = clip.get("caption_style") or brief.get("caption_style", "pop")
     sty = dict(STYLES.get(st_name, STYLES["pop"]))
     accent = clip.get("accent") or brief.get("accent", "#FFE600")
     hl_words = {norm(k) for k in clip.get("keywords", [])}
     cap_y = clip.get("caption_y") or {"track": 0.70, "fit": 0.74, "vertical": 0.70,
                                       "screencam": 0.565, "split2": 0.5}.get(layout, 0.7)
+    if pack:   # brand style pack overrides the caption look (brief/clip caption_style is ignored)
+        sty = {"font": pack["caption_font"], "size": pack["caption_size"], "outline": pack["caption_outline"],
+               "upper": pack["caption_upper"], "hl": pack["hl"]}
+        accent = clip.get("accent") or pack["accent"]
+        if not clip.get("caption_y") and layout in ("track", "fit", "vertical"):
+            cap_y = pack["caption_y"]
     yy = round(H * cap_y)
     white, black = "&H00FFFFFF", "&H00000000"
     head = f"""[Script Info]
@@ -535,7 +544,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,{sty['font']},{sty['size']},{white},{white},{black},&H96000000,0,0,0,0,100,100,1,0,1,{sty['outline']},3,5,60,60,0,1
 Style: Hook,Montserrat Black,64,&H00111111,&H00111111,{white},{white},0,0,0,0,100,100,0,0,3,22,0,8,90,90,0,1
 Style: Brand,Montserrat ExtraBold,40,&H66FFFFFF,&H66FFFFFF,&H66000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,60,60,0,1
-
+{stylefx.ass_styles(pack) if pack else ""}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -548,6 +557,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             e = s + 0.08
         txt = clip.get("fix", {}).get(w["w"], w["w"])
         ws.append({"w": txt, "s": s, "e": e})
+    fx = None
+    if pack:
+        fx = stylefx.plan(ws, clip, pack, dur)
+        if clip.get("flash"):   # explicit flashes in clips.json use SOURCE time -> clip time
+            fx["flashes"] = [dict(f, t=remap(parse_t(f["t"]), segs)) for f in clip["flash"]]
+        ev += stylefx.ass_events(fx, pack, W, H, dur)
+        popped = {round(t, 3) for t, _ in fx["pops"]}
+        ws = [w for w in ws if round(w["s"], 3) not in popped]   # the keyword pop shows it; don't repeat it
     # groups of <=3 words / <=16 chars, break on punctuation or pauses
     groups, cur = [], []
     for i, w in enumerate(ws):
@@ -577,14 +594,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts.append(f"{{\\c{hl}\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}}{c}{{\\c{white}\\fscx100\\fscy100}}")
                 elif k == wi and sty["hl"] == "box":
                     parts.append(f"{{\\3c{hl}\\bord14\\c{black}}}{c}{{\\3c{black}\\bord0\\c{white}}}")
-                elif is_kw and k <= wi:
+                elif is_kw and (k <= wi or sty["hl"] == "kw"):
                     parts.append(f"{{\\c{hl}}}{c}{{\\c{white}}}")
                 else:
                     parts.append(c)
             pop = "\\fscx80\\fscy80\\t(0,70,\\fscx104\\fscy104)\\t(70,130,\\fscx100\\fscy100)" if wi == 0 else ""
             ev.append(f"Dialogue: 1,{ats(s)},{ats(e)},Cap,,0,0,0,,{{\\an5\\pos({W // 2},{yy}){pop}}}" + " ".join(parts))
     # hook title (first seconds)
-    hook = clip.get("hook")
+    hook = clip.get("hook") if not (pack and pack["hook"] == "stack") else None
     if hook:
         hy = round(H * (clip.get("hook_y") or (0.07 if layout in ("screencam", "split2") else 0.13)))
         hd = float(clip.get("hook_sec", 3.2))
@@ -594,6 +611,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if brief.get("watermark"):
         ev.append(f"Dialogue: 0,{ats(0)},{ats(dur)},Brand,,0,0,0,,{{\\an8\\pos({W // 2},{round(H * 0.035)})}}{esc_ass(brief['watermark'])}")
     Path(out).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+    return fx
 
 
 def ats(t):
@@ -640,12 +658,21 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
             extra["cam"] = [st.median(v) for v in zip(*main)][:4]
     print(f"  {cid}: {dur:.1f}s after jump cuts ({len(segs)} pieces), layout={layout}")
     subs = d / "subs.ass"
-    build_ass(cw_words, segs, dur, clip, brief, layout, subs)
+    pack = stylefx.settings(clip.get("style") or brief.get("style"), clip.get("style_off") or brief.get("style_off"))
+    fx = build_ass(cw_words, segs, dur, clip, brief, layout, subs, pack)
+    if fx:
+        print(f"  {cid}: style {pack['name']}: {len(fx['hook_lines'])} hook lines, {len(fx['pops'])} keyword pops, "
+              f"{len(fx['flashes'])} flashes, {len(fx['punches'])} punch-ins")
 
     # ---- video graph
     fc = []
     use_zoom = clip.get("zoom", brief.get("zoom", True)) and not clip.get("no_jumpcuts")
-    zexpr = zoom_expr(segs, fps, float(clip.get("punch", brief.get("punch", 1.12)))) if use_zoom else None
+    cut_punch = float(clip.get("punch", brief.get("punch", pack["cut_punch"] if pack else 1.12)))
+    zexpr = zoom_expr(segs, fps, cut_punch) if use_zoom else None
+    if zexpr and fx and fx["punches"] and pack.get("punch"):
+        for term in stylefx.spike_terms(fx["punches"], fps, float(pack["punch"].get("zoom", 1.25)),
+                                        float(pack["punch"].get("in_s", 0.15))):
+            zexpr = f"max({zexpr},{term})"
     if layout == "track":
         cw, xs = track_path(samples, sw, sh, dur, fps)
         cmds = d / "crop.cmd"
@@ -714,11 +741,12 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
     else:  # fit: whole frame, blurred fill (good for slides, wide shots, B-roll)
         fc.append(f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                   f"boxblur=30:3,eq=brightness=-0.2[bb];[b]scale={W}:-2[fg];[bb][fg]overlay=0:(H-h)/2-80,setsar=1[bg]")
+    cur = "[bg]"
     if zexpr and layout in ("track", "vertical", "fit"):
-        fc.append(f"[bg]{zoompan(zexpr, W, H, fps)}[bgz]")
-        fc.append(f"[bgz]subtitles=f='{ff_path(subs)}':fontsdir='{ff_path(FONTS)}'[s]")
-    else:
-        fc.append(f"[bg]subtitles=f='{ff_path(subs)}':fontsdir='{ff_path(FONTS)}'[s]")
+        fc.append(f"[bg]{zoompan(zexpr, W, H, fps)}[bgz]"); cur = "[bgz]"
+    if fx and fx["flashes"]:
+        fc.append(f"{cur}{stylefx.flash_filters(fx, dur)}[bgf]"); cur = "[bgf]"
+    fc.append(f"{cur}subtitles=f='{ff_path(subs)}':fontsdir='{ff_path(FONTS)}'[s]")
     last = "[s]"
     if brief.get("progress_bar", clip.get("progress_bar", True)):
         col = (clip.get("accent") or brief.get("accent", "#FFE600")).lstrip("#")
@@ -734,8 +762,20 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
         return {"id": cid, "still": str(d / "still.jpg"), "layout": layout}
     q = ["-crf", "26", "-preset", "veryfast"] if preview else ["-crf", "19", "-preset", "medium"]
     lufs = brief.get("lufs", -14)
-    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-filter_complex", vf, "-map", last, "-map", "0:a",
-         "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample=48000",
+    sfx = stylefx.sfx_events(fx) if (fx and pack.get("sfx")) else []
+    ins, af = [], f"[0:a]loudnorm=I={lufs - (0.7 if sfx else 0)}:TP=-1.5:LRA=11,aresample=48000[vo]"
+    if sfx:
+        sdir = stylefx.make_sfx(work.parent / "_sfx_synth" if (work.parent / "_sfx_synth").exists() else work / "_sfx")
+        mix = []
+        for k, (name, t) in enumerate(sfx, 1):
+            ins += ["-i", sdir / f"{name}.wav"]
+            ms = int(t * 1000)
+            af += f";[{k}:a]aresample=48000,adelay={ms}:all=1,volume={0.28 if name != 'thud' else 0.4}[x{k}]"
+            mix.append(f"[x{k}]")
+        af += f";[vo]{''.join(mix)}amix=inputs={len(mix) + 1}:normalize=0:duration=first,alimiter=limit=0.9[aout]"
+    else:
+        af += ";[vo]anull[aout]"
+    run(["ffmpeg", "-v", "error", "-y", "-i", base, *ins, "-filter_complex", vf + ";" + af, "-map", last, "-map", "[aout]",
          "-c:v", "libx264", *q, "-pix_fmt", "yuv420p", "-r", f"{fps:.3f}",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{min(dur - 0.1, 1.2):.2f}", "-i", final, "-frames:v", "1",

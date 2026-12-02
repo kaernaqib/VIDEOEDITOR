@@ -181,6 +181,9 @@ function openNew() {
         <div><label for="n_style">Gaya caption</label><select id="n_style"><option value="pop">Pop (perkataan aktif warna)</option><option value="box">Kotak warna</option><option value="bold">Bold besar (Anton)</option><option value="clean">Bersih (tanpa highlight)</option></select></div>
         <div><label for="n_accent">Warna aksen</label><input id="n_accent" type="color" value="#ffe600" style="height:44px;padding:4px"></div>
       </div>
+      <label for="n_brand">Gaya brand</label>
+      <select id="n_brand"><option value="default">Default (ikut gaya caption di atas)</option><option value="utama">Utama (brand aku: kuning, pop kata kunci, kilat, punch-in, SFX)</option><option value="authority">Authority</option><option value="omgadrian">omgadrian (sinematik)</option></select>
+      <p class="hint">Gaya brand ganti gaya caption. Kalau brief larang sesuatu (cth. tiada SFX), Claude matikan elemen tu.</p>
       <label for="n_tags">Hashtag / mention wajib</label>
       <input id="n_tags" placeholder="#podcastxyz @podcastxyz">
       <label for="n_notes">Nota lain (pilihan)</label>
@@ -203,12 +206,12 @@ async function submitNew(e) {
   if (min >= max) { setMsg('Min saat mesti kurang dari max saat.', 'err'); return; }
   const slug = (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'kempen') + '-' + Date.now().toString(36);
   const doc = { name, videos, brief: v('n_brief'), clips_wanted: +v('n_count') || 8, min_sec: min, max_sec: max,
-    caption_style: v('n_style'), accent: v('n_accent'), tags: v('n_tags'), notes: v('n_notes'),
+    caption_style: v('n_style'), accent: v('n_accent'), style: v('n_brand'), tags: v('n_tags'), notes: v('n_notes'),
     status: 'baru', progress: 'Menunggu Claude', created: new Date().toISOString() };
   $('#n_go').disabled = true;
   try { await db.doc('campaigns/' + slug).set(doc); }
   catch (er) { setMsg('Gagal simpan: ' + (er && er.code || 'ralat'), 'err'); $('#n_go').disabled = false; return; }
-  const text = `[Clipper Studio · Kempen baru · campaigns/${slug}] ${name}. ${doc.clips_wanted} klip, ${min}-${max} s, caption ${doc.caption_style} ${doc.accent}. Video: ${videos.join(' ')}. Hashtag: ${doc.tags || '-'}. Nota: ${doc.notes || '-'}. Brief: ${doc.brief}`;
+  const text = `[Clipper Studio · Kempen baru · campaigns/${slug}] ${name}. ${doc.clips_wanted} klip, ${min}-${max} s, caption ${doc.caption_style} ${doc.accent}, gaya brand ${doc.style}. Video: ${videos.join(' ')}. Hashtag: ${doc.tags || '-'}. Nota: ${doc.notes || '-'}. Brief: ${doc.brief}`;
   let sent = false;
   try {
     if (comments && await comments.canSendToClaude() === 'available') {

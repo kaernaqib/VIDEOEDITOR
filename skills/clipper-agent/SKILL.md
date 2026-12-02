@@ -110,6 +110,11 @@ Tulis `<src>\clips.json` (atau `<kempen>\clips.json` kalau satu sumber):
 
 Medan pilihan setiap klip: `layout` (`auto` | `track` | `screencam` | `split2` | `fit` | `vertical`), `cam` ([x, y, w, h] pecahan frame, untuk paksa kotak facecam), `caption_style`, `accent`, `caption_y` (0-1), `hook_y`, `hook_sec` (default 3.2), `fix` ({"perkataan salah": "betul"} untuk ejaan caption), `max_gap`, `no_jumpcuts`, `keep_fillers`, `still_t`.
 
+**Gaya brand** (`"style"` dalam brief atau klip, modul `scripts/stylefx.py`): baca `style.json` yang dah dikunci dan ganti rupa caption.
+- `utama` (`skills/brand-style/brand/utama/`): caption Anton putih huruf besar di y 76% (layout track/fit) dengan kata kunci kuning `#f6d34a` statik (BUKAN karaoke putih→kuning: dia dah tolak), hook jadi frasa bertindan kuning FR-01 di atas (satu baris setiap 0.4 s + bunyi thud), 2-4 kata kunci klip pop di bawah KW-01 (2.2x→1x, gegar, glow, bunyi pop; tak diulang dalam caption), punch-in TR-02 1.25x pada 3 pop pertama, kilat hitam putih TR-01 + perkataan pada "but/tapi/sebenarnya" (maks 2; atau senarai sendiri `"flash": [{"t": "12:20.5", "word": "TAPI", "kind": "bw"|"film"}]` dalam masa sumber), zoom potongan 1.08x. SFX dijana sendiri (pop, thud, whoosh, click; tiada isu hak cipta), audio tetap -14 LUFS. Kiraan potong dan bracket REC tak dipakai untuk klip podcast.
+- `authority`: kata kunci kuning `#FFD21F` statik, punch 1.12x. `omgadrian`: caption Instrument Serif italic, hook bertindan kuning.
+- Brief larang sesuatu → `"style_off": ["sfx", "flash", "kw_pop", "punch", "stack_hook"]`. Syarat brief sentiasa menang.
+
 **Transition zoom** (default hidup): setiap jump cut bertukar antara zoom 1.0 dan punch-in 1.12 (selang-seli), dan setiap shot zoom perlahan +3.5%, macam OpusClip. Pada layout `screencam` hanya panel facecam yang zoom; `split2` tiada zoom. `"zoom": false` (klip atau brief) untuk matikan, `"punch": 1.08` untuk lebih halus.
 
 Layout `auto` pilih sendiri dari pengesanan muka pada klip itu:
