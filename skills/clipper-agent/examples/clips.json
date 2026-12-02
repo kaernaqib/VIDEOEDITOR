@@ -1,0 +1,11 @@
+{"brief": {"campaign":"test","min_sec":20,"max_sec":60,"keywords":["pundit","truth"],"hashtags":["#pundit"],"caption_style":"pop","accent":"#FFE600"},
+ "clips": [
+  {"id":"c01","start":"07:31.2","end":"08:25.8","title":"Pundits can't optimize for truth",
+   "hook":"WHY TOP PUNDITS|DON'T TELL THE TRUTH","keywords":["truth","exist","pundit","status"],
+   "score":{"total":84,"hook":22,"standalone":21,"value":21,"brief":20},
+   "post_caption":"The easiest way to win as a pundit? Tell people things that don't exist. #pundit"},
+  {"id":"c02","start":"19:30.6","end":"20:20.3","title":"People don't want truth","layout":"auto",
+   "hook":"PEOPLE DON'T WANT|TRUTH FROM PUNDITS","keywords":["truth","feel","hits","excited"],
+   "score":{"total":80,"hook":21,"standalone":20,"value":20,"brief":19},
+   "post_caption":"Talk radio is just top 40 for opinions. #pundit"}
+ ]}
