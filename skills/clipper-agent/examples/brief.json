@@ -1,0 +1,23 @@
+{
+ "campaign": "Contoh: Podcast XYZ - Season 3",
+ "platform": "ClippersFarm",
+ "brand": "Podcast XYZ",
+ "goal": "views TikTok / Reels / Shorts, bayaran ikut CPM",
+ "source": ["https://www.youtube.com/watch?v=XXXXXXXX", "https://drive.google.com/file/d/XXXXXXXX/view"],
+ "language": "ms",
+ "min_sec": 20,
+ "max_sec": 75,
+ "clips_wanted": 8,
+ "keywords": ["duit", "bisnes", "gagal"],
+ "must_mention": [],
+ "avoid": ["politik"],
+ "hashtags": ["#podcastxyz"],
+ "mentions": ["@podcastxyz"],
+ "cta": "Tonton episod penuh di YouTube Podcast XYZ",
+ "caption_style": "pop",
+ "accent": "#FFE600",
+ "watermark": null,
+ "progress_bar": true,
+ "lufs": -14,
+ "notes": "Syarat lain dari brief (tiada muzik berhak cipta, tiada watermark app lain, mesti post dalam 48 jam, dll.)"
+}
