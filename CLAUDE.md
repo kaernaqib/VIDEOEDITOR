@@ -21,7 +21,20 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu.
 - `tools/weby-reel`: pipeline render ffmpeg + libass (`render.py`, `transcribe.py`, contoh job JSON).
 - `tools/remotion-reel`: pipeline Remotion (React) untuk motion graphics. Komposisi `PosterReel` (layout poster-frame, props: poster, video, videoStartSec, durationSec, headline, captions). Media letak dalam `public/` (tak masuk git). Render: `npx remotion render src/index.ts PosterReel out/x.mp4 --props=job.json`. Studio: `npm run studio`.
 
-Skill yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo ni, salin semula ke situ (atau sebaliknya) supaya dua-dua sama.
+## Script video (Script Agent)
+
+Dipindah dari repo `kaernaqib/Script-video` pada 2 Dis 2026, supaya chat baru dari Agent Studio (Script Agent atau Video Agent) terus jumpa skill script tanpa sambung repo lain. Repo ni kini sumber utama; `Script-video` jadi arkib.
+
+- `.claude/agents/social-script-writer.md`: agent penulis script (hook, visual, VO, teks skrin, CTA, semakan compliance).
+- `.claude/skills/social-video-scripts/`: house style forex, character (`fira.md`, `abang-g.md`, `arif.md`), kempen (`new-era-launch.md`), niche (forex-trading, forex-academy, amway/), `compliance.md`, `formats.md`, template output.
+- `.claude/skills/viral-content/`: skill umum semua niche: 40 archetype hook, struktur badan, resipi editing, `creator-vision.md`, `story-selling.md` (3P, CTA kata kunci, launch 4 fasa).
+- Forex & Amway guna **kedua-dua skill**; `social-video-scripts` (house style, character, kempen, compliance) menang bila bercanggah.
+- Peraturan niche: **Forex trading & academy:** ads + organic, ads = 3 level agresif (LOW / MODERATE / HIGH, tag "Risiko Meta"). **Amway:** organic & viral sahaja, **tiada ads**.
+- Tiada angka, testimoni atau cerita rekaan: guna `[ISI SEBENAR]`. Tiada janji profit / win rate / pendapatan.
+- `scripts/<niche>/<tarikh>-<tajuk>.md`: script sebenar yang dah diluluskan sahaja (untuk elak ulang hook / sudut), simpan hanya bila dia approve. Jangan simpan script ujian. Baca folder ni hanya bila perlu semak ulangan.
+- Status terakhir script: `.claude/handoffs/2026-12-01-script.md`. 2 Dis 2026: Fira Worldwide jadi **The Rollers** (Townhall 1 Dis). 10 script ads showcase Abang G & Sir Arif diluluskan (`scripts/forex/2026-12-02-the-rollers-10-ads-abang-g-sir-arif.md`, CTA Bootcamp High Rollers 2.0, 19–20 Dis). Cerita trainer menunggu jawapan doc "Soalan untuk Abang G & Sir Arif". Detail Fira (FIRA ONE, Creator Vision) belum masuk repo atas permintaan dia.
+
+Skill editing yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo ni, salin semula ke situ (atau sebaliknya) supaya dua-dua sama.
 
 ## Peraturan
 
