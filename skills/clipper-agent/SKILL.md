@@ -110,6 +110,8 @@ Tulis `<src>\clips.json` (atau `<kempen>\clips.json` kalau satu sumber):
 
 Medan pilihan setiap klip: `layout` (`auto` | `track` | `screencam` | `split2` | `fit` | `vertical`), `cam` ([x, y, w, h] pecahan frame, untuk paksa kotak facecam), `caption_style`, `accent`, `caption_y` (0-1), `hook_y`, `hook_sec` (default 3.2), `fix` ({"perkataan salah": "betul"} untuk ejaan caption), `max_gap`, `no_jumpcuts`, `keep_fillers`, `still_t`.
 
+**Transition zoom** (default hidup): setiap jump cut bertukar antara zoom 1.0 dan punch-in 1.12 (selang-seli), dan setiap shot zoom perlahan +3.5%, macam OpusClip. Pada layout `screencam` hanya panel facecam yang zoom; `split2` tiada zoom. `"zoom": false` (klip atau brief) untuk matikan, `"punch": 1.08` untuk lebih halus.
+
 Layout `auto` pilih sendiri dari pengesanan muka pada klip itu:
 - **track**: satu orang / tukar kamera → tetingkap 9:16 ikut muka macam jurukamera (zon mati supaya tak goyang, lompat terus bila potong shot).
 - **screencam**: muka kecil dan pegun di tepi (stream / skrin + webcam) → skrin di atas, facecam di bawah.

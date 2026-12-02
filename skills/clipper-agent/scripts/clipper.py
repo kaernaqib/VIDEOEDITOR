@@ -469,6 +469,32 @@ def track_path(samples, src_w, src_h, dur, fps):
     return cw, xs
 
 
+def zoom_expr(segs, fps, punch=1.12, drift=0.035, min_len=0.6):
+    """zoompan z-expression (by input frame number `in`): alternate 1.0 / punch at every jump cut,
+    plus a slow push-in inside each piece. Very short pieces keep the previous level (no flicker)."""
+    pieces, t = [], 0.0
+    for s0, s1 in segs:
+        d = s1 - s0
+        if pieces and d < min_len:
+            pieces[-1][1] += d
+        else:
+            pieces.append([t, t + d])
+        t += d
+    terms = []
+    for k, (a, b) in enumerate(pieces):
+        f0, f1 = round(a * fps), max(round(a * fps) + 1, round(b * fps))
+        base = punch if k % 2 else 1.0
+        terms.append((f1, f"{base:.3f}+{drift:.3f}*(in-{f0})/{f1 - f0}"))
+    expr = terms[-1][1]
+    for f1, e in reversed(terms[:-1]):
+        expr = f"if(lt(in,{f1}),{e},{expr})"
+    return expr
+
+
+def zoompan(expr, w, h, fps):
+    return (f"zoompan=z='{expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={w}x{h}:fps={fps:.3f}")
+
+
 def esc_ass(s):
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
@@ -618,6 +644,8 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
 
     # ---- video graph
     fc = []
+    use_zoom = clip.get("zoom", brief.get("zoom", True)) and not clip.get("no_jumpcuts")
+    zexpr = zoom_expr(segs, fps, float(clip.get("punch", brief.get("punch", 1.12)))) if use_zoom else None
     if layout == "track":
         cw, xs = track_path(samples, sw, sh, dur, fps)
         cmds = d / "crop.cmd"
@@ -678,14 +706,19 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
                   f"[a]scale={W}:{top_h}:force_original_aspect_ratio=increase,crop={W}:{top_h},boxblur=20:2,eq=brightness=-0.15[sb];"
                   f"[b]scale={W}:{top_h}:force_original_aspect_ratio=decrease[sf];"
                   f"[sb][sf]overlay=(W-w)/2:(H-h)/2[top];"
-                  f"[camsrc]crop={cam[0]}:{cam[1]}:{cam[2]}:{cam[3]},scale={W}:{bot_h}:flags=lanczos[bot];"
+                  f"[camsrc]crop={cam[0]}:{cam[1]}:{cam[2]}:{cam[3]},scale={W}:{bot_h}:flags=lanczos"
+                  + (f",{zoompan(zexpr, W, bot_h, fps)}" if zexpr else "") + "[bot];"
                   f"[top][bot]vstack,setsar=1[bg]")
     elif layout == "vertical":
         fc.append(f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[bg]")
     else:  # fit: whole frame, blurred fill (good for slides, wide shots, B-roll)
         fc.append(f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                   f"boxblur=30:3,eq=brightness=-0.2[bb];[b]scale={W}:-2[fg];[bb][fg]overlay=0:(H-h)/2-80,setsar=1[bg]")
-    fc.append(f"[bg]subtitles=f='{ff_path(subs)}':fontsdir='{ff_path(FONTS)}'[s]")
+    if zexpr and layout in ("track", "vertical", "fit"):
+        fc.append(f"[bg]{zoompan(zexpr, W, H, fps)}[bgz]")
+        fc.append(f"[bgz]subtitles=f='{ff_path(subs)}':fontsdir='{ff_path(FONTS)}'[s]")
+    else:
+        fc.append(f"[bg]subtitles=f='{ff_path(subs)}':fontsdir='{ff_path(FONTS)}'[s]")
     last = "[s]"
     if brief.get("progress_bar", clip.get("progress_bar", True)):
         col = (clip.get("accent") or brief.get("accent", "#FFE600")).lstrip("#")
