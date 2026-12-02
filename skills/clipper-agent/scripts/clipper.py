@@ -8,6 +8,7 @@ Subcommands (run in order; Claude does the creative choice between 3 and 4):
   candidates  --work DIR [--brief brief.json] [--top 25]
   render      --work DIR --clips clips.json [--only c01,c02] [--still] [--preview]
   check       --work DIR --clips clips.json [--brief brief.json]
+  small       --work DIR [--max-mb 7.2] [--height 1280]   720p copies small enough for the Drive connector (~7.5 MB)
 
 Everything lives in the work folder:
   source.mp4, meta.json, words.json, transcript.md, energy.json,
@@ -775,6 +776,33 @@ def cmd_check(a):
     print("ALL OK" if ok_all else "FIX THE ITEMS ABOVE")
 
 
+# ---------------------------------------------------------------- 6. small copies (Drive upload limit 10 MB in cloud)
+def cmd_small(a):
+    work = Path(a.work)
+    report = jload(work / "report.json")
+    only = set(a.only.split(",")) if a.only else None
+    for r in report:
+        if only and r["id"] not in only:
+            continue
+        src = Path(r["file"])
+        dst = src.with_name(f"{r['id']}_small.mp4")
+        dur = probe(src)["duration"]
+        kbps = int(a.max_mb * 8000 * 0.96 / dur) - 96          # total budget minus 96 kb/s audio, 4 % container margin
+        if kbps < 300:
+            print(f"{r['id']}: {dur:.0f}s is too long for {a.max_mb} MB at {a.height}p; try --height 960"); continue
+        log = str(src.with_name("pass"))
+        common = ["-vf", f"scale=-2:{a.height}:flags=lanczos", "-c:v", "libx264", "-preset", "medium",
+                  "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.5)}k", "-bufsize", f"{kbps * 2}k", "-passlogfile", log]
+        run(["ffmpeg", "-v", "error", "-y", "-i", src, *common, "-pass", "1", "-an", "-f", "mp4", os.devnull])
+        run(["ffmpeg", "-v", "error", "-y", "-i", src, *common, "-pass", "2", "-c:a", "aac", "-b:a", "96k",
+             "-movflags", "+faststart", dst])
+        for f in src.parent.glob("pass*"):
+            f.unlink()
+        r["small"] = str(dst)
+        print(f"OK {dst}  {dst.stat().st_size / 1e6:.1f} MB")
+    jsave(work / "report.json", report)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -791,9 +819,11 @@ def main():
     s.add_argument("--preview", action="store_true")
     s = sp.add_parser("check"); s.add_argument("--work", required=True); s.add_argument("--clips", required=True)
     s.add_argument("--brief")
+    s = sp.add_parser("small"); s.add_argument("--work", required=True); s.add_argument("--only")
+    s.add_argument("--max-mb", type=float, default=7.2); s.add_argument("--height", type=int, default=1280)
     a = p.parse_args()
     {"ingest": cmd_ingest, "transcribe": cmd_transcribe, "candidates": cmd_candidates,
-     "render": cmd_render, "check": cmd_check}[a.cmd](a)
+     "render": cmd_render, "check": cmd_check, "small": cmd_small}[a.cmd](a)
 
 
 if __name__ == "__main__":

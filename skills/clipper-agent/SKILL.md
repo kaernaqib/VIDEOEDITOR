@@ -23,6 +23,15 @@ video ─┘
 
 Dalam arahan di bawah, `PY` = `D:\CLAUDE\kerja\clippersfarm\.venv\Scripts\python.exe` dan `CL` = `<skill>\scripts\clipper.py`. Set `PYTHONIOENCODING=utf-8`.
 
+## Mod cloud (dari phone / app Claude, PC tak perlu hidup)
+
+Bila sesi ini berjalan di cloud (Linux, tiada D:):
+- **Setup** awal setiap sesi: `PY=$(bash skills/clipper-agent/scripts/cloud_setup.sh)` (idempotent, ~1-2 minit sesi baru). Model muka sudah ada dalam `models/`.
+- **Folder kerja**: `$HOME/clippersfarm/<kempen>/src_<n>/` (hilang bila sesi tamat; itu OK).
+- **Sumber**: link Google Drive ("Anyone with the link") atau fail yang dia upload. **YouTube disekat di cloud** (bot check): minta link Drive, atau jalankan ingest di PC. Kalau dia hanya ada link YouTube, boleh guna connector YTPuller untuk ambil transkrip dan pilih momen dulu (langkah 4), kemudian render di PC.
+- **Serah**: `PY CL small --work <src>` buat salinan 720p ≤ 7.2 MB (had connector Google Drive ~7.5 MB satu fail). Muat naik salinan kecil ke folder Drive `ClippersFarm/<kempen>/` (folder `ClippersFarm` id `1woFRZCIgZAbKd5CzBv-Q7taX1Yv6vA31`; cipta subfolder kempen) dengan `create_file` (`base64Content` = `sha256:<hash>:<path>`, `disableConversionToGoogleType: true`), dan hantar satu sampel terus dalam chat dengan SendUserFile. Klip > ~70 s mungkin perlu `--height 960`.
+- **Post**: fail PENUH (1080p, `<id>.mp4`) dimuat naik terus ke Zernio melalui presigned URL (tiada had 7.5 MB), bukan salinan kecil. Sahkan akaun, caption dan masa dulu.
+
 ## 1. Brief → `brief.json`
 
 Brief boleh datang sebagai Google Doc (baca dengan connector Google Docs), PDF / teks dalam Drive, atau ditampal. Tulis `<kempen>\brief.json` (contoh: `examples/brief.json`). Medan penting:
