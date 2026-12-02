@@ -1,0 +1,263 @@
+<title>Clipper Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, a clip review desk
+   IDEA an editor's clip bin: vertical frames in a grid, score first, approve to the post queue
+   PICTURE the grid of 9:16 clips itself, playable in place
+   COLOUR near-black ground, white ink, lime #B8F23A for scores and approve, red for reject
+   TYPE Inter 800 for scores and titles, Inter for text
+   LAYOUT title + status tabs on one line, grid of cards (4 across laptop, 2 on phone), drawer for detail */
+:root{color-scheme:dark;--bg:#0e0f11;--panel:#17191c;--line:#26292e;--ink:#f3f4f6;--mute:#9aa0a8;--lime:#b8f23a;--red:#ff5d5d;--amber:#ffc53d;--blue:#6aa8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 64px max(5vw,16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{color:var(--mute);margin:6px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:36px}
+.tab[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.tab b{font-weight:800;margin-left:6px;opacity:.7}
+select,input,textarea{font:16px Inter,sans-serif;background:#0b0c0e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+.camp{width:auto;min-width:180px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px}
+.card{display:flex;flex-direction:column;gap:8px}
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;border:1px solid var(--line)}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font:600 12px Inter,sans-serif}
+.st{position:absolute;left:8px;top:8px;border-radius:6px;padding:2px 8px;font:700 12px Inter,sans-serif;color:#111}
+.st.review{background:#d7dae0}.st.approved{background:var(--lime)}.st.rejected{background:var(--red)}.st.scheduled{background:var(--blue)}.st.posted{background:var(--amber)}
+.row{display:flex;align-items:center;gap:10px}
+.score{font-size:30px;font-weight:800;color:var(--lime);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.score.mid{color:var(--amber)}.score.low{color:var(--mute)}
+.title{font-weight:700;font-size:16px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.icons{margin-left:auto;display:flex;gap:4px}
+.ib{background:none;border:1px solid transparent;color:var(--mute);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ib:hover{border-color:var(--line);color:var(--ink)}
+.ib svg{width:18px;height:18px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:40px 24px;color:var(--mute);text-align:center}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+/* drawer */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(940px,100%);background:var(--panel);z-index:6;overflow:auto;border-left:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 32px 20px}
+.dgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.player{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;position:sticky;top:0}
+.player video{width:100%;height:100%;object-fit:contain;display:block}
+.close{float:right}
+.dtitle{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:4px 40px 4px 0}
+.meta{color:var(--mute);font-size:14px;margin:0 0 14px}
+.hook{background:#fff;color:#111;font-weight:800;display:inline-block;padding:6px 10px;border-radius:6px;margin:0 0 14px;white-space:pre-line}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;margin-bottom:14px}
+.track{height:8px;background:#0b0c0e;border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:var(--lime)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.why{color:#d4d7dc;margin:0 0 6px}
+details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:700 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn.go{background:var(--lime);color:#111}.btn.no{background:transparent;color:var(--red);border:1px solid #4a2a2a}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-size:14px;color:var(--mute);margin-top:10px;min-height:20px}
+.msg.ok{color:var(--lime)}.msg.err{color:var(--red)}
+@media(max-width:700px){.dgrid{grid-template-columns:1fr}.player{position:relative;max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.score{font-size:24px}.title{font-size:14px}.camp{margin-left:0;width:100%}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Clipper Studio</h1>
+      <p class="sub" id="sub">Klip ClippersFarm yang dah siap edit. Tekan klip untuk tengok, lulus untuk post guna Zernio.</p>
+    </div>
+  </header>
+  <div class="bar" id="bar"></div>
+  <div id="grid" class="grid"></div>
+</div>
+<div id="dim" class="dim" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-label="Butiran klip"></aside>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => (typeof u === 'string' && (u.startsWith('/_blob/') || u.startsWith('https://'))) ? u : '';
+const LABEL = {review:'Semak', approved:'Lulus', scheduled:'Dijadual', posted:'Posted', rejected:'Tolak'};
+const ORDER = ['all','review','approved','scheduled','posted','rejected'];
+const IC = {
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>'
+};
+let clips = [], accounts = [], filter = 'all', camp = '', db = null, comments = null, openId = null;
+try { filter = localStorage.getItem('cs.filter') || 'all'; camp = localStorage.getItem('cs.camp') || ''; } catch (e) {}
+
+const fmt = s => { s = Math.round(+s || 0); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; };
+const total = c => +(c.score && c.score.total) || 0;
+const cls = n => n >= 80 ? '' : n >= 60 ? 'mid' : 'low';
+
+function view() {
+  return clips.filter(c => (!camp || c.campaign === camp) && (filter === 'all' || (c.status || 'review') === filter))
+              .sort((a, b) => total(b) - total(a));
+}
+
+function renderBar() {
+  const inCamp = clips.filter(c => !camp || c.campaign === camp);
+  const count = k => k === 'all' ? inCamp.length : inCamp.filter(c => (c.status || 'review') === k).length;
+  const camps = [...new Set(clips.map(c => c.campaign).filter(Boolean))].sort();
+  $('#bar').innerHTML = ORDER.map(k => `<button class="tab" data-f="${k}" aria-pressed="${filter===k}">${k==='all'?'Semua':LABEL[k]}<b>${count(k)}</b></button>`).join('') +
+    (camps.length > 1 ? `<select class="camp" id="camp" aria-label="Kempen"><option value="">Semua kempen</option>${camps.map(c => `<option${c===camp?' selected':''}>${esc(c)}</option>`).join('')}</select>` : '');
+}
+
+function renderGrid(state) {
+  const g = $('#grid');
+  if (state) { g.innerHTML = `<div class="empty" style="grid-column:1/-1"><b>${esc(state[0])}</b>${esc(state[1])}</div>`; return; }
+  const v = view();
+  if (!v.length) {
+    g.innerHTML = `<div class="empty" style="grid-column:1/-1"><b>${clips.length ? 'Tiada klip dalam tab ini' : 'Belum ada klip'}</b>${clips.length ? 'Tukar tab di atas.' : 'Bagi Claude brief kempen dan link video. Klip yang siap akan muncul di sini dengan skor virality.'}</div>`;
+    return;
+  }
+  g.innerHTML = v.map(c => {
+    const st = c.status || 'review', n = total(c);
+    return `<article class="card">
+      <div class="frame" data-open="${esc(c.id)}" role="button" tabindex="0" aria-label="Buka ${esc(c.title)}">
+        ${safeUrl(c.thumb) ? `<img src="${esc(safeUrl(c.thumb))}" alt="" loading="lazy">` : ''}
+        <span class="st ${st}">${LABEL[st] || esc(st)}</span>
+        <span class="dur">00:00 ${fmt(c.duration)}</span>
+      </div>
+      <div class="row"><span class="score ${cls(n)}">${n || '–'}</span>
+        <span class="icons">
+          <button class="ib" data-open="${esc(c.id)}" title="Lulus dan jadual" aria-label="Jadual">${IC.cal}</button>
+          ${safeUrl(c.video) ? `<a class="ib" href="${esc(safeUrl(c.video))}" target="_blank" rel="noopener" title="Buka fail video" aria-label="Muat turun">${IC.dl}</a>` : ''}
+        </span></div>
+      <p class="title">${esc(c.title || c.cid)}</p>
+    </article>`;
+  }).join('');
+}
+
+function render() { renderBar(); renderGrid(); if (openId) renderDrawer(); }
+
+function renderDrawer() {
+  const c = clips.find(x => x.id === openId);
+  const d = $('#drawer');
+  if (!c) { closeDrawer(); return; }
+  const s = c.score || {}, st = c.status || 'review';
+  const parts = [['Hook', s.hook], ['Faham sendiri', s.standalone], ['Nilai / emosi', s.value], ['Brief & trend', s.brief]].filter(p => p[1] != null);
+  const accOpts = accounts.length ? accounts.map(a => `<option value="${esc(a.id)}"${a.id===c.account?' selected':''}>${esc(a.label)}</option>`).join('') : '';
+  const locked = st === 'scheduled' || st === 'posted';
+  if (d.dataset.for !== c.id) {   // full render only when opening a new clip, so the video and typing are not reset
+    d.dataset.for = c.id;
+    d.innerHTML = `
+      <button class="ib close" id="x" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="dgrid">
+        <div class="player">${safeUrl(c.video) ? `<video src="${esc(safeUrl(c.video))}" ${safeUrl(c.thumb) ? `poster="${esc(safeUrl(c.thumb))}"` : ''} controls playsinline preload="metadata"></video>` : ''}</div>
+        <div>
+          <p class="dtitle" id="dt"></p>
+          <p class="meta" id="dm"></p>
+          <p class="hook" id="dh"></p>
+          <div class="bars" id="db"></div>
+          <p class="why" id="dw"></p>
+          <label for="cap">Caption post</label>
+          <textarea id="cap"></textarea>
+          <div class="two">
+            <div><label for="acc">Akaun Zernio</label><select id="acc"></select></div>
+            <div><label for="at">Masa post (waktu Malaysia)</label><input id="at" type="datetime-local"></div>
+          </div>
+          <label for="note">Nota untuk Claude (pilihan)</label>
+          <input id="note" placeholder="cth. tukar hook, buang 3 saat awal">
+          <div class="actions">
+            <button class="btn go" id="ok">Lulus & jadualkan</button>
+            <button class="btn ghost" id="ed">Minta edit</button>
+            <button class="btn no" id="rj">Tolak</button>
+          </div>
+          <p class="msg" id="msg"></p>
+          <details><summary>Transkrip klip</summary><p id="tr"></p></details>
+        </div>
+      </div>`;
+    $('#cap').value = c.post_caption || '';
+    $('#at').value = c.postAt || '';
+    $('#note').value = '';
+    $('#x').onclick = closeDrawer;
+    $('#ok').onclick = () => act('approve');
+    $('#ed').onclick = () => act('edit');
+    $('#rj').onclick = () => act('reject');
+  }
+  $('#dt').textContent = c.title || c.cid;
+  $('#dm').textContent = [c.campaign, `${fmt(c.duration)} min`, c.layout && `layout ${c.layout}`, c.source && `sumber ${c.source}`, `status: ${LABEL[st] || st}`].filter(Boolean).join('  ·  ');
+  const hk = $('#dh'); hk.textContent = (c.hook || '').replace(/\|/g, '\n'); hk.hidden = !c.hook;
+  $('#db').innerHTML = `<span><b>Virality</b></span><span class="track"><i style="width:${Math.min(100, total(c))}%"></i></span><b>${total(c) || '–'}</b>` +
+    parts.map(p => `<span>${esc(p[0])}</span><span class="track"><i style="width:${Math.min(100, (+p[1] || 0) * 4)}%"></i></span><span>${esc(p[1])}/25</span>`).join('');
+  $('#dw').textContent = c.why || '';
+  $('#tr').textContent = c.transcript || 'Tiada transkrip.';
+  $('#acc').innerHTML = accOpts || '<option value="">Belum diset (Claude akan tanya)</option>';
+  if (c.account) $('#acc').value = c.account;
+  ['ok', 'rj', 'cap', 'acc', 'at'].forEach(k => { $('#' + k).disabled = locked; });
+  if (locked) setMsg(st === 'posted' ? 'Klip ini dah dipost.' : `Dijadualkan ${c.postAt || ''}. Minta Claude untuk batal atau tukar.`, 'ok');
+}
+
+function setMsg(t, k) { const m = $('#msg'); if (m) { m.textContent = t; m.className = 'msg ' + (k || ''); } }
+
+function openDrawer(id) { openId = id; $('#drawer').dataset.for = ''; $('#drawer').hidden = false; $('#dim').hidden = false; renderDrawer(); }
+function closeDrawer() { openId = null; const d = $('#drawer'); const v = d.querySelector('video'); if (v) v.pause(); d.hidden = true; $('#dim').hidden = true; d.dataset.for = ''; }
+
+async function act(kind) {
+  const c = clips.find(x => x.id === openId);
+  if (!c || !db) { setMsg('Tak boleh simpan: pangkalan data tiada dalam paparan ini.', 'err'); return; }
+  const cap = $('#cap').value.trim(), acc = $('#acc').value, at = $('#at').value, note = $('#note').value.trim();
+  const accLabel = (accounts.find(a => a.id === acc) || {}).label || 'belum dipilih';
+  if (kind === 'approve' && !cap) { setMsg('Tulis caption post dulu.', 'err'); return; }
+  if (kind === 'edit' && !note) { setMsg('Tulis apa yang nak diubah dalam nota.', 'err'); return; }
+  const status = kind === 'approve' ? 'approved' : kind === 'reject' ? 'rejected' : 'review';
+  const patch = { status, post_caption: cap, account: acc || null, postAt: at || null, note: note || null, updated: new Date().toISOString(), waiting: kind === 'reject' ? null : kind };
+  ['ok', 'ed', 'rj'].forEach(k => $('#' + k).disabled = true);
+  try {
+    await db.doc('clips/' + c.id).update(patch);
+  } catch (e) {
+    setMsg('Gagal simpan: ' + (e && e.code || 'ralat') + '. Cuba lagi.', 'err');
+    ['ok', 'ed', 'rj'].forEach(k => $('#' + k).disabled = false); return;
+  }
+  if (kind === 'reject') { setMsg('Ditolak.', 'ok'); return; }
+  const text = kind === 'approve'
+    ? `[Clipper Studio · Lulus · clips/${c.id}] Jadualkan "${c.title || c.cid}" guna Zernio. Akaun: ${accLabel}. Masa: ${at || 'secepat mungkin'} (Asia/Kuala_Lumpur). Caption: ${cap}${note ? ' | Nota: ' + note : ''}`
+    : `[Clipper Studio · Edit · clips/${c.id}] Ubah "${c.title || c.cid}": ${note}`;
+  let sent = false;
+  try {
+    if (comments && await comments.canSendToClaude() === 'available') {
+      const anchor = await comments.anchorFor($('#drawer .dgrid'));
+      await comments.sendToClaude({ anchor, text: text.slice(0, 3900) });
+      sent = true;
+    }
+  } catch (e) { sent = false; }
+  setMsg(sent ? (kind === 'approve' ? 'Lulus. Dihantar ke Claude untuk dijadualkan; jawapan muncul dalam komen.' : 'Permintaan edit dihantar ke Claude.')
+              : 'Disimpan. Claude tiada sesi aktif sekarang; minta Claude semak Clipper Studio dalam chat.', sent ? 'ok' : '');
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-f]'); if (t) { filter = t.dataset.f; try { localStorage.setItem('cs.filter', filter); } catch (x) {} render(); return; }
+  const o = e.target.closest('[data-open]'); if (o) { openDrawer(o.dataset.open); return; }
+  if (e.target.id === 'dim') closeDrawer();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && openId) closeDrawer();
+  if (e.key === 'Enter' && e.target.matches('.frame[data-open]')) openDrawer(e.target.dataset.open);
+});
+document.addEventListener('change', e => { if (e.target.id === 'camp') { camp = e.target.value; try { localStorage.setItem('cs.camp', camp); } catch (x) {} render(); } });
+
+renderBar();
+renderGrid(['Memuatkan klip…', '']);
+(async () => {
+  const timer = setTimeout(() => { if (!clips.length) renderGrid(['Tak dapat sambung', 'Pangkalan data tak menjawab. Buka semula halaman ini.']); }, 10000);
+  const use = n => window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  [db, comments] = await Promise.all([use('db'), use('comments')]);
+  if (!db) { clearTimeout(timer); renderGrid(['Log masuk diperlukan', 'Buka halaman ini dalam claude.ai dengan akaun kau untuk tengok klip.']); return; }
+  db.collection('clips').onSnapshot(snap => {
+    clearTimeout(timer);
+    clips = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() }));
+    render();
+  }, err => { clearTimeout(timer); renderGrid(['Ralat memuatkan', String(err && err.code || '')]); });
+  db.doc('settings/main').onSnapshot(s => { accounts = (s.exists && Array.isArray(s.data().accounts)) ? s.data().accounts : []; if (openId) renderDrawer(); });
+})();
+}
+</script>

@@ -140,6 +140,15 @@ Semak panjang, `must_mention` disebut, `avoid` tiada, hashtag/mention dalam capt
 
 ## 7. Serah, semak dan post
 
+**Clipper Studio** (https://claude.ai/artifact/215hip51JguhQDjj6mesrE, salinan `tools/clipper-studio/index.html`): galeri macam OpusClip. Setiap klip satu dokumen db `clips/<kempen>-<id>`:
+`campaign, cid, title, hook, score{total,hook,standalone,value,brief}, why, duration, layout, source, transcript, video (/_blob/<id>), thumb, videoId, thumbId, post_caption, status (review|approved|scheduled|posted|rejected), account, postAt "YYYY-MM-DDTHH:mm", note, waiting (approve|edit|null), zernioPostId, posts`.
+Akaun pilihan dalam `settings/main.accounts` [{id, label}] (id akaun Zernio; isi bila dia tetapkan akaun clipping).
+
+Lepas render: muat naik `<id>.mp4` (≤ 15 MB; kalau lebih guna `small --max-mb 14 --height 1920`) dan thumb ke asset store studio (`Artifact` publish `asset: true`, `url` studio), kemudian `ArtifactData` batch set dokumen klip dengan `status: review`. Jangan republish halaman untuk tukar data.
+
+Butang dalam studio hantar komen ke sesi Claude yang memantau (`[Clipper Studio · Lulus · clips/<id>] ...` atau `[Clipper Studio · Edit · clips/<id>] ...`). Untuk terima arahan, pantau studio dengan `ArtifactComments`. **Lulus & jadualkan** dengan akaun + masa + caption dikira pengesahan dia: upload fail penuh ke Zernio, `posts_create` dengan `scheduledFor` + `Asia/Kuala_Lumpur`, kemudian update dokumen `status: scheduled`, `zernioPostId`, `waiting: null`, dan balas dalam thread. Kalau akaun "belum dipilih", tanya dulu. **Minta edit**: ubah `clips.json`, render semula klip itu, muat naik video baru, update `video`/`thumb`/`status: review`, balas dalam thread.
+
+
 1. Copy klip siap ke `D:\Video\clippersfarm\<kempen>\` (semak saiz sama).
 2. Semakan: guna skill `video-review` (Artifact dengan komen ikut saat) atau kad Agent Studio (preview 720p < 20 MB ke asset store, tulis `projects/<id>.preview`).
 3. Jadual post: skill `autopost-zernio` dengan `post_caption` setiap klip. SAHKAN akaun, caption dan masa dengan dia dulu. Kandungan kempen ClippersFarm bukan kandungan FIRA: jangan post ke @firaworldwide / @firaindicator tanpa dia sahkan akaun mana untuk clipping.
