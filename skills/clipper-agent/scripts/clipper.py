@@ -376,7 +376,9 @@ def choose_layout(samples, src_w, src_h):
     med_h = st.median(f[3] for f in main)
     cx = [f[0] + f[2] / 2 for f in main]
     cy = [f[1] + f[3] / 2 for f in main]
-    if med_h < 0.2 and st.pstdev(cx) < 0.04 and st.pstdev(cy) < 0.05 and (abs(st.median(cx) - 0.5) > 0.2):
+    mcx, mcy = st.median(cx), st.median(cy)
+    corner = abs(mcx - 0.5) > 0.22 and (mcy < 0.35 or mcy > 0.65)   # webcam overlay in a corner
+    if med_h < 0.33 and st.pstdev(cx) < 0.04 and st.pstdev(cy) < 0.05 and (corner or (med_h < 0.2 and abs(mcx - 0.5) > 0.2)):
         f = [st.median(v) for v in zip(*main)]
         return "screencam", {"cam": f[:4]}
     two = 0
@@ -387,6 +389,54 @@ def choose_layout(samples, src_w, src_h):
     if two / n > 0.5:
         return "split2", {}
     return "track", {}
+
+
+def detect_cam_rect(path, face):
+    """Find the webcam overlay rectangle around a small static face (screen-share + facecam).
+    Looks for the overlay's straight borders next to the face; falls back to a box anchored to the nearest corner.
+    face/return: [x, y, w, h] as fractions of the frame."""
+    import cv2, numpy as np
+    cap = cv2.VideoCapture(str(path))
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1
+    acc = None
+    for k in range(6):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * (k + 0.5) / 6))
+        ok, fr = cap.read()
+        if not ok:
+            continue
+        g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        gx, gy = np.abs(cv2.Sobel(g, cv2.CV_32F, 1, 0)), np.abs(cv2.Sobel(g, cv2.CV_32F, 0, 1))
+        acc = (gx, gy) if acc is None else (np.minimum(acc[0], gx), np.minimum(acc[1], gy))  # keep edges present in all frames
+    cap.release()
+    fx, fy, fw, fh = face
+    right, bottom = fx + fw / 2 > 0.5, fy + fh / 2 > 0.5
+    # fallback: corner-anchored box ~3 face widths x 1.9 face heights
+    bw, bh = min(1, fw * 3.0), min(1, fh * 1.9)
+    box = [1 - bw if right else 0, 1 - bh if bottom else 0, bw, bh]
+    if acc is None:
+        return box
+    gx, gy = acc
+    Hh, Ww = gx.shape
+    X0, X1, Y0, Y1 = (int(v) for v in (fx * Ww, (fx + fw) * Ww, fy * Hh, (fy + fh) * Hh))
+    ys = slice(max(0, Y0 - (Y1 - Y0)), min(Hh, Y1 + (Y1 - Y0)))
+    xs = slice(max(0, X0 - (X1 - X0)), min(Ww, X1 + (X1 - X0)))
+
+    def best(profile, lo, hi):
+        lo, hi = max(1, lo), min(len(profile) - 1, hi)
+        if hi - lo < 3:
+            return None
+        seg = profile[lo:hi]
+        i = int(np.argmax(seg))
+        return lo + i if seg[i] > 4 * (np.median(profile) + 1) else None
+
+    colp, rowp = gx[ys].mean(axis=0), gy[:, xs].mean(axis=1)
+    x_edge = best(colp, int(Ww * 0.35), X0 - 2) if right else best(colp, X1 + 2, int(Ww * 0.65))
+    y_edge = best(rowp, Y1 + 2, int(Hh * 0.85)) if not bottom else best(rowp, int(Hh * 0.15), Y0 - 2)
+    if x_edge is not None:
+        box[0], box[2] = (x_edge / Ww, 1 - x_edge / Ww) if right else (0, x_edge / Ww)
+    if y_edge is not None:
+        box[1], box[3] = (0, y_edge / Hh) if not bottom else (y_edge / Hh, 1 - y_edge / Hh)
+    return [round(v, 4) for v in box]
 
 
 def track_path(samples, src_w, src_h, dur, fps):
@@ -502,8 +552,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts.append(f"{{\\3c{hl}\\bord14\\c{black}}}{c}{{\\3c{black}\\bord0\\c{white}}}")
                 elif is_kw and k <= wi:
                     parts.append(f"{{\\c{hl}}}{c}{{\\c{white}}}")
-                elif k > wi:
-                    parts.append(f"{{\\alpha&HFF&}}{c}{{\\alpha&H00&}}")   # not spoken yet: keep layout, hide
                 else:
                     parts.append(c)
             pop = "\\fscx80\\fscy80\\t(0,70,\\fscx104\\fscy104)\\t(70,130,\\fscx100\\fscy100)" if wi == 0 else ""
@@ -556,8 +604,13 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
     extra = {}
     if layout == "auto":
         layout, extra = choose_layout(samples, sw, sh)
-    if clip.get("cam"):
-        extra["cam"] = clip["cam"]
+    if layout == "screencam" and "cam" not in extra and not clip.get("cam"):
+        import statistics as st
+        main = [s["faces"][0] for s in samples if s["faces"]]
+        if not main:
+            layout = "fit"
+        else:
+            extra["cam"] = [st.median(v) for v in zip(*main)][:4]
     print(f"  {cid}: {dur:.1f}s after jump cuts ({len(segs)} pieces), layout={layout}")
     subs = d / "subs.ass"
     build_ass(cw_words, segs, dur, clip, brief, layout, subs)
@@ -598,10 +651,11 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
                   f"[b]crop={boxes[1][0]}:{boxes[1][1]}:{boxes[1][2]}:{boxes[1][3]},scale={W}:{H // 2}[u];"
                   f"[t][u]vstack,setsar=1[bg]")
     elif layout == "screencam":
-        cx, cy, cfw, cfh = extra["cam"]
-        # facecam box: grow the face box to a 16:9-ish webcam rectangle, clamp to frame
-        bw, bh = min(1.0, cfw * 4.2), min(1.0, cfh * 3.0)
-        bx = min(max(0, cx + cfw / 2 - bw / 2), 1 - bw); by = min(max(0, cy + cfh / 2 - bh * 0.45), 1 - bh)
+        if clip.get("cam"):
+            bx, by, bw, bh = clip["cam"]            # explicit webcam rectangle from clips.json
+        else:
+            bx, by, bw, bh = detect_cam_rect(base, extra["cam"])
+        print(f"  {cid}: webcam box {[round(v, 3) for v in (bx, by, bw, bh)]}")
         top_h = round(H * 0.56 / 2) * 2
         bot_h = H - top_h
         cam = [round(bw * sw), round(bh * sh), round(bx * sw), round(by * sh)]
@@ -611,12 +665,19 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
             nw = round(cam[1] * want); cam[2] += (cam[0] - nw) // 2; cam[0] = nw
         else:
             nh = round(cam[0] / want); cam[3] += (cam[1] - nh) // 2; cam[1] = nh
-        # screen: whole frame, fitted into the top panel, blurred fill behind
-        fc.append(f"[0:v]split=3[a][b][c];"
+        # screen: the frame minus the webcam columns (if the cam is a side strip), fitted into the top panel
+        if bx + bw / 2 > 0.5 and bx > 0.4:
+            scr = f"crop={round(bx * sw) // 2 * 2}:{sh}:0:0,"
+        elif bx + bw / 2 <= 0.5 and bx + bw < 0.6:
+            x0 = round((bx + bw) * sw) // 2 * 2
+            scr = f"crop={sw - x0}:{sh}:{x0}:0,"
+        else:
+            scr = ""
+        fc.append(f"[0:v]split=2[scr][camsrc];[scr]{scr}split=2[a][b];"
                   f"[a]scale={W}:{top_h}:force_original_aspect_ratio=increase,crop={W}:{top_h},boxblur=20:2,eq=brightness=-0.15[sb];"
                   f"[b]scale={W}:{top_h}:force_original_aspect_ratio=decrease[sf];"
                   f"[sb][sf]overlay=(W-w)/2:(H-h)/2[top];"
-                  f"[c]crop={cam[0]}:{cam[1]}:{cam[2]}:{cam[3]},scale={W}:{bot_h}[bot];"
+                  f"[camsrc]crop={cam[0]}:{cam[1]}:{cam[2]}:{cam[3]},scale={W}:{bot_h}:flags=lanczos[bot];"
                   f"[top][bot]vstack,setsar=1[bg]")
     elif layout == "vertical":
         fc.append(f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[bg]")
