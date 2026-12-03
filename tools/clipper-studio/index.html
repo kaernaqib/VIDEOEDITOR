@@ -398,6 +398,7 @@ renderGrid(['Memuatkan klip…', '']);
   db.collection('clips').onSnapshot(snap => {
     clearTimeout(timer);
     clips = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() }));
+    if (camp && !clips.some(c => c.campaign === camp)) { camp = ''; try { localStorage.setItem('cs.camp', ''); } catch (x) {} }
     render();
   }, err => { clearTimeout(timer); renderGrid(['Ralat memuatkan', String(err && err.code || '')]); });
   db.collection('campaigns').onSnapshot(snap => { campaigns = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() })); renderCamps(); }, () => {});
