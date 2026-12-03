@@ -73,6 +73,15 @@ details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.three{grid-template-columns:1fr 1fr}#newc{width:100%}.dgrid{grid-template-columns:1fr}.player{position:relative;max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.score{font-size:24px}.title{font-size:14px}.camp{margin-left:0;width:100%}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.selbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:-8px 0 20px}
+.selbar[hidden]{display:none}
+.selbar .n{font-weight:700;margin-right:auto}
+.selbar .btn{min-height:38px;padding:8px 14px;font-size:14px}
+.btn.del{background:var(--red);color:#111}
+.chk{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:8px;border:2px solid #fff;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.chk svg{width:18px;height:18px;opacity:0}
+.frame.on{outline:3px solid var(--lime);outline-offset:-3px}
+.frame.on .chk{background:var(--lime);border-color:var(--lime);color:#111}.frame.on .chk svg{opacity:1}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:calc(100% - 32px);background:#b8f23a;color:#0b0d0a;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -87,6 +96,7 @@ details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px
   </header>
   <div id="camps" class="camps"></div>
   <div class="bar" id="bar"></div>
+  <div class="selbar" id="selbar" hidden></div>
   <div id="grid" class="grid"></div>
 </div>
 <div id="dim" class="dim" hidden></div>
@@ -103,6 +113,7 @@ const IC = {
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>'
 };
+let selMode = false, sel = new Set(), armed = false;
 let clips = [], accounts = [], filter = 'all', camp = '', db = null, comments = null, openId = null;
 try { filter = localStorage.getItem('cs.filter') || 'all'; camp = localStorage.getItem('cs.camp') || ''; } catch (e) {}
 
@@ -120,7 +131,8 @@ function renderBar() {
   const count = k => k === 'all' ? inCamp.length : inCamp.filter(c => (c.status || 'review') === k).length;
   const camps = [...new Set(clips.map(c => c.campaign).filter(Boolean))].sort();
   $('#bar').innerHTML = ORDER.map(k => `<button class="tab" data-f="${k}" aria-pressed="${filter===k}">${k==='all'?'Semua':LABEL[k]}<b>${count(k)}</b></button>`).join('') +
-    (camps.length > 1 ? `<select class="camp" id="camp" aria-label="Kempen"><option value="">Semua kempen</option>${camps.map(c => `<option${c===camp?' selected':''}>${esc(c)}</option>`).join('')}</select>` : '');
+    `<button class="tab" id="selbtn" aria-pressed="${selMode}">${selMode ? 'Siap pilih' : 'Pilih'}</button>` +
+    (camps.length ? `<select class="camp" id="camp" aria-label="Kempen"><option value="">Semua kempen</option>${camps.map(c => `<option${c===camp?' selected':''}>${esc(c)}</option>`).join('')}</select>` : '');
 }
 
 function renderGrid(state) {
@@ -134,7 +146,8 @@ function renderGrid(state) {
   g.innerHTML = v.map(c => {
     const st = c.status || 'review', n = total(c);
     return `<article class="card">
-      <div class="frame" data-open="${esc(c.id)}" role="button" tabindex="0" aria-label="Buka ${esc(c.title)}">
+      <div class="frame${sel.has(c.id) ? ' on' : ''}" ${selMode ? `data-sel="${esc(c.id)}" aria-pressed="${sel.has(c.id)}"` : `data-open="${esc(c.id)}"`} role="button" tabindex="0" aria-label="${selMode ? 'Pilih' : 'Buka'} ${esc(c.title)}">
+        ${selMode ? `<span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>` : ''}
         ${safeUrl(c.thumb) ? `<img src="${esc(safeUrl(c.thumb))}" alt="" loading="lazy">` : ''}
         <span class="st ${st}">${LABEL[st] || esc(st)}</span>
         <span class="dur">00:00 ${fmt(c.duration)}</span>
@@ -226,7 +239,34 @@ async function submitNew(e) {
               : 'Disimpan. Tiada sesi Claude yang memantau sekarang: buka chat Claude dan taip "semak kempen baru dalam Clipper Studio".', sent ? 'ok' : '');
 }
 
-function render() { renderCamps(); renderBar(); renderGrid(); if (openId) renderDrawer(); }
+function render() { renderCamps(); renderBar(); renderSel(); renderGrid(); if (openId) renderDrawer(); }
+
+function renderSel() {
+  const b = $('#selbar');
+  for (const id of [...sel]) if (!clips.some(c => c.id === id)) sel.delete(id);
+  b.hidden = !selMode;
+  if (!selMode) return;
+  const n = sel.size, all = view().length && view().every(c => sel.has(c.id));
+  b.innerHTML = `<span class="n">${n} klip dipilih</span>
+    <button class="btn ghost" id="s_all">${all ? 'Nyahpilih semua' : 'Pilih semua dalam tab ini'}</button>
+    <button class="btn ghost" id="s_rej"${n ? '' : ' disabled'}>Tolak</button>
+    <button class="btn del" id="s_del"${n ? '' : ' disabled'}>${armed ? `Sahkan padam ${n} klip` : 'Padam'}</button>`;
+}
+
+async function bulk(kind) {
+  if (!db || !sel.size) return;
+  const ids = [...sel];
+  if (kind === 'delete' && !armed) { armed = true; renderSel(); return; }
+  armed = false;
+  let fail = 0;
+  for (const id of ids) {
+    try { kind === 'delete' ? await db.doc('clips/' + id).delete()
+                            : await db.doc('clips/' + id).update({ status: 'rejected', updated: new Date().toISOString(), waiting: null }); }
+    catch (e) { fail++; }
+  }
+  sel.clear(); render();
+  toast(fail ? `${ids.length - fail} berjaya, ${fail} gagal. Cuba lagi.` : (kind === 'delete' ? `${ids.length} klip dipadam.` : `${ids.length} klip ditolak.`));
+}
 
 function renderDrawer() {
   const c = clips.find(x => x.id === openId);
@@ -331,12 +371,19 @@ async function act(kind) {
 
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-f]'); if (t) { filter = t.dataset.f; try { localStorage.setItem('cs.filter', filter); } catch (x) {} render(); return; }
+  if (e.target.closest('#selbtn')) { selMode = !selMode; sel.clear(); armed = false; render(); return; }
+  const sv = e.target.closest('[data-sel]'); if (sv) { const id = sv.dataset.sel; sel.has(id) ? sel.delete(id) : sel.add(id); armed = false; renderSel(); renderGrid(); return; }
+  if (e.target.closest('#s_all')) { const v = view(), all = v.every(c => sel.has(c.id)); v.forEach(c => all ? sel.delete(c.id) : sel.add(c.id)); armed = false; renderSel(); renderGrid(); return; }
+  if (e.target.closest('#s_del')) { bulk('delete'); return; }
+  if (e.target.closest('#s_rej')) { bulk('reject'); return; }
   const o = e.target.closest('[data-open]'); if (o) { openDrawer(o.dataset.open); return; }
   if (e.target.id === 'dim') closeDrawer();
   if (e.target.id === 'newc') openNew();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer();
+  else if (e.key === 'Escape' && selMode) { selMode = false; sel.clear(); armed = false; render(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.frame[data-sel]')) { e.preventDefault(); e.target.click(); }
   if (e.key === 'Enter' && e.target.matches('.frame[data-open]')) openDrawer(e.target.dataset.open);
 });
 document.addEventListener('change', e => { if (e.target.id === 'camp') { camp = e.target.value; try { localStorage.setItem('cs.camp', camp); } catch (x) {} render(); } });
