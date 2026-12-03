@@ -299,6 +299,26 @@ def remap(t, segs):
     return acc
 
 
+def trim_black(src, segs, edge=0.25):
+    """Drop black frames (fades / title cards in the source) at the edges of each piece,
+    so a jump cut never flashes black. Interior blacks are left alone."""
+    out = []
+    for s0, s1 in segs:
+        r = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{s0:.3f}", "-t", f"{s1 - s0:.3f}", "-i", str(src),
+                            "-vf", "scale=160:-2,blackdetect=d=0.02:pic_th=0.85", "-an", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        a, b = s0, s1
+        for m in re.finditer(r"black_start:([\d.]+) black_end:([\d.]+)", r.stderr):
+            bs, be = float(m.group(1)), float(m.group(2))
+            if bs <= edge:
+                a = max(a, s0 + be + 0.02)
+            if be >= (s1 - s0) - edge:
+                b = min(b, s0 + bs - 0.02)
+        if b - a > 0.12:
+            out.append([round(a, 3), round(b, 3)])
+    return out or segs
+
+
 def build_base(src, segs, out, fps):
     # One seeked input per segment: a single trim-graph over a long span buffers every
     # decoded frame between far-apart pieces and gets OOM-killed on long sources.
@@ -670,6 +690,8 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
         print(f"  {cid}: no speech in range, skipped"); return None
     if clip.get("no_jumpcuts"):
         segs = [[start, end]]
+    if not clip.get("keep_black"):
+        segs = trim_black(work / "source.mp4", segs)
     jsave(d / "segments.json", segs)
     base = d / "base.mp4"
     fps = min(30.0, meta["fps"] or 30)
