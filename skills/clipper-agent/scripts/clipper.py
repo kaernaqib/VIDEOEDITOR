@@ -562,6 +562,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if e - s < 0.04:
             e = s + 0.08
         txt = clip.get("fix", {}).get(w["w"], w["w"])
+        if txt.startswith("-") and len(txt) > 1 and ws:   # whisper splits "budak-budak" as "budak" "-budak"
+            ws[-1]["w"] += txt
+            ws[-1]["e"] = e
+            continue
         ws.append({"w": txt, "s": s, "e": e})
     fx = None
     if pack:
