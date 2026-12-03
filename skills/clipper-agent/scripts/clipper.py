@@ -94,7 +94,13 @@ def cmd_ingest(a):
                         upload_date=i.get("upload_date"), chapters=i.get("chapters"))
     elif "drive.google.com" in src or "docs.google.com" in src:
         import gdown
-        got = gdown.download(src, str(out), quiet=False, fuzzy=True)
+        m = re.search(r"/d/([\w-]+)|[?&]id=([\w-]+)", src)
+        fid = (m.group(1) or m.group(2)) if m else None
+        try:
+            got = gdown.download(id=fid, output=str(out), quiet=False) if fid else \
+                gdown.download(src, str(out), quiet=False, fuzzy=True)
+        except TypeError:  # older gdown
+            got = gdown.download(src, str(out), quiet=False, fuzzy=True)
         if not got:
             sys.exit("Google Drive download failed. Make the file 'Anyone with the link', "
                      "or download it to the PC (Drive desktop) and pass the local path.")
