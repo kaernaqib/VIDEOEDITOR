@@ -624,13 +624,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             fsz = int(clip.get("hook_size", brief.get("hook_size", 190)))
             hy = round(H * (clip.get("hook_y") or brief.get("hook_y") or 0.37))
             gap = float(clip.get("hook_gap", 0.38))
+            y = hy
             for k, txt in enumerate(parts):
                 t0 = k * gap
                 col = f"\\c{hl}" if k % 2 else ""
-                ev.append(f"Dialogue: 3,{ats(t0)},{ats(hd)},HookBig,,0,0,0,,{{\\an8\\pos({W // 2},{hy + k * round(fsz * 0.92)})"
+                # Anton caps ~0.26 em per char: shrink long lines to fit ~960 px
+                fs = min(fsz, int(960 / max(1, len(txt) * 0.26)))
+                ev.append(f"Dialogue: 3,{ats(t0)},{ats(hd)},HookBig,,0,0,0,,{{\\an8\\pos({W // 2},{y})\\fs{fs}"
                           f"\\fad(0,220){col}\\fscx150\\fscy150\\frz{-4 if k % 2 else 3}"
                           f"\\t(0,120,\\fscx94\\fscy94\\frz0)\\t(120,200,\\fscx100\\fscy100)}}{esc_ass(txt.upper())}")
                 hook_events.append((t0, txt))
+                y += round(fs * 0.92)
             hook = None
     if hook:
         lines = esc_ass(hook).replace("|", "\\N")
