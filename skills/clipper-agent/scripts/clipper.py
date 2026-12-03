@@ -453,10 +453,15 @@ def track_path(samples, src_w, src_h, dur, fps):
     max_x = src_w - cw
     # target per sample: centre of the largest face (keep last target when none)
     tgt, last = [], 0.5
-    for s in samples:
-        if s["faces"]:
-            f = s["faces"][0]
-            last = f[0] + f[2] / 2
+    cen = [(s["faces"][0][0] + s["faces"][0][2] / 2) if s["faces"] else None for s in samples]
+    for i, s in enumerate(samples):
+        if cen[i] is not None:
+            last = cen[i]
+        else:   # no face (profile after a camera switch): look ahead up to 1.5 s for the next detected face
+            nxt = next((cen[j] for j in range(i + 1, len(samples))
+                        if samples[j]["t"] - s["t"] <= 1.5 and cen[j] is not None), None)
+            if nxt is not None:
+                last = nxt
         tgt.append((s["t"], last * src_w, s["cut"]))
     xs, cam, vel = [], None, 0.0
     k = 0
@@ -466,8 +471,8 @@ def track_path(samples, src_w, src_h, dur, fps):
         while k + 1 < len(tgt) and tgt[k + 1][0] <= t:
             k += 1
         tx, is_cut = tgt[k][1], tgt[k][2] and abs(tgt[k][0] - t) < 1 / fps + 1e-6
-        if cam is None or is_cut:
-            cam = tx                                   # hard cut: jump, no pan
+        if cam is None or is_cut or abs(tx - cam) > cw * 0.45:
+            cam = tx                                   # hard cut (or a missed one: face far away): jump, no pan
         elif abs(tx - cam) > dead:
             goal = tx - math.copysign(dead * 0.5, tx - cam)
             cam += (goal - cam) * 0.08                 # smooth ease towards the face
@@ -862,7 +867,7 @@ def cmd_check(a):
             if m.lower() not in said:
                 issues.append(f"'{m}' not said/shown in clip")
         for bad in brief.get("avoid", []):
-            if bad.lower() in said:
+            if re.search(r"(?<!\w)" + re.escape(bad.lower()) + r"(?!\w)", said):   # whole word: 'sial' != 'controversial'
                 issues.append(f"contains avoided term '{bad}'")
         cap = (clip.get("post_caption") or "").lower()
         for tag in brief.get("hashtags", []):
