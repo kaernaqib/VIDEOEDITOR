@@ -1,0 +1,465 @@
+{
+ "brief": {
+  "campaign": "OPAI MOVEMENT – Episode 0: The Beginning",
+  "platform": "ClippersFarm",
+  "brand": "OPAI MOVEMENT",
+  "source": [
+   "https://www.youtube.com/watch?v=cDsVAnYUqhI"
+  ],
+  "language": "ms",
+  "min_sec": 30,
+  "max_sec": 60,
+  "clips_wanted": 10,
+  "keywords": [
+   "OPAI",
+   "Alif Awang",
+   "team",
+   "journey",
+   "reality show",
+   "ubah"
+  ],
+  "must_mention": [],
+  "avoid": [
+   "sial"
+  ],
+  "hashtags": [
+   "#OPAIMOVEMENT"
+  ],
+  "mentions": [],
+  "cta": "Tonton episod penuh di YouTube OPAI MOVEMENT",
+  "caption_style": "pop",
+  "accent": "#FFE600",
+  "style": "default",
+  "watermark": null,
+  "progress_bar": true,
+  "lufs": -14,
+  "notes": "Hook 1-3 s; tiada drama palsu; jangan ubah maksud; setiap klip angle berbeza (A kenal 5 individu, B 5 personaliti, C permulaan sesuatu lebih besar, D rasa reality show). #OPAIMOVEMENT wajib; post dari akaun verified. Masa dari transkrip auto YouTube: halusi selepas whisper pada video sebenar."
+ },
+ "clips": [
+  {
+   "id": "c01",
+   "angle": "D",
+   "start": "09:01.7",
+   "end": "10:36.9",
+   "title": "Ben pitch Alif Awang, kena palau 2 tahun",
+   "hook": "AKU KENA PALAU|2 TAHUN",
+   "keywords": [
+    "palau",
+    "Alif Awang",
+    "dua tahun",
+    "ingat"
+   ],
+   "cuts": [
+    [
+     "09:14.8",
+     "09:31.7"
+    ],
+    [
+     "09:38.4",
+     "09:40.1"
+    ],
+    [
+     "09:44.8",
+     "09:48.2"
+    ],
+    [
+     "10:00.3",
+     "10:05.7"
+    ],
+    [
+     "10:19.6",
+     "10:28.5"
+    ]
+   ],
+   "score": {
+    "total": 86,
+    "hook": 23,
+    "standalone": 22,
+    "value": 21,
+    "brief": 20
+   },
+   "why": "Cerita lengkap dengan twist: pitch ke founder, kena palau, 2 tahun kemudian founder sendiri tegur dan ingat dia. Emosi + rasa ingin tahu.",
+   "post_caption": "Dia pitch terus pada founder… lepas tu kena palau 2 tahun 😅 Tapi tengok apa jadi bila mereka jumpa semula. Kenali Ben, creative lead OPAI. Tonton Episode 0 penuh di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c02",
+   "angle": "A",
+   "start": "00:00.3",
+   "end": "00:36.5",
+   "title": "Kenali 5 individu OPAI",
+   "hook": "5 ORANG. 5 PERSONALITI.|SATU PERJALANAN",
+   "keywords": [
+    "Akif",
+    "Ben",
+    "Draki",
+    "TJ",
+    "Hori"
+   ],
+   "cuts": [
+    [
+     "00:06.0",
+     "00:16.8"
+    ],
+    [
+     "00:36.5",
+     "00:48.4"
+    ]
+   ],
+   "score": {
+    "total": 80,
+    "hook": 21,
+    "standalone": 19,
+    "value": 18,
+    "brief": 22
+   },
+   "why": "Tepat dengan angle A: lima orang memperkenalkan diri, ada kelakar ('nama sebenar dirahsiakan', 'apa saya nak jadi apa?').",
+   "post_caption": "Lima orang. Lima personaliti. Satu perjalanan. Siapa yang paling kau suka? 👀 Episode 0 penuh di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c03",
+   "angle": "B",
+   "start": "02:31.5",
+   "end": "03:15.7",
+   "title": "Akif benci dipanggil bos",
+   "hook": "DIA BENCI|ORANG PANGGIL DIA BOS",
+   "keywords": [
+    "bos",
+    "kuli",
+    "benci",
+    "faham"
+   ],
+   "score": {
+    "total": 84,
+    "hook": 23,
+    "standalone": 21,
+    "value": 21,
+    "brief": 19
+   },
+   "why": "Kenyataan berani dalam 3 s; nilai kepimpinan; nampak personaliti Akif.",
+   "post_caption": "Co-founder tapi benci bila orang panggil dia 'bos'. Ini sebabnya 👇 Tonton Episode 0 di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c04",
+   "angle": "C",
+   "start": "01:16.3",
+   "end": "02:27.8",
+   "title": "Dari ofis 1,000 sq ft ke 25 orang team",
+   "hook": "OFIS 1,000 SQ FT|KE 25 ORANG TEAM",
+   "keywords": [
+    "1,000",
+    "perfect",
+    "rekod",
+    "25"
+   ],
+   "cuts": [
+    [
+     "01:34.8",
+     "01:46.3"
+    ],
+    [
+     "01:51.7",
+     "02:05.1"
+    ],
+    [
+     "02:10.5",
+     "02:21.2"
+    ]
+   ],
+   "score": {
+    "total": 82,
+    "hook": 21,
+    "standalone": 22,
+    "value": 21,
+    "brief": 18
+   },
+   "why": "Cerita permulaan jelas: setup kecil → sambutan → pecah rekod → 5 jadi 25 orang.",
+   "post_caption": "Mula dalam ofis 1,000 sq ft, 5 orang. Sekarang 25 orang team. Ini baru permulaan. Episode 0 di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c05",
+   "angle": "D",
+   "start": "00:48.4",
+   "end": "06:11.6",
+   "title": "2 minggu jadi director, dah stres",
+   "hook": "2 MINGGU JADI DIRECTOR|DAH LUPA MAKAN",
+   "keywords": [
+    "director",
+    "dua minggu",
+    "stres",
+    "Alif"
+   ],
+   "cuts": [
+    [
+     "01:09.5",
+     "05:46.2"
+    ]
+   ],
+   "score": {
+    "total": 81,
+    "hook": 22,
+    "standalone": 20,
+    "value": 19,
+    "brief": 20
+   },
+   "why": "Situasi reality show: ganti founder yang berehat, minggu pertama dah stres. Konflik semula jadi, bukan drama rekaan.",
+   "post_caption": "Ganti founder 2 minggu… minggu pertama dah stres sampai lupa makan 😮‍💨 Apa jadi lepas ni? Tonton di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c06",
+   "angle": "C",
+   "start": "06:19.5",
+   "end": "07:08.5",
+   "title": "Maksud sebenar OPAI",
+   "hook": "OPAI BUKAN|NAMA SEORANG ORANG",
+   "keywords": [
+    "kontroversial",
+    "OPAI",
+    "hebat",
+    "bersatu"
+   ],
+   "score": {
+    "total": 83,
+    "hook": 22,
+    "standalone": 21,
+    "value": 20,
+    "brief": 20
+   },
+   "why": "Rahsia di sebalik nama: ramai ingat OPAI nama founder. Curiosity gap kuat, terus kena angle C.",
+   "post_caption": "Ramai ingat OPAI tu nama seseorang. Rupanya maksud dia lain 👀 Episode 0 di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c07",
+   "angle": "C",
+   "start": "13:59.5",
+   "end": "14:50.0",
+   "title": "Kenapa mereka ubah diri dulu",
+   "hook": "SHOW NI ASYIK|TERTANGGUH. KENAPA?",
+   "keywords": [
+    "reality show",
+    "tertangguh",
+    "comfort zone",
+    "ubah"
+   ],
+   "score": {
+    "total": 80,
+    "hook": 21,
+    "standalone": 20,
+    "value": 20,
+    "brief": 19
+   },
+   "why": "Asal usul reality show: rancangan asal tak jadi, akhirnya team ubah diri dulu. Bina jangkaan untuk episod seterusnya.",
+   "post_caption": "Nak ubah hidup orang, tapi diri sendiri masih dalam comfort zone? Jadi mereka mula dengan diri sendiri dulu. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c08",
+   "angle": "B",
+   "start": "18:24.4",
+   "end": "19:13.0",
+   "title": "Syarat kerja di OPAI: kena kuat",
+   "hook": "SYARAT MASUK KERJA:|KAU KENA KUAT",
+   "keywords": [
+    "kuat",
+    "teguran",
+    "family",
+    "drama"
+   ],
+   "score": {
+    "total": 79,
+    "hook": 22,
+    "standalone": 20,
+    "value": 18,
+    "brief": 19
+   },
+   "why": "Jujur dan sedikit mengejutkan, tapi seimbang (macam family, tegur face to face). Tunjuk personaliti Draki.",
+   "post_caption": "Syarat kerja dengan OPAI Fragrance? Kena kuat 💪 Kenali Draki dalam Episode 0 di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c09",
+   "angle": "A",
+   "start": "23:12.5",
+   "end": "24:50.2",
+   "title": "Kori, yang paling pendiam",
+   "hook": "DIA YANG PALING|PENDIAM DALAM TEAM",
+   "keywords": [
+    "diam",
+    "memerhati",
+    "bercakap",
+    "kekurangan"
+   ],
+   "cuts": [
+    [
+     "23:20.3",
+     "24:29.4"
+    ]
+   ],
+   "score": {
+    "total": 76,
+    "hook": 20,
+    "standalone": 19,
+    "value": 19,
+    "brief": 18
+   },
+   "why": "Personaliti pendiam yang kelakar (gelak di belakang kamera), lawan kepada yang lain. Elak bahagian dengan carutan.",
+   "post_caption": "Setiap team ada sorang yang diam je tapi memerhati 😂 Kenali Kori dalam Episode 0 di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  },
+  {
+   "id": "c10",
+   "angle": "D",
+   "start": "07:53.3",
+   "end": "25:09.9",
+   "title": "Tiada siapa akan selesa",
+   "hook": "TAK ADA SESIAPA|AKAN SELESA",
+   "keywords": [
+    "ubah",
+    "reality show",
+    "selesa",
+    "zon"
+   ],
+   "cuts": [
+    [
+     "08:14.0",
+     "24:55.6"
+    ]
+   ],
+   "score": {
+    "total": 78,
+    "hook": 21,
+    "standalone": 18,
+    "value": 18,
+    "brief": 21
+   },
+   "why": "Teaser untuk Episode 1: plan ubah hidup orang → mula dengan team sendiri → 'tak akan ada sesiapa yang selesa'.",
+   "post_caption": "Ini baru permulaan. Dalam show ni, tak ada sesiapa yang akan selesa 🔥 Nantikan Episode 1. Subscribe OPAI MOVEMENT di YouTube. #OPAIMOVEMENT",
+   "layout": "auto",
+   "fix": {
+    "Opiq": "OPAI",
+    "OPAH": "OPAI",
+    "OPA": "OPAI",
+    "Opi": "OPAI",
+    "OPI": "OPAI",
+    "OP": "OPAI",
+    "Pay Woman": "OPAI Movement",
+    "Alif Satar": "Alif Awang",
+    "Aliff": "Alif",
+    "Draki": "Draki"
+   }
+  }
+ ]
+}
