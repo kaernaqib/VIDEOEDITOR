@@ -13,7 +13,7 @@ Sesi lama (cloud, 23 Nov – 3 Dis) jadi terlalu panjang. Nota ni ganti ingatan 
 - 3 akaun Zernio (db `settings/main.zernioWorkspaces`):
   - **Zernio 1** (connector MCP): IG @firaworldwide + TikTok @firaindicator (brand trading FIRA / The Rollers).
   - **Zernio 2** (API key, host `zernio.com`): IG @kaernaqib + TikTok @ceocarbo.
-  - **Zernio 3** (API key, host `api.zernio.com`): Threads @kaernaqib.
+  - **Zernio 3** (API key, host `api.zernio.com`): Threads @kaernaqib + TikTok @realtalk.official1 (ditambah 3 Dis).
   - API key disimpan sebagai network secret environment (proxy masukkan header): `curl -H "Authorization: Bearer proxy-injected" https://<host>/api/v1/...`. Jangan tulis key sebenar. Satu post = satu workspace sahaja.
 - FB tidak disambung; FB dapat Reel melalui kongsi automatik IG.
 - Pilihan dia: 3 caption (A hook, B pendek, C cerita) untuk dipilih sebelum post; zon masa `Asia/Kuala_Lumpur`; semak masa sekarang dengan `TZ=Asia/Kuala_Lumpur date`; beri amaran bila dua post bertembung atau caption tak sepadan dengan tarikh ("ESOK" dsb.).
