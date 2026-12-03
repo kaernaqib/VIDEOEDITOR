@@ -300,17 +300,18 @@ def remap(t, segs):
 
 
 def build_base(src, segs, out, fps):
-    pre = max(0.0, segs[0][0] - 2)
-    parts, labels = [], ""
+    # One seeked input per segment: a single trim-graph over a long span buffers every
+    # decoded frame between far-apart pieces and gets OOM-killed on long sources.
+    ins, parts, labels = [], [], ""
     for k, (s0, s1) in enumerate(segs):
-        a0, a1 = s0 - pre, s1 - pre
-        parts.append(f"[0:v]trim={a0:.3f}:{a1:.3f},setpts=PTS-STARTPTS[v{k}];"
-                     f"[0:a]atrim={a0:.3f}:{a1:.3f},asetpts=PTS-STARTPTS,"
-                     f"afade=t=in:d=0.02,afade=t=out:st={max(0, a1 - a0 - 0.03):.3f}:d=0.03[a{k}];")
+        ln = s1 - s0
+        ins += ["-ss", f"{s0:.3f}", "-t", f"{ln:.3f}", "-i", src]
+        parts.append(f"[{k}:v]setpts=PTS-STARTPTS[v{k}];"
+                     f"[{k}:a]asetpts=PTS-STARTPTS,"
+                     f"afade=t=in:d=0.02,afade=t=out:st={max(0, ln - 0.03):.3f}:d=0.03[a{k}];")
         labels += f"[v{k}][a{k}]"
     fc = "".join(parts) + f"{labels}concat=n={len(segs)}:v=1:a=1[v][a]"
-    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{pre:.3f}", "-t", f"{segs[-1][1] - pre + 0.5:.3f}",
-         "-i", src, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-r", f"{fps:.3f}",
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-r", f"{fps:.3f}",
          "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-c:a", "aac", "-b:a", "256k", out])
 
 
