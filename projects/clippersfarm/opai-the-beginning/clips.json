@@ -33,7 +33,12 @@
   "watermark": null,
   "progress_bar": true,
   "lufs": -14,
-  "notes": "Hook 1-3 s; tiada drama palsu; jangan ubah maksud; setiap klip angle berbeza (A kenal 5 individu, B 5 personaliti, C permulaan sesuatu lebih besar, D rasa reality show). #OPAIMOVEMENT wajib; post dari akaun verified. Masa dari transkrip auto YouTube: halusi selepas whisper pada video sebenar."
+  "notes": "Hook 1-3 s; tiada drama palsu; jangan ubah maksud; setiap klip angle berbeza (A kenal 5 individu, B 5 personaliti, C permulaan sesuatu lebih besar, D rasa reality show). #OPAIMOVEMENT wajib; post dari akaun verified. Masa dari transkrip auto YouTube: halusi selepas whisper pada video sebenar.",
+  "outro": {
+   "image": "/root/clippersfarm/opai-the-beginning/poster/outro.jpg",
+   "sec": 3.5,
+   "fade": 0.4
+  }
  },
  "clips": [
   {
@@ -69,6 +74,10 @@
     [
      "10:20.76",
      "10:27.74"
+    ],
+    [
+     "10:33.82",
+     "10:36.54"
     ],
     [
      "10:37.18",

@@ -559,6 +559,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if e - s < 0.04:
             e = s + 0.08
         txt = clip.get("fix", {}).get(w["w"], w["w"])
+        if txt.startswith("-") and ws and len(txt) > 1:   # whisper splits reduplication: "bersama -sama"
+            ws[-1]["w"] += txt; ws[-1]["e"] = e
+            continue
         ws.append({"w": txt, "s": s, "e": e})
     fx = None
     if pack:
@@ -626,6 +629,25 @@ def ats(t):
 def ff_path(p):
     """Path escaped for use inside an ffmpeg filter argument (Windows drive colons too)."""
     return str(Path(p).resolve()).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+
+
+def add_outro(final, outro, dur, fps, W, H, q):
+    """Append a CTA end card (portrait poster image) with a crossfade; returns the new duration.
+    outro = {"image": path, "sec": 3.5, "fade": 0.4}  (make the poster with outro_poster.py)"""
+    sec, fade = float(outro.get("sec", 3.5)), float(outro.get("fade", 0.4))
+    tmp = final.with_name(final.stem + "_body.mp4")
+    final.replace(tmp)
+    n = int(round((sec + fade) * fps))
+    zoom = f"zoompan=z='1+0.04*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={fps:.3f}"
+    fc = (f"[1:v]scale={W * 2}:{H * 2},{zoom},format=yuv420p,setsar=1,settb=AVTB[o];"
+          f"[0:v]format=yuv420p,setsar=1,fps={fps:.3f},settb=AVTB[b];[b][o]xfade=transition=fade:duration={fade}:offset={dur - fade:.3f}[v];"
+          f"[2:a]atrim=0:{sec + fade:.3f}[s];[0:a][s]acrossfade=d={fade}:c1=tri:c2=tri[a]")
+    run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", outro["image"],
+         "-f", "lavfi", "-t", f"{sec + fade:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+         "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", *q, "-pix_fmt", "yuv420p",
+         "-r", f"{fps:.3f}", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
+    tmp.unlink()
+    return dur + sec
 
 
 def render_clip(work, clip, words, brief, meta, still=False, preview=False):
@@ -783,6 +805,9 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{min(dur - 0.1, 1.2):.2f}", "-i", final, "-frames:v", "1",
          "-vf", "scale=540:-2", d / "thumb.jpg"])
+    outro = clip.get("outro", brief.get("outro"))
+    if outro and outro.get("image"):
+        dur = add_outro(final, outro, dur, fps, W, H, q)
     text = " ".join(w["w"] for w in cw_words)
     return {"id": cid, "file": str(final), "thumb": str(d / "thumb.jpg"), "duration": round(dur, 2),
             "source_range": [start, end], "layout": layout, "title": clip.get("title"), "hook": clip.get("hook"),

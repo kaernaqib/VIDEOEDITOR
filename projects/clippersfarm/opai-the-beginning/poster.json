@@ -1,0 +1,9 @@
+{
+ "source": "../src_1/source.mp4",
+ "people": [{"t": "02:55", "name": "AKIF"}, {"t": "12:30", "name": "BEN"}, {"t": "15:25", "name": "TJ"},
+            {"t": "18:45", "name": "DRAKI"}, {"t": "23:13", "name": "KHORI"}],
+ "logo": {"image": "../yt_thumb.jpg", "box": [405, 328, 640, 392], "key": 215},
+ "kicker": "EPISODE 0", "title": "THE BEGINNING",
+ "cta": "TONTON EPISOD PENUH", "cta_sub": "di YouTube OPAI MOVEMENT",
+ "button": "SUBSCRIBE", "footer": "Ini baru permulaan. Nantikan Episode 1!", "accent": "#FFE600"
+}
