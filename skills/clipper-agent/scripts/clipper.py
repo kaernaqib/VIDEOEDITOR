@@ -549,6 +549,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{sty['font']},{sty['size']},{white},{white},{black},&H96000000,0,0,0,0,100,100,1,0,1,{sty['outline']},3,5,60,60,0,1
 Style: Hook,Montserrat Black,64,&H00111111,&H00111111,{white},{white},0,0,0,0,100,100,0,0,3,22,0,8,90,90,0,1
+Style: HookBig,Anton,{int(clip.get("hook_size", brief.get("hook_size", 190)))},{white},{white},{black},&H64000000,0,0,0,0,100,100,1,0,1,9,5,8,50,50,0,1
 Style: Brand,Montserrat ExtraBold,40,&H66FFFFFF,&H66FFFFFF,&H66000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,60,60,0,1
 {stylefx.ass_styles(pack) if pack else ""}
 [Events]
@@ -612,15 +613,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ev.append(f"Dialogue: 1,{ats(s)},{ats(e)},Cap,,0,0,0,,{{\\an5\\pos({W // 2},{yy}){pop}}}" + " ".join(parts))
     # hook title (first seconds)
     hook = clip.get("hook") if not (pack and pack["hook"] == "stack") else None
+    hook_events = []
+    hd = float(clip.get("hook_sec", 3.2))
     if hook:
         hy = round(H * (clip.get("hook_y") or (0.07 if layout in ("screencam", "split2") else 0.13)))
-        hd = float(clip.get("hook_sec", 3.2))
+        hook_style = clip.get("hook_style") or brief.get("hook_style", "box")
+        if hook_style == "big":
+            # big Anton lines (white / accent), each pops in with a thud, then the block fades out
+            parts = [p.strip() for p in hook.split("|") if p.strip()]
+            fsz = int(clip.get("hook_size", brief.get("hook_size", 190)))
+            hy = round(H * (clip.get("hook_y") or brief.get("hook_y") or 0.37))
+            gap = float(clip.get("hook_gap", 0.38))
+            for k, txt in enumerate(parts):
+                t0 = k * gap
+                col = f"\\c{hl}" if k % 2 else ""
+                ev.append(f"Dialogue: 3,{ats(t0)},{ats(hd)},HookBig,,0,0,0,,{{\\an8\\pos({W // 2},{hy + k * round(fsz * 0.92)})"
+                          f"\\fad(0,220){col}\\fscx150\\fscy150\\frz{-4 if k % 2 else 3}"
+                          f"\\t(0,120,\\fscx94\\fscy94\\frz0)\\t(120,200,\\fscx100\\fscy100)}}{esc_ass(txt.upper())}")
+                hook_events.append((t0, txt))
+            hook = None
+    if hook:
         lines = esc_ass(hook).replace("|", "\\N")
         ev.append(f"Dialogue: 2,{ats(0)},{ats(hd)},Hook,,0,0,0,,{{\\an8\\pos({W // 2},{hy})\\fad(120,200)"
                   f"\\fscx90\\fscy90\\t(0,140,\\fscx100\\fscy100)}}{lines}")
     if brief.get("watermark"):
         ev.append(f"Dialogue: 0,{ats(0)},{ats(dur)},Brand,,0,0,0,,{{\\an8\\pos({W // 2},{round(H * 0.035)})}}{esc_ass(brief['watermark'])}")
     Path(out).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+    if hook_events and not fx:   # big hook without a style pack: still play a thud per line
+        fx = {"hook_lines": hook_events, "pops": [], "flashes": [], "punches": [], "nopack": True}
     return fx
 
 
@@ -670,7 +690,7 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
     subs = d / "subs.ass"
     pack = stylefx.settings(clip.get("style") or brief.get("style"), clip.get("style_off") or brief.get("style_off"))
     fx = build_ass(cw_words, segs, dur, clip, brief, layout, subs, pack)
-    if fx:
+    if fx and pack:
         print(f"  {cid}: style {pack['name']}: {len(fx['hook_lines'])} hook lines, {len(fx['pops'])} keyword pops, "
               f"{len(fx['flashes'])} flashes, {len(fx['punches'])} punch-ins")
 
@@ -772,7 +792,7 @@ def render_clip(work, clip, words, brief, meta, still=False, preview=False):
         return {"id": cid, "still": str(d / "still.jpg"), "layout": layout}
     q = ["-crf", "26", "-preset", "veryfast"] if preview else ["-crf", "19", "-preset", "medium"]
     lufs = brief.get("lufs", -14)
-    sfx = stylefx.sfx_events(fx) if (fx and pack.get("sfx")) else []
+    sfx = stylefx.sfx_events(fx) if (fx and (fx.get("nopack") or pack.get("sfx"))) else []
     ins, af = [], f"[0:a]loudnorm=I={lufs - (0.7 if sfx else 0)}:TP=-1.5:LRA=11,aresample=48000[vo]"
     if sfx:
         sdir = stylefx.make_sfx(work.parent / "_sfx_synth" if (work.parent / "_sfx_synth").exists() else work / "_sfx")
