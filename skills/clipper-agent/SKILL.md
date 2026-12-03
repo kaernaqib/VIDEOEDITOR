@@ -148,8 +148,8 @@ Semak panjang, `must_mention` disebut, `avoid` tiada, hashtag/mention dalam capt
 ## 7. Serah, semak dan post
 
 **Clipper Studio** (https://claude.ai/artifact/215hip51JguhQDjj6mesrE, salinan `tools/clipper-studio/index.html`): galeri macam OpusClip. Setiap klip satu dokumen db `clips/<kempen>-<id>`:
-`campaign, cid, title, hook, score{total,hook,standalone,value,brief}, why, duration, layout, source, transcript, video (/_blob/<id>), thumb, videoId, thumbId, post_caption, status (review|approved|scheduled|posted|rejected), account, postAt "YYYY-MM-DDTHH:mm", note, waiting (approve|edit|null), zernioPostId, posts`.
-Akaun pilihan dalam `settings/main.accounts` [{id, label}] (id akaun Zernio; isi bila dia tetapkan akaun clipping).
+`campaign, cid, title, hook, score{total,hook,standalone,value,brief}, why, duration, layout, source, transcript, video (/_blob/<id>), thumb, videoId, thumbId, post_caption, status (review|approved|scheduled|posted|rejected), account, postAt "YYYY-MM-DDTHH:mm", note, waiting (approve|edit|null), zernioPostId, posts, post_url, submission{status requested|submitted|failed, disclosure hashtag|label|both|none, requested, at, error}`. Kempen boleh ada `cf_url` (link halaman kempen dalam ClippersFarm).
+Akaun pilihan dalam `settings/main.accounts` [{id, label, platform, workspace}] (id akaun Zernio). Akaun clipping sekarang: TikTok @realtalk.official1 (Zernio 3, api.zernio.com, melalui API key proxy; bukan connector). Semak `accounts_list` / API dulu, jangan guna ID tetap tanpa semak.
 
 Lepas render: muat naik `<id>.mp4` (≤ 15 MB; kalau lebih guna `small --max-mb 14 --height 1920`) dan thumb ke asset store studio (`Artifact` publish `asset: true`, `url` studio), kemudian `ArtifactData` batch set dokumen klip dengan `status: review`. Jangan republish halaman untuk tukar data.
 
@@ -164,3 +164,20 @@ Butang dalam studio hantar komen ke sesi Claude yang memantau (`[Clipper Studio 
 4. Lepas post, dia hantar link post ke dashboard ClippersFarm untuk dikira views (Claude tak boleh log masuk ClippersFarm bagi pihak dia).
 
 Laporan akhir pada dia: jadual ringkas setiap klip (id, masa sumber, durasi, skor, hook, layout) + lokasi fail + apa yang gagal semakan (kalau ada).
+
+
+## Submit ke ClippersFarm (langkah 6)
+
+Selepas klip dipost: ambil link post sebenar (Zernio `posts_get` → URL platform; tunggu sampai status published) dan tulis `post_url`, `status: posted` dalam dokumen klip. Kempen OPAI terima TikTok dan Threads sahaja: semak platform yang dibenarkan dalam brief sebelum pilih akaun.
+
+Dalam studio, dia pilih **Ad disclosure** dan tekan **Submit ke ClippersFarm**: dokumen dapat `submission.status: requested` dan komen `[Clipper Studio · Submit ClippersFarm · clips/<id>] Kempen: ... Link post: ... Ad disclosure: ...` dihantar. Tekanan butang itu ialah pengesahan dia untuk submission tu.
+
+Hanya sesi yang jalan **di PC dia** (app Claude desktop, local) dengan **Claude in Chrome** boleh buat langkah ni; sesi cloud tak boleh capai ClippersFarm yang dah log masuk. Sesi cloud yang terima komen ni: balas dalam thread bahawa ia perlu chat pemantau di PC, jangan cuba log masuk sendiri.
+
+Langkah di PC (Claude in Chrome, tab baru):
+1. Buka `cf_url` kempen, atau ClippersFarm → Browse Campaigns → cari nama kempen → View brief.
+2. Turun ke **Your Submissions**. Tampal `post_url` dalam kotak link.
+3. Pilih Ad disclosure ikut `submission.disclosure` (hashtag = hashtag dalam caption, label = label paid-partnership platform, both, none = "No disclosure yet"). Jangan teka pilihan lain.
+4. Tekan **Submit video**. Sahkan link muncul dalam senarai submission.
+5. Update dokumen: `submission.status: submitted`, `submission.at` (ISO). Kalau gagal (akaun tak verified, platform tak dibenarkan, kempen penuh): `submission.status: failed`, `submission.error` ringkas. Balas dalam thread dan resolve.
+Jangan join kempen baru, tukar akaun di Social Accounts, atau isi apa-apa selain borang submission tanpa tanya dia. Password tak pernah disimpan; guna sesi Chrome yang dah log masuk.

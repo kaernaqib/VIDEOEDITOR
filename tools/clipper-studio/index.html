@@ -82,6 +82,9 @@ details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px
 .chk svg{width:18px;height:18px;opacity:0}
 .frame.on{outline:3px solid var(--lime);outline-offset:-3px}
 .frame.on .chk{background:var(--lime);border-color:var(--lime);color:#111}.frame.on .chk svg{opacity:1}
+.sub2{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.sbh{font-weight:800;margin:0 0 4px}
+.cf{position:absolute;left:8px;bottom:8px;background:var(--lime);color:#111;border-radius:6px;padding:2px 7px;font:700 12px Inter,sans-serif}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:calc(100% - 32px);background:#b8f23a;color:#0b0d0a;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -151,6 +154,7 @@ function renderGrid(state) {
         ${safeUrl(c.thumb) ? `<img src="${esc(safeUrl(c.thumb))}" alt="" loading="lazy">` : ''}
         <span class="st ${st}">${LABEL[st] || esc(st)}</span>
         <span class="dur">00:00 ${fmt(c.duration)}</span>
+        ${c.submission && c.submission.status === 'submitted' ? '<span class="cf">ClippersFarm ✓</span>' : ''}
       </div>
       <div class="row"><span class="score ${cls(n)}">${n || '–'}</span>
         <span class="icons">
@@ -185,6 +189,8 @@ function openNew() {
       <label for="n_videos">Link video (Google Drive / YouTube), satu baris satu link</label>
       <textarea id="n_videos" required placeholder="https://drive.google.com/file/d/...&#10;https://drive.google.com/drive/folders/..."></textarea>
       <p class="hint">Link Drive mesti "Anyone with the link". Link YouTube perlu PC kau hidup (cloud disekat YouTube).</p>
+      <label for="n_cf">Link kempen ClippersFarm (pilihan)</label>
+      <input id="n_cf" placeholder="https://... halaman brief kempen dalam ClippersFarm">
       <label for="n_brief">Brief kempen (tampal teks, atau link Google Doc / PDF)</label>
       <textarea id="n_brief" required placeholder="Syarat kempen: panjang klip, apa mesti disebut, hashtag, larangan, CTA..."></textarea>
       <div class="three">
@@ -221,7 +227,7 @@ async function submitNew(e) {
   if (min >= max) { setMsg('Min saat mesti kurang dari max saat.', 'err'); return; }
   const slug = (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'kempen') + '-' + Date.now().toString(36);
   const doc = { name, videos, brief: v('n_brief'), clips_wanted: +v('n_count') || 8, min_sec: min, max_sec: max,
-    caption_style: v('n_style'), accent: v('n_accent'), style: v('n_brand'), tags: v('n_tags'), notes: v('n_notes'),
+    caption_style: v('n_style'), accent: v('n_accent'), style: v('n_brand'), tags: v('n_tags'), notes: v('n_notes'), cf_url: v('n_cf'),
     status: 'baru', progress: 'Menunggu Claude', created: new Date().toISOString() };
   $('#n_go').disabled = true;
   try { await db.doc('campaigns/' + slug).set(doc); }
@@ -302,6 +308,21 @@ function renderDrawer() {
             <button class="btn no" id="rj">Tolak</button>
           </div>
           <p class="msg" id="msg"></p>
+          <div class="sub2" id="sb" hidden>
+            <p class="sbh">ClippersFarm</p>
+            <p class="meta" id="sbl"></p>
+            <div class="two">
+              <div><label for="disc">Ad disclosure</label><select id="disc">
+                <option value="">Pilih…</option>
+                <option value="hashtag">Hashtag dalam caption (#ad)</option>
+                <option value="label">Label paid-partnership platform</option>
+                <option value="both">Kedua-dua</option>
+                <option value="none">No disclosure yet</option>
+              </select></div>
+              <div style="display:flex;align-items:end;gap:8px"><button class="btn ghost" id="cp" type="button">Salin link</button><button class="btn go" id="cfsub" type="button">Submit ke ClippersFarm</button></div>
+            </div>
+            <p class="msg" id="sbm"></p>
+          </div>
           <details><summary>Transkrip klip</summary><p id="tr"></p></details>
         </div>
       </div>`;
@@ -312,6 +333,8 @@ function renderDrawer() {
     $('#ok').onclick = () => act('approve');
     $('#ed').onclick = () => act('edit');
     $('#rj').onclick = () => act('reject');
+    $('#cp').onclick = async () => { const u = (clips.find(x => x.id === openId) || {}).post_url; try { await navigator.clipboard.writeText(u); sbMsg('Link disalin.', 'ok'); } catch (e) { sbMsg(u, ''); } };
+    $('#cfsub').onclick = submitCF;
   }
   $('#dt').textContent = c.title || c.cid;
   $('#dm').textContent = [c.campaign, `${fmt(c.duration)} min`, c.layout && `layout ${c.layout}`, c.source && `sumber ${c.source}`, `status: ${LABEL[st] || st}`].filter(Boolean).join('  ·  ');
@@ -323,6 +346,18 @@ function renderDrawer() {
   $('#acc').innerHTML = accOpts || '<option value="">Belum diset (Claude akan tanya)</option>';
   if (c.account) $('#acc').value = c.account;
   ['ok', 'rj', 'cap', 'acc', 'at'].forEach(k => { $('#' + k).disabled = locked; });
+  const sb = $('#sb'), sm = c.submission || {};
+  sb.hidden = !c.post_url;
+  if (c.post_url) {
+    $('#sbl').innerHTML = `<a href="${esc(safeUrl(c.post_url))}" target="_blank" rel="noopener" style="color:var(--lime)">${esc(c.post_url)}</a>`;
+    if (sm.disclosure) $('#disc').value = sm.disclosure;
+    const done = sm.status === 'submitted', busy = sm.status === 'requested';
+    $('#cfsub').disabled = done || busy; $('#disc').disabled = done || busy;
+    $('#cfsub').textContent = done ? 'Dah disubmit' : busy ? 'Sedang disubmit…' : 'Submit ke ClippersFarm';
+    if (done) sbMsg(`Disubmit ${sm.at ? new Date(sm.at).toLocaleString('ms-MY') : ''}.`, 'ok');
+    else if (sm.status === 'failed') sbMsg('Gagal: ' + (sm.error || 'tak diketahui') + '. Tekan Submit untuk cuba lagi.', 'err');
+    else if (busy) sbMsg('Menunggu Claude di PC submit melalui Chrome.', '');
+  }
   if (locked) setMsg(st === 'posted' ? 'Klip ini dah dipost.' : `Dijadualkan ${c.postAt || ''}. Minta Claude untuk batal atau tukar.`, 'ok');
 }
 
@@ -331,6 +366,21 @@ function toast(t) {
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.textContent = t; el.className = 'show';
   clearTimeout(toast._t); toast._t = setTimeout(() => { el.className = ''; }, 4500);
+}
+function sbMsg(t, k) { const m = $('#sbm'); if (m) { m.textContent = t; m.className = 'msg ' + (k || ''); } }
+async function submitCF() {
+  const c = clips.find(x => x.id === openId);
+  if (!c || !db) return;
+  const disc = $('#disc').value;
+  if (!disc) { sbMsg('Pilih Ad disclosure dulu.', 'err'); return; }
+  const cp = campaigns.find(k => k.name === c.campaign) || {};
+  $('#cfsub').disabled = true;
+  try { await db.doc('clips/' + c.id).update({ submission: { status: 'requested', disclosure: disc, requested: new Date().toISOString() } }); }
+  catch (e) { sbMsg('Gagal simpan: ' + (e && e.code || 'ralat'), 'err'); $('#cfsub').disabled = false; return; }
+  const text = `[Clipper Studio · Submit ClippersFarm · clips/${c.id}] Kempen: ${c.campaign || '-'}${cp.cf_url ? ' (' + cp.cf_url + ')' : ''}. Link post: ${c.post_url}. Akaun: ${(accounts.find(a => a.id === c.account) || {}).label || c.account || '-'}. Ad disclosure: ${disc}.`;
+  let sent = false;
+  try { if (comments && await comments.canSendToClaude() === 'available') { await comments.sendToClaude({ anchor: await comments.anchorFor($('#sb')), text }); sent = true; } } catch (e) {}
+  sbMsg(sent ? 'Dihantar. Claude di PC akan submit dan kemas kini status di sini.' : 'Disimpan, tapi tiada chat Claude yang memantau. Buka chat pemantau di PC.', sent ? 'ok' : '');
 }
 function setMsg(t, k) { const m = $('#msg'); if (m) { m.textContent = t; m.className = 'msg ' + (k || ''); } }
 
