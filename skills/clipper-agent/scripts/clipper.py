@@ -559,6 +559,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if e - s < 0.04:
             e = s + 0.08
         txt = clip.get("fix", {}).get(w["w"], w["w"])
+        if not txt:   # fix maps a word to "" -> drop it from the captions
+            continue
         if txt.startswith("-") and ws and len(txt) > 1:   # whisper splits reduplication: "bersama -sama"
             ws[-1]["w"] += txt; ws[-1]["e"] = e
             continue

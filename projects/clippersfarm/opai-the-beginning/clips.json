@@ -167,15 +167,38 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
    },
    "hook_y": 0.06
   },
   {
    "id": "c02",
    "angle": "A",
-   "start": "00:00.3",
-   "end": "00:36.5",
+   "start": "00:00.00",
+   "end": "15:13.84",
    "title": "Kenali 5 individu OPAI",
    "hook": "5 ORANG. 5 PERSONALITI.|SATU PERJALANAN",
    "keywords": [
@@ -187,12 +210,20 @@
    ],
    "cuts": [
     [
-     "00:06.0",
-     "00:16.8"
+     "00:05.04",
+     "00:17.10"
     ],
     [
-     "00:36.5",
-     "00:48.4"
+     "00:21.78",
+     "00:22.44"
+    ],
+    [
+     "00:26.78",
+     "00:27.80"
+    ],
+    [
+     "00:35.60",
+     "15:01.54"
     ]
    ],
    "score": {
@@ -203,7 +234,7 @@
     "brief": 22
    },
    "why": "Tepat dengan angle A: lima orang memperkenalkan diri, ada kelakar ('nama sebenar dirahsiakan', 'apa saya nak jadi apa?').",
-   "post_caption": "Lima orang. Lima personaliti. Satu perjalanan. Siapa yang paling kau suka? 👀 Episode 0 penuh di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
+   "post_caption": "Lima orang. Lima personaliti. Satu perjalanan. Siapa yang paling kau suka? 👀 Tonton Episode 0 penuh di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
    "layout": "auto",
    "fix": {
     "Opai": "OPAI",
@@ -270,14 +301,38 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "hook_y": 0.06
   },
   {
    "id": "c03",
    "angle": "B",
-   "start": "02:31.5",
-   "end": "03:15.7",
+   "start": "02:31.63",
+   "end": "03:19.23",
    "title": "Akif benci dipanggil bos",
    "hook": "DIA BENCI|ORANG PANGGIL DIA BOS",
    "keywords": [
@@ -361,14 +416,52 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "cuts": [
+    [
+     "02:36.69",
+     "02:40.29"
+    ],
+    [
+     "02:50.53",
+     "02:51.07"
+    ],
+    [
+     "03:02.89",
+     "03:10.19"
+    ]
+   ],
+   "hook_y": 0.06
   },
   {
    "id": "c04",
    "angle": "C",
-   "start": "01:16.3",
-   "end": "02:27.8",
+   "start": "01:12.60",
+   "end": "02:28.29",
    "title": "Dari ofis 1,000 sq ft ke 25 orang team",
    "hook": "OFIS 1,000 SQ FT|KE 25 ORANG TEAM",
    "keywords": [
@@ -379,16 +472,24 @@
    ],
    "cuts": [
     [
-     "01:34.8",
-     "01:46.3"
+     "01:20.96",
+     "01:21.74"
     ],
     [
-     "01:51.7",
-     "02:05.1"
+     "01:26.72",
+     "01:28.36"
     ],
     [
-     "02:10.5",
-     "02:21.2"
+     "01:34.08",
+     "01:44.44"
+    ],
+    [
+     "01:50.80",
+     "02:01.24"
+    ],
+    [
+     "02:07.98",
+     "02:21.21"
     ]
    ],
    "score": {
@@ -466,14 +567,38 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "hook_y": 0.06
   },
   {
    "id": "c05",
    "angle": "D",
-   "start": "00:48.4",
-   "end": "06:11.6",
+   "start": "00:56.39",
+   "end": "06:16.96",
    "title": "2 minggu jadi director, dah stres",
    "hook": "2 MINGGU JADI DIRECTOR|DAH LUPA MAKAN",
    "keywords": [
@@ -484,8 +609,20 @@
    ],
    "cuts": [
     [
-     "01:09.5",
-     "05:46.2"
+     "01:10.55",
+     "03:24.74"
+    ],
+    [
+     "03:33.18",
+     "05:45.50"
+    ],
+    [
+     "05:54.60",
+     "05:56.28"
+    ],
+    [
+     "06:00.32",
+     "06:06.60"
     ]
    ],
    "score": {
@@ -495,7 +632,7 @@
     "value": 19,
     "brief": 20
    },
-   "why": "Situasi reality show: ganti founder yang berehat, minggu pertama dah stres. Konflik semula jadi, bukan drama rekaan.",
+   "why": "Situasi reality show: ganti founder yang berehat, keputusan yang tak pasti, minggu pertama dah stres sampai lupa makan. Konflik semula jadi, bukan drama rekaan.",
    "post_caption": "Ganti founder 2 minggu… minggu pertama dah stres sampai lupa makan 😮‍💨 Apa jadi lepas ni? Tonton di YouTube OPAI MOVEMENT. #OPAIMOVEMENT",
    "layout": "auto",
    "fix": {
@@ -563,14 +700,38 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "hook_y": 0.06
   },
   {
    "id": "c06",
    "angle": "C",
-   "start": "06:19.5",
-   "end": "07:08.5",
+   "start": "06:19.40",
+   "end": "07:00.56",
    "title": "Maksud sebenar OPAI",
    "hook": "OPAI BUKAN|NAMA SEORANG ORANG",
    "keywords": [
@@ -654,14 +815,39 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "cuts": [],
+   "hook_y": 0.06
   },
   {
    "id": "c07",
    "angle": "C",
-   "start": "13:59.5",
-   "end": "14:50.0",
+   "start": "14:02.00",
+   "end": "14:50.34",
    "title": "Kenapa mereka ubah diri dulu",
    "hook": "SHOW NI ASYIK|TERTANGGUH. KENAPA?",
    "keywords": [
@@ -745,14 +931,39 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "cuts": [],
+   "hook_y": 0.06
   },
   {
    "id": "c08",
    "angle": "B",
-   "start": "18:24.4",
-   "end": "19:13.0",
+   "start": "18:24.52",
+   "end": "19:12.60",
    "title": "Syarat kerja di OPAI: kena kuat",
    "hook": "SYARAT MASUK KERJA:|KAU KENA KUAT",
    "keywords": [
@@ -836,14 +1047,48 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "cuts": [
+    [
+     "18:26.54",
+     "18:29.22"
+    ],
+    [
+     "18:55.72",
+     "18:57.48"
+    ]
+   ],
+   "hook_y": 0.06
   },
   {
    "id": "c09",
    "angle": "A",
-   "start": "23:12.5",
-   "end": "24:50.2",
+   "start": "22:15.43",
+   "end": "24:50.36",
    "title": "Kori, yang paling pendiam",
    "hook": "DIA YANG PALING|PENDIAM DALAM TEAM",
    "keywords": [
@@ -854,8 +1099,12 @@
    ],
    "cuts": [
     [
-     "23:20.3",
-     "24:29.4"
+     "22:28.65",
+     "23:12.54"
+    ],
+    [
+     "23:18.50",
+     "24:29.10"
     ]
    ],
    "score": {
@@ -933,14 +1182,38 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "hook_y": 0.06
   },
   {
    "id": "c10",
    "angle": "D",
-   "start": "07:53.3",
-   "end": "25:09.9",
+   "start": "07:53.44",
+   "end": "25:11.02",
    "title": "Tiada siapa akan selesa",
    "hook": "TAK ADA SESIAPA|AKAN SELESA",
    "keywords": [
@@ -951,8 +1224,8 @@
    ],
    "cuts": [
     [
-     "08:14.0",
-     "24:55.6"
+     "08:15.24",
+     "24:55.50"
     ]
    ],
    "score": {
@@ -963,7 +1236,7 @@
     "brief": 21
    },
    "why": "Teaser untuk Episode 1: plan ubah hidup orang → mula dengan team sendiri → 'tak akan ada sesiapa yang selesa'.",
-   "post_caption": "Ini baru permulaan. Dalam show ni, tak ada sesiapa yang akan selesa 🔥 Nantikan Episode 1. Subscribe OPAI MOVEMENT di YouTube. #OPAIMOVEMENT",
+   "post_caption": "Mula-mula nak ubah hidup orang lain. Tapi mereka mula dengan diri sendiri dulu, dan dalam show ni tak ada sesiapa yang akan selesa 🔥 Nantikan Episode 1. Subscribe OPAI MOVEMENT di YouTube. #OPAIMOVEMENT",
    "layout": "auto",
    "fix": {
     "Opai": "OPAI",
@@ -1030,8 +1303,32 @@
     "-Opai.": "OPAI.",
     "-Opai,": "OPAI,",
     "-Opai?": "OPAI?",
-    "-Opai!": "OPAI!"
-   }
+    "-Opai!": "OPAI!",
+    "Rory.": "Khori.",
+    "Awam.": "Awang.",
+    "Awam": "Awang",
+    "frager.": "Fragrance.",
+    "Tetangguh": "Tertangguh",
+    "kerat.": "keras.",
+    "mak": "kena",
+    "-kena": "",
+    "memasati": "memerhati",
+    "Diskip": "Describe",
+    "kurangan": "kekurangan",
+    "Kurangan": "Kekurangan",
+    "ko.": "kot.",
+    "Sentuhnya": "Contohnya",
+    "planner.": "plan.",
+    "planner": "plan",
+    "perak": "Perak",
+    "Moment": "Movement",
+    "OP": "DOP",
+    "bunch": "bancuh",
+    "sqft": "sq ft",
+    "sqft.": "sq ft.",
+    "terpihai.": "tolak tepi."
+   },
+   "hook_y": 0.06
   }
  ]
 }
