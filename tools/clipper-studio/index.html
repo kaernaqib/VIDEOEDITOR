@@ -73,6 +73,8 @@ details{margin-top:14px;color:var(--mute)}details p{color:#c8ccd2;font-size:14px
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.three{grid-template-columns:1fr 1fr}#newc{width:100%}.dgrid{grid-template-columns:1fr}.player{position:relative;max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.score{font-size:24px}.title{font-size:14px}.camp{margin-left:0;width:100%}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:calc(100% - 32px);background:#b8f23a;color:#0b0d0a;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 
 <div class="wrap">
@@ -219,7 +221,8 @@ async function submitNew(e) {
       sent = true;
     }
   } catch (er) { sent = false; }
-  setMsg(sent ? 'Dihantar. Claude akan buka chat baru untuk kempen ini; status muncul di atas.'
+  if (sent) { closeDrawer(); toast('Kempen dihantar ke Claude. Status muncul pada kad kempen di atas.'); return; }
+  setMsg(sent ? ''
               : 'Disimpan. Tiada sesi Claude yang memantau sekarang: buka chat Claude dan taip "semak kempen baru dalam Clipper Studio".', sent ? 'ok' : '');
 }
 
@@ -283,6 +286,12 @@ function renderDrawer() {
   if (locked) setMsg(st === 'posted' ? 'Klip ini dah dipost.' : `Dijadualkan ${c.postAt || ''}. Minta Claude untuk batal atau tukar.`, 'ok');
 }
 
+function toast(t) {
+  let el = $('#toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = t; el.className = 'show';
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.className = ''; }, 4500);
+}
 function setMsg(t, k) { const m = $('#msg'); if (m) { m.textContent = t; m.className = 'msg ' + (k || ''); } }
 
 function openDrawer(id) { openId = id; $('#drawer').dataset.for = ''; $('#drawer').hidden = false; $('#dim').hidden = false; renderDrawer(); }
