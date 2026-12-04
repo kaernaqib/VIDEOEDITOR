@@ -1,4 +1,4 @@
-"""trail-reel, mod MOOD: 1-3 shot panjang, quote kecil di atas, grade lembut, muzik ambient.
+"""cinematic-quote, mod MOOD: 1-3 shot panjang, quote kecil di atas, grade lembut, muzik ambient.
 
     python trail_mood.py plan.json
 

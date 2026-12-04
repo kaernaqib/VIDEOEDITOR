@@ -1,4 +1,4 @@
-# Cara tulis quote trail-reel
+# Cara tulis quote cinematic-quote
 
 Tulis sendiri, original. Jangan salin teks reel rujukan, dan jangan guna quote penulis / tokoh terkenal (hak cipta + nampak generik). Bahasa ikut akaun (BM santai atau EN).
 

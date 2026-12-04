@@ -1,13 +1,15 @@
 ---
-name: trail-reel
-description: Reel hiking 9:16 gaya "hiking aesthetic" b-roll (rujukan 5 reel @hikingaesthetics, 4 Dis 2026) - shot pemandangan tenang dan stabil, quote inspiring dalam serif Playfair Display (perenggan rata kiri dengan satu frasa italic, ATAU frasa pendek bertukar di tengah skrin), grade bermood (tepu rendah, bayang teal, rumput olive, langit digelapkan macam penapis ND, vignette, grain, glow), lagu tenang dijana kod ikut lagu dalam rujukan (piano lo-fi A major 86 BPM / pad + hujan / petikan emosi) pada -14 LUFS. Python + ffmpeg, tiada app edit. Guna bila orang tu kata "hiking aesthetic", "trail reel", "b-roll hiking", "quote hiking", "video gunung dengan quote", "reel mood", "/trail-reel", atau nak reel pendek 7-15 s yang tenang dan inspiring dari footage hiking / alam (bukan montaj laju: itu beat-montage).
+name: cinematic-quote
+description: Reel hiking 9:16 gaya "hiking aesthetic" b-roll (rujukan 5 reel @hikingaesthetics, 4 Dis 2026) - shot pemandangan tenang dan stabil, quote inspiring dalam serif Playfair Display (perenggan rata kiri dengan satu frasa italic, ATAU frasa pendek bertukar di tengah skrin), grade bermood (tepu rendah, bayang teal, rumput olive, langit digelapkan macam penapis ND, vignette, grain, glow), lagu tenang dijana kod ikut lagu dalam rujukan (piano lo-fi A major 86 BPM / pad + hujan / petikan emosi) pada -14 LUFS. Python + ffmpeg, tiada app edit. Guna bila orang tu kata "cinematic quote", "/cinematic-quote", "hiking aesthetic", "trail reel", "b-roll hiking", "quote hiking", "video gunung dengan quote", "reel mood", atau nak reel pendek 7-15 s yang tenang dan inspiring dari footage hiking / alam (bukan montaj laju: itu beat-montage).
 ---
 
-# trail-reel
+# cinematic-quote
+
+Nama dipilih dia 4 Dis 2026 (dulu `trail-reel`). Gaya diluluskan 4 Dis: sampel q01, p01 dan versi 37 s L01 (Berekeh).
 
 Gaya dari 5 reel rujukan yang dia bagi (4 Dis 2026). Nota penuh analisis: `references/rujukan.md`. Fail rujukan: `D:\CLAUDE\kerja\_ref\hiking\` (ref1-5.mp4 + contact sheet).
 
-Bezanya dengan skill lain: **beat-montage** = laju ikut beat, banyak shot. **trail-reel** = perlahan, satu idea, satu quote, 7-15 s, dibuat untuk ditonton berulang (loop).
+Bezanya dengan skill lain: **beat-montage** = laju ikut beat, banyak shot. **cinematic-quote** = perlahan, satu idea, satu quote, 7-15 s, dibuat untuk ditonton berulang (loop).
 
 ## Dua mod
 
@@ -28,13 +30,13 @@ Teks tiada outline, cuma bayang kabur lembut. Atas latar terang (kabus, langit p
 ## Cara guna
 
 PY = `python` (Python sistem ada numpy + Pillow). Venv video-effect dalam repo kadang rosak numpy; kalau `python` tiada numpy, guna `~/.claude/skills/video-effect/.venv/Scripts/python.exe`.
-Skrip: `skills/trail-reel/scripts/trail_reel.py` (salinan di `~/.claude/skills/trail-reel/`).
+Skrip: `skills/cinematic-quote/scripts/cinematic_quote.py` (salinan di `~/.claude/skills/cinematic-quote/`).
 
 1. **Footage** dalam `D:\CLAUDE\kerja\<projek>\footage\` (footage dia sendiri sahaja, tiada stok untuk vlog peribadi). Ikut senarai exclude projek (cth. Berekeh: klip #80 #46 #48 #84).
-2. **Pilih shot yang tenang:** `PY trail_reel.py sheet <footage> <kerja>/trail/sheet.jpg --min 5` → contact sheet bernombor dengan tag STABIL / sederhana / goyang (+ `.json`). Untuk satu klip: `PY trail_reel.py steady <klip>` → skor goyang setiap saat; pilih julat yang skor < 10. Shot jalan sambil rakam (skor 25-35) TAK sesuai: gaya ni perlukan shot gimbal / tripod / pegun. Pilih pemandangan luas (awan atas lembah, kabus, laluan, puncak, air terjun, siluet pendaki dari belakang). Elak muka orang lain dan kumpulan duduk; kalau ada di tepi, buang dengan `zoom` + `fx`/`fy`.
+2. **Pilih shot yang tenang:** `PY cinematic_quote.py sheet <footage> <kerja>/trail/sheet.jpg --min 5` → contact sheet bernombor dengan tag STABIL / sederhana / goyang (+ `.json`). Untuk satu klip: `PY cinematic_quote.py steady <klip>` → skor goyang setiap saat; pilih julat yang skor < 10. Shot jalan sambil rakam (skor 25-35) TAK sesuai: gaya ni perlukan shot gimbal / tripod / pegun. Pilih pemandangan luas (awan atas lembah, kabus, laluan, puncak, air terjun, siluet pendaki dari belakang). Elak muka orang lain dan kumpulan duduk; kalau ada di tepi, buang dengan `zoom` + `fx`/`fy`.
 3. **Tulis quote** ikut `references/quotes.md` (tulis sendiri, original, BM atau EN ikut akaun; jangan salin quote rujukan atau penulis terkenal). Mod quote: masa video ≈ perkataan ÷ 3.2 saat (minimum 7 s).
 4. **Tulis plan** `D:\CLAUDE\kerja\<projek>\trail\<nama>.json` (contoh: `examples/quote_berekeh.json`, `examples/phrases_berekeh.json`).
-5. **Render:** `PY trail_reel.py <plan.json>` → MP4 1080x1920 30 fps, -14 LUFS. Buat contact sheet 1 fps dan tengok sebelum hantar (teks terbaca? orang yang tak patut ada? shot goyang?).
+5. **Render:** `PY cinematic_quote.py <plan.json>` → MP4 1080x1920 30 fps, -14 LUFS. Buat contact sheet 1 fps dan tengok sebelum hantar (teks terbaca? orang yang tak patut ada? shot goyang?).
 6. **Satu sampel dulu.** Hantar satu reel, tunggu dia OK. Lepas lulus: salin ke `D:\Video\<projek>\`, salinan 720p untuk telefon / Agent Studio.
 
 ## Kunci plan
@@ -65,7 +67,7 @@ Skrip: `skills/trail-reel/scripts/trail_reel.py` (salinan di `~/.claude/skills/t
 - Klip landskap diisi penuh 9:16 (b-roll pemandangan, bukan talking head, jadi peraturan "muka jangan besar" tak terpakai).
 - `*...*` dalam teks = italic. `\n` = baris baru paksa. Skrip elak satu perkataan tergantung di baris akhir.
 - `grade`: `cinematic` | `moody` | `overcast` | `golden` | `none`. `vignette`/`grain`/`glow`/`sky` override nilai preset (null = ikut preset).
-- `music`: `piano` | `rain` | `emotive` | path fail lagu. Dengar dulu: `PY trail_reel.py music piano 10 out.wav`. `seed` tukar variasi melodi.
+- `music`: `piano` | `rain` | `emotive` | path fail lagu. Dengar dulu: `PY cinematic_quote.py music piano 10 out.wav`. `seed` tukar variasi melodi.
 - `orig_vol`: rujukan guna muzik sahaja (0). Naikkan 0.1-0.2 kalau ada bunyi alam yang elok (air terjun, angin), jangan kalau ada orang bercakap.
 - Rujukan tiada fade video (reel loop); `fade_in`/`fade_out` pilihan.
 
@@ -91,4 +93,4 @@ Kalau dia nak lagu trending yang sama macam rujukan: render dengan lagu kod (ata
 
 ## Skrip lama
 
-`scripts/trail_mood.py` (mod mood awal: quote kecil Inter di atas, bingkai blur untuk landskap) dipakai untuk `berekeh/trail/mood_01`. Diganti oleh `trail_reel.py`; simpan untuk render semula kerja lama sahaja.
+`scripts/trail_mood.py` (mod mood awal: quote kecil Inter di atas, bingkai blur untuk landskap) dipakai untuk `berekeh/trail/mood_01`. Diganti oleh `cinematic_quote.py`; simpan untuk render semula kerja lama sahaja.

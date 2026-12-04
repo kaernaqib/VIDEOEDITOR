@@ -1,12 +1,12 @@
-"""trail-reel: reel hiking gaya b-roll aesthetic + quote inspiring + grade bermood + muzik dijana kod.
+"""cinematic-quote: reel hiking gaya b-roll aesthetic + quote inspiring + grade bermood + muzik dijana kod.
 
-    python trail_reel.py plan.json            # render
-    python trail_reel.py sheet <folder> <out.jpg> [--min 5]   # contact sheet footage untuk pilih shot
-    python trail_reel.py steady <klip>                         # skor goyang setiap saat (<10 = stabil)
-    python trail_reel.py music <preset> <saat> <out.wav>       # dengar lagu sahaja
+    python cinematic_quote.py plan.json            # render
+    python cinematic_quote.py sheet <folder> <out.jpg> [--min 5]   # contact sheet footage untuk pilih shot
+    python cinematic_quote.py steady <klip>                         # skor goyang setiap saat (<10 = stabil)
+    python cinematic_quote.py music <preset> <saat> <out.wav>       # dengar lagu sahaja
 
 Jalankan dengan venv video-effect (ada numpy + Pillow):
-    skills/video-effect/.venv/Scripts/python.exe skills/trail-reel/scripts/trail_reel.py plan.json
+    skills/video-effect/.venv/Scripts/python.exe skills/cinematic-quote/scripts/cinematic_quote.py plan.json
 
 plan.json (lihat SKILL.md untuk penuh):
 {
