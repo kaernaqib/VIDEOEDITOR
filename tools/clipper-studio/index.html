@@ -350,7 +350,7 @@ function renderDrawer() {
   sb.hidden = !c.post_url;
   if (c.post_url) {
     $('#sbl').innerHTML = `<a href="${esc(safeUrl(c.post_url))}" target="_blank" rel="noopener" style="color:var(--lime)">${esc(c.post_url)}</a>`;
-    if (sm.disclosure) $('#disc').value = sm.disclosure;
+    $('#disc').value = sm.disclosure || 'both';
     const done = sm.status === 'submitted', busy = sm.status === 'requested';
     $('#cfsub').disabled = done || busy; $('#disc').disabled = done || busy;
     $('#cfsub').textContent = done ? 'Dah disubmit' : busy ? 'Sedang disubmit…' : 'Submit ke ClippersFarm';

@@ -168,6 +168,8 @@ Laporan akhir pada dia: jadual ringkas setiap klip (id, masa sumber, durasi, sko
 
 ## Submit ke ClippersFarm (langkah 6)
 
+**Disclosure default = Both** (dia tetapkan 4 Dis 2026, tak perlu tanya). Supaya pengakuan tu benar, SETIAP post klip ClippersFarm mesti ada kedua-duanya: hashtag `#ad` dalam `post_caption` (letak di hujung, bersama hashtag wajib kempen), dan label paid-partnership platform. Di Zernio, TikTok: `platformSpecificData.commercialContentType: "brand_content"` (privacy bukan SELF_ONLY); Instagram: `isPaidPartnership: true`. Kalau klip dah dipost tanpa salah satu, JANGAN submit sebagai Both: beritahu dia dan cadangkan disclosure yang sepadan dengan apa yang betul-betul ada.
+
 Selepas klip dipost: ambil link post sebenar (Zernio `posts_get` → URL platform; tunggu sampai status published) dan tulis `post_url`, `status: posted` dalam dokumen klip. Kempen OPAI terima TikTok dan Threads sahaja: semak platform yang dibenarkan dalam brief sebelum pilih akaun.
 
 Dalam studio, dia pilih **Ad disclosure** dan tekan **Submit ke ClippersFarm**: dokumen dapat `submission.status: requested` dan komen `[Clipper Studio · Submit ClippersFarm · clips/<id>] Kempen: ... Link post: ... Ad disclosure: ...` dihantar. Tekanan butang itu ialah pengesahan dia untuk submission tu.
@@ -177,7 +179,7 @@ Hanya sesi yang jalan **di PC dia** (app Claude desktop, local) dengan **Claude 
 Langkah di PC (Claude in Chrome, tab baru):
 1. Buka `cf_url` kempen, atau ClippersFarm → Browse Campaigns → cari nama kempen → View brief.
 2. Turun ke **Your Submissions**. Tampal `post_url` dalam kotak link.
-3. Pilih Ad disclosure ikut `submission.disclosure` (hashtag = hashtag dalam caption, label = label paid-partnership platform, both, none = "No disclosure yet"). Jangan teka pilihan lain.
+3. Pilih Ad disclosure ikut `submission.disclosure` (default **Both**, pilihan tetap dia sejak 4 Dis 2026: jangan tanya lagi) (hashtag = hashtag dalam caption, label = label paid-partnership platform, both, none = "No disclosure yet"). Jangan teka pilihan lain.
 4. Tekan **Submit video**. Sahkan link muncul dalam senarai submission.
 5. Update dokumen: `submission.status: submitted`, `submission.at` (ISO). Kalau gagal (akaun tak verified, platform tak dibenarkan, kempen penuh): `submission.status: failed`, `submission.error` ringkas. Balas dalam thread dan resolve.
 Jangan join kempen baru, tukar akaun di Social Accounts, atau isi apa-apa selain borang submission tanpa tanya dia. Password tak pernah disimpan; guna sesi Chrome yang dah log masuk.
