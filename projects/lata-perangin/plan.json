@@ -10,49 +10,206 @@
     "01": {
       "title": "Perjalanan ke Lata Perangin",
       "format": "story / recap (macam Berekeh reel 01)",
-      "headline": ["1 JAM REDAH HUTAN", "BERBALOI KE TAK?"],
+      "headline": [
+        "1 JAM REDAH HUTAN",
+        "BERBALOI KE TAK?"
+      ],
       "target_s": 95,
       "cuts": [
-        ["IMG_7397", 1.0, 4.0, "teaser: air terjun paras air"],
-        ["IMG_7389", 8.0, 24.0, "mula trek, mendaki"],
-        ["IMG_7391", 0.0, 5.0, "denai tanah merah"],
-        ["IMG_7392", 3.0, 15.0, "geng jalan, borak"],
-        ["IMG_7393", 0.0, 5.0, "masuk hutan tebal"],
-        ["IMG_7394", 0.0, 6.0, "lintas anak sungai"],
-        ["IMG_7395", 3.0, 8.3, "geng atas batu"],
-        ["IMG_7396", 2.0, 9.0, "jeram pertama"],
-        ["IMG_7398", 0.0, 3.0, "macro air atas batu"],
-        ["IMG_7398", 6.0, 11.0, "lata bertingkat"],
-        ["IMG_7400", 0.0, 6.0, "sampai, nampak air terjun"],
-        ["IMG_7402", 0.0, 6.0, "kolam hijau"],
-        ["IMG_7403", 0.0, 5.0, "keluar ikut ladang sawit"],
-        ["IMG_7404", 10.0, 20.0, "selfie jalan keluar"],
-        ["IMG_7406", 0.0, 8.0, "makan nasi lepas hike"]
+        [
+          "IMG_7397",
+          1.0,
+          4.0,
+          "teaser: air terjun paras air"
+        ],
+        [
+          "IMG_7389",
+          8.0,
+          24.0,
+          "mula trek, mendaki"
+        ],
+        [
+          "IMG_7391",
+          0.0,
+          5.0,
+          "denai tanah merah"
+        ],
+        [
+          "IMG_7392",
+          3.0,
+          15.0,
+          "geng jalan, borak"
+        ],
+        [
+          "IMG_7393",
+          0.0,
+          5.0,
+          "masuk hutan tebal"
+        ],
+        [
+          "IMG_7394",
+          0.0,
+          6.0,
+          "lintas anak sungai"
+        ],
+        [
+          "IMG_7395",
+          3.0,
+          8.3,
+          "geng atas batu"
+        ],
+        [
+          "IMG_7396",
+          2.0,
+          9.0,
+          "jeram pertama"
+        ],
+        [
+          "IMG_7398",
+          0.0,
+          3.0,
+          "macro air atas batu"
+        ],
+        [
+          "IMG_7398",
+          6.0,
+          11.0,
+          "lata bertingkat"
+        ],
+        [
+          "IMG_7400",
+          0.0,
+          6.0,
+          "sampai, nampak air terjun"
+        ],
+        [
+          "IMG_7402",
+          0.0,
+          6.0,
+          "kolam hijau"
+        ],
+        [
+          "IMG_7403",
+          0.0,
+          5.0,
+          "keluar ikut ladang sawit"
+        ],
+        [
+          "IMG_7404",
+          10.0,
+          20.0,
+          "selfie jalan keluar"
+        ],
+        [
+          "IMG_7406",
+          0.0,
+          8.0,
+          "makan nasi lepas hike"
+        ]
       ]
     },
     "02": {
       "title": "Kerenah geng di air terjun",
       "format": "POV / komedi, SFX meme",
-      "headline": ["BAWA GENG KE AIR TERJUN", "MEMANG TAK BOLEH HARAP"],
+      "headline": [
+        "BAWA GENG KE AIR TERJUN",
+        "MEMANG TAK BOLEH HARAP"
+      ],
       "target_s": 95,
       "cuts": [
-        ["IMG_7473", 3.0, 6.8, "teaser: hammock tercebur"],
-        ["IMG_7485", 0.0, 8.0, "makan kuih, geng duduk"],
-        ["IMG_7430", 0.0, 4.1, "masuk kolam"],
-        ["IMG_7428", 0.0, 2.5, "muka serius, nak panjat"],
-        ["IMG_7431", 0.0, 33.5, "panjat batang kayu (laju 1.5x, ~22 s)"],
-        ["IMG_7432", 0.0, 4.4, "hampir sampai atas"],
-        ["IMG_7433", 0.0, 6.1, "posing atas batang"],
-        ["IMG_7434", 0.0, 13.2, "'Video! Video! Aduhai!'"],
-        ["IMG_7452+IMG_7461", 0, 3, "Live Photo group, gaya foto"],
-        ["IMG_7486", 0.0, 19.6, "pasang hammock dalam sungai (~10 s)"],
-        ["IMG_7474..IMG_7484", 0, 7, "11 Live Photo jadi stop-motion 'gila gila'"],
-        ["IMG_7487", 0.0, 10.9, "baring hammock (~6 s)"],
-        ["IMG_7473", 0.0, 6.8, "payoff: tercebur"],
-        ["IMG_7429", 0.0, 19.6, "atas batang kayu 'dia gila' (~8 s)"],
-        ["IMG_7464..IMG_7468", 0, 3, "Live Photo penutup"]
+        [
+          "IMG_7473",
+          3.0,
+          6.8,
+          "teaser: hammock tercebur"
+        ],
+        [
+          "IMG_7485",
+          0.0,
+          8.0,
+          "makan kuih, geng duduk"
+        ],
+        [
+          "IMG_7430",
+          0.0,
+          4.1,
+          "masuk kolam"
+        ],
+        [
+          "IMG_7428",
+          0.0,
+          2.5,
+          "muka serius, nak panjat"
+        ],
+        [
+          "IMG_7431",
+          0.0,
+          33.5,
+          "panjat batang kayu (laju 1.5x, ~22 s)"
+        ],
+        [
+          "IMG_7432",
+          0.0,
+          4.4,
+          "hampir sampai atas"
+        ],
+        [
+          "IMG_7433",
+          0.0,
+          6.1,
+          "posing atas batang"
+        ],
+        [
+          "IMG_7434",
+          0.0,
+          13.2,
+          "'Video! Video! Aduhai!'"
+        ],
+        [
+          "IMG_7452+IMG_7461",
+          0,
+          3,
+          "Live Photo group, gaya foto"
+        ],
+        [
+          "IMG_7486",
+          0.0,
+          19.6,
+          "pasang hammock dalam sungai (~10 s)"
+        ],
+        [
+          "IMG_7474..IMG_7484",
+          0,
+          7,
+          "11 Live Photo jadi stop-motion 'gila gila'"
+        ],
+        [
+          "IMG_7487",
+          0.0,
+          10.9,
+          "baring hammock (~6 s)"
+        ],
+        [
+          "IMG_7473",
+          0.0,
+          6.8,
+          "payoff: tercebur"
+        ],
+        [
+          "IMG_7429",
+          0.0,
+          19.6,
+          "atas batang kayu 'dia gila' (~8 s)"
+        ],
+        [
+          "IMG_7464..IMG_7468",
+          0,
+          3,
+          "Live Photo penutup"
+        ]
       ]
     }
   },
-  "optional_03": "Reel quote aesthetic (skill trail-reel) ~45-60 s dari shot stabil IMG_7396/7397/7398/7399/7401/7402. Kalau pilih ni, shot tu dikeluarkan dari reel 01 (reel 01 jadi ~70 s)."
+  "optional_03": "Reel quote aesthetic (skill trail-reel) ~45-60 s dari shot stabil IMG_7396/7397/7398/7399/7401/7402. Kalau pilih ni, shot tu dikeluarkan dari reel 01 (reel 01 jadi ~70 s).",
+  "final_upload": "Dilaporkan oleh sesi pemantau Agent Studio (4 Dis), menunggu pengesahan dia: video siap (penuh) ke folder Drive https://drive.google.com/drive/folders/1CkN5jCvGDN1h6YK_zHSuoqe6dY9RMGHy, bukan D:\\Video (projek ni sahaja). Fail kerja jangan ke situ. Lepas upload, tulis link ke medan finalDir kad."
 }
