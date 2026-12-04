@@ -1,6 +1,6 @@
 # The Rollers
 
-Dikemas kini: 2026-12-01
+Dikemas kini: 2026-12-04 (jawapan Abang G masuk)
 
 ## Akaun
 - TikTok @firaindicator (Zernio 1, melalui connector). IG @firaworldwide dalam workspace sama (belum dianalisis).
@@ -17,7 +17,12 @@ Dikemas kini: 2026-12-01
 
 ## Watak / suara (WAJIB, belum lengkap)
 - **Fira**: watak lama (identiti #FemaleTrader). Akan dikurangkan. Cadangan: Fira buat 1-2 video serah tugas ("kenalkan dua orang di belakang setup Fira") supaya follower lama ikut berpindah, bukan hilang.
-- **Abang G**: peranan? latar? cara cakap? (TBD)
+- **Abang G** (juga "Big G"), dari KL. Jawapan penuh: `raw/2026-12-04-abang-g-jawapan.txt`.
+  - Peranan: **master trainer** (live trade, bootcamp, seminar, webinar).
+  - Latar: macam-macam kerja dulu (promoter, editor, manager, marketing consultant). Trade 9 tahun. **Fokus XAUUSD sahaja** ("kalau nak master satu benda, fokus situ"). Gaya scalping + intraday.
+  - Cara cakap: guna **"saya"** (bukan "aku"), campur BM-BI, tiada loghat. **Santai, humble, tak suka hype, tak suka gah, tak formal.** Ayat khas: "berdamai dengan takdir", "yuran pembelajaran", "gian menekan", "tekan layer macam tak ingat dunia", "rasa cukup", "muhasabah balik trading kita", "darah pahlawan".
+  - Kamera: selesa semua format (talking head, voice over atas chart, rakam masa mengajar/live). Lebih suka rakam sekali gus dalam satu hari; konten berat maksimum 5 video sehari. Lokasi fleksibel (pejabat, rumah, hotel, luar).
+  - Ayat emas untuk hook: "Trade ni senang. Nak rasa cukup tu yang susah." · "Dua tahun yang bodoh. Tak pernah merasa withdraw." · "Trader ni ada satu penyakit: dah loss pun nak tengok juga chart pergi mana." · "Trading seorang-seorang, cari ilmu seorang-seorang, loss pun seorang-seorang."
 - **Sir Arif**: peranan? latar? cara cakap? (TBD)
 - Cadangan pembahagian (perlu sah): seorang "abang" yang cerita pengalaman dan psikologi (dekat, kasual); seorang "cikgu" yang ajar structure dan sistem (teknikal, tenang). Dua tenaga berbeza = dua format yang boleh diulang.
 
@@ -51,6 +56,16 @@ Soalan untuk Abang G & Sir Arif (setiap seorang):
 
 | Watak | Problem | Pursuit | Payoff | Lapis raw | Boleh dikongsi? |
 |---|---|---|---|---|---|
+| G | **2 tahun belajar, bayar sana sini, tak pernah withdraw** ("2 tahun yang bodoh"). Kursus trading journal ~RM5,000, ebook RM500, coaching S&R ~RM2,500. Jumlah loss ~90k (sahkan: RM?) | Buang semua ilmu, **back to basic**, master asas sampai advance, jaga emosi & psikologi | Konsisten; dah recover dan lebih; kini ajar orang | Rasa penat, kecewa, marah, **useless**. Masa tu **trade seorang-seorang, tak ada siapa guide** → sebab bina The Rollers | Ya (angka perlu sah) |
+| G | **Revenge trade**: setup 1 loss, setup 2 loss, setup 3 "tekan layer macam tak ingat dunia". Dah break even, nak lebih, loss semula | 1-2 SL masih ok; **3 SL rehat betul** (keluar, lepak, makan); shut down semua | Tak burn akaun ikut emosi | "Tamak": dah biru, "alang-alang" | Ya |
+| G | **Tamak** emosi paling susah | Strategi tutup tanpa rugi; tahu rasa cukup | — | "Trade ni senang, nak rasa cukup tu yang susah" | Ya |
+| G | Tukar strategi ikut sifu, cikgu, YouTube → terlalu banyak confirmation, **keputusan lambat** | Pilih sedikit ilmu, fokus | Keputusan cepat | — | Ya |
+| G | Fokus M1/M5 sebab ingat laju = cepat profit | Time frame besar dulu | — | — | Ya |
+| G | Trade masa news tanpa tahu | Rutin pagi: semak direction besar + kalendar news | — | — | Ya |
+| G | **Obses chart 24/7** (tandas, makan, drive). Lari dari tujuan asal nak ada masa | Jadual: siang family/kerja, malam trading; tukar scalper → intraday/swing | Hubungan dengan pasangan pulih | Trading kacau hubungan (soalan "sensitif") | Ya, umum |
+| G | Kawan blow account | (1) shut down MT4/5, TradingView, PC, phone ("penyakit trader": nak tengok chart lepas loss) (2) berdamai, terima kalah (3) muhasabah: senarai win/loss + sebab (4) akaun demo untuk "lepaskan gian menekan" (5) masuk balik lot kecil, layering 1-3, sampai ikut plan 10-15 kali berturut | — | — | Ya |
+| G | Salah faham: "forex scam" | Yang scam ialah individu/agensi; jangan bagi duit orang lain trade untuk kita; belajar dan trade sendiri dengan mentor betul | — | Benci mentor yang "buat IB, makan komisen, lepas tangan" | Ya |
+| G | Kisah student: hutang ahlong selesai; hutang bank/rumah selesai; student Dubai yang kena scam di tempat lain | — | — | — | **Hati-hati**: angka student (RM360k, USD 1 juta) tak boleh disahkan dan jadi janji pulangan. Kisah seorang wanita yang hampir bunuh diri sebab hutang: **jangan guna** tanpa izin dia dan tanpa semakan |
 
 ## Pematuhan
 - Jangan janji pulangan atau tunjuk "profit X pips dalam sejam" sebagai umpan. Post lama ada caption macam ni ("Malam ni saja dah profit 180 pips", "Trade tak sampai sejam boleh dapat macam ni"); data pun tunjuk ia tak convert.
