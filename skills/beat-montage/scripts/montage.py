@@ -11,7 +11,7 @@ P = json.load(open(sys.argv[1], encoding="utf-8"))
 OUT = P["out"]
 FOOT = P.get("footage", "D:/CLAUDE/kerja/berekeh/footage")
 IDX = json.load(open(P.get("index", "D:/CLAUDE/kerja/berekeh/sheets/index.json")))
-FONTS = "D:/CLAUDE/kerja/_fonts"
+FONTS = os.environ.get("REEL_FONTS", "D:/CLAUDE/kerja/_fonts")
 W, H, FPS = 1080, 1920, 30
 work = os.path.splitext(OUT)[0] + "_work"
 os.makedirs(work, exist_ok=True)

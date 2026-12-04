@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT_DIRS = ["D:/CLAUDE/kerja/_fonts", os.path.join(HERE, "..", "..", "video-effect", "fonts")]
+FONT_DIRS = [os.environ.get("REEL_FONTS", "D:/CLAUDE/kerja/_fonts"), os.path.join(HERE, "..", "..", "video-effect", "fonts")]
 FONT_FILES = {"roman": ["PlayfairDisplay-VF.ttf", "PlayfairDisplay.ttf"],
               "italic": ["PlayfairDisplay-Italic-VF.ttf", "PlayfairDisplay-Italic.ttf"]}
 

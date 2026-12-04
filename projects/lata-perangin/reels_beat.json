@@ -1,0 +1,89 @@
+{
+ "clips": "<kerja>/clips.json",
+ "index": "<kerja>/index.json",
+ "exclude": [],
+ "minstart": {},
+ "reels": [
+  {
+   "id": "01",
+   "title": "Perjalanan ke Lata Perangin",
+   "intro": [
+    8,
+    1,
+    3,
+    2,
+    4,
+    1,
+    3,
+    5
+   ],
+   "build": [
+    1,
+    3,
+    5,
+    44,
+    1,
+    3,
+    2,
+    43
+   ],
+   "drop1": [
+    7,
+    9,
+    36,
+    33,
+    34,
+    5,
+    7,
+    9,
+    36,
+    33,
+    34,
+    1,
+    3,
+    8,
+    7,
+    9,
+    36
+   ],
+   "break": [
+    8,
+    9,
+    36,
+    7
+   ],
+   "drop2": [
+    45,
+    44,
+    43,
+    3,
+    1,
+    45,
+    44,
+    34,
+    33
+   ],
+   "outro": [
+    9
+   ],
+   "texts": [
+    [
+     "1 jam redah hutan",
+     "BERBALOI\nKE TAK?"
+    ],
+    [
+     "sampai juga..",
+     "LATA PERANGIN"
+    ],
+    [
+     "balik pun",
+     "MAKAN DULU"
+    ],
+    [
+     "korang rasa?",
+     "BERBALOI."
+    ]
+   ]
+  }
+ ]
+}

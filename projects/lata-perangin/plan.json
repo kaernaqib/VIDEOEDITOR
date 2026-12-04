@@ -3,7 +3,7 @@
   "card": "projects/hfbo6uf8qv1k0h01vcs6",
   "source": "https://drive.google.com/drive/u/1/folders/1rJRqIbfYoQJl5A49n5YhFf02EK-GtaWg (subfolder LATA PERANGIN EC 1IiKmB2rvIyH_ltIN1bAHZCPNQbDRQieT)",
   "date": "2024-05-01",
-  "status": "PELAN, menunggu persetujuan. Jangan render.",
+  "status": "4 Dis: dia minta 6 reel 60 s (beat-montage) + 3 reel quote (trail-reel). Sampel 01 + q01 dirender di awan, menunggu semakan.",
   "footage_summary": "46 MOV (6.9 min). 25 klip biasa = 5.9 min (4K/1080p potret), 21 Live Photo 2-3 s = 0.97 min. Hampir tiada dialog: bunyi asal + teks naratif + muzik.",
   "notes": "Klip = nama fail IMG_xxxx.MOV, in/out dalam saat klip. Satu klip satu reel, tiada ulang.",
   "reels": {
@@ -211,5 +211,22 @@
     }
   },
   "optional_03": "Reel quote aesthetic (skill trail-reel) ~45-60 s dari shot stabil IMG_7396/7397/7398/7399/7401/7402. Kalau pilih ni, shot tu dikeluarkan dari reel 01 (reel 01 jadi ~70 s).",
-  "final_upload": "Dilaporkan oleh sesi pemantau Agent Studio (4 Dis), menunggu pengesahan dia: video siap (penuh) ke folder Drive https://drive.google.com/drive/folders/1CkN5jCvGDN1h6YK_zHSuoqe6dY9RMGHy, bukan D:\\Video (projek ni sahaja). Fail kerja jangan ke situ. Lepas upload, tulis link ke medan finalDir kad."
+  "final_upload": "Dilaporkan oleh sesi pemantau Agent Studio (4 Dis), menunggu pengesahan dia: video siap (penuh) ke folder Drive https://drive.google.com/drive/folders/1CkN5jCvGDN1h6YK_zHSuoqe6dY9RMGHy, bukan D:\\Video (projek ni sahaja). Fail kerja jangan ke situ. Lepas upload, tulis link ke medan finalDir kad.",
+  "batch_4dis": {
+    "beat_montage_60s": {
+      "01": "Perjalanan (SAMPEL SIAP)",
+      "02": "Panjat batang kayu bawah air terjun (#11-16)",
+      "03": "Hammock tercebur (#19-32)",
+      "04": "Lata & air terjun, pemandangan (#5,7,8,9,33-36)",
+      "05": "Geng, makan & group photo (#10,17,18,37-45)",
+      "06": "Recap sehari penuh (best of)"
+    },
+    "trail_quote": {
+      "q01": "IMG_7397 paras air (SAMPEL SIAP)",
+      "q02": "IMG_7398 11-15.9 s + IMG_7402",
+      "q03": "mod phrases: 7396/7399/7401/7402/7394/7400"
+    },
+    "index": "nombor # = susunan nama fail (index.json), lihat reels_beat.json",
+    "note": "Footage cuma 5.9 min; 9 reel bermakna sebahagian klip berulang antara reel (bahagian klip berbeza)."
+  }
 }
