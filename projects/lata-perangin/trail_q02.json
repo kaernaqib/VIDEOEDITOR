@@ -1,0 +1,32 @@
+{
+ "out": "<kerja>/trail/q02.mp4",
+ "footage": "<kerja>/dl",
+ "mode": "quote",
+ "shots": [
+  {
+   "file": "2024_05_01_08_51_IMG_7398.MOV",
+   "s": 9.0,
+   "d": 6.7,
+   "move": "push",
+   "amount": 0.05,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_08_43_IMG_7396.MOV",
+   "s": 4.4,
+   "d": 6.4,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.1,
+   "fy": 0.45
+  }
+ ],
+ "quote": {
+  "text": "Kadang-kadang kita terlalu sibuk mengejar hujung jalan sampai lupa *bunyi air yang menemani sepanjang perjalanan*. Perlahankan langkah. Yang cantik selalunya ada di tepi laluan, bukan di hujungnya.",
+  "y": 0.4
+ },
+ "grade": "cinematic",
+ "music": "piano",
+ "orig_vol": 0.15,
+ "seed": 23
+}

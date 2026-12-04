@@ -6,13 +6,13 @@ dur={i+1:c["dur"] for i,c in enumerate(json.load(open(CFG["clips"])))}
 usedf=sys.argv[4] if len(sys.argv)>4 else None
 used={int(k):v for k,v in (json.load(open(usedf)).items() if usedf and os.path.exists(usedf) else [])}
 for k,v in CFG.get("minstart",{}).items(): used.setdefault(int(k),[]).append([0,v])
-GAP=0.3
+GAP=float(R.get("gap",0.1)); M=float(R.get("margin",0.15))
 def free(c,need):
-    s=0.15
+    s=M
     for a,b in sorted(used.get(c,[])):
         if a-s>=need+GAP: return s
         s=max(s,b+GAP)
-    return s if dur[c]-0.15-s>=need else None
+    return s if dur[c]-M-s>=need else None
 last=[None]
 def pick(pool,d,fast,i):
     need=d*(1.6 if fast else 1)
@@ -35,7 +35,7 @@ def add(pool,ds,fxs,vol=0):
         shots.append(sh)
 add(R["intro"],[1.0]*8,lambda i:["zin"] if i%2==0 else None)
 add(R["build"],[0.5]*16,lambda i:None)
-add(R["drop1"],DROP,lambda i:["flash","punch"] if i==0 else (["punch"] if i%4==2 else (["zin"] if i%4==1 else (["fast"] if i%4==3 else None))))
+add(R["drop1"],DROP,lambda i:["flash","punch"] if i==0 else (["punch"] if i%4==2 else (["zin"] if i%4==1 else (["fast"] if i%4==3 and R.get("fast",True) else None))))
 add(R["break"],[2.0]*4,lambda i:["zin"] if i%2==0 else ["zout"])
 add(R["drop2"],[0.5]*8+[1.0]*12 if R.get("drop2_rhythm")=="stutter" else DROP,lambda i:["flash"] if i==0 else (["punch"] if i%3==1 else None))
 add(R["outro"],[4.0],lambda i:["zout"])
