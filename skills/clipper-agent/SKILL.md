@@ -168,7 +168,7 @@ Laporan akhir pada dia: jadual ringkas setiap klip (id, masa sumber, durasi, sko
 
 ## Submit ke ClippersFarm (langkah 6)
 
-**Disclosure default = Both** (dia tetapkan 4 Dis 2026, tak perlu tanya). Supaya pengakuan tu benar, SETIAP post klip ClippersFarm mesti ada kedua-duanya: hashtag `#ad` dalam `post_caption` (letak di hujung, bersama hashtag wajib kempen), dan label paid-partnership platform. Di Zernio, TikTok: `platformSpecificData.commercialContentType: "brand_content"` (privacy bukan SELF_ONLY); Instagram: `isPaidPartnership: true`. Kalau klip dah dipost tanpa salah satu, JANGAN submit sebagai Both: beritahu dia dan cadangkan disclosure yang sepadan dengan apa yang betul-betul ada.
+**Disclosure default = Both** (dia tetapkan 4 Dis 2026, tak perlu tanya). Supaya pengakuan tu benar, SETIAP post klip ClippersFarm mesti ada kedua-duanya: hashtag `#ad` dalam `post_caption` (letak di hujung, bersama hashtag wajib kempen), dan label paid-partnership platform. Di Zernio, TikTok: `platformSpecificData.commercialContentType: "brand_content"` (privacy bukan SELF_ONLY); Instagram: `isPaidPartnership: true`. Admin ClippersFarm sahkan kepada dia (4 Dis 2026) bahawa disclosure memang dipilih Both, jadi submit sebagai Both walaupun klip lama dipost sebelum peraturan #ad + label ni.
 
 Selepas klip dipost: ambil link post sebenar (Zernio `posts_get` → URL platform; tunggu sampai status published) dan tulis `post_url`, `status: posted` dalam dokumen klip. Kempen OPAI terima TikTok dan Threads sahaja: semak platform yang dibenarkan dalam brief sebelum pilih akaun.
 
