@@ -1,0 +1,26 @@
+{
+  "out": "D:/CLAUDE/kerja/berekeh/trail/L01.mp4",
+  "footage": "D:/CLAUDE/kerja/berekeh/footage",
+  "mode": "quote",
+  "xfade": 0.7,
+  "shots": [
+    {"file": "2023_06_18_05_43_IMG_8583.MOV", "s": 0.0, "d": 6.5, "move": "push", "amount": 0.05, "gamma": 1.5, "bright": 0.04},
+    {"file": "2023_06_18_06_42_IMG_8529.MOV", "s": 1.0, "d": 5.0, "move": "push", "amount": 0.04},
+    {"file": "2023_06_18_07_21_IMG_8557.MOV", "s": 0.5, "d": 5.5, "move": "push", "amount": 0.05},
+    {"file": "2023_06_18_07_20_IMG_8546.MOV", "s": 5.5, "d": 5.0, "move": "push", "amount": 0.04},
+    {"file": "2023_06_18_07_53_IMG_8551.MOV", "s": 0.3, "d": 6.5, "move": "push", "amount": 0.05, "zoom": 1.18, "fy": 0.2},
+    {"file": "2023_06_18_12_55_IMG_8728.MOV", "s": 0.0, "d": 3.5, "move": "pull", "amount": 0.05},
+    {"file": "2023_06_18_07_13_IMG_8584.MOV", "s": 2.5, "d": 4.0, "move": "push", "amount": 0.04, "zoom": 1.15, "fy": 0.15},
+    {"file": "2023_06_18_06_59_IMG_8712.MOV", "s": 3.0, "d": 6.0, "move": "push", "amount": 0.06}
+  ],
+  "quote": [
+    {"t0": 0.3, "t1": 14.6, "y": 0.40,
+     "text": "Pendakian paling jauh selalu bermula dalam gelap. Kau tak nampak puncak, cuma cahaya kecil di depan kaki. *Dan itu dah cukup* untuk terus melangkah."},
+    {"t0": 15.2, "t1": 27.5, "y": 0.40,
+     "text": "Ada masa kabus tutup semua yang kau harapkan. Tapi laluan tak pernah hilang \u2014 *ia cuma minta kau percaya* pada langkah yang seterusnya."},
+    {"t0": 28.1, "t1": 37.1, "y": 0.40,
+     "text": "Bila sampai di atas, kau akan faham: puncak cuma sekejap. *Yang kau bawa turun* ialah diri yang lebih kuat dari semalam."}
+  ],
+  "grade": "cinematic",
+  "music": "piano"
+}

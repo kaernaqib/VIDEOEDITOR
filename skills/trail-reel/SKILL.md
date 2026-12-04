@@ -19,6 +19,10 @@ Bezanya dengan skill lain: **beat-montage** = laju ikut beat, banyak shot. **tra
 | Grade biasa | `cinematic` (cerah) / `overcast` (hujan) | `moody` |
 | Lagu biasa | `piano` | `emotive` |
 
+### Versi panjang 30-45 s (dia minta 4 Dis, sampel `berekeh/trail/L01`)
+
+Satu quote statik terlalu lama untuk 40 s, jadi pecah jadi **3 babak** (cerita: gelap/subuh → kabus/laluan → puncak/pemandangan). Setiap babak 2-3 shot dan satu quote 20-30 perkataan; `"quote"` jadi senarai dengan `t0`/`t1`, quote pudar masuk/keluar 0.6 s. Shot disambung dengan dissolve `"xfade": 0.7`: masa mula shot k = jumlah d sebelumnya − k × xfade, jadi kira sempadan babak ikut tu. Jumlah = Σd − (n−1) × xfade. 8 shot × 4-6.5 s ≈ 37 s. Contoh: `examples/long_berekeh.json`. Shot malam yang gelap: `"gamma": 1.5, "bright": 0.04`.
+
 Teks tiada outline, cuma bayang kabur lembut. Atas latar terang (kabus, langit putih) skrip tambah **halo** gelap yang sangat lembut secara automatik (ukur kecerahan kawasan teks).
 
 ## Cara guna
@@ -56,7 +60,8 @@ Skrip: `skills/trail-reel/scripts/trail_reel.py` (salinan di `~/.claude/skills/t
 
 - `move`: `push` (zum masuk perlahan, biasa), `pull`, `pan_l` / `pan_r` (klip landskap 16:9: sapu merentas, `pan` 0-1 = berapa jauh), `drift_up` / `drift_down`, `none`. `amount` 0.04-0.07 (perlahan, jangan ketara).
 - `zoom` skala asas + `fx`/`fy` titik fokus (0..1): `zoom 1.18, fy 0.2` = potong bawah ~15% (buang orang di bawah frame).
-- `speed` < 1 = slow-mo (elok kalau sumber 60 fps).
+- `speed` < 1 = slow-mo (elok kalau sumber 60 fps). `gamma` / `bright` per shot = cerahkan shot gelap sebelum grade.
+- `xfade` (saat) = dissolve antara semua shot; 0 = potong keras.
 - Klip landskap diisi penuh 9:16 (b-roll pemandangan, bukan talking head, jadi peraturan "muka jangan besar" tak terpakai).
 - `*...*` dalam teks = italic. `\n` = baris baru paksa. Skrip elak satu perkataan tergantung di baris akhir.
 - `grade`: `cinematic` | `moody` | `overcast` | `golden` | `none`. `vignette`/`grain`/`glow`/`sky` override nilai preset (null = ikut preset).

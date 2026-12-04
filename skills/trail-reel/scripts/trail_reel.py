@@ -455,6 +455,8 @@ def render(P):
         d = float(sh["d"])
         speed = float(sh.get("speed", 1.0))
         vf = shot_filter(sh, w, h, d) + f",fps={FPS},setsar=1,format=yuv420p"
+        if sh.get("bright") or sh.get("gamma"):  # betulkan shot gelap (malam) sebelum grade
+            vf += f",eq=brightness={sh.get('bright', 0)}:gamma={sh.get('gamma', 1.0)}"
         p = os.path.join(tmp, f"s{i}.mp4")
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh.get("s", 0)), "-t", f"{d * speed:.3f}", "-i", src]
         if has_audio(src):
@@ -466,23 +468,42 @@ def render(P):
         run(cmd)
         parts.append(p)
         dur += d
-    # penapis concat (bukan demuxer -c copy: klip iPhone dengan metadata putaran berbeza jadi rosak)
+    # sambung: penapis concat (bukan demuxer -c copy: klip iPhone dengan metadata putaran berbeza jadi rosak),
+    # atau dissolve lembut "xfade" saat antara shot (reel panjang 30-45 s)
     cat = os.path.join(tmp, "cat.mp4")
     ins = sum([["-i", p] for p in parts], [])
-    cf = "".join(f"[{k}:v][{k}:a]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]"
+    xf = float(P.get("xfade", 0.0))
+    if xf > 0 and len(parts) > 1:
+        ds = [float(s["d"]) for s in P["shots"]]
+        cf, lv, la, off = [], "0:v", "0:a", 0.0
+        for k in range(1, len(parts)):
+            off += ds[k - 1] - xf
+            cf.append(f"[{lv}][{k}:v]xfade=transition=fade:duration={xf}:offset={off:.3f}[v{k}]")
+            cf.append(f"[{la}][{k}:a]acrossfade=d={xf}[a{k}]")
+            lv, la = f"v{k}", f"a{k}"
+        cf = ";".join(cf).replace(f"[v{len(parts) - 1}]", "[v]").replace(f"[a{len(parts) - 1}]", "[a]")
+        dur -= xf * (len(parts) - 1)
+    else:
+        cf = "".join(f"[{k}:v][{k}:a]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]"
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", cf, "-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", cat])
+    print(f"  jumlah {dur:.2f} s")
 
     # teks
     overlays = []  # (png, t0, t1, fade)
     mode = P.get("mode", "quote")
     if mode == "quote" and P.get("quote"):
-        q = P["quote"]
-        png = os.path.join(tmp, "quote.png")
-        x0, y0 = int(W * q.get("x", 0.235)), int(H * q.get("y", 0.40))
-        lum = bg_luma(cat, min(dur / 2, 2.0), (x0, y0, x0 + int(W * q.get("width", 0.54)), y0 + 380))
-        render_quote(q, png, auto_halo(q.get("halo", "auto"), lum))
-        overlays.append((png, q.get("t0", 0.0), q.get("t1", dur), q.get("fade", 0.0)))
+        qs = P["quote"] if isinstance(P["quote"], list) else [P["quote"]]   # senarai = satu quote setiap babak
+        for k, q in enumerate(qs):
+            png = os.path.join(tmp, f"quote{k}.png")
+            t0, t1 = q.get("t0", 0.0), q.get("t1") or dur
+            x0, y0 = int(W * q.get("x", 0.235)), int(H * q.get("y", 0.40))
+            box = (x0, y0, x0 + int(W * q.get("width", 0.54)), y0 + 380)
+            # ukur sepanjang tempoh quote (latar berubah antara shot), ambil yang paling terang
+            lum = max(bg_luma(cat, t0 + (t1 - t0) * f, box) for f in (0.1, 0.35, 0.6, 0.9))
+            print(f"  quote {k + 1}: latar maks {lum:.2f} -> halo {auto_halo(q.get('halo', 'auto'), lum):.2f}")
+            render_quote(q, png, auto_halo(q.get("halo", "auto"), lum))
+            overlays.append((png, t0, t1, q.get("fade", 0.6 if len(qs) > 1 else 0.0)))
     for k, ph in enumerate(P.get("phrases", [])):
         png = os.path.join(tmp, f"ph{k}.png")
         py = int(H * P.get("phrase_y", 0.50))
