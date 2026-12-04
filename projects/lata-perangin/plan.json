@@ -3,7 +3,7 @@
   "card": "projects/hfbo6uf8qv1k0h01vcs6",
   "source": "https://drive.google.com/drive/u/1/folders/1rJRqIbfYoQJl5A49n5YhFf02EK-GtaWg (subfolder LATA PERANGIN EC 1IiKmB2rvIyH_ltIN1bAHZCPNQbDRQieT)",
   "date": "2024-05-01",
-  "status": "4 Dis: pilihan 1 (tiada shot berulang antara reel). Dirender di awan: reel 01-04 beat-montage 60 s + q01-q03 trail-reel. q01 lulus. Lain menunggu semakan. Final belum disimpan (had connector Drive 7.5 MB).",
+  "status": "4 Dis petang: reel 02 lulus + final HEVC ke Drive Final edit. Reel 03 (38 s) / 04 (42 s) v3, quote ~18 s, audio quote belum dipilih.",
   "footage_summary": "46 MOV (6.9 min). 25 klip biasa = 5.9 min (4K/1080p potret), 21 Live Photo 2-3 s = 0.97 min. Hampir tiada dialog: bunyi asal + teks naratif + muzik.",
   "notes": "Klip = nama fail IMG_xxxx.MOV, in/out dalam saat klip. Satu klip satu reel, tiada ulang.",
   "reels": {
@@ -211,7 +211,7 @@
     }
   },
   "optional_03": "Reel quote aesthetic (skill trail-reel) ~45-60 s dari shot stabil IMG_7396/7397/7398/7399/7401/7402. Kalau pilih ni, shot tu dikeluarkan dari reel 01 (reel 01 jadi ~70 s).",
-  "final_upload": "Dilaporkan oleh sesi pemantau Agent Studio (4 Dis), menunggu pengesahan dia: video siap (penuh) ke folder Drive https://drive.google.com/drive/folders/1CkN5jCvGDN1h6YK_zHSuoqe6dY9RMGHy, bukan D:\\Video (projek ni sahaja). Fail kerja jangan ke situ. Lepas upload, tulis link ke medan finalDir kad.",
+  "final_upload": "Folder Drive Final edit 1CkN5jCvGDN1h6YK_zHSuoqe6dY9RMGHy (dia sahkan 4 Dis). Connector Drive had ~7.5 MB: final dari sesi awan = HEVC 1080p 2-pass, saiz sasaran 7.1 MB. Dari PC: salin fail penuh terus.",
   "batch_4dis": {
     "beat_montage_60s": {
       "01": "Perjalanan",

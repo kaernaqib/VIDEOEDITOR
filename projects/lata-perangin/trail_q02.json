@@ -1,12 +1,13 @@
 {
- "out": "<kerja>/trail/q02.mp4",
+ "out": "<kerja>/trail/q02_long.mp4",
  "footage": "<kerja>/dl",
  "mode": "quote",
  "shots": [
   {
    "file": "2024_05_01_08_51_IMG_7398.MOV",
    "s": 9.0,
-   "d": 6.7,
+   "d": 8.4,
+   "speed": 0.8,
    "move": "push",
    "amount": 0.05,
    "zoom": 1.08
@@ -14,11 +15,21 @@
   {
    "file": "2024_05_01_08_43_IMG_7396.MOV",
    "s": 4.4,
-   "d": 6.4,
+   "d": 8.0,
+   "speed": 0.8,
    "move": "push",
    "amount": 0.04,
    "zoom": 1.1,
    "fy": 0.45
+  },
+  {
+   "file": "2024_05_01_11_09_IMG_7399.MOV",
+   "s": 6.1,
+   "d": 1.9,
+   "speed": 0.8,
+   "move": "push",
+   "amount": 0.03,
+   "zoom": 1.1
   }
  ],
  "quote": {
