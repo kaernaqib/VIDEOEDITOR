@@ -28,7 +28,8 @@ W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIRS = ["D:/CLAUDE/kerja/_fonts", os.path.join(HERE, "..", "..", "video-effect", "fonts")]
 FONT_FILES = {"roman": ["PlayfairDisplay-VF.ttf", "PlayfairDisplay.ttf"],
-              "italic": ["PlayfairDisplay-Italic-VF.ttf", "PlayfairDisplay-Italic.ttf"]}
+              "italic": ["PlayfairDisplay-Italic-VF.ttf", "PlayfairDisplay-Italic.ttf"],
+              "sans": ["Montserrat-VF.ttf", "Montserrat.ttf"]}
 
 # Grade diukur dari 5 reel rujukan: tepu rendah (SATAVG 9-14), purata Y gelap (70-100),
 # bayang teal, hijau ke arah olive, highlight pudar (matte). Semua preset tambah vignette + grain.
@@ -103,7 +104,7 @@ def font(kind, size, weight):
             if os.path.exists(p):
                 f = ImageFont.truetype(p, size)
                 try:
-                    f.set_variation_by_name(weight if kind == "roman" else
+                    f.set_variation_by_name(weight if kind in ("roman", "sans") else
                                             ("Italic" if weight == "Regular" else f"{weight} Italic"))
                 except Exception:
                     pass
@@ -193,22 +194,27 @@ def render_quote(q, path, halo=0.0):
     return y0, block_h
 
 
-def render_phrase(text, path, size=37, y=0.50, weight="Medium", halo=0.0):
-    """Frasa pendek di tengah (gaya ref 4): huruf kecil, Playfair Medium, ellipsis '...'."""
+def render_phrase(text, path, size=37, y=0.50, weight="Medium", halo=0.0, family="serif"):
+    """Frasa pendek di tengah (gaya ref 4): huruf kecil, Playfair Medium, ellipsis '...'.
+    family "sans" = Montserrat (teks skrin gaya vlog / POV), *...* jadi kuning."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     lines = text.split("\n")
     lh = int(size * 1.3)
     for i, ln in enumerate(lines):
         toks = tokens(ln)
-        fr, fi = font("roman", size, weight), font("italic", size, weight)
+        if family == "sans":
+            fr = fi = font("sans", size, weight)
+        else:
+            fr, fi = font("roman", size, weight), font("italic", size, weight)
         sp = fr.getlength(" ")
         tw = sum((fi if it else fr).getlength(w) for w, it in toks) + sp * (len(toks) - 1)
         x = (W - tw) / 2
         yy = int(H * y) - (lh * len(lines)) // 2 + i * lh
         for w, it in toks:
             f = fi if it else fr
-            d.text((x, yy), w, font=f, fill=(247, 244, 236, 255))
+            col = (255, 214, 0, 255) if (family == "sans" and it) else (247, 244, 236, 255)
+            d.text((x, yy), w, font=f, fill=col)
             x += f.getlength(w) + sp
     shadowed(img, strength=170, radius=6, dy=2, halo=halo).save(path)
 
@@ -485,10 +491,12 @@ def render(P):
         overlays.append((png, q.get("t0", 0.0), q.get("t1", dur), q.get("fade", 0.0)))
     for k, ph in enumerate(P.get("phrases", [])):
         png = os.path.join(tmp, f"ph{k}.png")
-        py = int(H * P.get("phrase_y", 0.50))
+        fy = ph.get("y", P.get("phrase_y", 0.50))  # y / size / weight boleh ikut frasa
+        py = int(H * fy)
         lum = bg_luma(cat, (ph["t0"] + ph["t1"]) / 2, (W // 4, py - 60, W * 3 // 4, py + 60))
-        render_phrase(ph["text"], png, P.get("phrase_size", 37), P.get("phrase_y", 0.50), P.get("phrase_weight", "Medium"),
-                      auto_halo(ph.get("halo", P.get("halo", "auto")), lum))
+        render_phrase(ph["text"], png, ph.get("size", P.get("phrase_size", 37)), fy,
+                      ph.get("weight", P.get("phrase_weight", "Medium")),
+                      auto_halo(ph.get("halo", P.get("halo", "auto")), lum), P.get("phrase_font", "serif"))
         print(f"  frasa {k + 1}: latar {lum:.2f} -> halo {auto_halo(ph.get('halo', P.get('halo', 'auto')), lum):.2f}")
         overlays.append((png, ph["t0"], ph["t1"], ph.get("fade", 0.18)))
 

@@ -58,6 +58,7 @@ Skrip: `skills/trail-reel/scripts/trail_reel.py` (salinan di `~/.claude/skills/t
 - `zoom` skala asas + `fx`/`fy` titik fokus (0..1): `zoom 1.18, fy 0.2` = potong bawah ~15% (buang orang di bawah frame).
 - `speed` < 1 = slow-mo (elok kalau sumber 60 fps).
 - Klip landskap diisi penuh 9:16 (b-roll pemandangan, bukan talking head, jadi peraturan "muka jangan besar" tak terpakai).
+- Frasa boleh ada `y`, `size`, `weight` sendiri. `"phrase_font": "sans"` = Montserrat (teks skrin gaya vlog / POV), `*...*` jadi kuning.
 - `*...*` dalam teks = italic. `\n` = baris baru paksa. Skrip elak satu perkataan tergantung di baris akhir.
 - `grade`: `cinematic` | `moody` | `overcast` | `golden` | `none`. `vignette`/`grain`/`glow`/`sky` override nilai preset (null = ikut preset).
 - `music`: `piano` | `rain` | `emotive` | path fail lagu. Dengar dulu: `PY trail_reel.py music piano 10 out.wav`. `seed` tukar variasi melodi.
