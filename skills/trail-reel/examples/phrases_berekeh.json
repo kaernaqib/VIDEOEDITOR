@@ -1,0 +1,85 @@
+{
+  "out": "D:/CLAUDE/kerja/berekeh/trail/p01.mp4",
+  "footage": "D:/CLAUDE/kerja/berekeh/footage",
+  "mode": "phrases",
+  "shots": [
+    {
+      "file": "2023_06_18_07_21_IMG_8557.MOV",
+      "s": 0.5,
+      "d": 1.8,
+      "move": "push",
+      "amount": 0.04
+    },
+    {
+      "file": "2023_06_18_07_20_IMG_8546.MOV",
+      "s": 4.0,
+      "d": 1.8,
+      "move": "push",
+      "amount": 0.04
+    },
+    {
+      "file": "2023_06_18_07_53_IMG_8551.MOV",
+      "s": 0.5,
+      "d": 2.2,
+      "move": "push",
+      "amount": 0.04,
+      "zoom": 1.18,
+      "fy": 0.2
+    },
+    {
+      "file": "2023_06_18_12_55_IMG_8728.MOV",
+      "s": 0.3,
+      "d": 1.8,
+      "move": "pull",
+      "amount": 0.05
+    },
+    {
+      "file": "2023_06_18_07_13_IMG_8584.MOV",
+      "s": 3.0,
+      "d": 2.4,
+      "move": "push",
+      "amount": 0.04,
+      "zoom": 1.15,
+      "fy": 0.15
+    }
+  ],
+  "phrases": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "text": "bila kau naik bukit..."
+    },
+    {
+      "t0": 1.0,
+      "t1": 1.8,
+      "text": "ingat satu benda..."
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.6,
+      "text": "yang kau kejar bukan puncak."
+    },
+    {
+      "t0": 3.6,
+      "t1": 4.6,
+      "text": "tapi diri kau..."
+    },
+    {
+      "t0": 4.6,
+      "t1": 5.8,
+      "text": "yang lebih tenang..."
+    },
+    {
+      "t0": 5.8,
+      "t1": 7.0,
+      "text": "lebih sabar..."
+    },
+    {
+      "t0": 7.0,
+      "t1": 10.0,
+      "text": "dan lebih kuat."
+    }
+  ],
+  "grade": "moody",
+  "music": "emotive"
+}

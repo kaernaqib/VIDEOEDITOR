@@ -1,0 +1,22 @@
+{
+  "out": "D:/CLAUDE/kerja/berekeh/trail/q01.mp4",
+  "footage": "D:/CLAUDE/kerja/berekeh/footage",
+  "mode": "quote",
+  "shots": [
+    {
+      "file": "2023_06_18_07_53_IMG_8551.MOV",
+      "s": 0.3,
+      "d": 7.0,
+      "move": "push",
+      "amount": 0.05,
+      "zoom": 1.18,
+      "fy": 0.2
+    }
+  ],
+  "quote": {
+    "text": "Kau tak perlu tahu semua jawapan sebelum mula mendaki. *Cukup ambil langkah pertama* — selebihnya, jalan itu sendiri yang akan ajar kau.",
+    "y": 0.42
+  },
+  "grade": "cinematic",
+  "music": "piano"
+}
