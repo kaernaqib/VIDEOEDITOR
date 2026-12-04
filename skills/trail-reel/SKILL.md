@@ -60,7 +60,7 @@ Skrip: `skills/trail-reel/scripts/trail_reel.py` (salinan di `~/.claude/skills/t
 - Klip landskap diisi penuh 9:16 (b-roll pemandangan, bukan talking head, jadi peraturan "muka jangan besar" tak terpakai).
 - `*...*` dalam teks = italic. `\n` = baris baru paksa. Skrip elak satu perkataan tergantung di baris akhir.
 - `grade`: `cinematic` | `moody` | `overcast` | `golden` | `none`. `vignette`/`grain`/`glow`/`sky` override nilai preset (null = ikut preset).
-- `music`: `piano` | `rain` | `emotive` | path fail lagu. Dengar dulu: `PY trail_reel.py music piano 10 out.wav`. `seed` tukar variasi melodi.
+- `music`: `piano` | `rain` | `emotive` | `kalimba` (D major 72 BPM, ringan) | `strings` (D minor sinematik + cello) | `guitar` (fingerpicking G major 92 BPM) | `ambient` (drone lembut; guna `orig_vol` 0.6-0.8 supaya bunyi air terjun / alam jadi utama) | path fail lagu. Preset baru 4 Dis (dia minta audio lain dari piano). Dengar dulu: `PY trail_reel.py music piano 10 out.wav`. `seed` tukar variasi melodi.
 - `orig_vol`: rujukan guna muzik sahaja (0). Naikkan 0.1-0.2 kalau ada bunyi alam yang elok (air terjun, angin), jangan kalau ada orang bercakap.
 - Rujukan tiada fade video (reel loop); `fade_in`/`fade_out` pilihan.
 

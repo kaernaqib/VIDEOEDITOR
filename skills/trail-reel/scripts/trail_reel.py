@@ -386,6 +386,61 @@ def make_music(preset, dur, path, seed=11):
             place(mono, piano_note(note(ch[0]) / 2 * 2, bar + 1, 0.5, 0.5), b * bar)
         mono += pad([["A2", "E3", "C4"], ["F2", "C3", "A3"], ["C3", "G3", "E4"], ["E2", "B2", "G#3"]], bar, len(mono) / SR, 0.16)
         mono = lowpass(mono, 6500)
+    elif preset == "kalimba":   # kalimba / music box D major 72 BPM, rasa pagi yang ringan
+        beat = 60 / 72.0; bar = beat * 4
+        prog = [["D3", "A3", "D4"], ["B2", "F#3", "B3"], ["G2", "D3", "G3"], ["A2", "E3", "A3"]]
+        scale = ["D5", "E5", "F#5", "A5", "B5", "D6", "A4", "F#5"]
+        def tine(f, dur, vel):
+            t = np.arange(int(dur * SR)) / SR
+            v = np.sin(2 * np.pi * f * t) * np.exp(-t * 2.2) + 0.35 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 14)
+            return v * np.clip(t / 0.002, 0, 1) * np.clip((dur - t) / 0.1, 0, 1) * vel
+        for b in range(int(dur / bar) + 2):
+            ch = prog[b % 4]
+            place(mono, tine(note(ch[0]), bar, 0.45), b * bar)
+            for i in range(8):
+                if i in (0, 3, 5) or rng.random() < 0.35:
+                    place(mono, tine(note(rng.choice(scale)), beat * 2.5, 0.28 + 0.1 * (i == 0)), b * bar + i * beat / 2)
+        mono += pad([["D3", "A3", "F#4"], ["B2", "F#3", "D4"], ["G2", "D3", "B3"], ["A2", "E3", "C#4"]], bar, len(mono) / SR, 0.10)
+        mono = lowpass(mono, 7000)
+    elif preset == "strings":   # strings sinematik D minor, swell perlahan + cello
+        beat = 60 / 64.0; bar = beat * 4
+        chords = [["D3", "F3", "A3", "D4"], ["A#2", "D3", "F3", "A#3"], ["F2", "A2", "C3", "F3"], ["C3", "E3", "G3", "C4"]]
+        t = np.arange(len(mono)) / SR
+        for i in range(int(dur / bar) + 2):
+            a = i * bar - 0.8
+            m = (t >= a) & (t < a + bar + 1.6)
+            tt = t[m] - a
+            env = np.sin(np.pi * np.clip(tt / (bar + 1.6), 0, 1)) ** 2
+            v = np.zeros_like(tt)
+            for nn in chords[i % 4]:
+                f0 = note(nn)
+                for det in (-0.18, 0.0, 0.21):
+                    fv = (f0 + det) * (1 + 0.004 * np.sin(2 * np.pi * 5.2 * tt + det * 9))
+                    ph = 2 * np.pi * np.cumsum(fv) / SR
+                    v += sum(np.sin(k * ph) / k for k in range(1, 7))
+            cel = note(chords[i % 4][0]) / 2
+            v += 1.6 * sum(np.sin(2 * np.pi * k * cel * tt) / k ** 1.4 for k in range(1, 6))
+            mono[m] += v * env
+        mono = lowpass(mono, 2600)
+        mono = mono - lowpass(mono, 55)
+    elif preset == "guitar":    # gitar akustik fingerpicking G major 92 BPM, hangat
+        beat = 60 / 92.0; bar = beat * 4
+        prog = [["G2", "B3", "D4", "G4"], ["E2", "B3", "E4", "G4"], ["C3", "C4", "E4", "G4"], ["D3", "A3", "D4", "F#4"]]
+        patt = [(0, 0), (2, 0.5), (1, 1), (3, 1.5), (0, 2), (2, 2.5), (1, 3), (3, 3.5)]
+        for b in range(int(dur / bar) + 2):
+            ch = prog[b % 4]
+            for k, (p, s) in enumerate(patt):
+                f = note(ch[p]) if p else note(ch[0]) * (1.5 if k == 4 else 1)
+                place(mono, pluck_note(f, beat * 2.2, 0.55 if p == 0 else 0.38), b * bar + s * beat + rng.uniform(0, 0.012))
+        mono += pad([["G2", "D3", "B3"], ["E2", "B2", "G3"], ["C3", "G3", "E4"], ["D3", "A3", "F#3"]], bar, len(mono) / SR, 0.05)
+        mono = lowpass(mono, 5000)
+    elif preset == "ambient":   # drone lembut sahaja; naikkan orig_vol supaya bunyi alam (air terjun) jadi utama
+        bar = 60 / 60.0 * 4
+        mono += pad([["D2", "A2", "E3"], ["C2", "G2", "D3"]], bar * 2, len(mono) / SR, 0.35)
+        for b in range(int(dur / bar) + 2):
+            if rng.random() < 0.6:
+                place(mono, piano_note(note(rng.choice(["A4", "E5", "D5", "F#5"])), 4.0, 0.12, 0.6), b * bar + rng.uniform(0, 2))
+        mono = lowpass(mono, 1800)
     else:
         sys.exit(f"preset muzik tak dikenali: {preset}")
     st = reverb(mono / (np.abs(mono).max() + 1e-9))
@@ -494,7 +549,7 @@ def render(P):
 
     # muzik
     music = P.get("music", "piano")
-    if music in ("piano", "rain", "emotive"):
+    if music in ("piano", "rain", "emotive", "kalimba", "strings", "guitar", "ambient"):
         mp = os.path.join(tmp, "music.wav")
         make_music(music, dur, mp, P.get("seed", 11))
         music = mp
