@@ -3,7 +3,7 @@
   "card": "projects/hfbo6uf8qv1k0h01vcs6",
   "source": "https://drive.google.com/drive/u/1/folders/1rJRqIbfYoQJl5A49n5YhFf02EK-GtaWg (subfolder LATA PERANGIN EC 1IiKmB2rvIyH_ltIN1bAHZCPNQbDRQieT)",
   "date": "2024-05-01",
-  "status": "4 Dis petang: reel 02 lulus + final HEVC ke Drive Final edit. Reel 03 (38 s) / 04 (42 s) v3, quote ~18 s, audio quote belum dipilih.",
+  "status": "4 Dis: SEMUA LULUS. 10 fail dalam Drive Final edit (4 reel + 3 quote + 3 quote tanpa muzik). Belum post.",
   "footage_summary": "46 MOV (6.9 min). 25 klip biasa = 5.9 min (4K/1080p potret), 21 Live Photo 2-3 s = 0.97 min. Hampir tiada dialog: bunyi asal + teks naratif + muzik.",
   "notes": "Klip = nama fail IMG_xxxx.MOV, in/out dalam saat klip. Satu klip satu reel, tiada ulang.",
   "reels": {
@@ -228,5 +228,18 @@
     "index": "nombor # = susunan nama fail (index.json), lihat reels_beat.json",
     "note": "Footage cuma 5.9 min; 9 reel bermakna sebahagian klip berulang antara reel (bahagian klip berbeza).",
     "render": "plan_rNN.json untuk montage.py; uniq_plan.py reels_beat.json NN OUT used.json ikut turutan 01..04 (01 dari plan_r01.json)"
-  }
+  },
+  "finals_drive": {
+    "01": "1ooYo3WMWUwSWItKMkE5-lpIm6SIbktGr",
+    "02": "1wH4heJYDKrVDot6FzyokW3TXPE6icMv4",
+    "03": "1gDp9Z_cyKglceiUveL4O4QM3BOFr94vk",
+    "04": "1UObRQCE5s86-FFW7IVKNEof-uzft_Uc3",
+    "q01": "1T_fbmCk25XM1AbF3ePKa17lzrmXxwmTO",
+    "q02": "1O6FkPfes4QXYbi7-Wlaxs75Gs2P3xLJe",
+    "q03": "118pq8dGm5oTAWxgiSyW3EPUBRxtauvWz",
+    "q01_tanpa_muzik": "1iCp5eD9O1tiO-f0RnsdRfSwgfIh55hka",
+    "q02_tanpa_muzik": "1aaSdvW_iNtET_5VAVey1kDE7867RZBWc",
+    "q03_tanpa_muzik": "1BB1xp5M7BkC6Ctz0cTReK-NPx2OHf6Vy"
+  },
+  "music_note": "Lagu berhak cipta (Tulus, Nadhif Basalamah) jangan dibakar dalam video; tambah dalam app IG/TikTok. Versi tanpa muzik disediakan untuk tu."
 }
