@@ -25,7 +25,7 @@ Shot pertama = sekilas view terbaik (janji pada penonton), barulah cerita bermul
 1. Salin footage ke `D:\CLAUDE\kerja\<projek>\footage\`, buat contact sheet: `PY scripts/contact_sheets.py FOOTAGE_DIR` (3 frame setiap klip, nombor #). Transkrip (faster-whisper) hanya untuk cari bunyi seronok.
 2. Tengok sheet, buang klip rosak (0 s) dan orang yang dia minta buang (`exclude`).
 3. Tulis brief reel (contoh `examples/berekeh_reels.json`): kolam klip untuk `intro`, `build`, `drop1`, `break`, `drop2`, `outro`, `texts` [[kecil, BESAR] x4], `loud` (klip yang bunyi asal dikekalkan), `drop2_rhythm: "stutter"`.
-4. `PY scripts/auto_montage.py reels.json 02 OUTDIR` → `OUTDIR/plan.json` (setiap potongan jatuh tepat pada beat; jumlah mesti 60 s). Atau tulis plan sendiri (contoh `examples/berekeh_r01_plan.json`).
+4. **Tanpa ulang shot (pilihan dia, 4 Dis):** `PY scripts/uniq_plan.py reels.json 02 OUTDIR [used.json]` → setiap saat footage dipakai sekali sahaja dalam reel (tambah `used.json` untuk elak ulang antara reel juga; berhenti dengan ralat bila footage habis). `reels.json` perlu `footage`. Atau `PY scripts/auto_montage.py reels.json 02 OUTDIR` → `OUTDIR/plan.json` (setiap potongan jatuh tepat pada beat; jumlah mesti 60 s). Atau tulis plan sendiri (contoh `examples/berekeh_r01_plan.json`).
 5. Muzik: `PY scripts/beat.py OUTDIR/beat.wav <variant 0-9>` (kunci + progression berbeza setiap reel). Kalau dia bagi lagu sendiri, potong ke 60 s pada 120 BPM dan letak sebagai `music`.
 6. `PY scripts/montage.py OUTDIR/plan.json` → MP4 1080x1920, loudnorm -14 LUFS. Buat contact sheet 1 fps dan semak sebelum hantar.
 7. Satu sampel dulu. Lepas lulus: copy ke `D:\Video\<projek>\`, muat naik preview 720p ke Agent Studio.
