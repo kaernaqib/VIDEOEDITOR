@@ -1578,13 +1578,16 @@ table.bulk .seg button { padding: 5px 11px; }
       ? `<video src="${esc(d.preview)}" controls playsinline preload="metadata" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid var(--stroke)"></video>`
       : `<div class="empty">Belum ada preview. Lepas render, Claude muat naik versi telefon ke sini.</div>`}
       ${d.review && /^https:\/\/claude\.ai\//.test(d.review) ? `<a class="btn small" href="${esc(d.review)}" target="_blank" rel="noopener" style="justify-self:start">${svg("eye", 14)} Buka semakan (komen ikut saat)</a>` : ""}</div>`;
+    h += teksPanel(d, dis);
     if (["semak", "final", "posted"].includes(d.stage) || d.approved) {
       h += `<div class="field"><span class="lbl">Workflow post</span><div class="checks">
         <div class="check ${d.approved ? "done" : ""}" style="cursor:default"><span>${svg("check", 14)}</span><span>1. Lulus video${d.approved ? ` <small>Diluluskan ${esc(fmtDate(ymd(new Date(d.approvedAt || Date.now()))))}</small>` : `<small>Tonton hasil di atas dulu</small>`}</span></div></div>
         ${!d.approved && !dis ? `<button class="btn primary small" type="button" data-act="approve" style="justify-self:start">${svg("check", 14)} Lulus video ni</button>` : ""}</div>`;
       if (d.approved) {
-        h += `<div class="field"><label for="f-caption">2. Caption post</label><textarea class="input" id="f-caption" data-k="caption" rows="6" placeholder="Tekan Jana caption, atau tulis sendiri" ${dis}>${esc(d.caption)}</textarea>
-            <div class="copy-line"><button class="btn small" type="button" data-send="caption" ${dis}>${svg("spark", 14)} ${d.caption ? "Jana semula caption" : "Jana caption"}</button><span class="note">Claude tulis caption + hashtag dan isi kotak ni.</span></div></div>
+        const vcaps = Array.isArray(d.captions) ? d.captions.filter((c) => (c || "").trim()) : [];
+        h += `<div class="field"><span class="lbl">2. Caption post</span>${vcaps.length ? `<div class="ap-opts">${vcaps.map((c, i) => `<button class="ap-opt" type="button" data-cap-pick="${i}" aria-pressed="${d.capPick === i}" ${dis}><span class="ap-letter">${"ABC"[i] || i + 1}</span><span>${esc(c)}</span></button>`).join("")}</div><span class="note">Pilih A, B atau C. Caption masuk ke kotak di bawah dan boleh diubah.</span>` : ""}
+            <div class="copy-line"><button class="btn small" type="button" data-send="caption" ${dis}>${svg("spark", 14)} ${vcaps.length || d.caption ? "Jana semula 3 caption" : "Jana 3 caption"}</button><span class="note">Claude tulis 3 caption (A hook, B pendek, C cerita) untuk kau pilih.</span></div></div>
+          <div class="field"><label for="f-caption">Caption akhir (boleh ubah)</label><textarea class="input" id="f-caption" data-k="caption" rows="6" placeholder="Pilih A, B atau C di atas, atau tulis sendiri" ${dis}>${esc(d.caption)}</textarea></div>
           <div class="field"><span class="lbl">3. Akaun Zernio</span>${acc.length ? `<div class="seg">${acc.map((x) => `<button type="button" data-multi="zAccounts" data-val="${esc(x.id)}" aria-pressed="${sel.includes(x.id)}" ${dis}>${esc(ZPLAT[x.platform] || x.platform)} · @${esc(x.username)}</button>`).join("")}</div>`
             : `<div class="note">Belum ada senarai akaun. Tekan Jana caption dan Claude akan isi akaun Zernio kau.</div>`}</div>
           <div class="field"><span class="lbl">4. Bila</span><div class="seg"><button type="button" data-seg="postWhen" data-val="sekarang" aria-pressed="${d.postWhen !== "jadual"}" ${dis}>Sekarang</button><button type="button" data-seg="postWhen" data-val="jadual" aria-pressed="${d.postWhen === "jadual"}" ${dis}>Jadual</button></div>
@@ -1595,15 +1598,33 @@ table.bulk .seg button { padding: 5px 11px; }
     }
     return h;
   }
-  function sendText(kind, d) {
+  // Reel texts: Claude writes projects/<id>.teks = {reels:[{id, title, preview, status, rows:[{at, pos "atas"|"bawah", small, big}]}]}.
+  // The owner amends the wording here; "Simpan & render semula" saves and asks Claude to re-render that reel with the text as typed.
+  let teksDirty = false;
+  function teksPanel(d, dis) {
+    const R = d.teks && Array.isArray(d.teks.reels) ? d.teks.reels : [];
+    if (!R.length) return "";
+    const ta = (ri, i, f, v, big, label) => `<textarea class="input" rows="2" data-tk="${ri}.${i}.${f}" aria-label="${esc(label)}" style="resize:vertical;min-height:0;${big ? "font-weight:800;text-transform:uppercase" : ""}" ${dis}>${esc(v)}</textarea>`;
+    return `<div class="field"><span class="lbl">Teks reel</span><div class="note">Claude tulis teks ikut video. Ubah ayat ikut gaya kau, kemudian tekan Simpan &amp; render semula. Tekan Enter untuk baris kedua di skrin. Teks tebal = tajuk besar kuning.</div>
+      ${R.map((r, ri) => `<details ${ri === 0 ? "open" : ""} style="border:1px solid var(--stroke);border-radius:12px;padding:8px 10px;margin-top:8px"><summary style="cursor:pointer"><b>Reel ${esc(r.id || ri + 1)}</b> · ${esc(r.title || "")}${r.status ? ` <span class="chip">${esc(r.status)}</span>` : ""}</summary>
+        ${/^\/_blob\/[0-9a-f]{32}$/.test(r.preview || "") ? `<video src="${esc(r.preview)}" controls playsinline preload="metadata" style="width:100%;max-height:360px;border-radius:12px;background:#000;margin:8px 0"></video>` : ""}
+        <div style="display:grid;gap:6px;margin:8px 0">${(r.rows || []).map((x, i) => `<div style="display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start"><span class="note" style="padding-top:6px">${esc(x.at || "")}<br><small>${x.pos === "atas" ? "atas" : "bawah"}</small></span><div style="display:grid;gap:4px">${x.small || !x.big ? ta(ri, i, "small", x.small || "", false, `Teks kecil reel ${r.id || ri + 1} pada ${x.at || ""}`) : ""}${x.big ? ta(ri, i, "big", x.big, true, `Tajuk besar reel ${r.id || ri + 1} pada ${x.at || ""}`) : ""}</div></div>`).join("")}</div>
+        <div class="copy-line"><button class="btn primary small" type="button" data-send="teks" data-reel="${ri}" ${dis}>${svg("spark", 14)} Simpan &amp; render semula</button><span class="note">Claude render reel ni semula (±8 minit) dan tukar video di atas.</span></div></details>`).join("")}</div>`;
+  }
+  function sendText(kind, d, btn) {
     const acc = (Array.isArray(settings.zernio) ? settings.zernio : []).filter((x) => (d.zAccounts || []).includes(x.id));
     const base = `Projek Agent Studio projects/${d.id} "${d.title}" (siri ${d.series || "-"}, fail final ${d.finalDir || "-"}).`;
+    if (kind === "teks") {
+      const ri = Number(btn?.dataset?.reel || 0), r = (d.teks?.reels || [])[ri] || {};
+      r.status = "menunggu render";
+      return `[Agent Studio · Teks reel]\n${base}\nReel ${r.id || ri + 1} "${r.title || ""}": teks dah diubah dalam db projects/${d.id}.teks.reels[${ri}].rows (medan small / big). Guna teks tu sebiji (jangan tulis semula ayat), kekalkan masa, render semula reel ni, buat 720p, muat naik dan tulis url ke teks.reels[${ri}].preview, set status "siap". Balas ringkas di sini.`;
+    }
     if (kind === "susun") {
       const st = SRC[d.srcType] ? d.srcType : "d";
       const src = st === "url" ? `link video ${d.srcUrl || "-"} (video aku sendiri; sahkan nama + saiz dengan aku dulu sebelum muat turun ke D:\\CLAUDE\\kerja\\<projek>\\footage)` : `${SRC[st]} ${d.source || "(lihat nota)"}`;
       return `[Agent Studio · Sediakan Susun Klip]\n${base}\nSumber footage: ${src}.${st === "g" && !(settings.foldersG || []).length ? " Imbas G: dengan scan_footage.py dan tulis settings/main.foldersG + foldersGAt." : ""}\nLangkah: semak fail rosak, buat preview 360p + thumbnail setiap video, muat naik ke asset store Susun Klip (${LINKS.susun}), tulis db library/<key> (key huruf kecil, cth nama siri). Kemudian tulis projects/${d.id}: susun = key, susunStatus ringkas (bilangan video, fail rosak). Fail kerja dalam D:\\CLAUDE\\kerja. Balas ringkas di sini.`;
     }
-    if (kind === "caption") return `[Agent Studio · Jana caption]\n${base}\nTulis caption post untuk ${(d.platforms || []).map((p) => PLATFORMS[p]).join(", ") || "Instagram dan TikTok"}: baris pertama hook, 2-4 ayat santai ikut isi reel (baca transkrip), satu CTA, 3-6 hashtag. Hook video: ${d.hook || "-"}.\nSimpan dalam db projects/${d.id} medan "caption" guna ArtifactData. Kalau settings/main belum ada "zernio", isi senarai akaun Zernio [{id, platform, username}]. Balas ringkas di sini.`;
+    if (kind === "caption") return `[Agent Studio · Jana caption]\n${base}\nTulis 3 caption post berbeza gaya untuk ${(d.platforms || []).map((p) => PLATFORMS[p]).join(", ") || "Instagram dan TikTok"}, ikut isi reel (baca transkrip / teks atas skrin): A hook / rasa ingin tahu, B pendek terus ke point, C bercerita. Setiap satu: baris pertama hook, ayat santai BM, satu CTA, 3-6 hashtag. Hook video: ${d.hook || "-"}.\nSimpan dalam db projects/${d.id} guna ArtifactData: medan "captions" [A, B, C] (3 string) dan capPick null. Jangan ubah medan "caption" (caption akhir yang aku pilih). Kalau settings/main belum ada "zernio", isi senarai akaun Zernio [{id, platform, username}]. Balas ringkas di sini.`;
     return `[Agent Studio · Post guna Zernio]\n${base}\nVideo dah diluluskan. Akaun: ${acc.map((x) => `${x.platform} @${x.username} (${x.id})`).join(", ") || "-"}.\nBila: ${d.postWhen === "jadual" ? `jadual ${d.postAt}` : "sekarang"}.\nCaption:\n${d.caption || "-"}\nLangkah: cari fail final versi penuh dalam ${d.finalDir || "folder final"}, upload ke Zernio (presigned URL), sahkan dengan aku sekali (akaun, caption, masa) sebelum post, kemudian posts_create. Lepas berjaya, kemas kini projects/${d.id}: stage "posted", posts [{platform, id, when}].`;
   }
 
@@ -1629,7 +1650,7 @@ table.bulk .seg button { padding: 5px 11px; }
     if (!cm) { toast("Hantar ke Claude tak ada dalam paparan ni"); return; }
     if (kind && (draft.isNew || !draft.id)) { toast("Simpan video ni dulu"); return; }
     const extra = ($("#f-extra")?.value || "").trim();
-    let text = kind ? sendText(kind, draft) : `[Agent Studio · ${AGENTS[draft.agent]?.name || "Agent"} · ${draft.title || "Tanpa tajuk"}]\n${promptFor(draft)}${extra ? `\n\nArahan tambahan: ${extra}` : ""}`;
+    let text = kind ? sendText(kind, draft, b) : `[Agent Studio · ${AGENTS[draft.agent]?.name || "Agent"} · ${draft.title || "Tanpa tajuk"}]\n${promptFor(draft)}${extra ? `\n\nArahan tambahan: ${extra}` : ""}`;
     text = text.replace(new RegExp("[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]", "g"), " ");
     while (new TextEncoder().encode(text).length > 3900) text = text.slice(0, -50);
     b.disabled = true; n.textContent = "Menghantar…";
@@ -1979,6 +2000,7 @@ table.bulk .seg button { padding: 5px 11px; }
   // ------------------------------------------------------------------ data ops
   const strip = (x) => { const o = { ...x }; for (const k of ["id", "isNew", "kind", "done", "inReview", "doneAt"]) delete o[k]; return o; };
   async function saveItem(d) {
+    if (d.kind === "video") teksDirty = false;
     const body = strip(d); body.updated = Date.now();
     const isVideo = d.kind === "video";
     if (isVideo) { delete body.agent; if (body.stage === "posted" && !body.postedAt) body.postedAt = Date.now(); if (body.stage !== "posted") delete body.postedAt; }
@@ -2094,6 +2116,7 @@ table.bulk .seg button { padding: 5px 11px; }
     if (await apClick(t, act)) return;
     if (!draft) return;
     if (t.dataset.fmt) { draft.format = t.dataset.fmt; draft.style = FORMATS[t.dataset.fmt].style; return renderDrawer(); }
+    if (t.dataset.capPick !== undefined) { const i = +t.dataset.capPick; draft.capPick = i; draft.caption = (draft.captions || [])[i] || ""; return renderDrawer(); }
     if (t.dataset.seg) { draft[t.dataset.seg] = t.dataset.val; return renderDrawer(); }
     if (t.dataset.multi) { const s = new Set(draft[t.dataset.multi] || []); s.has(t.dataset.val) ? s.delete(t.dataset.val) : s.add(t.dataset.val); draft[t.dataset.multi] = [...s]; return renderDrawer(); }
     if (act === "close") { draft = null; selectedKey = null; update(); renderDrawer(); }
@@ -2112,6 +2135,7 @@ table.bulk .seg button { padding: 5px 11px; }
     if (el.id === "q") return renderSearch(el.value);
     if (apDraft && el.dataset.apk) { apDraft[el.dataset.apk] = el.value; refreshApGate(); return; }
     if (!draft) return;
+    if (el.dataset.tk) { const [ri, i, f] = el.dataset.tk.split("."); const row = draft.teks?.reels?.[+ri]?.rows?.[+i]; if (row && (f === "small" || f === "big")) { row[f] = el.value; teksDirty = true; } return; }
     if (el.dataset.k) {
       draft[el.dataset.k] = el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
       if (el.dataset.k === "stage") return renderDrawer();
@@ -2273,7 +2297,9 @@ table.bulk .seg button { padding: 5px 11px; }
       const x = projects.find((p) => p.id === draft.id); if (!x) return;
       let changed = false;
       for (const k of ["preview", "posts", "stage"]) if (JSON.stringify(x[k]) !== JSON.stringify(draft[k]) && x[k] !== undefined) { draft[k] = x[k]; changed = true; }
+      if (Array.isArray(x.captions) && JSON.stringify(x.captions) !== JSON.stringify(draft.captions)) { draft.captions = x.captions; draft.capPick = x.capPick ?? null; changed = true; }
       if (x.caption && x.caption !== draft.caption && document.activeElement?.id !== "f-caption") { draft.caption = x.caption; changed = true; }
+      if (x.teks && !teksDirty && !document.activeElement?.dataset?.tk && JSON.stringify(x.teks) !== JSON.stringify(draft.teks)) { draft.teks = x.teks; changed = true; }
       if (changed) renderDrawer();
     };
     db.collection("projects").onSnapshot((s) => { projects = s.docs.map((d) => { const x = { id: d.id, ...d.data() }; x.stage = normStage(x.stage); return x; }); keepDraft(); syncDraft(); update(); ready(s.metadata.fromCache); }, err);
