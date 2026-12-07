@@ -38,10 +38,10 @@ Dikemas kini: 2026-12-04 (jawapan Abang G masuk)
 | Indicator | ? | "Trade what you feel, bukan what you see" |
 
 ## Sasaran convert
-- **Tindakan utama (disahkan 7 Dis 2026): join The Rollers.**
-- Corong: konten berat tutup dengan kata kunci komen yang berkait isi video (contoh "ASAS") → balas komen/DM dengan pautan join The Rollers → kira komen → DM → join. Konten mudah guna CTA lembut (komen soalan / follow).
-- Pautan join The Rollers: **TBD** (perlu URL sebenar).
-- Templat balasan DM: "Terima kasih komen! Ni cara saya balik ke asas, dan tempat kita belajar sama-sama supaya tak trade seorang-seorang: <pautan join The Rollers>. Jumpa dalam group 🤝 - Abang G"
+- **Tindakan utama (disahkan 7 Dis 2026): ajak join The Rollers.**
+- Skrip berhenti pada CTA dalam video. Tiada pautan dan tiada corong DM (keputusan dia, 7 Dis 2026).
+- Konten berat: tutup dengan ajakan join The Rollers + kata kunci komen yang berkait isi video (contoh "ASAS"), supaya minat boleh dikira dari bilangan komen.
+- Konten mudah: CTA lembut (komen soalan / follow).
 
 ## Penonton sasaran
 - Trader runcit Malaysia, newbie hingga "dah lama trade tapi stuck", banyak trade gold (XAUUSD). Kesakitan: FOMO, revenge trade, blow account / kaki depo, tak yakin entry, tak ada masa, trade ikut emosi. (Dari caption dan engagement; perlu sah.)

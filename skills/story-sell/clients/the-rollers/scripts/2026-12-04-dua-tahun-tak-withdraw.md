@@ -45,10 +45,10 @@ HEADLINE (2 baris): 2 TAHUN TRADING / 0 KALI WITHDRAW
 
 [68-75 s] BUKTI (jujur) + SATU CTA (keras, boleh diukur)
   "Kalau korang tengah dalam fasa dua tahun tu, jangan lalu seorang-seorang macam saya.
-   Komen ASAS. Saya bagi link join The Rollers."
+   Jom join The Rollers. Komen ASAS kalau korang nak start dari asas dengan kami."
 
 CAPTION:
-2 tahun belajar trading, bayar sana sini, tak pernah sekali pun withdraw. Abang G panggil "dua tahun yang bodoh". Yang ubah semua: buang semua teknik, balik ke asas, jaga emosi. Dan berhenti trade seorang-seorang. Komen ASAS untuk link join The Rollers 👇
+2 tahun belajar trading, bayar sana sini, tak pernah sekali pun withdraw. Abang G panggil "dua tahun yang bodoh". Yang ubah semua: buang semua teknik, balik ke asas, jaga emosi. Dan berhenti trade seorang-seorang. Jom join The Rollers. Komen ASAS kalau nak start dari asas 👇
 #xauusd #forextrading #tradermalaysia #belajartrading #therollers
 
 NOTA SHOOT:
@@ -57,9 +57,8 @@ NOTA SHOOT:
 - Rakam dalam 3 bahagian (Problem / Pursuit / Payoff) supaya senang ulang. Jangan baca skrip; ikut poin.
 - Bahagian "seorang-seorang" rakam lebih perlahan, rapat ke kamera.
 
-CORONG KOMEN "ASAS":
-- Balas setiap komen ASAS dengan DM berisi pautan join The Rollers (templat dalam profil, bahagian Sasaran convert). Pautan: TBD.
-- Kira: bilangan komen ASAS → DM → join/beli. Catat dalam Log ujian profil.
+UKUR CTA:
+- Kira bilangan komen ASAS (tiada pautan / DM).
 ```
 
 ## Senarai semak: 10/10
