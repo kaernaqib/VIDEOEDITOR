@@ -1,0 +1,427 @@
+{
+ "project": "gunung-irau",
+ "card": "projects/of37wmpn8c1sbpwknn5a",
+ "source": "https://drive.google.com/drive/folders/1MGCsiu7lTT8upLJ97nZx0AG1XCteuHeh",
+ "shot": "2023-05-21, Mossy Forest / Gunung Irau, Cameron Highlands",
+ "footage": "80 video, 605 s mentah, kebanyakan menegak 1080x1920 (live photo 1440x1920). Hampir tiada percakapan: vlog suasana.",
+ "excluded": [
+  "IMG_7346 (salinan 7345)",
+  "IMG_7529 (salinan 7528)",
+  "IMG_7364 (0.3 s)",
+  "IMG_7717 (gim, 0.7 s, 22 Mei)",
+  "IMG_7724/7725 (22 Mei, 464x848 resolusi rendah)"
+ ],
+ "reels": [
+  {
+   "id": "01",
+   "title": "Perjalanan ke Mossy Forest",
+   "target_s": 117,
+   "headline": [
+    "PAGI-PAGI NAIK PICKUP",
+    "KE GUNUNG IRAU"
+   ],
+   "clips": [
+    [
+     "IMG_7338",
+     2.0,
+     12.0,
+     "berkumpul di parking"
+    ],
+    [
+     "IMG_7340",
+     0.0,
+     14.0,
+     "kawan senyum, siap gear"
+    ],
+    [
+     "IMG_7341",
+     0.0,
+     2.8,
+     "duduk belakang pickup"
+    ],
+    [
+     "IMG_7345",
+     0.0,
+     2.3,
+     "belakang pickup"
+    ],
+    [
+     "IMG_7350",
+     0.0,
+     2.6,
+     "belakang pickup"
+    ],
+    [
+     "IMG_7351",
+     0.0,
+     9.8,
+     "pickup bergerak"
+    ],
+    [
+     "IMG_7353",
+     4.0,
+     10.0,
+     "jalan bukit"
+    ],
+    [
+     "IMG_7354",
+     6.0,
+     14.0,
+     "jalan kebun teh"
+    ],
+    [
+     "IMG_7355",
+     0.0,
+     14.0,
+     "berhenti di kebun teh"
+    ],
+    [
+     "IMG_7495",
+     0.0,
+     2.97,
+     "group photo kebun teh"
+    ],
+    [
+     "IMG_7613",
+     0.0,
+     1.93,
+     ""
+    ],
+    [
+     "IMG_7614",
+     0.0,
+     1.9,
+     ""
+    ],
+    [
+     "IMG_7498",
+     0.0,
+     2.67,
+     ""
+    ],
+    [
+     "IMG_7499",
+     0.0,
+     3.3,
+     ""
+    ],
+    [
+     "IMG_7617",
+     0.0,
+     1.97,
+     ""
+    ],
+    [
+     "IMG_7356",
+     0.0,
+     3.2,
+     "papan Mossy Forest 900 m"
+    ],
+    [
+     "IMG_7357",
+     0.0,
+     4.0,
+     "jalan masuk kabus"
+    ],
+    [
+     "IMG_7359",
+     0.0,
+     4.0,
+     "jalan masuk kabus"
+    ],
+    [
+     "IMG_7360",
+     0.0,
+     8.0,
+     "sampai, kabus tebal"
+    ],
+    [
+     "IMG_7361",
+     0.0,
+     6.0,
+     "parking berkabus"
+    ],
+    [
+     "IMG_7362",
+     0.0,
+     8.0,
+     "papan Taman Eko Rimba Mossy Forest"
+    ]
+   ]
+  },
+  {
+   "id": "02",
+   "title": "Warm-up sampai Puncak Irau",
+   "target_s": 136,
+   "headline": [
+    "2 JAM REDAH LUMUT",
+    "SAMPAI PUNCAK IRAU"
+   ],
+   "clips": [
+    [
+     "IMG_7365",
+     0.0,
+     6.4,
+     "warm-up depan pagar berkabus"
+    ],
+    [
+     "IMG_7366",
+     0.0,
+     1.7,
+     "warm-up 1-2-3"
+    ],
+    [
+     "IMG_7367",
+     0.0,
+     3.0,
+     ""
+    ],
+    [
+     "IMG_7369",
+     0.0,
+     3.0,
+     ""
+    ],
+    [
+     "IMG_7370",
+     0.0,
+     3.6,
+     ""
+    ],
+    [
+     "IMG_7374",
+     0.0,
+     10.0,
+     "taklimat, selamat pagi"
+    ],
+    [
+     "IMG_7376",
+     0,
+     8,
+     "mula naik tangga"
+    ],
+    [
+     "IMG_7501",
+     0.0,
+     1.8,
+     "boardwalk"
+    ],
+    [
+     "IMG_7607",
+     12.0,
+     28.0,
+     "'Okey kaki? So far so good. Let's go.'"
+    ],
+    [
+     "IMG_7377",
+     10,
+     20,
+     "simpang Perak / Pahang"
+    ],
+    [
+     "IMG_7378",
+     0.0,
+     6.8,
+     "kawan di tangga"
+    ],
+    [
+     "IMG_7379",
+     0.0,
+     8.0,
+     "akar pokok berlumut"
+    ],
+    [
+     "IMG_7609",
+     0,
+     5,
+     "panjat tangga besi"
+    ],
+    [
+     "IMG_7697",
+     0.0,
+     1.8,
+     "hutan lumut"
+    ],
+    [
+     "IMG_7698",
+     0.0,
+     3.0,
+     ""
+    ],
+    [
+     "IMG_7701",
+     0.0,
+     2.5,
+     ""
+    ],
+    [
+     "IMG_7692",
+     0.0,
+     1.9,
+     "Puncak Mini Irau"
+    ],
+    [
+     "IMG_7694",
+     0.0,
+     3.0,
+     ""
+    ],
+    [
+     "IMG_7695",
+     0.0,
+     2.9,
+     ""
+    ],
+    [
+     "IMG_7691",
+     0.0,
+     15.7,
+     "'Kita baru sampai Puncak Mini Irau'"
+    ],
+    [
+     "IMG_7522",
+     0.0,
+     3.3,
+     "puncak, group bendera"
+    ],
+    [
+     "IMG_7523",
+     0.0,
+     2.9,
+     ""
+    ],
+    [
+     "IMG_7526",
+     0.0,
+     2.7,
+     ""
+    ],
+    [
+     "IMG_7528",
+     0.0,
+     2.1,
+     ""
+    ],
+    [
+     "IMG_7530",
+     0.0,
+     1.8,
+     ""
+    ],
+    [
+     "IMG_7537",
+     0.0,
+     3.3,
+     ""
+    ],
+    [
+     "IMG_7552",
+     0.0,
+     3.0,
+     ""
+    ],
+    [
+     "IMG_7570",
+     0.0,
+     2.5,
+     "'40 minit, boleh kurang sejam'"
+    ]
+   ]
+  },
+  {
+   "id": "03",
+   "title": "Turun, lumut dan makan malam",
+   "target_s": 118,
+   "headline": [
+    "TANGAN KOTOR, KAKI BARAI",
+    "TAPI BERBALOI KE?"
+   ],
+   "clips": [
+    [
+     "IMG_7440",
+     2.0,
+     9.8,
+     "mula turun"
+    ],
+    [
+     "IMG_7441",
+     0.0,
+     5.7,
+     "denai berakar"
+    ],
+    [
+     "IMG_7442",
+     0.0,
+     6.4,
+     "turun curam"
+    ],
+    [
+     "IMG_7443",
+     0.0,
+     2.6,
+     ""
+    ],
+    [
+     "IMG_7452",
+     0.0,
+     18.0,
+     "pegang tali dalam hutan lumut"
+    ],
+    [
+     "IMG_7494",
+     0.0,
+     12.0,
+     "lumpur, akar"
+    ],
+    [
+     "IMG_7450",
+     0.0,
+     16.0,
+     "'sampai ke Puncak Irau, tangan kotor, kaki barai'"
+    ],
+    [
+     "IMG_7404",
+     0.0,
+     2.2,
+     "group photo hutan lumut"
+    ],
+    [
+     "IMG_7407",
+     0.0,
+     2.7,
+     ""
+    ],
+    [
+     "IMG_7408",
+     0.0,
+     2.1,
+     ""
+    ],
+    [
+     "IMG_7414",
+     0.0,
+     2.3,
+     "selfie group"
+    ],
+    [
+     "IMG_7424",
+     0.0,
+     3.1,
+     ""
+    ],
+    [
+     "IMG_7451",
+     0.0,
+     20.0,
+     "pemandangan kebun teh petang"
+    ],
+    [
+     "IMG_7453",
+     0.0,
+     16.9,
+     "makan malam"
+    ]
+   ]
+  }
+ ]
+}
