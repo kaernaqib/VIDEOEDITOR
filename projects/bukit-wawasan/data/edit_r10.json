@@ -1,0 +1,156 @@
+{
+ "id": "10",
+ "out": "renders/reel_10.mp4",
+ "headline": [
+  "BERBALOI KE",
+  "HIKING BUKIT WAWASAN?"
+ ],
+ "hook_s": 3.0,
+ "music": "emotive",
+ "shots": [
+  {
+   "c": "3631",
+   "in": 9.5,
+   "out": 12.5,
+   "vol": 0.7,
+   "punch": [
+    1.0
+   ]
+  },
+  {
+   "c": "3610",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0.6,
+   "look": "film",
+   "flash": "film",
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.3,
+     "small": "06:55",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3611",
+   "in": 8.4,
+   "out": 11.6,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3624",
+   "in": 5,
+   "out": 8,
+   "vol": 0.4
+  },
+  {
+   "c": "3662",
+   "in": 2,
+   "out": 4,
+   "vol": 0.4
+  },
+  {
+   "c": "3626",
+   "in": 1,
+   "out": 4,
+   "vol": 0.6,
+   "flash": "bw",
+   "kw": [
+    {
+     "at": 0.1,
+     "dur": 2.2,
+     "text": "AIR TERJUN!"
+    }
+   ]
+  },
+  {
+   "c": "3627",
+   "in": 11.5,
+   "out": 15,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3629",
+   "in": 20.5,
+   "out": 24,
+   "vol": 0.8
+  },
+  {
+   "c": "3618",
+   "in": 6,
+   "out": 9.5,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3653",
+   "in": 0,
+   "out": 2.3,
+   "vol": 0.8
+  },
+  {
+   "c": "3643",
+   "in": 24.3,
+   "out": 31.5,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3644",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3645",
+   "in": 9,
+   "out": 12.5,
+   "vol": 0.6
+  },
+  {
+   "c": "3646",
+   "in": 7,
+   "out": 10,
+   "vol": 0.6
+  },
+  {
+   "c": "3649",
+   "in": 7.9,
+   "out": 10,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3658",
+   "in": 0,
+   "out": 3,
+   "vol": 0.6
+  },
+  {
+   "c": "3664",
+   "in": 26.8,
+   "out": 30.6,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3641",
+   "in": 15,
+   "out": 22,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 6.3,
+     "small": "BUKIT WAWASAN",
+     "big": "Follow untuk trip seterusnya"
+    }
+   ]
+  }
+ ]
+}

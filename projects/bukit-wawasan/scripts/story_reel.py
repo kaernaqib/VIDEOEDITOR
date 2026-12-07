@@ -47,6 +47,14 @@ def find_src(src, c):
     return m[0]
 
 
+def find_img(dirs, c):
+    for d in dirs:
+        m = sorted(glob.glob(os.path.join(d, f"*IMG_{c}.JPG")) + glob.glob(os.path.join(d, f"*IMG_{c}.jpg")))
+        if m:
+            return m[0]
+    sys.exit(f"gambar IMG_{c}.JPG tak jumpa dalam {dirs}")
+
+
 def ass_col(hexc, a=0):
     h = hexc.lstrip("#")
     return f"&H{a:02X}{h[4:6]}{h[2:4]}{h[0:2]}".upper()
@@ -73,7 +81,7 @@ def segment(sh, src, out, idx):
     elif look == "bw":
         v += ",hue=s=0,eq=contrast=1.2"
     # punch-in 1.25x: naik 0.15 s, tahan 1.1 s, turun 0.25 s (frame dalam shot)
-    z = "1"
+    z = f"1+0.07*on/{nf}" if sh.get("kb") else "1"     # kb: zum masuk perlahan (gambar pegun)
     for p in sh.get("punch", []):
         a, b = int(p * FPS), int(p * FPS) + int(0.15 * FPS)
         c, e = int((p + 1.1) * FPS), int((p + 1.35) * FPS)
@@ -83,12 +91,15 @@ def segment(sh, src, out, idx):
     fl = sh.get("flash")
     if fl == "bw":      # kilat hitam putih 0.12 s di awal shot (kejutan)
         v += ",hue=s='if(lt(t,0.12),0,1)'"
-    elif fl == "film":  # kilat putih lembut untuk imbas kembali
-        v += ",fade=t=in:st=0:d=0.25:color=white"
+    elif fl in ("film", "shutter"):  # kilat putih: imbas kembali / shutter kamera
+        v += f",fade=t=in:st=0:d={0.25 if fl == 'film' else 0.18}:color=white"
     v += ",format=yuv420p"
     vol = sh.get("vol", 1.0)
-    inputs = ["-ss", str(sh["in"]), "-t", f"{d + 0.2:.3f}", "-i", src]
-    if has_audio(src):
+    if sh.get("img"):
+        inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.2:.3f}", "-i", src]
+    else:
+        inputs = ["-ss", str(sh["in"]), "-t", f"{d + 0.2:.3f}", "-i", src]
+    if not sh.get("img") and has_audio(src):
         a = f"[0:a]volume={vol},aresample=48000,aformat=channel_layouts=stereo,apad[a]"
     else:
         inputs += ["-f", "lavfi", "-t", f"{d + 0.2:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
@@ -140,7 +151,9 @@ def build_ass(E, segs, words, total, path):
             sfx.append(("pop", a))
         for p in sh.get("punch", []):
             sfx.append(("thud", t0 + p))
-        if sh.get("flash"):
+        if sh.get("flash") == "shutter":
+            sfx.append(("click", t0))
+        elif sh.get("flash"):
             sfx.append(("whoosh", max(0, t0 - 0.08)))
         for x in sh.get("text", []):
             a, b = t0 + x["at"], min(t0 + x["at"] + x["dur"], tail_end)
@@ -183,6 +196,7 @@ def gradient_png(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("edit"); ap.add_argument("--src", required=True); ap.add_argument("--work", required=True)
+    ap.add_argument("--img", help="folder gambar JPG (Live Photo); lalai = --src")
     ap.add_argument("--words", default=str(Path(__file__).resolve().parents[1] / "data" / "words.json"))
     A = ap.parse_args()
     E = json.load(open(A.edit, encoding="utf-8"))
@@ -202,7 +216,8 @@ def main():
             d = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
             d = round(d * FPS) / FPS
         else:
-            d = segment(sh, find_src(A.src, sh["c"]), str(p), i)
+            srcf = find_img([A.img or A.src, A.src], sh["c"]) if sh.get("img") else find_src(A.src, sh["c"])
+            d = segment(sh, srcf, str(p), i)
             kf.write_text(key)
         segs.append((t, d)); t += d
         lst.append(f"file '{p.name}'")
@@ -230,7 +245,7 @@ def main():
                     f"afade=t=in:d=1.5,afade=t=out:st={total - 2:.2f}:d=2[m]")
         mix.append("[m]"); n += 1
     sd = stylefx.make_sfx(work / "sfx")
-    gain = {"thud": 0.45, "pop": 0.35, "whoosh": 0.4, "click": 0.3}
+    gain = {"thud": 0.45, "pop": 0.35, "whoosh": 0.4, "click": 0.6}
     for k, (name, at) in enumerate(sfx):
         inputs += ["-i", str(sd / f"{name}.wav")]
         ms = int(at * 1000)

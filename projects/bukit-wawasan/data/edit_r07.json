@@ -1,0 +1,108 @@
+{
+ "id": "07",
+ "out": "renders/reel_07.mp4",
+ "headline": [
+  "AIR TERJUN KEDUA",
+  "LAGI CANTIK?"
+ ],
+ "hook_s": 3.0,
+ "music": "piano",
+ "shots": [
+  {
+   "c": "3645",
+   "in": 9,
+   "out": 12,
+   "vol": 0.6
+  },
+  {
+   "c": "3644",
+   "in": 9.5,
+   "out": 13.6,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 1.8,
+     "small": "10:24",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3648",
+   "in": 0,
+   "out": 9,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 8,
+     "small": "",
+     "big": "Tinggi dia lain macam"
+    }
+   ]
+  },
+  {
+   "c": "3646",
+   "in": 0,
+   "out": 12.8,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 6,
+     "dur": 6.5,
+     "small": "",
+     "big": "Masuk bawah air terjun"
+    }
+   ]
+  },
+  {
+   "c": "3645",
+   "in": 0,
+   "out": 8.8,
+   "vol": 0.6
+  },
+  {
+   "c": "3645",
+   "in": 12.5,
+   "out": 22,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 1,
+     "dur": 7.5,
+     "small": "",
+     "big": "Urut percuma"
+    }
+   ]
+  },
+  {
+   "c": "3657",
+   "in": 0,
+   "out": 1.8,
+   "vol": 1.0
+  },
+  {
+   "c": "3656",
+   "in": 0,
+   "out": 2.9,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3647",
+   "in": 6,
+   "out": 17.8,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 6,
+     "dur": 5.5,
+     "small": "",
+     "big": "Sambung: panjat bukit pacak"
+    }
+   ]
+  }
+ ]
+}

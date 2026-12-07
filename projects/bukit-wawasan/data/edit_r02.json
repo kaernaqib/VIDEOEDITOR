@@ -1,0 +1,136 @@
+{
+ "id": "02",
+ "out": "renders/reel_02.mp4",
+ "headline": [
+  "3 JAM JALAN KAKI",
+  "INI HADIAHNYA"
+ ],
+ "hook_s": 3.0,
+ "music": "piano",
+ "shots": [
+  {
+   "c": "3639",
+   "in": 0.5,
+   "out": 3.5,
+   "vol": 0.6
+  },
+  {
+   "c": "3638",
+   "in": 0,
+   "out": 5.5,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "08:51",
+     "big": "Air terjun pertama"
+    }
+   ]
+  },
+  {
+   "c": "3619",
+   "in": 15,
+   "out": 18.8,
+   "vol": 0.4
+  },
+  {
+   "c": "3626",
+   "in": 0,
+   "out": 5,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4.5,
+     "small": "",
+     "big": "Siapa nak masuk dulu?"
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 2,
+   "out": 12,
+   "vol": 0.6,
+   "punch": [
+    1.5
+   ],
+   "kw": [
+    {
+     "at": 1.5,
+     "dur": 1.6,
+     "text": "MANDI DULU!"
+    }
+   ],
+   "text": [
+    {
+     "at": 4.5,
+     "dur": 5.3,
+     "small": "",
+     "big": "Air jernih sampai nampak dasar"
+    }
+   ]
+  },
+  {
+   "c": "3640",
+   "in": 0.3,
+   "out": 6,
+   "vol": 0.6
+  },
+  {
+   "c": "3629",
+   "in": 4,
+   "out": 11,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 2,
+     "dur": 4.8,
+     "small": "",
+     "big": "Geng mula berkumpul"
+    }
+   ]
+  },
+  {
+   "c": "3632",
+   "in": 0,
+   "out": 6.5,
+   "vol": 0.6
+  },
+  {
+   "c": "3652",
+   "in": 0,
+   "out": 1.9,
+   "vol": 0.8
+  },
+  {
+   "c": "3653",
+   "in": 0,
+   "out": 2.3,
+   "vol": 0.8,
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.1,
+     "small": "",
+     "big": "Gambar wajib"
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 15,
+   "out": 25,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.8,
+     "dur": 9,
+     "small": "",
+     "big": "Sambung: siapa terjun paling power?"
+    }
+   ]
+  }
+ ]
+}

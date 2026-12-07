@@ -1,0 +1,91 @@
+{
+ "id": "06",
+ "out": "renders/reel_06.mp4",
+ "headline": [
+  "SALAH JALAN",
+  "TAPI JUMPA NI"
+ ],
+ "hook_s": 3.0,
+ "music": "emotive",
+ "shots": [
+  {
+   "c": "3644",
+   "in": 8.5,
+   "out": 11.5,
+   "vol": 0.4
+  },
+  {
+   "c": "3642",
+   "in": 0,
+   "out": 8.1,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 7.5,
+     "small": "10:03",
+     "big": "Rehat dulu, ramai orang"
+    }
+   ]
+  },
+  {
+   "c": "3662",
+   "in": 0,
+   "out": 5,
+   "vol": 0.35,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4.5,
+     "small": "",
+     "big": "Sambung jalan..."
+    }
+   ]
+  },
+  {
+   "c": "3643",
+   "in": 0,
+   "out": 36.5,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    26.3
+   ],
+   "kw": [
+    {
+     "at": 26.3,
+     "dur": 1.6,
+     "text": "TERLAJAK!"
+    }
+   ]
+  },
+  {
+   "c": "3644",
+   "in": 0,
+   "out": 8.2,
+   "vol": 1.0,
+   "subs": true,
+   "kw": [
+    {
+     "at": 6.6,
+     "dur": 1.6,
+     "text": "AIR TERJUN KEDUA!"
+    }
+   ]
+  },
+  {
+   "c": "3648",
+   "in": 0,
+   "out": 6,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.4,
+     "dur": 5.4,
+     "small": "",
+     "big": "Sambung reel seterusnya"
+    }
+   ]
+  }
+ ]
+}

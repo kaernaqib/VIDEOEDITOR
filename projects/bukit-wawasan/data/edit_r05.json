@@ -1,0 +1,217 @@
+{
+ "id": "05",
+ "out": "renders/reel_05.mp4",
+ "headline": [
+  "BEHIND THE SCENE",
+  "GAMBAR GENG HIKING"
+ ],
+ "hook_s": 3.0,
+ "music": "piano",
+ "shots": [
+  {
+   "c": "3653",
+   "in": 0,
+   "out": 2.8,
+   "vol": 0,
+   "img": true,
+   "kb": true
+  },
+  {
+   "c": "3650",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.6,
+     "small": "09:20",
+     "big": "Sesi gambar bermula"
+    }
+   ]
+  },
+  {
+   "c": "3650",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3651",
+   "in": 0,
+   "out": 2.0,
+   "vol": 1.0
+  },
+  {
+   "c": "3651",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3616",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter",
+   "text": [
+    {
+     "at": 0.2,
+     "dur": 2.2,
+     "small": "",
+     "big": "Pose wajib dalam air"
+    }
+   ]
+  },
+  {
+   "c": "3620",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3635",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter",
+   "text": [
+    {
+     "at": 0.2,
+     "dur": 2.2,
+     "small": "",
+     "big": "Bawah air terjun"
+    }
+   ]
+  },
+  {
+   "c": "3636",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3652",
+   "in": 0,
+   "out": 1.9,
+   "vol": 1.0
+  },
+  {
+   "c": "3652",
+   "in": 0,
+   "out": 2.3,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3645",
+   "in": 9,
+   "out": 15,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5.5,
+     "small": "10:26",
+     "big": "Air terjun kedua"
+    }
+   ]
+  },
+  {
+   "c": "3647",
+   "in": 6,
+   "out": 14,
+   "vol": 0.6
+  },
+  {
+   "c": "3654",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3654",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3655",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3655",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3656",
+   "in": 0,
+   "out": 2.9,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3656",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3657",
+   "in": 0,
+   "out": 1.8,
+   "vol": 1.0
+  },
+  {
+   "c": "3657",
+   "in": 0,
+   "out": 3.0,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter",
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 2.6,
+     "small": "",
+     "big": "Gambar mana paling cantik?"
+    }
+   ]
+  }
+ ]
+}

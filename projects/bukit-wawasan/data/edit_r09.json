@@ -1,0 +1,116 @@
+{
+ "id": "09",
+ "out": "renders/reel_09.mp4",
+ "headline": [
+  "KELUAR HUTAN",
+  "TIBA-TIBA MASUK BANDAR?!"
+ ],
+ "hook_s": 3.0,
+ "music": "emotive",
+ "shots": [
+  {
+   "c": "3664",
+   "in": 26.5,
+   "out": 29.5,
+   "vol": 0.8
+  },
+  {
+   "c": "3665",
+   "in": 0,
+   "out": 11.9,
+   "vol": 0.8,
+   "punch": [
+    4.6
+   ],
+   "kw": [
+    {
+     "at": 4.6,
+     "dur": 1.6,
+     "text": "TAKE OFF!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4,
+     "small": "",
+     "big": "Terjun terakhir sebelum balik"
+    }
+   ]
+  },
+  {
+   "c": "3662",
+   "in": 0,
+   "out": 12,
+   "vol": 0.4,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "12:38",
+     "big": "Perjalanan pulang"
+    }
+   ]
+  },
+  {
+   "c": "3663",
+   "in": 0,
+   "out": 10,
+   "vol": 0.4,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "12:58",
+     "big": "Hampir sampai"
+    }
+   ]
+  },
+  {
+   "c": "3664",
+   "in": 0,
+   "out": 26.5,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    22.1
+   ],
+   "kw": [
+    {
+     "at": 22.1,
+     "dur": 1.6,
+     "text": "JALAN RAYA?!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 4,
+     "small": "13:11",
+     "big": ""
+    },
+    {
+     "at": 9.5,
+     "dur": 5,
+     "small": "",
+     "big": "Garisan penamat"
+    }
+   ]
+  },
+  {
+   "c": "3664",
+   "in": 29.5,
+   "out": 35,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 1.5,
+     "dur": 3.8,
+     "small": "",
+     "big": "Tamat. Berbaloi tak?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "03",
+ "out": "renders/reel_03.mp4",
+ "headline": [
+  "SIAPA TERJUN",
+  "PALING POWER?"
+ ],
+ "hook_s": 3.0,
+ "music": "emotive",
+ "shots": [
+  {
+   "c": "3660",
+   "in": 3.5,
+   "out": 6.5,
+   "vol": 0.7,
+   "punch": [
+    1.0
+   ]
+  },
+  {
+   "c": "3627",
+   "in": 4,
+   "out": 18.3,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    8.6
+   ],
+   "kw": [
+    {
+     "at": 8.6,
+     "dur": 1.6,
+     "text": "BOOM!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4,
+     "small": "TERJUN #1",
+     "big": "Abang baju kelabu"
+    }
+   ]
+  },
+  {
+   "c": "3629",
+   "in": 13,
+   "out": 26,
+   "vol": 0.8,
+   "punch": [
+    8.3
+   ],
+   "kw": [
+    {
+     "at": 8.3,
+     "dur": 1.6,
+     "text": "SPLASH!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 3,
+     "small": "TERJUN #2",
+     "big": "Baju biru"
+    },
+    {
+     "at": 3.6,
+     "dur": 4.3,
+     "small": "",
+     "big": "Lama sangat fikir..."
+    }
+   ]
+  },
+  {
+   "c": "3619",
+   "in": 0,
+   "out": 14,
+   "vol": 0.8,
+   "punch": [
+    11
+   ],
+   "kw": [
+    {
+     "at": 11,
+     "dur": 1.6,
+     "text": "GAYA BEBAS!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4.5,
+     "small": "TERJUN #3",
+     "big": "Jalan atas kayu dulu"
+    }
+   ]
+  },
+  {
+   "c": "3631",
+   "in": 3,
+   "out": 16.9,
+   "vol": 0.8,
+   "punch": [
+    7.5
+   ],
+   "kw": [
+    {
+     "at": 7.5,
+     "dur": 1.6,
+     "text": "TERBAIK!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4.5,
+     "small": "TERJUN #4",
+     "big": "Gaya terjun kepala"
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 18,
+   "out": 23,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4.6,
+     "small": "",
+     "big": "Siapa paling power?\nKomen 1, 2, 3 atau 4"
+    }
+   ]
+  }
+ ]
+}

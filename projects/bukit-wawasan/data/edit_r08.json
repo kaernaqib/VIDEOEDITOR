@@ -1,0 +1,113 @@
+{
+ "id": "08",
+ "out": "renders/reel_08.mp4",
+ "headline": [
+  "PANJAT BUKIT PACAK",
+  "DEMI NASI LEMAK NI"
+ ],
+ "hook_s": 3.0,
+ "music": "emotive",
+ "shots": [
+  {
+   "c": "3658",
+   "in": 5.5,
+   "out": 8.5,
+   "vol": 0.5
+  },
+  {
+   "c": "3649",
+   "in": 0,
+   "out": 16,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    8.2
+   ],
+   "kw": [
+    {
+     "at": 8.2,
+     "dur": 1.6,
+     "text": "LAJU GILA!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2,
+     "small": "10:36",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3649",
+   "in": 26,
+   "out": 34,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 3.6,
+     "small": "",
+     "big": "Tangan, kaki, semua guna"
+    }
+   ]
+  },
+  {
+   "c": "3649",
+   "in": 44,
+   "out": 52,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3649",
+   "in": 60,
+   "out": 66,
+   "vol": 0.8
+  },
+  {
+   "c": "3658",
+   "in": 0,
+   "out": 5.4,
+   "vol": 0.8,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "11:26",
+     "big": "Hadiah: nasi lemak tepi air terjun"
+    }
+   ]
+  },
+  {
+   "c": "3659",
+   "in": 0,
+   "out": 12,
+   "vol": 0.7,
+   "text": [
+    {
+     "at": 4,
+     "dur": 7.5,
+     "small": "",
+     "big": "Makan atas kayu, kaki dalam air"
+    }
+   ]
+  },
+  {
+   "c": "3659",
+   "in": 14,
+   "out": 21,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 1,
+     "dur": 5.8,
+     "small": "",
+     "big": "Sambung: keluar hutan"
+    }
+   ]
+  }
+ ]
+}
