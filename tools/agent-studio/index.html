@@ -234,6 +234,19 @@ textarea.input { resize: vertical; min-height: 66px; }
 .tag.review { color: var(--warn); background: rgba(240, 185, 85, .12); }
 .tag.done { color: var(--good); background: rgba(95, 211, 154, .12); }
 .tag.neutral { color: var(--sub); background: rgba(255, 255, 255, .06); }
+/* Pustaka Audio */
+.au-tools { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.au-tools .input { flex: 1 1 220px; }
+.au-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 13px; background: rgba(255, 255, 255, .035); border: 1px solid var(--stroke); }
+.au-row.on { border-color: var(--c-copy, var(--accent)); }
+.au-play { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--stroke-2); background: rgba(255, 255, 255, .06); color: inherit; cursor: pointer; }
+.au-row.on .au-play { background: var(--c-copy, var(--accent)); color: #0a0a0a; border-color: transparent; }
+.au-main b { display: block; font-size: 13.5px; overflow-wrap: anywhere; }
+.au-main small { color: var(--dim); font-size: 12px; }
+.au-seek { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--dim); }
+.au-seek input { flex: 1; accent-color: var(--c-copy, var(--accent)); }
+.au-side { display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) { .au-row { grid-template-columns: 40px minmax(0, 1fr); } .au-side { grid-column: 2; } }
 
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .days-scroll { overflow-x: auto; }
@@ -552,6 +565,9 @@ table.bulk .seg button { padding: 5px 11px; }
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+    pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
   };
   // Video pipeline links (claude.ai artifacts). The style board is shared by every reel in the Utama style.
   const LINKS = { styleBoard: "https://claude.ai/artifact/UBvTaFfTaMEPtfgyaft1oJ", susun: "https://claude.ai/artifact/U4ZW7AYfZRFRzamG6KkYKN" };
@@ -742,7 +758,7 @@ table.bulk .seg button { padding: 5px 11px; }
     { f: "ba", rows: [["0–2s", "Tunjuk AFTER 1 s dulu"], ["BEFORE", "Label, B-roll keadaan asal"], ["Turn", "Wipe kiri→kanan + pop"], ["AFTER", "Label kuning, kata kunci besar"]] },
     { f: "vlog", rows: [["0–2s", "Tajuk besar atas shot terbaik"], ["Cerita", "B-roll setiap ~2 s, subtitle serif"], ["Beat", "Tajuk perkataan untuk bab"], ["Hujung", "Satu perkataan besar + hit muzik"]] },
   ];
-  const VIEWS = ["overview", "jadual", "script", "video", "poster", "copy", "ads", "hooks", "style", "susun", "agent-baru"];
+  const VIEWS = ["overview", "jadual", "script", "video", "poster", "copy", "ads", "hooks", "style", "susun", "audio", "agent-baru"];
 
   // ------------------------------------------------------------------ helpers
   const $ = (s, r = document) => r.querySelector(s);
@@ -763,6 +779,7 @@ table.bulk .seg button { padding: 5px 11px; }
   let view = "overview", period = "week", fmtFilter = "all";
   let draft = null, selectedKey = null;
   let autoposts = [], apDraft = null;
+  let audios = [], audioQ = "", auCur = null;
   try { const p = localStorage.getItem("as-period"); if (PERIODS[p]) period = p; } catch (_) {}
 
   const allItems = () => [
@@ -811,7 +828,8 @@ table.bulk .seg button { padding: 5px 11px; }
       <div class="nav-label">Sumber</div>
       ${link("hooks", "Hook Bank", "hook", `<span class="count">${hooks.length}</span>`)}
       ${link("style", "Gaya & Brand", "palette")}
-      ${link("susun", "Susun Klip", "video", `<span class="count">${projects.filter((p) => p.susun).length}</span>`)}`;
+      ${link("susun", "Susun Klip", "video", `<span class="count">${projects.filter((p) => p.susun).length}</span>`)}
+      ${link("audio", "Pustaka Audio", "music", `<span class="count">${audios.length}</span>`)}`;
     const attn = items.filter((x) => isLate(x) || x.inReview).length;
     const b = $("#bell-n"); b.hidden = !attn; b.textContent = attn;
   }
@@ -893,6 +911,15 @@ table.bulk .seg button { padding: 5px 11px; }
          <section class="glass block"><div class="sec-head"><div><h2>7 hari akan datang</h2><p>Post yang ada masa, ikut waktu Malaysia.</p></div></div><div class="days-scroll"><div class="days" id="ap-week"></div></div></section>
          <section class="glass block"><div class="sec-head"><div><h2>Senarai video</h2><p>Klik kad untuk pilih caption, akaun dan masa.</p></div></div><div class="board" id="ap-board"></div></section>
          <section class="glass drawer" id="ap-drawer" hidden></section>`;
+    } else if (view === "audio") {
+      page.innerHTML = banner({ icon: "music", color: "var(--c-copy)", title: "Pustaka Audio", sub: "Lagu dan bunyi untuk reel. Dengar di sini; Claude guna fail asal di D:\\CLAUDE\\kerja\\_audio bila edit." }) +
+        `<section class="glass block"><div class="sec-head"><div><h2>Semua audio</h2><p>Tekan main untuk dengar. Salin nama audio dan sebut dalam brief video supaya Claude guna lagu tu.</p></div></div>
+           <div class="au-tools"><label class="visually-hidden" for="au-q" hidden>Cari audio</label><input class="input" id="au-q" type="search" placeholder="Cari tajuk atau penyanyi" autocomplete="off" value="${esc(audioQ)}"></div>
+           <div class="list" id="au-list"></div></section>
+         <section class="glass block"><div class="sec-head"><div><h2>Tambah audio</h2><p>Tampal path video / audio di PC (satu setiap baris) atau link Google Drive. Claude extract audio dan masukkan ke senarai di atas.</p></div></div>
+           <form id="au-add"><div class="field"><label for="f-au-src">Fail atau link</label><textarea class="input" id="f-au-src" rows="3" placeholder="C:\\Users\\USER\\Downloads\\lagu.mp4"></textarea></div>
+             <div class="field" style="margin-top:10px"><label for="f-au-note">Nota (pilihan)</label><input class="input" id="f-au-note" placeholder="Contoh: potong 0:30 hingga 1:15 sahaja" autocomplete="off"></div>
+             <div class="copy-line" style="margin-top:10px"><button class="btn primary" type="submit" id="au-add-btn">${svg("music", 15)} Hantar ke Claude</button><span class="note" id="au-add-note">Fail di PC hanya boleh dibaca bila Claude jalan di PC kau (Claude Code desktop).</span></div></form></section>`;
     } else if (view === "susun") {
       page.innerHTML = banner({ icon: "video", color: AGENTS.video.color, title: "Susun Klip", sub: "Kau pilih dan susun footage, pilih gaya; Claude edit dan hantar draf. Setiap projek dibuka dalam tab Susun Klip sendiri.",
         actions: `<a class="btn primary" href="${LINKS.susun}" target="_blank" rel="noopener">${svg("video", 16)} Buka Susun Klip ↗</a>` }) +
@@ -921,6 +948,7 @@ table.bulk .seg button { padding: 5px 11px; }
     else if (AGENTS[view]) { renderTaskBoard(); if (!draft) renderDrawer(); }
     else if (view === "hooks") renderHooks();
     else if (view === "susun") renderSusun();
+    else if (view === "audio") renderAudio();
     else if (view === "jadual") { if ($("#f-ap-start") && !$("#f-ap-start").value) { $("#f-ap-start").value = ymd(new Date()); loadBulkForm(); } renderJadual(); if (!apDraft) renderApDrawer(); }
   }
 
@@ -1988,6 +2016,47 @@ table.bulk .seg button { padding: 5px 11px; }
   }
 
   // ---- resources
+  // ------------------------------------------------------------------ Pustaka Audio (db audio/<id>: title, artist, url, duration, codec, source, localFile, addedAt)
+  const auPlayer = new Audio(); auPlayer.preload = "none";
+  const mmss = (s) => { s = Math.max(0, Math.round(s || 0)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
+  function renderAudio() {
+    const el = $("#au-list"); if (!el) return;
+    const q = audioQ.trim().toLowerCase();
+    const list = audios.filter((a) => !q || `${a.title || ""} ${a.artist || ""}`.toLowerCase().includes(q)).sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+    if (!list.length) { el.innerHTML = `<div class="empty">${audios.length ? "Tiada audio padan carian." : "Belum ada audio. Tambah di bawah."}</div>`; return; }
+    el.innerHTML = list.map((a) => { const on = auCur === a.id, playing = on && !auPlayer.paused;
+      return `<div class="au-row ${on ? "on" : ""}" data-auid="${esc(a.id)}"><button class="au-play" type="button" data-auplay="${esc(a.id)}" aria-label="${playing ? "Jeda" : "Main"} ${esc(a.title)}">${svg(playing ? "pause" : "play", 16)}</button>
+        <div class="au-main"><b>${esc(a.title || a.id)}</b><small>${esc([a.artist, mmss(a.duration), a.addedAt ? "ditambah " + fmtDate(a.addedAt) : ""].filter(Boolean).join(" · "))}</small>
+          ${on ? `<div class="au-seek"><span id="au-t">${mmss(auPlayer.currentTime)}</span><input type="range" id="au-seek" min="0" max="${Math.round(a.duration || auPlayer.duration || 0)}" step="1" value="${Math.round(auPlayer.currentTime)}" aria-label="Kedudukan lagu"><span>${mmss(a.duration || auPlayer.duration)}</span></div>` : ""}</div>
+        <div class="au-side"><button class="btn small" type="button" data-aucopy="${esc(a.id)}" title="${esc(a.localFile || "")}">${svg("link", 14)} Salin nama</button></div></div>`; }).join("");
+  }
+  function auToggle(id) {
+    const a = audios.find((x) => x.id === id); if (!a?.url) return toast("Fail audio tak dijumpai");
+    if (auCur === id) { auPlayer.paused ? auPlayer.play().catch(() => toast("Tak dapat main audio")) : auPlayer.pause(); return; }
+    auCur = id; auPlayer.src = a.url; auPlayer.play().catch(() => toast("Tak dapat main audio")); renderAudio();
+  }
+  auPlayer.addEventListener("play", () => renderAudio());
+  auPlayer.addEventListener("pause", () => renderAudio());
+  auPlayer.addEventListener("ended", () => { auPlayer.currentTime = 0; renderAudio(); });
+  auPlayer.addEventListener("timeupdate", () => { const s = $("#au-seek"), t = $("#au-t"); if (s && document.activeElement !== s) s.value = Math.round(auPlayer.currentTime); if (t) t.textContent = mmss(auPlayer.currentTime); });
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-auplay], [data-aucopy]"); if (!b) return;
+    if (b.dataset.auplay) return auToggle(b.dataset.auplay);
+    const a = audios.find((x) => x.id === b.dataset.aucopy); if (a) copyText(`Lagu: ${a.title}${a.artist ? " (" + a.artist + ")" : ""} · Pustaka Audio audio/${a.id} · ${a.localFile || ""}`);
+  });
+  document.addEventListener("input", (ev) => {
+    if (ev.target.id === "au-q") { audioQ = ev.target.value; renderAudio(); }
+    else if (ev.target.id === "au-seek") { auPlayer.currentTime = +ev.target.value; const t = $("#au-t"); if (t) t.textContent = mmss(auPlayer.currentTime); }
+  });
+  window.addEventListener("hashchange", () => { if (location.hash.slice(1) !== "audio" && !auPlayer.paused) auPlayer.pause(); });
+  document.addEventListener("submit", async (ev) => {
+    if (ev.target.id !== "au-add") return; ev.preventDefault();
+    const src = $("#f-au-src").value.trim(); if (!src) return toast("Tampal fail atau link dulu");
+    const note = $("#f-au-note").value.trim();
+    const text = `[Agent Studio · Pustaka Audio · Tambah]\n${src}${note ? "\nNota: " + note : ""}\nExtract audio (ffmpeg -vn -c:a copy) ke D:\\CLAUDE\\kerja\\_audio\\<id>.m4a, balut dalam MP4 dengan video hitam kecil 64x64 1 fps (asset store tak terima .m4a), upload_asset ke Agent Studio, kemudian tulis audio/<id> {title, artist, url, duration, codec, source, localFile, addedAt}. Balas ringkas.`;
+    if (await sendAp(text, $("#au-add"), $("#au-add-btn"))) { $("#f-au-src").value = ""; $("#f-au-note").value = ""; $("#au-add-note").textContent = "Dihantar. Audio muncul dalam senarai bila Claude siap."; toast("Diminta: tambah audio"); }
+  });
+
   function renderHooks() {
     const cats = ["all", ...new Set(FORMULAS.map((f) => f.cat))];
     $("#hook-cats").innerHTML = cats.map((c) => `<button type="button" data-hookcat="${esc(c)}" aria-pressed="${hookCat === c}">${c === "all" ? "Semua" : esc(c)}</button>`).join("");
@@ -2304,6 +2373,7 @@ table.bulk .seg button { padding: 5px 11px; }
     };
     db.collection("projects").onSnapshot((s) => { projects = s.docs.map((d) => { const x = { id: d.id, ...d.data() }; x.stage = normStage(x.stage); return x; }); keepDraft(); syncDraft(); update(); ready(s.metadata.fromCache); }, err);
     db.collection("tasks").onSnapshot((s) => { tasks = s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => AGENTS[t.agent] && t.agent !== "video"); keepDraft(); update(); ready(s.metadata.fromCache); }, err);
+    db.collection("audio").onSnapshot((s) => { audios = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderNav(); if (view === "audio") renderAudio(); }, err);
     db.collection("hooks").orderBy("created", "desc").onSnapshot((s) => { hooks = s.docs.map((d) => ({ id: d.id, ...d.data() })); update(); ready(s.metadata.fromCache); }, err);
     db.collection("autopost").onSnapshot((s) => {
       autoposts = s.docs.map((d) => ({ id: d.id, ...d.data() }));
