@@ -14,7 +14,7 @@
  "reels": [
   {
    "id": "01",
-   "title": "Perjalanan ke Mossy Forest (v2: hook + teaser, jalan dilajukan)",
+   "title": "Perjalanan ke Mossy Forest (v3: ~60 s, potong ikut beat, SFX)",
    "target_s": 117,
    "headline": [
     "PAGI-PAGI NAIK PICKUP",
@@ -24,9 +24,10 @@
     [
      "IMG_7338",
      2.6,
-     6.8,
-     "hook: soalan pembuka",
+     6.6,
+     "hook",
      {
+      "vol": 1.4,
       "subs": [
        [
         2.8,
@@ -47,73 +48,93 @@
      "IMG_7609",
      1.0,
      2.0,
-     "teaser: panjat tangga",
+     "teaser tangga",
      {
       "zoom": 1.12,
       "flash": true,
-      "vol": 0.5
+      "vol": 0.4,
+      "whoosh": true
      }
     ],
     [
      "IMG_7452",
      11.0,
      12.0,
-     "teaser: tali hutan lumut",
+     "teaser tali lumut",
      {
       "zoom": 1.12,
       "flash": true,
-      "vol": 0.5
+      "vol": 0.4,
+      "whoosh": true
      }
     ],
     [
      "IMG_7691",
      4.8,
-     6.0,
-     "teaser: sorak Puncak Mini Irau",
+     5.8,
+     "teaser Mini Irau",
      {
       "zoom": 1.12,
       "flash": true,
-      "vol": 0.5
+      "vol": 0.4,
+      "whoosh": true
      }
     ],
     [
      "IMG_7522",
      0.3,
-     1.4,
-     "teaser: group bendera puncak",
+     1.3,
+     "teaser puncak",
      {
       "zoom": 1.12,
       "flash": true,
-      "vol": 0.5
+      "vol": 0.4,
+      "whoosh": true,
+      "sfx": [
+       [
+        "boom",
+        1.3,
+        0.5
+       ]
+      ]
      }
     ],
     [
      "IMG_7340",
-     8.4,
-     11.0,
-     "kawan cakap ke kamera",
-     {}
+     8.6,
+     10.6,
+     "kawan ke kamera (drop)",
+     {
+      "vol": 0.6,
+      "whoosh": true
+     }
     ],
     [
      "IMG_7340",
-     16.8,
+     17.4,
      19.4,
-     "panjat naik pickup",
-     {}
+     "panjat pickup",
+     {
+      "vol": 0.5
+     }
     ],
     [
      "IMG_7341",
      0.0,
-     2.8,
+     2.0,
      "dalam pickup",
-     {}
+     {
+      "vol": 0.5
+     }
     ],
     [
      "IMG_7351",
      0.0,
      1.85,
-     "gurau diskriminasi",
+     "diskriminasi",
      {
+      "vol": 1.4,
+      "snap": false,
       "subs": [
        [
         0.0,
@@ -121,19 +142,27 @@
         "Tengok ni, diskriminasi",
         "diskriminasi"
        ]
+      ],
+      "sfx": [
+       [
+        "boom",
+        1.6,
+        0.75
+       ]
       ]
      }
     ],
     [
      "IMG_7351",
-     3.6,
-     9.8,
-     "pickup bergerak",
+     7.4,
+     8.9,
+     "duduk depan",
      {
+      "vol": 1.4,
       "subs": [
        [
-        7.6,
-        8.7,
+        7.5,
+        8.8,
         "Apa aku duduk depan?",
         "depan"
        ]
@@ -142,40 +171,52 @@
     ],
     [
      "IMG_7352",
-     0.0,
-     5.9,
-     "jalan bukit (laju)",
+     1.0,
+     3.0,
+     "jalan",
      {
+      "vol": 0.25,
       "speed": 2,
-      "vol": 0.3
+      "whoosh": true
      }
     ],
     [
      "IMG_7353",
-     8.0,
-     20.0,
-     "jalan bukit (laju)",
+     10.0,
+     16.0,
+     "jalan",
      {
-      "speed": 3,
-      "vol": 0.3
+      "vol": 0.25,
+      "speed": 3
      }
     ],
     [
      "IMG_7354",
-     0.0,
-     26.0,
-     "jalan kebun teh (laju)",
+     4.0,
+     10.0,
+     "jalan kebun teh",
      {
-      "speed": 4,
-      "vol": 0.3
+      "vol": 0.25,
+      "speed": 4
+     }
+    ],
+    [
+     "IMG_7354",
+     14.0,
+     20.0,
+     "jalan kebun teh",
+     {
+      "vol": 0.25,
+      "speed": 4
      }
     ],
     [
      "IMG_7355",
-     1.5,
-     12.2,
-     "gurau daun teh",
+     1.8,
+     7.0,
+     "daun teh",
      {
+      "vol": 1.4,
       "subs": [
        [
         2.0,
@@ -188,7 +229,18 @@
         7.0,
         "daun yang korang hisap",
         "hisap"
-       ],
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7355",
+     9.0,
+     12.2,
+     "salah salah",
+     {
+      "vol": 1.4,
+      "subs": [
        [
         9.0,
         10.0,
@@ -207,114 +259,135 @@
         "my bad",
         "bad"
        ]
+      ],
+      "sfx": [
+       [
+        "scratch",
+        9.0,
+        0.7
+       ],
+       [
+        "pop",
+        11.0,
+        0.5
+       ]
       ]
+     }
+    ],
+    [
+     "IMG_7355",
+     12.4,
+     14.4,
+     "group jalan kebun teh",
+     {
+      "vol": 0.3
      }
     ],
     [
      "IMG_7614",
      0.0,
-     1.9,
-     "group photo 1-2-3",
+     1.0,
+     "photo",
      {
-      "flash": true
+      "flash": true,
+      "vol": 0.8
      }
     ],
     [
      "IMG_7495",
-     0.0,
-     1.6,
-     "group photo",
+     0.5,
+     1.5,
+     "photo",
      {
-      "flash": true
+      "flash": true,
+      "vol": 0.4
      }
     ],
     [
      "IMG_7498",
      0.0,
-     1.5,
-     "group photo tangan atas",
+     1.0,
+     "photo",
      {
-      "flash": true
-     }
-    ],
-    [
-     "IMG_7499",
-     0.5,
-     2.0,
-     "group photo",
-     {
-      "flash": true
+      "flash": true,
+      "vol": 0.4
      }
     ],
     [
      "IMG_7617",
      0.0,
-     1.97,
-     "group photo",
+     1.0,
+     "photo",
      {
-      "flash": true
-     }
-    ],
-    [
-     "IMG_7357",
-     0.0,
-     7.6,
-     "masuk kabus (laju)",
-     {
-      "speed": 2,
+      "flash": true,
       "vol": 0.4
      }
     ],
     [
      "IMG_7359",
      0.0,
-     7.0,
-     "masuk kabus (laju)",
+     6.0,
+     "masuk kabus",
      {
-      "speed": 2,
-      "vol": 0.4
+      "vol": 0.25,
+      "speed": 3,
+      "whoosh": true
      }
     ],
     [
      "IMG_7360",
-     6.0,
+     7.0,
      13.0,
-     "hutan berkabus",
+     "hutan kabus",
      {
-      "speed": 1.5,
-      "vol": 0.5
+      "vol": 0.25,
+      "speed": 3
      }
     ],
     [
      "IMG_7361",
-     3.5,
-     8.7,
-     "sampai parking berkabus",
-     {}
+     4.5,
+     6.5,
+     "parking kabus",
+     {
+      "vol": 0.25
+     }
     ],
     [
      "IMG_7362",
-     4.5,
-     11.0,
+     6.0,
+     9.0,
      "papan MOSSY FOREST",
-     {}
+     {
+      "vol": 0.5,
+      "sfx": [
+       [
+        "ding",
+        6.2,
+        0.5
+       ]
+      ]
+     }
     ],
     [
      "IMG_7365",
-     0.0,
-     4.0,
-     "posing dalam kabus",
-     {}
+     1.0,
+     3.0,
+     "posing kabus",
+     {
+      "vol": 0.6
+     }
     ],
     [
      "IMG_7367",
-     0.0,
+     0.4,
      3.0,
-     "dah ready?",
+     "dah ready",
      {
+      "vol": 1.4,
       "subs": [
        [
-        0.6,
+        0.5,
         3.0,
         "Dah ready ni?",
         "ready"
@@ -324,15 +397,16 @@
     ],
     [
      "IMG_7369",
-     0.0,
-     3.0,
+     0.5,
+     2.5,
      "1-2-3",
      {
+      "vol": 1.4,
       "flash": true,
       "subs": [
        [
         0.6,
-        2.6,
+        2.5,
         "1, 2, 3!",
         "3"
        ]
@@ -342,30 +416,38 @@
     [
      "IMG_7375",
      0.0,
-     6.0,
+     2.0,
      "warm-up",
-     {}
-    ],
-    [
-     "IMG_7374",
-     6.0,
-     12.0,
-     "duduk taklimat",
-     {}
+     {
+      "vol": 0.5,
+      "whoosh": true
+     }
     ],
     [
      "IMG_7376",
      0.0,
-     8.2,
-     "taklimat: kejadian semalam",
+     1.9,
+     "jumpa kat mini",
      {
+      "vol": 1.4,
       "subs": [
        [
         0.0,
         1.8,
         "Jumpa kat Mini eh",
         "Mini"
-       ],
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7376",
+     4.6,
+     8.2,
+     "kejadian semalam",
+     {
+      "vol": 1.4,
+      "subs": [
        [
         4.7,
         6.4,
@@ -378,10 +460,22 @@
         "kejadian semalam",
         "semalam"
        ]
+      ],
+      "sfx": [
+       [
+        "boom",
+        7.4,
+        0.85
+       ]
       ]
      }
     ]
-   ]
+   ],
+   "render": {
+    "bpm": 120,
+    "music_offset": 8,
+    "music_gain": 0.5
+   }
   },
   {
    "id": "02",

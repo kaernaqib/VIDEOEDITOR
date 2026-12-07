@@ -78,15 +78,32 @@ def main():
     ap.add_argument("--subs"); ap.add_argument("--beat-variant", type=int, default=3)
     ap.add_argument("--headline-secs", type=float, default=3.0, help="0 = whole reel")
     ap.add_argument("--music-gain", type=float, default=0.32)
+    ap.add_argument("--music-offset", type=float, default=0.0, help="start beat.py track at this second (8 = build, drop 8 s later)")
+    ap.add_argument("--sfx-gain", type=float, default=1.0)
+    ap.add_argument("--bpm", type=float, default=0, help="snap every cut to the beat grid (beat.py is 120)")
+    ap.add_argument("--half-beat", action="store_true", help="snap to half beats")
     a = ap.parse_args()
     plan = json.load(open(a.plan, encoding="utf-8"))
     reel = next(r for r in plan["reels"] if r["id"] == a.reel)
     work = tempfile.mkdtemp(prefix=f"irau{a.reel}_")
-    parts, clip_subs, t_cursor = [], [], 0.0
+    parts, clip_subs, sfx_ev, t_cursor = [], [], [], 0.0
+    grid = 60.0 / a.bpm / (2 if a.half_beat else 1) if a.bpm else 0
     for i, clip in enumerate(reel["clips"]):
         name, t0, t1 = clip[0], clip[1], clip[2]
         o = clip[4] if len(clip) > 4 and isinstance(clip[4], dict) else {}
         sp, z, vol = float(o.get("speed", 1)), float(o.get("zoom", 1)), float(o.get("vol", 1))
+        if grid and o.get("snap", True):   # move the out point so this cut lands on the beat grid
+            import math
+            src_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                            "csv=p=0", find(a.src, name)], capture_output=True, text=True).stdout)
+            end = t_cursor + (t1 - t0) / sp
+            tgt = (math.ceil(end / grid - 1e-6) if o.get("subs") else round(end / grid)) * grid
+            if tgt <= t_cursor:
+                tgt += grid
+            nt1 = t0 + (tgt - t_cursor) * sp
+            if nt1 > src_len - 0.05:
+                tgt = math.floor(end / grid) * grid; nt1 = t0 + (tgt - t_cursor) * sp
+            t1 = nt1
         p = os.path.join(work, f"p{i:03d}.mp4")
         zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
         vf = (f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H},"
@@ -104,6 +121,12 @@ def main():
         parts.append(p)
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
                                    capture_output=True, text=True).stdout)
+        if o.get("whoosh"):
+            sfx_ev.append(("whoosh", max(0, t_cursor - 0.22), 0.5))
+        if o.get("flash") and o.get("shutter", True) and not o.get("whoosh"):
+            sfx_ev.append(("shutter", t_cursor, 0.55))
+        for nm, st, *g in o.get("sfx", []):   # source-clip seconds
+            sfx_ev.append((nm, t_cursor + (st - t0) / sp, g[0] if g else 0.6))
         for sb in o.get("subs", []):   # times in source-clip seconds
             a0, a1 = (sb[0] - t0) / sp + t_cursor, (sb[1] - t0) / sp + t_cursor
             clip_subs.append([max(t_cursor, a0), min(t_cursor + dur, a1)] + list(sb[2:]))
@@ -120,15 +143,19 @@ def main():
     run([sys.executable, BEAT, b2, str(a.beat_variant + 1)])
     music = os.path.join(work, "music.wav")
     run(["ffmpeg", "-v", "error", "-y", "-i", b1, "-i", b2, "-filter_complex",
-         f"[0][1]acrossfade=d=4,atrim=0:{total},afade=t=in:d=1,afade=t=out:st={max(0, total - 3)}:d=3",
+         f"[0]atrim={a.music_offset}:60,asetpts=PTS-STARTPTS[m0];[m0][1]acrossfade=d=4,atrim=0:{total},afade=t=in:d=0.5,afade=t=out:st={max(0, total - 2.5)}:d=2.5",
          music])
     ass = os.path.join(work, "text.ass")
     subs = (json.load(open(a.subs, encoding="utf-8")) if a.subs else []) + clip_subs
     build_ass(ass, reel["headline"], subs, total, a.headline_secs)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import sfx as SFX
+    sfxw = os.path.join(work, "sfx.wav")
+    SFX.track(sfx_ev, total, sfxw)
     fc = (f"[0:v]ass={ass}:fontsdir={FONTS}[v];"
-          f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];"
-          f"[amb][mus]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", music, "-filter_complex", fc,
+          f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];[2:a]volume={a.sfx_gain}[fx];"
+          f"[amb][mus][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", music, "-i", sfxw, "-filter_complex", fc,
          "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", a.out])
     print(a.out, round(total, 1), "s")
