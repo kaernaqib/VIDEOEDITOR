@@ -37,7 +37,18 @@ def seg_filter(sg):
     Z = z[0]
     for e in z[1:]:  # max() ffmpeg cuma 2 argumen: rantai
         Z = f"max({Z}\\,{e})"
-    f = [f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}",
+    f = []
+    if "face" in sg:  # crop ketat ikut muka pada resolusi asal (keyframe [t_sumber, cx, cy] pecahan frame)
+        fz, ks = sg["face"]["zoom"], [(k[0] - sg["in"], k[1], k[2]) for k in sg["face"]["keys"]]
+        def lerp(i):
+            e = f"{ks[-1][i]}"
+            for (t0, *a), (t1, *b) in reversed(list(zip(ks, ks[1:]))):
+                e = f"if(lt(t\\,{t1:.2f})\\,{a[i-1]}+({b[i-1]}-{a[i-1]})*max(0\\,(t-{t0:.2f}))/{t1 - t0:.2f}\\,{e})"
+            return e
+        cw, ch = f"iw/{fz}", f"iw/{fz}*16/9"
+        f.append(f"crop=w='{cw}':h='{ch}':x='max(0\\,min(iw-{cw}\\,iw*({lerp(1)})-{cw}/2))'"
+                 f":y='max(0\\,min(ih-{ch}\\,ih*({lerp(2)})-{ch}/2))'")
+    f += [f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}",
          f"scale=w='trunc({W}*({Z})/2)*2':h='trunc({H}*({Z})/2)*2':eval=frame", f"crop={W}:{H}"]
     for t, _w, kind in sg.get("flash", []):
         lt = t - sg["in"]
