@@ -65,6 +65,20 @@ def ts(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
+def wrap(s, n=22):
+    """Pecah baris panjang (teks naratif 80 px muat ~24 aksara dalam 1080 px)."""
+    out = []
+    for line in s.split("\n"):
+        cur = ""
+        for w in line.split(" "):
+            if cur and len(cur) + 1 + len(w) > n:
+                out.append(cur); cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        out.append(cur)
+    return "\n".join(out)
+
+
 def esc(s):
     return s.replace("{", "(").replace("}", ")").replace("\n", "\\N")
 
@@ -145,7 +159,8 @@ def build_ass(E, segs, words, total, path):
         kws = [(t0 + k["at"], t0 + k["at"] + k["dur"]) for k in sh.get("kw", [])]
         for k in sh.get("kw", []):
             a, b = t0 + k["at"], t0 + k["at"] + k["dur"]
-            pop = "\\fscx220\\fscy220\\t(0,160,\\fscx100\\fscy100)\\t(160,260,\\frz-3)\\t(260,360,\\frz2)\\t(360,440,\\frz0)"
+            fs = 170 if len(k["text"]) <= 11 else int(170 * 11 / len(k["text"]))   # muat dalam 1080 px
+            pop = f"\\fs{fs}\\fscx220\\fscy220\\t(0,160,\\fscx100\\fscy100)\\t(160,260,\\frz-3)\\t(260,360,\\frz2)\\t(360,440,\\frz0)"
             ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},KwGlow,,0,0,0,,{{\\pos(540,{KW_Y})\\blur12{pop}\\fad(0,150)}}{esc(k['text'])}")
             ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Kw,,0,0,0,,{{\\pos(540,{KW_Y}){pop}\\fad(0,150)}}{esc(k['text'])}")
             sfx.append(("pop", a))
@@ -158,10 +173,12 @@ def build_ass(E, segs, words, total, path):
         for x in sh.get("text", []):
             a, b = t0 + x["at"], min(t0 + x["at"] + x["dur"], tail_end)
             yb = NAR_Y + (30 if x.get("small") else 0)
+            big = wrap(x.get("big", ""))
+            nl = big.count("\n")                       # baris tambahan: tolak label kecil ke atas
             if x.get("small"):
-                ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarSmall,,0,0,0,,{{\\pos(540,{yb - 88})\\fad(200,200)}}{esc(x['small'])}")
-            if x.get("big"):
-                ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarBig,,0,0,0,,{{\\pos(540,{yb})\\fad(200,200)}}{esc(x['big'])}")
+                ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarSmall,,0,0,0,,{{\\pos(540,{yb - 88 - 48 * nl})\\fad(200,200)}}{esc(x['small'])}")
+            if big:
+                ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarBig,,0,0,0,,{{\\pos(540,{yb})\\fad(200,200)}}{esc(big)}")
         if sh.get("subs") and sh["c"] in words:
             for grp in chunks(words[sh["c"]], sh["in"], sh["out"]):
                 a = t0 + grp[0]["s"] - sh["in"]
