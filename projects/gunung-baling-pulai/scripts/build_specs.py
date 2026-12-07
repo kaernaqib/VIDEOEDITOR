@@ -37,7 +37,7 @@ X = {
    "4878": dict(i=3.0, o=10.0, subs=[[7.1, "NANTI BOLEH AMBIL GAMBAR SINI", 8.6], [8.7, "KITA AMBIL GAMBAR *KELAB* DULU", 10.0]]),
    "4799": dict(o=10.0, punch=[6.7], subs=[[0, "OKAY GUYS, KITA DAH SAMPAI", 2.4], [2.4, "KE PUNCAK GUNUNG *PULAI*", 4.8], [5.1, "SEMALAM KITA DEKAT *SANA*", 6.6], [6.7, "HARI NI KITA DEKAT *SINI* PULA", 8.0], [8.5, "BESOK KITA DEKAT *MANA* PULA?", 10.0]]),
    "4857": dict(i=8.3, o=15.4, subs=[[8.3, "OKAY, SATU, DUA, *TIGA*", 10.4], [11.0, "SATU, DUA, TIGA", 12.3], [12.6, "SATU *LAGI*!", 15.4]])}),
- "06": dict(hook=["JAMBATAN", "DAH ROBOH!", "MACAM MANA BALIK?"], teaser=["4865", 10.0, 14.0], music="emotive",
+ "06": dict(hook=["JAMBATAN", "DAH ROBOH!", "MACAM MANA BALIK?"], teaser=["4865", 0.0, 4.0], music="emotive",
    headline=["JAMBATAN DAH ROBOH", "MACAM MANA NAK BALIK?!"], ov={
    "4879": dict(o=6.7, subs=[[0, "OKAY, BOM SATU, BOM DUA", 2.4], [4.4, "FEEL THE *BOMB*!", 5.3], [5.5, "JALAN CEPAT SIKIT ADIK", 6.7]]),
    "4864": dict(i=1.1, o=7.6, subs=[[1.1, "SEKEJAP, TUNGGU", 2.3], [2.3, "ORANG BELAKANG *MASUK*", 3.5], [4.2, "MASUK SAHAJA", 5.3], [6.8, "*LARI*!", 7.6]]),
