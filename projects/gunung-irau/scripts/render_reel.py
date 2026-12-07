@@ -2,7 +2,7 @@
 
 usage: python render_reel.py plan.json <reel id> <src dir> <out.mp4> [--subs subs.json] [--beat-variant N]
 
-- clips: [name, in, out, note] from plan.json, file found in <src dir> by IMG number
+- clips: [name, in, out, note, {speed, zoom, vol, flash, subs:[[in,out,text,hl]] in source time}] from plan.json, file found in <src dir> by IMG number
 - footage is portrait (phone, rotated): scale+crop to 1080x1920, 30 fps
 - headline: 2 lines Anton (purple #CA00FF / white), top of screen, first 3 s only (--headline-secs), pop in + fade out
 - subtitles (optional subs.json: [[t_start, t_end, "text", "highlight word"], ...] on reel time):
@@ -82,15 +82,32 @@ def main():
     plan = json.load(open(a.plan, encoding="utf-8"))
     reel = next(r for r in plan["reels"] if r["id"] == a.reel)
     work = tempfile.mkdtemp(prefix=f"irau{a.reel}_")
-    parts = []
-    for i, (name, t0, t1, _note) in enumerate(reel["clips"]):
+    parts, clip_subs, t_cursor = [], [], 0.0
+    for i, clip in enumerate(reel["clips"]):
+        name, t0, t1 = clip[0], clip[1], clip[2]
+        o = clip[4] if len(clip) > 4 and isinstance(clip[4], dict) else {}
+        sp, z, vol = float(o.get("speed", 1)), float(o.get("zoom", 1)), float(o.get("vol", 1))
         p = os.path.join(work, f"p{i:03d}.mp4")
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-              f"fps={FPS},setsar=1,format=yuv420p")
+        zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
+        vf = (f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"setpts=PTS/{sp},fps={FPS},setsar=1,format=yuv420p")
+        if o.get("flash"):
+            vf += ",fade=t=in:st=0:d=0.15:color=white"
+        at, r = [], sp
+        while r > 2.0:
+            at.append("atempo=2.0"); r /= 2.0
+        at.append(f"atempo={r:.4f}")
+        af = "aresample=48000,aformat=channel_layouts=stereo," + ",".join(at) + f",volume={vol}"
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-t", f"{t1 - t0}", "-i", find(a.src, name),
-             "-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo",
+             "-vf", vf, "-af", af, "-shortest",
              "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", p])
         parts.append(p)
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                                   capture_output=True, text=True).stdout)
+        for sb in o.get("subs", []):   # times in source-clip seconds
+            a0, a1 = (sb[0] - t0) / sp + t_cursor, (sb[1] - t0) / sp + t_cursor
+            clip_subs.append([max(t_cursor, a0), min(t_cursor + dur, a1)] + list(sb[2:]))
+        t_cursor += dur
     lst = os.path.join(work, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     base = os.path.join(work, "base.mp4")
@@ -106,7 +123,7 @@ def main():
          f"[0][1]acrossfade=d=4,atrim=0:{total},afade=t=in:d=1,afade=t=out:st={max(0, total - 3)}:d=3",
          music])
     ass = os.path.join(work, "text.ass")
-    subs = json.load(open(a.subs, encoding="utf-8")) if a.subs else []
+    subs = (json.load(open(a.subs, encoding="utf-8")) if a.subs else []) + clip_subs
     build_ass(ass, reel["headline"], subs, total, a.headline_secs)
     fc = (f"[0:v]ass={ass}:fontsdir={FONTS}[v];"
           f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];"

@@ -14,7 +14,7 @@
  "reels": [
   {
    "id": "01",
-   "title": "Perjalanan ke Mossy Forest",
+   "title": "Perjalanan ke Mossy Forest (v2: hook + teaser, jalan dilajukan)",
    "target_s": 117,
    "headline": [
     "PAGI-PAGI NAIK PICKUP",
@@ -23,129 +23,363 @@
    "clips": [
     [
      "IMG_7338",
+     2.6,
+     6.8,
+     "hook: soalan pembuka",
+     {
+      "subs": [
+       [
+        2.8,
+        4.6,
+        "Ke mana",
+        "mana"
+       ],
+       [
+        4.6,
+        6.6,
+        "kita hari ni?",
+        "hari"
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7609",
+     1.0,
      2.0,
+     "teaser: panjat tangga",
+     {
+      "zoom": 1.12,
+      "flash": true,
+      "vol": 0.5
+     }
+    ],
+    [
+     "IMG_7452",
+     11.0,
      12.0,
-     "berkumpul di parking"
+     "teaser: tali hutan lumut",
+     {
+      "zoom": 1.12,
+      "flash": true,
+      "vol": 0.5
+     }
+    ],
+    [
+     "IMG_7691",
+     4.8,
+     6.0,
+     "teaser: sorak Puncak Mini Irau",
+     {
+      "zoom": 1.12,
+      "flash": true,
+      "vol": 0.5
+     }
+    ],
+    [
+     "IMG_7522",
+     0.3,
+     1.4,
+     "teaser: group bendera puncak",
+     {
+      "zoom": 1.12,
+      "flash": true,
+      "vol": 0.5
+     }
     ],
     [
      "IMG_7340",
-     0.0,
-     14.0,
-     "kawan senyum, siap gear"
+     8.4,
+     11.0,
+     "kawan cakap ke kamera",
+     {}
+    ],
+    [
+     "IMG_7340",
+     16.8,
+     19.4,
+     "panjat naik pickup",
+     {}
     ],
     [
      "IMG_7341",
      0.0,
      2.8,
-     "duduk belakang pickup"
-    ],
-    [
-     "IMG_7345",
-     0.0,
-     2.3,
-     "belakang pickup"
-    ],
-    [
-     "IMG_7350",
-     0.0,
-     2.6,
-     "belakang pickup"
+     "dalam pickup",
+     {}
     ],
     [
      "IMG_7351",
      0.0,
+     1.85,
+     "gurau diskriminasi",
+     {
+      "subs": [
+       [
+        0.0,
+        1.85,
+        "Tengok ni, diskriminasi",
+        "diskriminasi"
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7351",
+     3.6,
      9.8,
-     "pickup bergerak"
+     "pickup bergerak",
+     {
+      "subs": [
+       [
+        7.6,
+        8.7,
+        "Apa aku duduk depan?",
+        "depan"
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7352",
+     0.0,
+     5.9,
+     "jalan bukit (laju)",
+     {
+      "speed": 2,
+      "vol": 0.3
+     }
     ],
     [
      "IMG_7353",
-     4.0,
-     10.0,
-     "jalan bukit"
+     8.0,
+     20.0,
+     "jalan bukit (laju)",
+     {
+      "speed": 3,
+      "vol": 0.3
+     }
     ],
     [
      "IMG_7354",
-     6.0,
-     14.0,
-     "jalan kebun teh"
+     0.0,
+     26.0,
+     "jalan kebun teh (laju)",
+     {
+      "speed": 4,
+      "vol": 0.3
+     }
     ],
     [
      "IMG_7355",
-     0.0,
-     14.0,
-     "berhenti di kebun teh"
-    ],
-    [
-     "IMG_7495",
-     0.0,
-     2.97,
-     "group photo kebun teh"
-    ],
-    [
-     "IMG_7613",
-     0.0,
-     1.93,
-     ""
+     1.5,
+     12.2,
+     "gurau daun teh",
+     {
+      "subs": [
+       [
+        2.0,
+        4.0,
+        "Ni lah daun teh",
+        "teh"
+       ],
+       [
+        4.0,
+        7.0,
+        "daun yang korang hisap",
+        "hisap"
+       ],
+       [
+        9.0,
+        10.0,
+        "sorry sorry",
+        "sorry"
+       ],
+       [
+        10.0,
+        11.0,
+        "salah salah",
+        "salah"
+       ],
+       [
+        11.0,
+        12.2,
+        "my bad",
+        "bad"
+       ]
+      ]
+     }
     ],
     [
      "IMG_7614",
      0.0,
      1.9,
-     ""
+     "group photo 1-2-3",
+     {
+      "flash": true
+     }
+    ],
+    [
+     "IMG_7495",
+     0.0,
+     1.6,
+     "group photo",
+     {
+      "flash": true
+     }
     ],
     [
      "IMG_7498",
      0.0,
-     2.67,
-     ""
+     1.5,
+     "group photo tangan atas",
+     {
+      "flash": true
+     }
     ],
     [
      "IMG_7499",
-     0.0,
-     3.3,
-     ""
+     0.5,
+     2.0,
+     "group photo",
+     {
+      "flash": true
+     }
     ],
     [
      "IMG_7617",
      0.0,
      1.97,
-     ""
-    ],
-    [
-     "IMG_7356",
-     0.0,
-     3.2,
-     "papan Mossy Forest 900 m"
+     "group photo",
+     {
+      "flash": true
+     }
     ],
     [
      "IMG_7357",
      0.0,
-     4.0,
-     "jalan masuk kabus"
+     7.6,
+     "masuk kabus (laju)",
+     {
+      "speed": 2,
+      "vol": 0.4
+     }
     ],
     [
      "IMG_7359",
      0.0,
-     4.0,
-     "jalan masuk kabus"
+     7.0,
+     "masuk kabus (laju)",
+     {
+      "speed": 2,
+      "vol": 0.4
+     }
     ],
     [
      "IMG_7360",
-     0.0,
-     8.0,
-     "sampai, kabus tebal"
+     6.0,
+     13.0,
+     "hutan berkabus",
+     {
+      "speed": 1.5,
+      "vol": 0.5
+     }
     ],
     [
      "IMG_7361",
-     0.0,
-     6.0,
-     "parking berkabus"
+     3.5,
+     8.7,
+     "sampai parking berkabus",
+     {}
     ],
     [
      "IMG_7362",
+     4.5,
+     11.0,
+     "papan MOSSY FOREST",
+     {}
+    ],
+    [
+     "IMG_7365",
      0.0,
-     8.0,
-     "papan Taman Eko Rimba Mossy Forest"
+     4.0,
+     "posing dalam kabus",
+     {}
+    ],
+    [
+     "IMG_7367",
+     0.0,
+     3.0,
+     "dah ready?",
+     {
+      "subs": [
+       [
+        0.6,
+        3.0,
+        "Dah ready ni?",
+        "ready"
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7369",
+     0.0,
+     3.0,
+     "1-2-3",
+     {
+      "flash": true,
+      "subs": [
+       [
+        0.6,
+        2.6,
+        "1, 2, 3!",
+        "3"
+       ]
+      ]
+     }
+    ],
+    [
+     "IMG_7375",
+     0.0,
+     6.0,
+     "warm-up",
+     {}
+    ],
+    [
+     "IMG_7374",
+     6.0,
+     12.0,
+     "duduk taklimat",
+     {}
+    ],
+    [
+     "IMG_7376",
+     0.0,
+     8.2,
+     "taklimat: kejadian semalam",
+     {
+      "subs": [
+       [
+        0.0,
+        1.8,
+        "Jumpa kat Mini eh",
+        "Mini"
+       ],
+       [
+        4.7,
+        6.4,
+        "kita cuba elakkan",
+        "elakkan"
+       ],
+       [
+        6.4,
+        8.1,
+        "kejadian semalam",
+        "semalam"
+       ]
+      ]
+     }
     ]
    ]
   },
@@ -187,18 +421,6 @@
      0.0,
      3.6,
      ""
-    ],
-    [
-     "IMG_7374",
-     0.0,
-     10.0,
-     "taklimat, selamat pagi"
-    ],
-    [
-     "IMG_7376",
-     0,
-     8,
-     "mula naik tangga"
     ],
     [
      "IMG_7501",
