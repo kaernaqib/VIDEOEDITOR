@@ -35,7 +35,12 @@ def seg_filter(sg):
     Z = z[0]
     for e in z[1:]:  # max() ffmpeg cuma 2 argumen: rantai
         Z = f"max({Z}\\,{e})"
-    f = [f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}",
+    if sg.get("fit"):  # landskap: kecilkan penuh lebar, latar kabur atas & bawah (muka tak besar sangat)
+        base = (f"split[bg][fg];[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.08[bgb];"
+                f"[fg]scale={W}:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2")
+    else:
+        base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    f = [base,
          f"scale=w='trunc({W}*({Z})/2)*2':h='trunc({H}*({Z})/2)*2':eval=frame", f"crop={W}:{H}"]
     if sg.get("eq"):  # cerahkan klip gelap (malam)
         f.append("eq=" + sg["eq"])
