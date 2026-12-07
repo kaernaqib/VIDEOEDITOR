@@ -3,7 +3,7 @@
   "card": "projects/8ynzhfjth4w0e5s6u84i",
   "source": "https://drive.google.com/drive/folders/1EDj8nOd0_TP6q9okWH0B3RyDz_CEZ7vQ",
   "footage": "18 video (14 iPhone 4K 60fps menegak + 4 MP4 kongsi WhatsApp), 4 min 06 s mentah, ~40 gambar. Rakaman 31 Ogos 2024 (Hari Merdeka), 06:23-11:44. Percakapan sedikit; kebanyakan bunyi angin/langkah.",
-  "status": "pelan, menunggu kelulusan, belum render",
+  "status": "7 Dis: dia pilih 1 reel gabung (reel01.json, 141 s), sampel dirender, menunggu semakan. Pelan 2 reel di bawah disimpan sebagai rujukan.",
   "notes": [
     "Footage dah menegak 9:16: tiada canvas blur / bingkai kecil diperlukan.",
     "Subtitle hanya untuk ayat sebenar (transkrip whisper kasar, mesti disemak), di paras ~76% tinggi.",
@@ -14,36 +14,137 @@
     {
       "id": "01",
       "title": "Daki dalam gelap sampai nampak puncak",
-      "headline": ["BUKIT PUN", "KENA SCAM?!"],
+      "headline": [
+        "BUKIT PUN",
+        "KENA SCAM?!"
+      ],
       "approx_sec": 136,
       "clips": [
-        {"file": "IMG_0460.MOV", "in": 0.0, "out": 17.8, "why": "06:23 mula dalam gelap, 'awal lah guys'"},
-        {"file": "IMG_0461.MOV", "in": 2.0, "out": 15.6, "why": "lampu kepala, 'aduh... tinggal sikit'"},
-        {"file": "IMG_0463.MOV", "in": 0.0, "out": 17.4, "why": "permatang gelap, 'semalam lari, hari ni mendaki, esok...'"},
-        {"file": "IMG_0464.MOV", "in": 0.0, "out": 22.1, "why": "subuh, budak didukung, 'aku nak mati'"},
-        {"file": "IMG_0466.MOV", "in": 0.0, "out": 10.3, "why": "awan nipis, pemandangan"},
-        {"file": "IMG_0465.MOV", "in": 0.0, "out": 3.5, "why": "pemandangan"},
-        {"file": "IMG_0467.MOV", "in": 0.0, "out": 17.4, "why": "papan tanda, 'bukit pun kena scam, ada atas lagi' (hook)"},
-        {"file": "IMG_0478.MOV", "in": 0.0, "out": 21.9, "why": "nampak puncak penuh orang, 'penat... saya give up'"},
-        {"file": "IMG_0494.MOV", "in": 6.0, "out": 14.0, "why": "naik dalam hutan (tiada cakap)"},
-        {"file": "IMG_0495.MOV", "in": 0.0, "out": 12.8, "why": "'almost there'"}
+        {
+          "file": "IMG_0460.MOV",
+          "in": 0.0,
+          "out": 17.8,
+          "why": "06:23 mula dalam gelap, 'awal lah guys'"
+        },
+        {
+          "file": "IMG_0461.MOV",
+          "in": 2.0,
+          "out": 15.6,
+          "why": "lampu kepala, 'aduh... tinggal sikit'"
+        },
+        {
+          "file": "IMG_0463.MOV",
+          "in": 0.0,
+          "out": 17.4,
+          "why": "permatang gelap, 'semalam lari, hari ni mendaki, esok...'"
+        },
+        {
+          "file": "IMG_0464.MOV",
+          "in": 0.0,
+          "out": 22.1,
+          "why": "subuh, budak didukung, 'aku nak mati'"
+        },
+        {
+          "file": "IMG_0466.MOV",
+          "in": 0.0,
+          "out": 10.3,
+          "why": "awan nipis, pemandangan"
+        },
+        {
+          "file": "IMG_0465.MOV",
+          "in": 0.0,
+          "out": 3.5,
+          "why": "pemandangan"
+        },
+        {
+          "file": "IMG_0467.MOV",
+          "in": 0.0,
+          "out": 17.4,
+          "why": "papan tanda, 'bukit pun kena scam, ada atas lagi' (hook)"
+        },
+        {
+          "file": "IMG_0478.MOV",
+          "in": 0.0,
+          "out": 21.9,
+          "why": "nampak puncak penuh orang, 'penat... saya give up'"
+        },
+        {
+          "file": "IMG_0494.MOV",
+          "in": 6.0,
+          "out": 14.0,
+          "why": "naik dalam hutan (tiada cakap)"
+        },
+        {
+          "file": "IMG_0495.MOV",
+          "in": 0.0,
+          "out": 12.8,
+          "why": "'almost there'"
+        }
       ]
     },
     {
       "id": "02",
       "title": "Merdeka di puncak Bukit Penarikan",
-      "headline": ["SAMBUT MERDEKA", "ATAS BUKIT"],
+      "headline": [
+        "SAMBUT MERDEKA",
+        "ATAS BUKIT"
+      ],
       "approx_sec": 91,
       "clips": [
-        {"file": "IMG_0496.MOV", "in": 0.0, "out": 2.1, "why": "'mampu-mampu!' sampai atas"},
-        {"file": "IMG_0497.MOV", "in": 0.0, "out": 3.1, "why": "bendera berkibar"},
-        {"file": "v5cc059ab.MP4", "in": 0.0, "out": 13.5, "why": "semua terbaring penat"},
-        {"file": "vbab64f85.MP4", "in": 0.0, "out": 15.3, "why": "lawak 'CPR Mike, 30 kali!'"},
-        {"file": "v72186bdf.MP4", "in": 0.0, "out": 4.3, "why": "Jalur Gemilang dengan matahari"},
-        {"file": "IMG_0549.MOV", "in": 0.0, "out": 14.0, "why": "orang ramai dan bendera di puncak"},
-        {"file": "v23330522.MP4", "in": 0.0, "out": 15.1, "why": "panorama orang ramai (tiada audio)"},
-        {"file": "photos", "in": 0.0, "out": 12.0, "why": "8 gambar puncak (IMG_0507-0547) x 1.5 s, zoom perlahan"},
-        {"file": "IMG_0550.MOV", "in": 0.0, "out": 12.3, "why": "11:44 makan lepas turun, 'ngam'"}
+        {
+          "file": "IMG_0496.MOV",
+          "in": 0.0,
+          "out": 2.1,
+          "why": "'mampu-mampu!' sampai atas"
+        },
+        {
+          "file": "IMG_0497.MOV",
+          "in": 0.0,
+          "out": 3.1,
+          "why": "bendera berkibar"
+        },
+        {
+          "file": "v5cc059ab.MP4",
+          "in": 0.0,
+          "out": 13.5,
+          "why": "semua terbaring penat"
+        },
+        {
+          "file": "vbab64f85.MP4",
+          "in": 0.0,
+          "out": 15.3,
+          "why": "lawak 'CPR Mike, 30 kali!'"
+        },
+        {
+          "file": "v72186bdf.MP4",
+          "in": 0.0,
+          "out": 4.3,
+          "why": "Jalur Gemilang dengan matahari"
+        },
+        {
+          "file": "IMG_0549.MOV",
+          "in": 0.0,
+          "out": 14.0,
+          "why": "orang ramai dan bendera di puncak"
+        },
+        {
+          "file": "v23330522.MP4",
+          "in": 0.0,
+          "out": 15.1,
+          "why": "panorama orang ramai (tiada audio)"
+        },
+        {
+          "file": "photos",
+          "in": 0.0,
+          "out": 12.0,
+          "why": "8 gambar puncak (IMG_0507-0547) x 1.5 s, zoom perlahan"
+        },
+        {
+          "file": "IMG_0550.MOV",
+          "in": 0.0,
+          "out": 12.3,
+          "why": "11:44 makan lepas turun, 'ngam'"
+        }
       ]
     }
   ]
