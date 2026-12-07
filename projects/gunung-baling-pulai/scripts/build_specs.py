@@ -18,7 +18,7 @@ X = {
    "4599": dict(kw=[[0.4, "CARBO LOADING"]], subs=[[0, "*CARBO LOADING* DULU GUYS", 3.2], [3.2, "ADA *MANTAP* KAWAN?", 5.3]]),
    "4753": dict(o=8.6, subs=[[2.3, "CARBO LOADING NI GUYS", 5.5], [5.5, "ADA *MANTAP* KE ABANG?", 8.6]]),
    "4749": dict(kw=[[0.1, "11:00 PAGI"]]),
-   "4591": dict(o=13.0, subs=[[0, "*CARBO LOADING* DULU GUYS", 3.0], [3.6, "SUDAH MANTAP KE?", 4.7], [11.2, "*MANTAP*", 12.5]], kw=[[11.2, "MANTAP!"]], punch=[11.2])}),
+   "4591": dict(o=13.0, subs=[[0, "*CARBO LOADING* DULU GUYS", 3.0], [3.6, "SUDAH MANTAP KE?", 4.7], [11.2, "*MANTAP*", 12.5]], punch=[11.2])}),
  "04": dict(hook=["HUJAN LEBAT", "JADI KE", "NAIK PULAI?!"], teaser=["4850", 0, 4], music="rain", drop=["4843", "4845"], ov={
    "4786": dict(o=8.2, kw=[[0.3, "MALAM"]], subs=[[0, "HUJAN *LEBAT*", 1.8], [1.8, "TAK NAMPAK MACAM NAK BERHENTI", 3.8], [3.8, "MACAM MANA AGENDA KITA *BESOK*?", 6.5], [6.5, "GUYS, JADI *TAK JADI*?", 8.2]]),
    "4791": dict(o=8.0, kw=[[0.3, "22:06"]]),
@@ -37,11 +37,11 @@ X = {
    "4878": dict(i=3.0, o=10.0, subs=[[7.1, "NANTI BOLEH AMBIL GAMBAR SINI", 8.6], [8.7, "KITA AMBIL GAMBAR *KELAB* DULU", 10.0]]),
    "4799": dict(o=10.0, punch=[6.7], subs=[[0, "OKAY GUYS, KITA DAH SAMPAI", 2.4], [2.4, "KE PUNCAK GUNUNG *PULAI*", 4.8], [5.1, "SEMALAM KITA DEKAT *SANA*", 6.6], [6.7, "HARI NI KITA DEKAT *SINI* PULA", 8.0], [8.5, "BESOK KITA DEKAT *MANA* PULA?", 10.0]]),
    "4857": dict(i=8.3, o=15.4, subs=[[8.3, "OKAY, SATU, DUA, *TIGA*", 10.4], [11.0, "SATU, DUA, TIGA", 12.3], [12.6, "SATU *LAGI*!", 15.4]])}),
- "06": dict(hook=["JAMBATAN", "DAH ROBOH!", "MACAM MANA BALIK?"], teaser=["4883", 2.0, 5.8, dict(subs=[[4.0, "JAMBATAN PUN DAH *ROBOH*", 5.8]])], music="emotive",
+ "06": dict(hook=["JAMBATAN", "DAH ROBOH!", "MACAM MANA BALIK?"], teaser=["4865", 10.0, 14.0], music="emotive",
    headline=["JAMBATAN DAH ROBOH", "MACAM MANA NAK BALIK?!"], ov={
    "4879": dict(o=6.7, subs=[[0, "OKAY, BOM SATU, BOM DUA", 2.4], [4.4, "FEEL THE *BOMB*!", 5.3], [5.5, "JALAN CEPAT SIKIT ADIK", 6.7]]),
    "4864": dict(i=1.1, o=7.6, subs=[[1.1, "SEKEJAP, TUNGGU", 2.3], [2.3, "ORANG BELAKANG *MASUK*", 3.5], [4.2, "MASUK SAHAJA", 5.3], [6.8, "*LARI*!", 7.6]]),
-   "4865": dict(i=5.0, o=15.6, kw=[[12.6, "HUJAN MALAM TADI"]], subs=[[5.6, "TENGOK... AIR", 8.0], [8.8, "*STARTING POINT*", 12.4], [12.4, "HUJAN *MALAM TADI*", 15.6]]),
+   "4865": dict(i=5.0, o=15.6, subs=[[5.6, "TENGOK... AIR", 8.0], [8.8, "*STARTING POINT*", 12.4], [12.4, "HUJAN *MALAM TADI*", 15.6]]),
    "5175": dict(i=2.0, o=7.2, subs=[[3.8, "*JANGANLAH* DUDUK", 5.5], [5.5, "TAK BOLEH LAH", 7.2]]),
    "4882": dict(o=12.5, subs=[[0, "KE PUNCAK GUNUNG PULAI", 1.8], [1.8, "KORANG AKAN LALU *BENDA NI*", 3.6], [5.3, "KORANG NAMPAK NI APA?", 6.2], [7.2, "NI *SWIMMING POOL*", 8.6], [10.3, "*INTELLIGENT* PEOPLE", 11.1], [12.0, "LET'S GO!", 12.5]]),
    "4883": dict(o=14.0, punch=[4.0], flash=[[4.0, "ROBOH!", "bw"]], subs=[[0, "KITA KENA LALU *JAMBATAN*", 2.0], [2.0, "TAPI SEMALAM HUJAN LEBAT", 3.8], [4.0, "KAU TENGOK, JAMBATAN PUN DAH *ROBOH*", 5.8], [7.5, "DIBAWA AIR ENTAH KE MANA", 10.5], [10.5, "TAPI *JANGAN RISAU*", 11.9], [11.9, "KITA ADA JALAN LAIN", 14.0]]),
