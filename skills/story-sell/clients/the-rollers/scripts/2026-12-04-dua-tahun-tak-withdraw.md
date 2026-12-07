@@ -1,7 +1,7 @@
 # Skrip 02: Abang G, "Dua tahun tak pernah withdraw" (konten BERAT)
 
 Sumber: transkrip [02:47]-[04:42], [09:19]-[11:46], [16:03]-[17:47]. Suara: "saya", santai, humble.
-**Perlu sah sebelum rakam:** jumlah loss "almost 90k" ialah RM? Dan angka kos belajar (RM5,000 / RM500 / RM2,500) boleh disebut?
+**Disahkan 7 Dis 2026:** loss ~RM90,000 dan semua angka kos belajar boleh disebut.
 
 ```
 WATAK: Abang G     JENIS: berat (~75 s)     TIANG: Cerita watak (origin)
@@ -62,8 +62,8 @@ CORONG KOMEN "ASAS":
 - Kira: bilangan komen ASAS → DM → join/beli. Catat dalam Log ujian profil.
 ```
 
-## Senarai semak: 9/10 (sementara)
-1 ✅ cakap + teks + visual (timbun ebook) · 2 ✅ kesakitan + rasa ingin tahu · 3 ✅ janji ditunai s 3-8 · 4 ✅ angka, tempoh, perasaan · 5 ✅ Pursuit 4 langkah → kelas/bootcamp · 6 ✅ lapis raw ("seorang-seorang… useless") → kenapa The Rollers · 7 ✅ hook semula s 25 dan s 48 · 8 ✅ satu CTA kata kunci ASAS · 9 ✅ ayat Abang G sendiri · 10 ⏳ angka loss/kos perlu disahkan sebelum disebut (bukan janji pulangan, tapi mesti benar).
+## Senarai semak: 10/10
+1 ✅ cakap + teks + visual (timbun ebook) · 2 ✅ kesakitan + rasa ingin tahu · 3 ✅ janji ditunai s 3-8 · 4 ✅ angka, tempoh, perasaan · 5 ✅ Pursuit 4 langkah → kelas/bootcamp · 6 ✅ lapis raw ("seorang-seorang… useless") → kenapa The Rollers · 7 ✅ hook semula s 25 dan s 48 · 8 ✅ satu CTA kata kunci ASAS · 9 ✅ ayat Abang G sendiri · 10 ✅ angka disahkan benar; tiada janji pulangan.
 
 ## Ukur (7-14 hari)
 Sasaran konten berat: follow/1k ≥ 8, tonton ≥ 25 s, save/1k ≥ 8, komen ASAS ≥ 30.

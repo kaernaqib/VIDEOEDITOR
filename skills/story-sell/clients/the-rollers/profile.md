@@ -56,7 +56,7 @@ Soalan untuk Abang G & Sir Arif (setiap seorang):
 
 | Watak | Problem | Pursuit | Payoff | Lapis raw | Boleh dikongsi? |
 |---|---|---|---|---|---|
-| G | **2 tahun belajar, bayar sana sini, tak pernah withdraw** ("2 tahun yang bodoh"). Kursus trading journal ~RM5,000, ebook RM500, coaching S&R ~RM2,500. Jumlah loss ~90k (sahkan: RM?) | Buang semua ilmu, **back to basic**, master asas sampai advance, jaga emosi & psikologi | Konsisten; dah recover dan lebih; kini ajar orang | Rasa penat, kecewa, marah, **useless**. Masa tu **trade seorang-seorang, tak ada siapa guide** → sebab bina The Rollers | Ya (angka perlu sah) |
+| G | **2 tahun belajar, bayar sana sini, tak pernah withdraw** ("2 tahun yang bodoh"). Kursus trading journal ~RM5,000, ebook RM500, coaching S&R ~RM2,500. Jumlah loss ~RM90,000 (disahkan 7 Dis; semua angka boleh guna) | Buang semua ilmu, **back to basic**, master asas sampai advance, jaga emosi & psikologi | Konsisten; dah recover dan lebih; kini ajar orang | Rasa penat, kecewa, marah, **useless**. Masa tu **trade seorang-seorang, tak ada siapa guide** → sebab bina The Rollers | Ya (angka disahkan) |
 | G | **Revenge trade**: setup 1 loss, setup 2 loss, setup 3 "tekan layer macam tak ingat dunia". Dah break even, nak lebih, loss semula | 1-2 SL masih ok; **3 SL rehat betul** (keluar, lepak, makan); shut down semua | Tak burn akaun ikut emosi | "Tamak": dah biru, "alang-alang" | Ya |
 | G | **Tamak** emosi paling susah | Strategi tutup tanpa rugi; tahu rasa cukup | — | "Trade ni senang, nak rasa cukup tu yang susah" | Ya |
 | G | Tukar strategi ikut sifu, cikgu, YouTube → terlalu banyak confirmation, **keputusan lambat** | Pilih sedikit ilmu, fokus | Keputusan cepat | — | Ya |
