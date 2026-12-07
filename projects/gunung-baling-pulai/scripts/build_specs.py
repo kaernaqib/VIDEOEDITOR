@@ -85,7 +85,8 @@ for ci, ch in enumerate(v["chapters"]):
     for k, (n, a, b, _note) in enumerate(ch["clips"]):
         img = n.split("IMG_")[1][:4]; s = seg(img, a, b)
         subs = sorted([sb for sb in SUBS.get(n, {}).values() if a - 0.05 <= sb[0] < b - 0.3], key=lambda z: z[0])
-        if subs: s["subs"] = [[sb[0], sb[1], min(sb[2] if len(sb) > 2 else b, b)] for sb in subs]
+        if subs:  # tamat = masa tamat sendiri, atau mula subtitle seterusnya, atau hujung klip
+            s["subs"] = [[sb[0], sb[1], min(sb[2] if len(sb) > 2 else (subs[j + 1][0] if j + 1 < len(subs) else b), b)] for j, sb in enumerate(subs)]
         if k == 0 and ci in CH_KW: s["kw"] = [[a + 0.3, CH_KW[ci]]]; s["punch"] = [a + 0.3]
         segs.append(s)
 spec = {"title": "Gunung Baling Pulai: vlog penuh 2 gunung 2 hari", "hook": ["2 GUNUNG", "2 HARI", "BALING & PULAI"], "hook_end": 4.0,
