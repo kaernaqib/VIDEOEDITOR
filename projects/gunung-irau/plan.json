@@ -53,7 +53,8 @@
       "zoom": 1.12,
       "flash": true,
       "vol": 0.4,
-      "whoosh": true
+      "whoosh": true,
+      "shutter": false
      }
     ],
     [
@@ -65,7 +66,7 @@
       "zoom": 1.12,
       "flash": true,
       "vol": 0.4,
-      "whoosh": true
+      "shutter": false
      }
     ],
     [
@@ -77,7 +78,7 @@
       "zoom": 1.12,
       "flash": true,
       "vol": 0.4,
-      "whoosh": true
+      "shutter": false
      }
     ],
     [
@@ -89,14 +90,7 @@
       "zoom": 1.12,
       "flash": true,
       "vol": 0.4,
-      "whoosh": true,
-      "sfx": [
-       [
-        "boom",
-        1.3,
-        0.5
-       ]
-      ]
+      "shutter": false
      }
     ],
     [
@@ -105,8 +99,7 @@
      10.6,
      "kawan ke kamera (drop)",
      {
-      "vol": 0.6,
-      "whoosh": true
+      "vol": 0.6
      }
     ],
     [
@@ -147,7 +140,7 @@
        [
         "boom",
         1.6,
-        0.75
+        0.45
        ]
       ]
      }
@@ -176,8 +169,7 @@
      "jalan",
      {
       "vol": 0.25,
-      "speed": 2,
-      "whoosh": true
+      "speed": 2
      }
     ],
     [
@@ -264,12 +256,7 @@
        [
         "scratch",
         9.0,
-        0.7
-       ],
-       [
-        "pop",
-        11.0,
-        0.5
+        0.4
        ]
       ]
      }
@@ -300,7 +287,8 @@
      "photo",
      {
       "flash": true,
-      "vol": 0.4
+      "vol": 0.4,
+      "shutter": false
      }
     ],
     [
@@ -310,7 +298,8 @@
      "photo",
      {
       "flash": true,
-      "vol": 0.4
+      "vol": 0.4,
+      "shutter": false
      }
     ],
     [
@@ -320,7 +309,8 @@
      "photo",
      {
       "flash": true,
-      "vol": 0.4
+      "vol": 0.4,
+      "shutter": false
      }
     ],
     [
@@ -359,14 +349,7 @@
      9.0,
      "papan MOSSY FOREST",
      {
-      "vol": 0.5,
-      "sfx": [
-       [
-        "ding",
-        6.2,
-        0.5
-       ]
-      ]
+      "vol": 0.5
      }
     ],
     [
@@ -465,7 +448,7 @@
        [
         "boom",
         7.4,
-        0.85
+        0.6
        ]
       ]
      }
@@ -474,7 +457,8 @@
    "render": {
     "bpm": 120,
     "music_offset": 8,
-    "music_gain": 0.5
+    "music_gain": 0.5,
+    "sfx_gain": 0.6
    }
   },
   {
