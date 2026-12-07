@@ -117,17 +117,18 @@ def build_ass(E, segs, words, total, path):
         "Style: Head,Anton,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,7,0,5,40,40,0,1",
         "Style: Sub,Montserrat Black,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,6,0,5,60,60,0,1",
         f"Style: Glow,Montserrat Black,80,{ass_col(PURPLE_SUB, 0x60)},&H00FFFFFF,{ass_col(PURPLE_SUB, 0x60)},&H00000000,0,0,0,0,100,100,0,0,1,14,0,5,60,60,0,1",
-        "Style: NarBig,Montserrat Black,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,5,70,70,0,1",
-        f"Style: NarSmall,Montserrat Black,44,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,4,2,5,70,70,0,1",
+        "Style: NarBig,Montserrat Black,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,5,70,70,0,1",
+        f"Style: NarSmall,Montserrat Black,56,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,4,2,5,70,70,0,1",
         f"Style: Kw,Anton,170,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,8,0,5,40,40,0,1",
         f"Style: KwGlow,Anton,170,{ass_col(YELLOW, 0x70)},&H00FFFFFF,{ass_col(YELLOW, 0x70)},&H00000000,0,0,0,0,100,100,1,0,1,18,0,5,40,40,0,1",
     ]
     ev = []
-    h1, h2 = E["headline"]
-    end = total - 0.05
-    ev.append(f"Dialogue: 5,{ts(0)},{ts(end)},Head,,0,0,0,,{{\\pos(540,375)\\fad(120,0)\\fscx130\\fscy130\\t(0,220,\\fscx100\\fscy100)}}{esc(h1)}")
-    ev.append(f"Dialogue: 5,{ts(0.4)},{ts(end)},Head,,0,0,0,,{{\\pos(540,482)\\c{ass_col(PURPLE_HOOK)}\\fad(120,0)\\fscx130\\fscy130\\t(0,220,\\fscx100\\fscy100)}}{esc(h2)}")
-    sfx = [("thud", 0.0), ("thud", 0.4)]
+    h1, h2 = ((E.get("headline") or []) + ["", ""])[:2]
+    end = min(total - 0.05, E.get("hook_s", 3.0))   # 7 Dis: hook atas kekal 3 s sahaja
+    tail_end = total - 0.05
+    if h1: ev.append(f"Dialogue: 5,{ts(0)},{ts(end)},Head,,0,0,0,,{{\\pos(540,375)\\fad(120,250)\\fscx130\\fscy130\\t(0,220,\\fscx100\\fscy100)}}{esc(h1)}")
+    if h2: ev.append(f"Dialogue: 5,{ts(0.4)},{ts(end)},Head,,0,0,0,,{{\\pos(540,482)\\c{ass_col(PURPLE_HOOK)}\\fad(120,250)\\fscx130\\fscy130\\t(0,220,\\fscx100\\fscy100)}}{esc(h2)}")
+    sfx = [("thud", 0.0)] * bool(h1) + [("thud", 0.4)] * bool(h2)
     speech = []
     for sh, (t0, dur) in zip(E["shots"], segs):
         kws = [(t0 + k["at"], t0 + k["at"] + k["dur"]) for k in sh.get("kw", [])]
@@ -142,10 +143,10 @@ def build_ass(E, segs, words, total, path):
         if sh.get("flash"):
             sfx.append(("whoosh", max(0, t0 - 0.08)))
         for x in sh.get("text", []):
-            a, b = t0 + x["at"], min(t0 + x["at"] + x["dur"], end)
+            a, b = t0 + x["at"], min(t0 + x["at"] + x["dur"], tail_end)
             yb = NAR_Y + (30 if x.get("small") else 0)
             if x.get("small"):
-                ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarSmall,,0,0,0,,{{\\pos(540,{yb - 70})\\fad(200,200)}}{esc(x['small'])}")
+                ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarSmall,,0,0,0,,{{\\pos(540,{yb - 88})\\fad(200,200)}}{esc(x['small'])}")
             if x.get("big"):
                 ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},NarBig,,0,0,0,,{{\\pos(540,{yb})\\fad(200,200)}}{esc(x['big'])}")
         if sh.get("subs") and sh["c"] in words:
@@ -174,9 +175,8 @@ def build_ass(E, segs, words, total, path):
 def gradient_png(path):
     a = np.zeros((H, W, 4), np.uint8)
     y = np.arange(H)[:, None]
-    top = np.clip(1 - (y - 330) / 330, 0, 1) * 0.72          # gelap di belakang hook, pudar hingga y 660
-    bot = np.clip((y - 1300) / 300, 0, 1) * 0.45            # gelap lembut di zon subtitle
-    a[..., 3] = (np.maximum(top, bot) * 255).astype(np.uint8)
+    bot = np.clip((y - 1300) / 300, 0, 1) * 0.45            # gelap lembut di zon subtitle sahaja
+    a[..., 3] = (bot * 255).astype(np.uint8)                # 7 Dis: dia minta buang gelap di atas
     Image.fromarray(a, "RGBA").save(path)
 
 
@@ -196,7 +196,14 @@ def main():
     segs, t, lst = [], 0.0, []
     for i, sh in enumerate(E["shots"]):
         p = work / f"s{i:02d}.mov"
-        d = segment(sh, find_src(A.src, sh["c"]), str(p), i)
+        key = json.dumps(sh, sort_keys=True)
+        kf = work / f"s{i:02d}.json"
+        if p.exists() and kf.exists() and kf.read_text() == key:   # shot sama: guna semula
+            d = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
+            d = round(d * FPS) / FPS
+        else:
+            d = segment(sh, find_src(A.src, sh["c"]), str(p), i)
+            kf.write_text(key)
         segs.append((t, d)); t += d
         lst.append(f"file '{p.name}'")
         print(f"  shot {i + 1:02d} IMG_{sh['c']} {d:.1f}s", flush=True)
@@ -235,7 +242,15 @@ def main():
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[v]", "-map", "[a]",
          "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
-    print(out, f"{total:.1f}s")
+    # loudnorm satu laluan selalu rendah ~1 dB: ukur, kemudian betulkan gain ke -14 LUFS
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = float(r.rsplit("I:", 1)[1].split("LUFS")[0])
+    if abs(I + 14) > 0.4:
+        tmp = out.with_suffix(".tmp.mp4")
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-c:v", "copy", "-af", f"volume={-14 - I:.2f}dB,alimiter=limit=0.89",
+             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(tmp)])
+        tmp.replace(out)
+    print(out, f"{total:.1f}s", f"(loudness asal {I} LUFS)")
 
 
 if __name__ == "__main__":

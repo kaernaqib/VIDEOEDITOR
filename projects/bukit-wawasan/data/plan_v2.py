@@ -1,6 +1,6 @@
 import json
 R = [
- ("01","3 jam redah hutan",["PACAT LAGI, 3 JAM LAGI","MASIH NAK TERUSKAN?"],"Pagi berkumpul, mula trek, mengeluh pacat dan '3 jam lagi', redah hutan, berakhir dengan reveal air terjun.",
+ ("01","3 jam redah hutan",["PACAK LAGI, 3 JAM LAGI","MASIH NAK TERUSKAN?"],"Pagi berkumpul, mula trek, mengeluh 'pacak lagi' dan '3 jam lagi', redah hutan, berakhir dengan reveal air terjun.",
   [["3610",0,5.6],["3611",0,11.6],["3623",0,5],["3624",0,12],["3625",0,6.9],["3638",0,7],["3661",0,8],["3662",0,6],["3640",0,5],["3626",0,5]]),
  ("02","Sampai air terjun pertama",["3 JAM JALAN KAKI","INI YANG KAMI JUMPA"],"Reveal air terjun pertama, masuk air, berenang, suasana kolam.",
   [["3626",0,5],["3641",0,10],["3639",0,5.3],["3631",0,10],["3617",0,10.7],["3629",4,16],["3619",0,8],["3640",0,7.4]]),

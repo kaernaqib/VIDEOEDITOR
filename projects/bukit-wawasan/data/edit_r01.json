@@ -1,11 +1,12 @@
 {
  "id": "01",
  "out": "renders/reel_01.mp4",
- "headline": ["PACAT LAGI, 3 JAM LAGI", "MASIH NAK TERUSKAN?"],
+ "headline": ["PACAK LAGI, 3 JAM LAGI", "MASIH NAK TERUSKAN?"],
+ "hook_s": 3.0,
  "music": "emotive",
  "shots": [
   {"c": "3611", "in": 0, "out": 11.6, "vol": 1.0, "subs": true, "punch": [10.3], "kw": [{"at": 10.3, "dur": 1.5, "text": "3 JAM LAGI?!"}]},
-  {"c": "3610", "in": 0, "out": 5.6, "vol": 0.7, "look": "film", "flash": "film", "text": [{"at": 0.2, "dur": 5.2, "small": "06:55 PAGI TADI", "big": "Masih semangat"}]},
+  {"c": "3610", "in": 0, "out": 5.6, "vol": 0.7, "look": "film", "flash": "film", "text": [{"at": 0.2, "dur": 5.2, "small": "06:55 PAGI TADI", "big": "Isi perut dulu"}]},
   {"c": "3662", "in": 0, "out": 6, "vol": 0.35, "text": [{"at": 0.3, "dur": 5.4, "small": "", "big": "Trek masuk hutan bermula"}]},
   {"c": "3661", "in": 0, "out": 8, "vol": 0.35, "text": [{"at": 0.5, "dur": 7, "small": "", "big": "Akar, batu, lumpur..."}]},
   {"c": "3623", "in": 0, "out": 5, "vol": 0.4, "text": [{"at": 0.2, "dur": 4.6, "small": "08:48", "big": "Bunyi air makin kuat"}]},
