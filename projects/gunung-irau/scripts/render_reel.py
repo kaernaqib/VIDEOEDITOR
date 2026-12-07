@@ -155,12 +155,24 @@ def main():
     import sfx as SFX
     sfxw = os.path.join(work, "sfx.wav")
     SFX.track(sfx_ev, total, sfxw)
-    fc = (f"[0:v]ass={ass}:fontsdir={FONTS}[v];"
-          f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];[2:a]volume={a.sfx_gain}[fx];"
-          f"[amb][mus][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", music, "-i", sfxw, "-filter_complex", fc,
-         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", a.out])
+    # audio and video are rendered separately and muxed at the end: one combined ffmpeg pass dropped
+    # ~17 s of audio samples (timestamps stretched), which pushed the sound out of sync with the picture
+    mixw = os.path.join(work, "mix.wav")
+    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", music, "-i", sfxw, "-filter_complex",
+         f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];[2:a]volume={a.sfx_gain}[fx];"
+         f"[amb][mus][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,"
+         f"aresample=48000,atrim=end_sample={round(total * 48000)}[a]",
+         "-map", "[a]", "-c:a", "pcm_s16le", mixw])
+    vid = os.path.join(work, "video.mp4")
+    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS}", "-an",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "19", vid])
+    run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", mixw, "-map", "0:v", "-map", "1:a",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out])
+    # sanity check: audio samples must cover the whole video
+    n = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=nb_frames",
+                            "-of", "csv=p=0", a.out], capture_output=True, text=True).stdout.strip().strip(","))
+    if abs(n * 1024 / 48000 - total) > 0.1:
+        raise SystemExit(f"audio length {n * 1024 / 48000:.2f}s != video {total:.2f}s")
     print(a.out, round(total, 1), "s")
 
 
