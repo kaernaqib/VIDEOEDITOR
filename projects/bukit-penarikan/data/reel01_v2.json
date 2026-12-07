@@ -1,0 +1,485 @@
+{
+ "title": "Bukit Penarikan v2: lebih banyak moment kelakar (replay, freeze, bunyi meme)",
+ "hook": [
+  "BUKIT PUN",
+  "KENA",
+  "SCAM?!"
+ ],
+ "hook_end": 4.0,
+ "music": {
+  "preset": "emotive",
+  "gain": 0.12
+ },
+ "segments": [
+  {
+   "src": "IMG_0467.MOV",
+   "in": 4.4,
+   "out": 8.5,
+   "note": "teaser hook",
+   "subs": [
+    [
+     4.64,
+     "DIA TIPU KITA?"
+    ],
+    [
+     6.84,
+     "NAIK BUKIT PUN"
+    ],
+    [
+     7.52,
+     "KENA *SCAM*?",
+     8.5
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0460.MOV",
+   "in": 0.0,
+   "out": 6.2,
+   "kw": [
+    [
+     0.8,
+     "06:23 PAGI"
+    ]
+   ],
+   "subs": [
+    [
+     0.21,
+     "AWAL LAH *GUYS*",
+     2.4
+    ],
+    [
+     4.29,
+     "TAK *NAMPAK*?",
+     6.2
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0460.MOV",
+   "in": 15.5,
+   "out": 17.4,
+   "sfx": [
+    [
+     16.9,
+     "boing"
+    ]
+   ],
+   "subs": [
+    [
+     15.6,
+     "APA BENDA"
+    ],
+    [
+     16.25,
+     "KITA BUAT *DALAM NI*",
+     17.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0461.MOV",
+   "in": 6.0,
+   "out": 15.6,
+   "sfx": [
+    [
+     12.4,
+     "boing"
+    ]
+   ],
+   "subs": [
+    [
+     6.61,
+     "KAU *OKEY* KE TU?",
+     7.6
+    ],
+    [
+     10.88,
+     "TAK OKEY",
+     12.3
+    ],
+    [
+     12.4,
+     "*ADUH*",
+     12.95
+    ],
+    [
+     13.12,
+     "TINGGAL *SIKIT*",
+     15.0
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0463.MOV",
+   "in": 9.6,
+   "out": 13.3,
+   "subs": [
+    [
+     9.9,
+     "SEMALAM DAH *LARI*",
+     11.05
+    ],
+    [
+     11.08,
+     "HARI NI *MENDAKI*",
+     13.3
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 3.5,
+   "out": 17.2,
+   "punch": [
+    15.74
+   ],
+   "kw": [
+    [
+     15.74,
+     "AKU NAK MATI"
+    ]
+   ],
+   "subs": [
+    [
+     5.42,
+     "SETIAP KALI TRIP"
+    ],
+    [
+     6.02,
+     "MEMANG NAK KENA"
+    ],
+    [
+     6.66,
+     "ORANG *DUKUNG* EH",
+     7.8
+    ],
+    [
+     7.86,
+     "MACAM-MACAM EH",
+     9.5
+    ],
+    [
+     12.34,
+     "OKEY KAH?"
+    ],
+    [
+     13.16,
+     "APA *PERASAAN*?",
+     14.4
+    ],
+    [
+     16.44,
+     "NAK MATI?",
+     17.2
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 15.4,
+   "out": 16.6,
+   "speed": 0.5,
+   "zoom": 1.35,
+   "tag": "REPLAY",
+   "sfx": [
+    [
+     15.4,
+     "scratch"
+    ]
+   ],
+   "subs": [
+    [
+     15.7,
+     "AKU *NAK MATI*",
+     16.6
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 19.6,
+   "out": 22.1,
+   "subs": [
+    [
+     19.84,
+     "KAU NAK OKEY KAH?",
+     20.98
+    ],
+    [
+     21.0,
+     "AKU *SAMPAI*",
+     22.1
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0466.MOV",
+   "in": 0.0,
+   "out": 4.4,
+   "subs": [
+    [
+     2.2,
+     "AWAN HALUS *NIPIS-NIPIS*",
+     4.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0467.MOV",
+   "in": 0.0,
+   "out": 10.0,
+   "punch": [
+    7.52
+   ],
+   "flash": [
+    [
+     7.6,
+     "SCAM?!",
+     "bw"
+    ]
+   ],
+   "subs": [
+    [
+     4.64,
+     "DIA *TIPU* KITA?",
+     6.1
+    ],
+    [
+     6.84,
+     "NAIK BUKIT PUN",
+     7.55
+    ],
+    [
+     9.12,
+     "ADA ATAS *LAGI*?",
+     10.0
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 0.0,
+   "out": 6.0,
+   "subs": [
+    [
+     0.0,
+     "KITA DAH SAMPAI *PUNCAK*",
+     1.6
+    ],
+    [
+     1.62,
+     "LEPAS TU BILA"
+    ],
+    [
+     2.72,
+     "KITA *TURUN* BALIK",
+     3.7
+    ],
+    [
+     3.72,
+     "TIBA-TIBA ADA"
+    ],
+    [
+     5.04,
+     "PUNCAK KAT TU"
+    ],
+    [
+     5.54,
+     "*LAGI* SANA",
+     6.0
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "freeze": 5.95,
+   "dur": 1.2,
+   "zoom": 1.15,
+   "sfx": [
+    [
+     0.0,
+     "scratch"
+    ]
+   ],
+   "title": [
+    [
+     0.05,
+     "PUNCAK TIPU 2.0"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 6.0,
+   "out": 19.3,
+   "punch": [
+    17.04
+   ],
+   "kw": [
+    [
+     17.04,
+     "GIVE UP?"
+    ]
+   ],
+   "sfx": [
+    [
+     19.0,
+     "trombone"
+    ]
+   ],
+   "subs": [
+    [
+     6.98,
+     "WEY *BAPAK* LAH",
+     8.0
+    ],
+    [
+     8.0,
+     "SITU APA?"
+    ],
+    [
+     8.72,
+     "*MID VALLEY* KE ATAS TU?",
+     9.9
+    ],
+    [
+     10.26,
+     "*RAMAI* TU",
+     11.7
+    ],
+    [
+     12.64,
+     "WEY DAH PENAT"
+    ],
+    [
+     13.6,
+     "NAK *HIDUP*",
+     14.4
+    ],
+    [
+     18.7,
+     "PENAT *HIDUP*",
+     19.3
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0495.MOV",
+   "in": 3.5,
+   "out": 9.0,
+   "subs": [
+    [
+     5.58,
+     "*ALMOST* THERE!",
+     7.1
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0496.MOV",
+   "in": 0.0,
+   "out": 2.06
+  },
+  {
+   "src": "IMG_0497.MOV",
+   "in": 0.0,
+   "out": 3.06,
+   "subs": [
+    [
+     1.86,
+     "NAMPAK, NAMPAK, *NAMPAK*",
+     3.06
+    ]
+   ]
+  },
+  {
+   "src": "v5cc059ab.MP4",
+   "in": 3.5,
+   "out": 11.8,
+   "sfx": [
+    [
+     5.0,
+     "slide"
+    ]
+   ],
+   "kw": [
+    [
+     5.3,
+     "TUMBANG"
+    ]
+   ]
+  },
+  {
+   "src": "vbab64f85.MP4",
+   "in": 0.0,
+   "out": 15.28,
+   "sfx": [
+    [
+     6.35,
+     "ding"
+    ]
+   ],
+   "subs": [
+    [
+     3.76,
+     "*CPR*!",
+     5.5
+    ],
+    [
+     5.52,
+     "CPR!",
+     6.25
+    ],
+    [
+     6.3,
+     "*30 KALI*!",
+     7.5
+    ],
+    [
+     9.56,
+     "SELAMAT *PAGI*!",
+     10.55
+    ],
+    [
+     10.62,
+     "SELAMAT *PAGI*!",
+     11.5
+    ],
+    [
+     11.62,
+     "SELAMAT PAGI!",
+     13.0
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 0.0,
+   "out": 8.0,
+   "kw": [
+    [
+     1.0,
+     "MERDEKA!"
+    ]
+   ]
+  },
+  {
+   "src": "v72186bdf.MP4",
+   "in": 0.0,
+   "out": 4.27,
+   "flash": [
+    [
+     0.3,
+     "31 Ogos 2024",
+     "film"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0550.MOV",
+   "in": 0.0,
+   "out": 8.0
+  }
+ ]
+}

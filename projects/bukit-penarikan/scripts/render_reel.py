@@ -4,12 +4,13 @@ Gaya: hook FR-01 (kuning bertindan + thud), caption Anton putih y 76% dengan sat
 KW-01 kata kunci kuning bawah (pop), TR-02 punch-in 1.25x, TR-01/TR-03 kilat bw/filem (whoosh),
 zoom potongan 1.08x, muzik dijana (cinematic-quote make_music), -14 LUFS.
 Masa dalam reel.json ikut masa fail sumber."""
-import json, os, subprocess, sys
+import json, math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "skills", "clipper-agent", "scripts"))
 sys.path.insert(0, os.path.join(ROOT, "skills", "cinematic-quote", "scripts"))
 import stylefx  # noqa: E402
+import meme_sfx  # noqa: E402
 from cinematic_quote import make_music  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -26,8 +27,10 @@ def has_audio(p):
 
 
 def seg_filter(sg):
-    d = sg["out"] - sg["in"]
-    z = ["1+0.08*max(0\\,1-t/0.3)"]
+    sp = sg.get("speed", 1.0)
+    d = sg["dur"] if "freeze" in sg else (sg["out"] - sg["in"]) / sp
+    z0 = sg.get("zoom", 1.0)
+    z = [f"{z0}+0.08*max(0\\,1-t/0.3)"]
     for p in sg.get("punch", []):
         lt = p - sg["in"]
         z.append(f"1+0.25*min(1\\,max(0\\,(t-{lt:.2f})/0.15))*lt(t\\,{lt + 1.25:.2f})")
@@ -46,6 +49,8 @@ def seg_filter(sg):
             f.append(f"hue=s=0:{en}")
             f.append(f"eq=contrast=1.2:{en}")
         f.append(f"drawbox=c=white@0.85:t=fill:enable='between(t,{lt:.2f},{lt + 0.12:.2f})'")
+    if sp != 1.0:
+        f.insert(0, f"setpts=PTS/{sp}")
     f += ["setsar=1", f"fps={FPS}", "format=yuv420p"]
     return ",".join(f), d
 
@@ -70,22 +75,35 @@ def main(spec_p, src, work, out):
     work = os.path.abspath(work)
     os.makedirs(work, exist_ok=True)
     segs, off = [], 0.0
-    hook_lines, pops, flashes, subs, sfx = [], [], [], [], []
+    hook_lines, pops, flashes, subs, sfx, titles = [], [], [], [], [], []
     for t, line in zip([0.1, 0.5, 0.9], S["hook"]):
         hook_lines.append((t, line)); sfx.append(("thud", t))
     for i, sg in enumerate(S["segments"]):
         vf, d = seg_filter(sg)
         p = os.path.join(work, f"s{i:02d}.mp4")
         inp = os.path.join(src, sg["src"])
-        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sg["in"]), "-to", str(sg["out"]), "-i", inp]
-        if not has_audio(inp):
+        sp = sg.get("speed", 1.0)
+        if "freeze" in sg:
+            sg["in"] = 0.0
+            cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(d), "-i", os.path.join(work, f"s{i:02d}_still.png"),
+                   "-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
+            run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, "-frames:v", "1", os.path.join(work, f"s{i:02d}_still.png")])
+        else:
+            cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sg["in"]), "-to", str(sg["out"]), "-i", inp]
+        if "freeze" not in sg and not has_audio(inp):
             cmd += ["-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
-        cmd += ["-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08",
+        cmd += ["-vf", vf, "-af", (f"atempo={sp}," if sp != 1.0 else "") + "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08",
                 "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
         if os.environ.get("REUSE") != "1" or not os.path.exists(p):
             run(cmd)
         segs.append(p)
-        g = lambda t: off + t - sg["in"]
+        g = lambda t: off + (t - sg["in"]) / sp
+        for t, name in sg.get("sfx", []):
+            sfx.append((name, g(t)))
+        for t, w in sg.get("title", []):
+            titles.append((g(t), w))
+        if sg.get("tag"):
+            titles.append((off + 0.05, "TAG:" + sg["tag"], off + d - 0.05))
         for t, w in sg.get("kw", []):
             pops.append((g(t), w)); sfx.append(("pop", g(t)))
         for t in sg.get("punch", []):
@@ -110,24 +128,33 @@ def main(spec_p, src, work, out):
     for t0, t1, s in subs:
         ev.append(f"Dialogue: 2,{stylefx.ats(t0)},{stylefx.ats(t1)},Cap,,0,0,0,,"
                   f"{{\\an5\\pos({W // 2},{int(H * 0.76)})\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}}{cap_text(esc(s))}")
+    for tt in titles:
+        if tt[1].startswith("TAG:"):
+            ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},Tag,,0,0,0,,{{\\an7\\pos(60,{int(H * 0.33)})}}{tt[1][4:]}")
+        else:
+            ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(min(dur, tt[0] + 1.3))},FlashW,,0,0,0,,"
+                      f"{{\\an5\\pos({W // 2},{int(H * 0.24)})\\c{stylefx.ass_color(YEL)}&\\fscx130\\fscy130\\t(0,120,\\fscx100\\fscy100)}}{esc(tt[1])}")
     ass = os.path.join(work, "fx.ass")
     with open(ass, "w", encoding="utf-8") as f:
         f.write(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n\n[V4+ Styles]\n"
                 "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
                 + stylefx.ass_styles(st)
+                + "Style: Tag,Space Mono,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,2,0,1,3,2,7,60,60,0,1\n"
                 + "Style: Cap,Anton,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,6,3,5,60,60,0,1\n"
                 "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n")
 
     sd = stylefx.make_sfx(os.path.join(work, "sfx"))
+    meme_sfx.make(sd)
+    loud = {"trombone": 0.45, "boing": 0.4, "scratch": 0.5, "ding": 0.35, "slide": 0.4}
     mus = os.path.join(work, "music.wav")
-    make_music(S["music"]["preset"], dur, mus)
+    make_music(S["music"]["preset"], float(math.ceil(dur)), mus)  # tempoh pecahan boleh pecahkan make_music
     ins = ["-i", body, "-i", mus]
     fc = [f"[1:a]volume={S['music']['gain']}[m]"]
     mix = ["[0:a]", "[m]"]
     for j, (name, t) in enumerate(sfx):
         ins += ["-i", os.path.join(str(sd), f"{name}.wav")]
         ms = int(t * 1000)
-        fc.append(f"[{j + 2}:a]volume=0.35,adelay={ms}|{ms},aformat=channel_layouts=stereo[x{j}]")
+        fc.append(f"[{j + 2}:a]volume={loud.get(name, 0.35)},adelay={ms}|{ms},aformat=channel_layouts=stereo[x{j}]")
         mix.append(f"[x{j}]")
     fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     fc.append(f"[0:v]ass='{ass}'[v]")
