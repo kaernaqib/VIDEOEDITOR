@@ -3,63 +3,80 @@
  "version": 2,
  "card": "projects/trje51nvtuuncltcuwxz",
  "rule": "10 reel 60-75 s, setiap satu ada konteks (anchor cakap/aksi), B-roll boleh berulang antara reel (dia setuju 7 Dis).",
+ "duplicates": {
+  "3661": "3624",
+  "3612": "3663",
+  "3613": "3662",
+  "3614": "3665",
+  "3660": "3665",
+  "3666": "3665"
+ },
+ "duplicates_note": "Salinan 720p / muat naik semula dalam folder Drive (isi sama). Jangan guna kedua-dua dalam satu reel; pilih fail 4K asal.",
  "reels": [
   {
    "id": "01",
    "title": "3 jam redah hutan",
-   "headline": ["PACAK LAGI, 3 JAM LAGI", "MASIH NAK TERUSKAN?"],
-   "story": "Pagi berkumpul, mula trek, mengeluh 'pacak lagi' dan '3 jam lagi', redah hutan, berakhir dengan reveal air terjun.",
-   "dur": 72.1,
+   "headline": [
+    "3 JAM REDAH HUTAN PACAK",
+    "DEMI TEMPAT NI"
+   ],
+   "story": "Hook: hasil akhir (air terjun) 3 s, imbas kembali sarapan, mula trek dengan geng, 'pacak lagi, 3 jam lagi', tangga, kanopi, anak sungai, 'akhirnya', reveal air terjun. Lihat edit_r01.json.",
+   "dur": 60.3,
    "clips": [
     [
-     "3610",
-     0,
-     5.6
-    ],
-    [
-     "3611",
-     0,
-     11.6
-    ],
-    [
-     "3623",
-     0,
+     "3641",
+     2,
      5
     ],
     [
-     "3624",
+     "3610",
      0,
-     12
+     4.5
     ],
     [
-     "3625",
-     0,
-     6.9
-    ],
-    [
-     "3638",
-     0,
-     7
-    ],
-    [
-     "3661",
-     0,
-     8
+     "3622",
+     0.7,
+     5.2
     ],
     [
      "3662",
      0,
+     5
+    ],
+    [
+     "3611",
+     2,
+     11.6
+    ],
+    [
+     "3663",
+     0,
      6
     ],
     [
-     "3640",
+     "3638",
+     6.2,
+     10
+    ],
+    [
+     "3624",
      0,
-     5
+     9
+    ],
+    [
+     "3625",
+     2,
+     6.9
     ],
     [
      "3626",
      0,
      5
+    ],
+    [
+     "3640",
+     0.3,
+     5.3
     ]
    ]
   },
@@ -420,12 +437,12 @@
     "TIBA-TIBA MASUK BANDAR?!"
    ],
    "story": "Jalan pulang, tergelincir, finishing line, 'budak-budak ni keluar dari mana, tahu-tahu jalan raya'.",
-   "dur": 69,
+   "dur": 61,
    "clips": [
     [
-     "3661",
+     "3659",
      0,
-     10
+     8
     ],
     [
      "3662",
@@ -441,11 +458,6 @@
      "3664",
      0,
      35
-    ],
-    [
-     "3612",
-     0,
-     6
     ]
    ]
   },
@@ -457,7 +469,7 @@
     "HIKING BUKIT WAWASAN?"
    ],
    "story": "Recap highlight semua momen ikut beat, tutup dengan pandangan akhir dan 'take off'.",
-   "dur": 81.8,
+   "dur": 73.6,
    "clips": [
     [
      "3611",
@@ -515,24 +527,19 @@
      25
     ],
     [
-     "3613",
-     0,
-     6
-    ],
-    [
-     "3614",
+     "3662",
      0,
      5
+    ],
+    [
+     "3638",
+     6.2,
+     10
     ],
     [
      "3665",
      0,
      9.5
-    ],
-    [
-     "3666",
-     0,
-     6
     ]
    ]
   }

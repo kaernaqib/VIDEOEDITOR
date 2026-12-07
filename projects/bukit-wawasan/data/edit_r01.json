@@ -1,19 +1,21 @@
 {
  "id": "01",
  "out": "renders/reel_01.mp4",
- "headline": ["PACAK LAGI, 3 JAM LAGI", "MASIH NAK TERUSKAN?"],
+ "headline": ["3 JAM REDAH HUTAN PACAK", "DEMI TEMPAT NI"],
  "hook_s": 3.0,
  "music": "emotive",
+ "note": "v3 7 Dis: hook = hasil akhir dulu (air terjun 3641), kemudian imbas kembali dari pagi. 3661 salinan 3624 dan 3623 scene sama, jadi babak anak sungai sekali sahaja. 3638 bermula dengan air terjun, guna bahagian kanopi sahaja (6.2 s+).",
  "shots": [
-  {"c": "3611", "in": 0, "out": 11.6, "vol": 1.0, "subs": true, "punch": [10.3], "kw": [{"at": 10.3, "dur": 1.5, "text": "3 JAM LAGI?!"}]},
-  {"c": "3610", "in": 0, "out": 5.6, "vol": 0.7, "look": "film", "flash": "film", "text": [{"at": 0.2, "dur": 5.2, "small": "06:55 PAGI TADI", "big": "Isi perut dulu"}]},
-  {"c": "3662", "in": 0, "out": 6, "vol": 0.35, "text": [{"at": 0.3, "dur": 5.4, "small": "", "big": "Trek masuk hutan bermula"}]},
-  {"c": "3661", "in": 0, "out": 8, "vol": 0.35, "text": [{"at": 0.5, "dur": 7, "small": "", "big": "Akar, batu, lumpur..."}]},
-  {"c": "3623", "in": 0, "out": 5, "vol": 0.4, "text": [{"at": 0.2, "dur": 4.6, "small": "08:48", "big": "Bunyi air makin kuat"}]},
-  {"c": "3624", "in": 0, "out": 12, "vol": 0.45, "text": [{"at": 5.5, "dur": 6, "small": "", "big": "Sikit lagi katanya..."}]},
-  {"c": "3638", "in": 0, "out": 7, "vol": 0.4},
-  {"c": "3625", "in": 0, "out": 6.9, "vol": 0.5, "text": [{"at": 0.5, "dur": 6, "small": "08:50", "big": "Akhirnya nampak juga"}]},
+  {"c": "3641", "in": 2.0, "out": 5.0, "vol": 0.6},
+  {"c": "3610", "in": 0, "out": 4.5, "vol": 0.7, "look": "film", "flash": "film", "text": [{"at": 0.2, "dur": 4.2, "small": "06:55 PAGI TADI", "big": "Isi perut dulu"}]},
+  {"c": "3622", "in": 0.7, "out": 5.2, "vol": 0.15, "text": [{"at": 0.3, "dur": 4.1, "small": "", "big": "Mula trek dengan geng"}]},
+  {"c": "3662", "in": 0, "out": 5, "vol": 0.35, "text": [{"at": 0.3, "dur": 4.5, "small": "", "big": "Masuk hutan..."}]},
+  {"c": "3611", "in": 2.0, "out": 11.6, "vol": 1.0, "subs": true, "punch": [8.4], "kw": [{"at": 8.4, "dur": 1.5, "text": "3 JAM LAGI?!"}]},
+  {"c": "3663", "in": 0, "out": 6, "vol": 0.35, "text": [{"at": 0.3, "dur": 5.5, "small": "", "big": "Pacak tak habis-habis"}]},
+  {"c": "3638", "in": 6.2, "out": 10, "vol": 0.4},
+  {"c": "3624", "in": 0, "out": 9, "vol": 0.45, "text": [{"at": 0.3, "dur": 4.0, "small": "08:48", "big": "Bunyi air makin kuat"}, {"at": 4.6, "dur": 4.2, "small": "", "big": "Sikit lagi katanya..."}]},
+  {"c": "3625", "in": 2.0, "out": 6.9, "vol": 0.5, "text": [{"at": 0.3, "dur": 4.4, "small": "08:50", "big": "Akhirnya!"}]},
   {"c": "3626", "in": 0, "out": 5, "vol": 0.6, "flash": "bw", "punch": [0.15], "kw": [{"at": 0.15, "dur": 2.2, "text": "AIR TERJUN!"}]},
-  {"c": "3640", "in": 0, "out": 5, "vol": 0.6, "text": [{"at": 0.6, "dur": 4.3, "small": "", "big": "Sambung reel seterusnya"}]}
+  {"c": "3640", "in": 0.3, "out": 5.3, "vol": 0.6, "text": [{"at": 0.6, "dur": 4.3, "small": "", "big": "Sambung reel seterusnya"}]}
  ]
 }

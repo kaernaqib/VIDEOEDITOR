@@ -1,7 +1,7 @@
 import json
 R = [
- ("01","3 jam redah hutan",["PACAK LAGI, 3 JAM LAGI","MASIH NAK TERUSKAN?"],"Pagi berkumpul, mula trek, mengeluh 'pacak lagi' dan '3 jam lagi', redah hutan, berakhir dengan reveal air terjun.",
-  [["3610",0,5.6],["3611",0,11.6],["3623",0,5],["3624",0,12],["3625",0,6.9],["3638",0,7],["3661",0,8],["3662",0,6],["3640",0,5],["3626",0,5]]),
+ ("01","3 jam redah hutan",["3 JAM REDAH HUTAN PACAK","DEMI TEMPAT NI"],"Hook: hasil akhir (air terjun) 3 s, imbas kembali sarapan, mula trek dengan geng, 'pacak lagi, 3 jam lagi', tangga, kanopi, anak sungai, 'akhirnya', reveal air terjun. Lihat edit_r01.json.",
+  [["3641",2,5],["3610",0,4.5],["3622",0.7,5.2],["3662",0,5],["3611",2,11.6],["3663",0,6],["3638",6.2,10],["3624",0,9],["3625",2,6.9],["3626",0,5],["3640",0.3,5.3]]),
  ("02","Sampai air terjun pertama",["3 JAM JALAN KAKI","INI YANG KAMI JUMPA"],"Reveal air terjun pertama, masuk air, berenang, suasana kolam.",
   [["3626",0,5],["3641",0,10],["3639",0,5.3],["3631",0,10],["3617",0,10.7],["3629",4,16],["3619",0,8],["3640",0,7.4]]),
  ("03","Terjun pertama: okay go!",["DIA KIRA 1, 2, 3","TERUS TERJUN!"],"Build-up atas batu, 'Okay go!', terjun, 'woohoo, mantap!', reaksi kawan dalam air.",
@@ -17,12 +17,14 @@ R = [
  ("08","Penat lah, kau yang tekan",["TURUN BATU LICIN","SAMBIL GADUH MANJA"],"Turun batu licin, usik-mengusik 'laju gila', 'penat lah', 'kau yang tekan', sampai kolam.",
   [["3649",0,20],["3649",26,34],["3649",44,52],["3649",60,70.8],["3658",0,9.1],["3659",0,8],["3660",0,6]]),
  ("09","Tiba-tiba masuk bandar",["KELUAR HUTAN","TIBA-TIBA MASUK BANDAR?!"],"Jalan pulang, tergelincir, finishing line, 'budak-budak ni keluar dari mana, tahu-tahu jalan raya'.",
-  [["3661",0,10],["3662",0,8],["3663",0,10],["3664",0,35],["3612",0,6]]),
+  [["3659",0,8],["3662",0,8],["3663",0,10],["3664",0,35]]),
  ("10","Recap Bukit Wawasan",["BERBALOI KE","HIKING BUKIT WAWASAN?"],"Recap highlight semua momen ikut beat, tutup dengan pandangan akhir dan 'take off'.",
-  [["3611",4,9],["3624",2,6],["3626",0,4],["3627",9,18],["3618",3,7],["3653",0,2.3],["3643",25,31],["3644",0,3],["3645",2,7],["3649",5,10],["3664",17,25],["3613",0,6],["3614",0,5],["3665",0,9.5],["3666",0,6]]),
+  [["3611",4,9],["3624",2,6],["3626",0,4],["3627",9,18],["3618",3,7],["3653",0,2.3],["3643",25,31],["3644",0,3],["3645",2,7],["3649",5,10],["3664",17,25],["3662",0,5],["3638",6.2,10],["3665",0,9.5]]),
 ]
 out = {"project":"bukit-wawasan","version":2,"card":"projects/trje51nvtuuncltcuwxz",
  "rule":"10 reel 60-75 s, setiap satu ada konteks (anchor cakap/aksi), B-roll boleh berulang antara reel (dia setuju 7 Dis).",
+ "duplicates":{"3661":"3624","3612":"3663","3613":"3662","3614":"3665","3660":"3665","3666":"3665"},
+ "duplicates_note":"Salinan 720p / muat naik semula dalam folder Drive (isi sama). Jangan guna kedua-dua dalam satu reel; pilih fail 4K asal.",
  "reels":[]}
 for i,t,h,s,c in R:
     d = round(sum(b-a for _,a,b in c),1)
