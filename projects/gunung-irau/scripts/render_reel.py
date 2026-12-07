@@ -4,7 +4,7 @@ usage: python render_reel.py plan.json <reel id> <src dir> <out.mp4> [--subs sub
 
 - clips: [name, in, out, note] from plan.json, file found in <src dir> by IMG number
 - footage is portrait (phone, rotated): scale+crop to 1080x1920, 30 fps
-- headline: 2 lines Anton (purple #CA00FF / white), top of screen, whole reel
+- headline: 2 lines Anton (purple #CA00FF / white), top of screen, first 3 s only (--headline-secs), pop in + fade out
 - subtitles (optional subs.json: [[t_start, t_end, "text", "highlight word"], ...] on reel time):
   Montserrat ExtraBold, white + one purple #A773F8 word with purple glow, at ~76% height
 - audio: ambient from clips + synthesised royalty-free beat (skills/beat-montage/scripts/beat.py), -14 LUFS
@@ -34,7 +34,7 @@ def ass_time(t):
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def build_ass(path, headline, subs, total):
+def build_ass(path, headline, subs, total, hsecs=3.0):
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -51,9 +51,10 @@ Style: Sub,Montserrat ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00F873A7,&H00000000,0
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    end = ass_time(total)
-    ev.append(f"Dialogue: 2,0:00:00.00,{end},H1,,0,0,0,,{{\\pos({W//2},230)\\fad(250,0)}}{headline[0]}")
-    ev.append(f"Dialogue: 2,0:00:00.00,{end},H2,,0,0,0,,{{\\pos({W//2},390)\\fad(250,0)}}{headline[1]}")
+    end = ass_time(min(hsecs, total) if hsecs > 0 else total)
+    pop = "\\fscx60\\fscy60\\t(0,180,\\fscx108\\fscy108)\\t(180,300,\\fscx100\\fscy100)\\fad(120,350)"
+    ev.append(f"Dialogue: 2,0:00:00.00,{end},H1,,0,0,0,,{{\\pos({W//2},230){pop}}}{headline[0]}")
+    ev.append(f"Dialogue: 2,0:00:00.12,{end},H2,,0,0,0,,{{\\pos({W//2},390){pop}}}{headline[1]}")
     for s in subs or []:
         t0, t1, text = s[0], s[1], s[2]
         hl = s[3] if len(s) > 3 else ""
@@ -75,6 +76,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan"); ap.add_argument("reel"); ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--subs"); ap.add_argument("--beat-variant", type=int, default=3)
+    ap.add_argument("--headline-secs", type=float, default=3.0, help="0 = whole reel")
     ap.add_argument("--music-gain", type=float, default=0.32)
     a = ap.parse_args()
     plan = json.load(open(a.plan, encoding="utf-8"))
@@ -105,7 +107,7 @@ def main():
          music])
     ass = os.path.join(work, "text.ass")
     subs = json.load(open(a.subs, encoding="utf-8")) if a.subs else []
-    build_ass(ass, reel["headline"], subs, total)
+    build_ass(ass, reel["headline"], subs, total, a.headline_secs)
     fc = (f"[0:v]ass={ass}:fontsdir={FONTS}[v];"
           f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];"
           f"[amb][mus]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
