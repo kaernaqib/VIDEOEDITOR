@@ -104,7 +104,10 @@ def main():
             if nt1 > src_len - 0.05:
                 tgt = math.floor(end / grid) * grid; nt1 = t0 + (tgt - t_cursor) * sp
             t1 = nt1
-        p = os.path.join(work, f"p{i:03d}.mp4")
+        p = os.path.join(work, f"p{i:03d}.mkv")
+        nf = max(1, round((t1 - t0) / sp * FPS))          # exact frame count for this part
+        dur = nf / FPS
+        ns = round(dur * 48000)                           # exact audio samples, same length as the video
         zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
         vf = (f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H},"
               f"setpts=PTS/{sp},fps={FPS},setsar=1,format=yuv420p")
@@ -114,13 +117,14 @@ def main():
         while r > 2.0:
             at.append("atempo=2.0"); r /= 2.0
         at.append(f"atempo={r:.4f}")
-        af = "aresample=48000,aformat=channel_layouts=stereo," + ",".join(at) + f",volume={vol}"
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-t", f"{t1 - t0}", "-i", find(a.src, name),
-             "-vf", vf, "-af", af, "-shortest",
-             "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", p])
+        vf += ",tpad=stop_mode=clone:stop_duration=1"
+        af = ("aresample=48000:async=1:first_pts=0,aformat=sample_fmts=s16:channel_layouts=stereo," + ",".join(at)
+              + f",volume={vol},apad,atrim=end_sample={ns},asetpts=N/SR/TB")
+        # PCM audio in the intermediate parts: no AAC priming delay, so 30 joins cannot drift
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-t", f"{t1 - t0 + 0.5}", "-i", find(a.src, name),
+             "-vf", vf, "-af", af, "-frames:v", str(nf),
+             "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "pcm_s16le", p])
         parts.append(p)
-        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
-                                   capture_output=True, text=True).stdout)
         if o.get("whoosh"):
             sfx_ev.append(("whoosh", max(0, t_cursor - 0.22), 0.5))
         if o.get("flash") and o.get("shutter", True) and not o.get("whoosh"):
@@ -133,10 +137,9 @@ def main():
         t_cursor += dur
     lst = os.path.join(work, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
-    base = os.path.join(work, "base.mp4")
+    base = os.path.join(work, "base.mkv")
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
-    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", base],
-                                 capture_output=True, text=True).stdout)
+    total = round(t_cursor, 3)
     # music: two 60 s beats crossfaded, trimmed to reel length
     b1, b2 = os.path.join(work, "b1.wav"), os.path.join(work, "b2.wav")
     run([sys.executable, BEAT, b1, str(a.beat_variant)])
