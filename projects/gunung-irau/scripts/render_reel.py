@@ -1,0 +1,119 @@
+"""Render one Gunung Irau reel from plan.json (vertical footage, full 9:16).
+
+usage: python render_reel.py plan.json <reel id> <src dir> <out.mp4> [--subs subs.json] [--beat-variant N]
+
+- clips: [name, in, out, note] from plan.json, file found in <src dir> by IMG number
+- footage is portrait (phone, rotated): scale+crop to 1080x1920, 30 fps
+- headline: 2 lines Anton (purple #CA00FF / white), top of screen, whole reel
+- subtitles (optional subs.json: [[t_start, t_end, "text", "highlight word"], ...] on reel time):
+  Montserrat ExtraBold, white + one purple #A773F8 word with purple glow, at ~76% height
+- audio: ambient from clips + synthesised royalty-free beat (skills/beat-montage/scripts/beat.py), -14 LUFS
+"""
+import json, os, subprocess, sys, tempfile, argparse
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+FONTS = os.path.join(ROOT, "skills", "clipper-agent", "fonts")
+BEAT = os.path.join(ROOT, "skills", "beat-montage", "scripts", "beat.py")
+W, H, FPS = 1080, 1920, 30
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL)
+
+
+def find(src, name):
+    num = name.split("_")[-1]
+    for f in sorted(os.listdir(src)):
+        if num in f:
+            return os.path.join(src, f)
+    raise FileNotFoundError(name)
+
+
+def ass_time(t):
+    h, t = divmod(t, 3600); m, s = divmod(t, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def build_ass(path, headline, subs, total):
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: H1,Anton,165,&H00FF00CA,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,4,8,40,40,0,1
+Style: H2,Anton,165,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,4,8,40,40,0,1
+Style: Sub,Montserrat ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00F873A7,&H00000000,0,0,0,0,100,100,0,0,1,3,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    end = ass_time(total)
+    ev.append(f"Dialogue: 2,0:00:00.00,{end},H1,,0,0,0,,{{\\pos({W//2},230)\\fad(250,0)}}{headline[0]}")
+    ev.append(f"Dialogue: 2,0:00:00.00,{end},H2,,0,0,0,,{{\\pos({W//2},390)\\fad(250,0)}}{headline[1]}")
+    for s in subs or []:
+        t0, t1, text = s[0], s[1], s[2]
+        hl = s[3] if len(s) > 3 else ""
+        words = []
+        for w in text.split():
+            if hl and w.strip(",.!?").lower() == hl.lower():
+                words.append(f"{{\\c&HF873A7&}}{w}{{\\c&HFFFFFF&}}")
+            else:
+                words.append(w)
+        body = " ".join(words)
+        pos = f"\\pos({W//2},{int(H*0.76)})"
+        # glow layer + sharp layer
+        ev.append(f"Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Sub,,0,0,0,,{{{pos}\\bord14\\blur12\\3c&HF873A7&\\1a&HFF&\\3a&H70&}}{text}")
+        ev.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Sub,,0,0,0,,{{{pos}\\bord3\\3c&H000000&}}{body}")
+    open(path, "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan"); ap.add_argument("reel"); ap.add_argument("src"); ap.add_argument("out")
+    ap.add_argument("--subs"); ap.add_argument("--beat-variant", type=int, default=3)
+    ap.add_argument("--music-gain", type=float, default=0.32)
+    a = ap.parse_args()
+    plan = json.load(open(a.plan, encoding="utf-8"))
+    reel = next(r for r in plan["reels"] if r["id"] == a.reel)
+    work = tempfile.mkdtemp(prefix=f"irau{a.reel}_")
+    parts = []
+    for i, (name, t0, t1, _note) in enumerate(reel["clips"]):
+        p = os.path.join(work, f"p{i:03d}.mp4")
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"fps={FPS},setsar=1,format=yuv420p")
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-t", f"{t1 - t0}", "-i", find(a.src, name),
+             "-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo",
+             "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", p])
+        parts.append(p)
+    lst = os.path.join(work, "list.txt")
+    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    base = os.path.join(work, "base.mp4")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", base],
+                                 capture_output=True, text=True).stdout)
+    # music: two 60 s beats crossfaded, trimmed to reel length
+    b1, b2 = os.path.join(work, "b1.wav"), os.path.join(work, "b2.wav")
+    run([sys.executable, BEAT, b1, str(a.beat_variant)])
+    run([sys.executable, BEAT, b2, str(a.beat_variant + 1)])
+    music = os.path.join(work, "music.wav")
+    run(["ffmpeg", "-v", "error", "-y", "-i", b1, "-i", b2, "-filter_complex",
+         f"[0][1]acrossfade=d=4,atrim=0:{total},afade=t=in:d=1,afade=t=out:st={max(0, total - 3)}:d=3",
+         music])
+    ass = os.path.join(work, "text.ass")
+    subs = json.load(open(a.subs, encoding="utf-8")) if a.subs else []
+    build_ass(ass, reel["headline"], subs, total)
+    fc = (f"[0:v]ass={ass}:fontsdir={FONTS}[v];"
+          f"[0:a]volume=0.9[amb];[1:a]volume={a.music_gain}[mus];"
+          f"[amb][mus]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", music, "-filter_complex", fc,
+         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", a.out])
+    print(a.out, round(total, 1), "s")
+
+
+if __name__ == "__main__":
+    main()
