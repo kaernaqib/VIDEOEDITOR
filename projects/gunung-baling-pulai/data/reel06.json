@@ -1,0 +1,302 @@
+{
+ "title": "Gunung Baling Pulai Reel 06: Turun Pulai: jambatan dah roboh",
+ "hook": [
+  "JAMBATAN",
+  "DAH ROBOH!",
+  "MACAM MANA BALIK?"
+ ],
+ "hook_end": 4.0,
+ "music": {
+  "preset": "emotive",
+  "gain": 0.12
+ },
+ "segments": [
+  {
+   "src": "2022_06_12_11_15_IMG_4883.MOV",
+   "in": 2.0,
+   "out": 5.8,
+   "subs": [
+    [
+     4.0,
+     "JAMBATAN PUN DAH *ROBOH*",
+     5.8
+    ]
+   ],
+   "note": "teaser"
+  },
+  {
+   "src": "2022_06_12_08_50_IMG_4879.MOV",
+   "in": 0.0,
+   "out": 6.7,
+   "subs": [
+    [
+     0,
+     "OKAY, BOM SATU, BOM DUA",
+     2.4
+    ],
+    [
+     4.4,
+     "FEEL THE *BOMB*!",
+     5.3
+    ],
+    [
+     5.5,
+     "JALAN CEPAT SIKIT ADIK",
+     6.7
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_10_02_IMG_4860.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_12_10_05_IMG_4861.MOV",
+   "in": 0.0,
+   "out": 4.0
+  },
+  {
+   "src": "2022_06_12_10_31_IMG_4863.MOV",
+   "in": 0.0,
+   "out": 4.0
+  },
+  {
+   "src": "2022_06_12_10_33_IMG_4864.MOV",
+   "in": 1.1,
+   "out": 7.6,
+   "subs": [
+    [
+     1.1,
+     "SEKEJAP, TUNGGU",
+     2.3
+    ],
+    [
+     2.3,
+     "ORANG BELAKANG *MASUK*",
+     3.5
+    ],
+    [
+     4.2,
+     "MASUK SAHAJA",
+     5.3
+    ],
+    [
+     6.8,
+     "*LARI*!",
+     7.6
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_10_33_IMG_4864.MOV",
+   "in": 19.4,
+   "out": 23.0,
+   "subs": [
+    [
+     19.6,
+     "*SYABAS*!",
+     20.4
+    ],
+    [
+     22.2,
+     "NAMPAK *CANTIK*",
+     23.0
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_10_42_IMG_4865.MOV",
+   "in": 5.0,
+   "out": 15.6,
+   "kw": [
+    [
+     12.6,
+     "HUJAN MALAM TADI"
+    ]
+   ],
+   "subs": [
+    [
+     5.6,
+     "TENGOK... AIR",
+     8.0
+    ],
+    [
+     8.8,
+     "*STARTING POINT*",
+     12.4
+    ],
+    [
+     12.4,
+     "HUJAN *MALAM TADI*",
+     15.6
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_10_43_IMG_5003.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_10_46_IMG_4866.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_12_10_47_IMG_4880.MOV",
+   "in": 0.0,
+   "out": 8.0
+  },
+  {
+   "src": "2022_06_12_11_09_IMG_5175.MOV",
+   "in": 2.0,
+   "out": 7.2,
+   "subs": [
+    [
+     3.8,
+     "*JANGANLAH* DUDUK",
+     5.5
+    ],
+    [
+     5.5,
+     "TAK BOLEH LAH",
+     7.2
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_11_10_IMG_5205.MOV",
+   "in": 0.0,
+   "out": 5.0
+  },
+  {
+   "src": "2022_06_12_11_12_IMG_4881.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_12_11_14_IMG_4882.MOV",
+   "in": 0.0,
+   "out": 12.5,
+   "subs": [
+    [
+     0,
+     "KE PUNCAK GUNUNG PULAI",
+     1.8
+    ],
+    [
+     1.8,
+     "KORANG AKAN LALU *BENDA NI*",
+     3.6
+    ],
+    [
+     5.3,
+     "KORANG NAMPAK NI APA?",
+     6.2
+    ],
+    [
+     7.2,
+     "NI *SWIMMING POOL*",
+     8.6
+    ],
+    [
+     10.3,
+     "*INTELLIGENT* PEOPLE",
+     11.1
+    ],
+    [
+     12.0,
+     "LET'S GO!",
+     12.5
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_11_15_IMG_4883.MOV",
+   "in": 0.0,
+   "out": 14.0,
+   "punch": [
+    4.0
+   ],
+   "flash": [
+    [
+     4.0,
+     "ROBOH!",
+     "bw"
+    ]
+   ],
+   "subs": [
+    [
+     0,
+     "KITA KENA LALU *JAMBATAN*",
+     2.0
+    ],
+    [
+     2.0,
+     "TAPI SEMALAM HUJAN LEBAT",
+     3.8
+    ],
+    [
+     4.0,
+     "KAU TENGOK, JAMBATAN PUN DAH *ROBOH*",
+     5.8
+    ],
+    [
+     7.5,
+     "DIBAWA AIR ENTAH KE MANA",
+     10.5
+    ],
+    [
+     10.5,
+     "TAPI *JANGAN RISAU*",
+     11.9
+    ],
+    [
+     11.9,
+     "KITA ADA JALAN LAIN",
+     14.0
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_11_15_IMG_5176.MOV",
+   "in": 0.0,
+   "out": 8.0,
+   "subs": [
+    [
+     0,
+     "ADUH, *MAIN AIR*!",
+     1.5
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_11_16_IMG_4884.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_12_11_54_IMG_4794.MOV",
+   "in": 0.0,
+   "out": 7.7,
+   "subs": [
+    [
+     0,
+     "*CARBO LOADING* DULU GUYS",
+     4.6
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_17_03_IMG_5202.MOV",
+   "in": 0.0,
+   "out": 8.0
+  },
+  {
+   "src": "2022_06_12_21_47_IMG_5226.MOV",
+   "in": 0.0,
+   "out": 6.0
+  }
+ ]
+}

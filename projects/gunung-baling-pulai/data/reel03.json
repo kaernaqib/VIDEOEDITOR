@@ -1,0 +1,215 @@
+{
+ "title": "Gunung Baling Pulai Reel 03: Sarapan atas puncak, turun Baling",
+ "hook": [
+  "MAKAN",
+  "ATAS PUNCAK",
+  "LAGI SEDAP KE?"
+ ],
+ "hook_end": 4.0,
+ "music": {
+  "preset": "piano",
+  "gain": 0.12
+ },
+ "segments": [
+  {
+   "src": "2022_06_11_09_00_IMG_4753.MOV",
+   "in": 2.3,
+   "out": 6.3,
+   "note": "teaser"
+  },
+  {
+   "src": "2022_06_11_08_37_IMG_4703.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_08_43_IMG_4706.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_08_43_IMG_4707.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_08_44_IMG_4712.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_08_44_IMG_4715.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_08_44_IMG_4720.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_08_27_IMG_4634.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_11_08_50_IMG_4597.MOV",
+   "in": 0.0,
+   "out": 2.7
+  },
+  {
+   "src": "2022_06_11_08_50_IMG_4598.MOV",
+   "in": 0.0,
+   "out": 9.3,
+   "subs": [
+    [
+     0,
+     "AWAL LAGI",
+     1.7
+    ],
+    [
+     6.1,
+     "NANTI KITA *BERJEMAAH*",
+     8.7
+    ],
+    [
+     8.7,
+     "JEMAAH!",
+     9.3
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_11_08_53_IMG_4599.MOV",
+   "in": 0.0,
+   "out": 12.0,
+   "kw": [
+    [
+     0.4,
+     "CARBO LOADING"
+    ]
+   ],
+   "subs": [
+    [
+     0,
+     "*CARBO LOADING* DULU GUYS",
+     3.2
+    ],
+    [
+     3.2,
+     "ADA *MANTAP* KAWAN?",
+     5.3
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_11_09_00_IMG_4735.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_11_09_00_IMG_4753.MOV",
+   "in": 0.0,
+   "out": 8.6,
+   "subs": [
+    [
+     2.3,
+     "CARBO LOADING NI GUYS",
+     5.5
+    ],
+    [
+     5.5,
+     "ADA *MANTAP* KE ABANG?",
+     8.6
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_11_09_16_IMG_4736.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_09_16_IMG_4740.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_09_17_IMG_4743.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_09_17_IMG_4746.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "fit": true
+  },
+  {
+   "src": "2022_06_11_09_21_IMG_4635.MOV",
+   "in": 0.0,
+   "out": 8.0
+  },
+  {
+   "src": "2022_06_11_09_22_IMG_4636.MOV",
+   "in": 0.0,
+   "out": 8.0
+  },
+  {
+   "src": "2022_06_11_11_00_IMG_4747.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_11_11_00_IMG_4749.MOV",
+   "in": 0.0,
+   "out": 2.0,
+   "kw": [
+    [
+     0.1,
+     "11:00 PAGI"
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_11_11_55_IMG_4591.MOV",
+   "in": 0.0,
+   "out": 13.0,
+   "subs": [
+    [
+     0,
+     "*CARBO LOADING* DULU GUYS",
+     3.0
+    ],
+    [
+     3.6,
+     "SUDAH MANTAP KE?",
+     4.7
+    ],
+    [
+     11.2,
+     "*MANTAP*",
+     12.5
+    ]
+   ],
+   "kw": [
+    [
+     11.2,
+     "MANTAP!"
+    ]
+   ],
+   "punch": [
+    11.2
+   ]
+  }
+ ]
+}

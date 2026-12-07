@@ -34,11 +34,11 @@ R = [
   4930 | 4933:0-2 | 4799:0-13:'kita dah sampai ke Puncak Gunung Pulai. Semalam kita dekat sana, hari ini dekat sini, besok?'
   4856:0-5:'tunggu!' | 4857:8-14:'satu, dua, tiga' | 4858:0-5 | 4820 | 4822 | 4972 | 4983:0-2:papan Congratulation
   5194:0-6:selfie geng | 4988:0-2:pokok mati | 4859:0-3 | 4996:0-2 | 5184:0-1"""),
- ("06", "Turun Pulai: jambatan nak roboh", ["JAMBATAN NAK ROBOH", "MACAM MANA NAK BALIK?!"], """
+ ("06", "Turun Pulai: jambatan dah roboh", ["JAMBATAN DAH ROBOH", "MACAM MANA NAK BALIK?!"], """
   4879:0-7:'bomb satu, bomb dua' | 4860:0-6:turun curam | 4861:0-4 | 4863:0-4:batu kapur | 4864:4-12:'nice view'
   4865:0-12:sungai melimpah 'hujan malam tadi' | 5003:0-2:tangan kotor | 4866:0-6:kaki dalam air | 4880:0-8:'aduhai'
   5175:0-6:'janganlah duduk!' | 5205:0-5 | 4881:0-6:padang | 4882:0-12:'kau nak nampak ni apa? swimming pool'
-  4883:0-15:'kena lalu jambatan, tapi semalam hujan lebat, jambatan pun nak roboh... jangan risau, ada jalan lain'
+  4883:0-15:'kena lalu jambatan, tapi semalam hujan lebat, jambatan pun dah roboh... jangan risau, ada jalan lain'
   5176:0-8:redah air dalam ladang | 4884:0-6 | 4794:0-10:11:54 makan tengah hari | 5202:0-8:tol balik | 5226:0-6:21:47 makan malam"""),
 ]
 plan = {"project": "gunung-baling-pulai", "card": "projects/aermlkblkw55kz2a097y",
@@ -63,14 +63,14 @@ for rid, title, head, spec in R:
 
 # Vlog panjang: kedua-dua hari, bab ikut kronologi. Live photo 1.5 s.
 V = [
- ("Teaser", "", "4627:2-7:'Oh my god' lautan awan | 4799:5-10:'Semalam kita dekat sana, hari ini dekat sini' | 4883:5-9:'jambatan pun nak roboh' | 4850:0-3:selfie senyum"),
+ ("Teaser", "", "4627:2-7:'Oh my god' lautan awan | 4799:5-10:'Semalam kita dekat sana, hari ini dekat sini' | 4883:5-9:'jambatan pun dah roboh' | 4850:0-3:selfie senyum"),
  ("Hari 1 · Daki gelap ke Gunung Baling", "kad tajuk: 2 GUNUNG, 2 HARI / BALING, KEDAH", "4589:0-3:01:33 tidur dalam van | 4617:0-4 | 4590:0-3:'Awa la guys' | 4619:0-4:pintu masuk | 4620:3-18:'1st checkpoint... kambing apa?' | 4622:0-10:'Bukit Kambing, second checkpoint' | 4624:0-4:subuh | 4592:0-8:'naik, naik!' | 4626:5-18:'oh cantik!' | 4627:0-10:'Oh my god' | 4603:0-2:papan 546M"),
  ("Puncak Gunung Baling", "", "4751:0-4:'Waalaikumsalam guys' | 4754 | 4756 | 4763 | 4767 | 4773 | 4628:0-5 | 4629:0-5 | 4640 | 4647 | 4650 | 4594:0-4 | 4657 | 4661 | 4630:0-5 | 4631:0-4:papan Tahniah | 4633:4-14:'selamat sampai ke Puncak Gunung Baling' | 4673 | 4681 | 4696 | 4607"),
  ("Sarapan atas puncak & turun", "", "4707 | 4720 | 4598:0-6 | 4599:0-10:'mantap kan?' | 4753:0-6 | 4746 | 4635:0-6:mula turun | 4636:0-5 | 4749:0-2:papan BALING | 4591:0-6:nasi ayam"),
  ("Malam: hujan lebat", "", "4785:0-8:makan malam | 4786:0-12:'jadi tak jadi?' | 4791:0-8:'mari kita pergi'"),
  ("Hari 2 · Daki gelap ke Gunung Pulai", "kad tajuk: HARI 2 / GUNUNG PULAI", "4793:0-10:'second day kita naik ke Pulai' | 4844:0-4 | 4846:0-10:'licin... ada tali' | 4847:0-5 | 4848:0-6:lampu pekan | 4795:0-5:'steady' | 4850:0-4 | 4867:0-6 | 4796:0-5 | 4887 | 4889 | 4899 | 4911 | 4871:0-5"),
  ("Puncak Gunung Pulai 620 m", "", "4872:0-6 | 4851:0-6:kaki atas awan | 4917 | 4923 | 4875:0-5:papan 620 METER | 4853:0-6:awan terjun | 4854:0-6:'buah awan' | 4829 | 4833 | 4812 | 4878:0-6:'jom ambil gambar group' | 4933 | 4799:0-13:'Semalam kita dekat sana...' | 4857:8-14:'satu, dua, tiga' | 4983 | 5194:0-5 | 4988"),
- ("Turun, jambatan nak roboh & balik", "", "4879:0-6 | 4860:0-5 | 4864:4-12:'nice view' | 4865:0-10:sungai melimpah | 5003 | 4880:0-5:'aduhai' | 5175:0-5 | 4882:0-10:'swimming pool' | 4883:0-15:'jambatan pun nak roboh... ada jalan lain' | 5176:0-6:redah air | 4794:0-8:makan | 5202:0-6:tol | 5226:0-6:makan malam | 5227:0-5:pulang"),
+ ("Turun, jambatan dah roboh & balik", "", "4879:0-6 | 4860:0-5 | 4864:4-12:'nice view' | 4865:0-10:sungai melimpah | 5003 | 4880:0-5:'aduhai' | 5175:0-5 | 4882:0-10:'swimming pool' | 4883:0-15:'jambatan pun dah roboh... ada jalan lain' | 5176:0-6:redah air | 4794:0-8:makan | 5202:0-6:tol | 5226:0-6:makan malam | 5227:0-5:pulang"),
 ]
 vl = {"id": "vlog", "title": "Vlog penuh: 2 gunung, 2 hari", "headline": ["2 GUNUNG, 2 HARI", "BALING & PULAI"], "chapters": []}
 for ch, card, spec in V:

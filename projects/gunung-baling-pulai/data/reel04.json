@@ -1,0 +1,282 @@
+{
+ "title": "Gunung Baling Pulai Reel 04: Hujan malam, jadi tak naik Pulai?",
+ "hook": [
+  "HUJAN LEBAT",
+  "JADI KE",
+  "NAIK PULAI?!"
+ ],
+ "hook_end": 4.0,
+ "music": {
+  "preset": "rain",
+  "gain": 0.12
+ },
+ "segments": [
+  {
+   "src": "2022_06_12_06_49_IMG_4850.MOV",
+   "in": 0.0,
+   "out": 4.0,
+   "note": "teaser"
+  },
+  {
+   "src": "2022_06_11_19_29_IMG_4786.MOV",
+   "in": 0.0,
+   "out": 8.2,
+   "kw": [
+    [
+     0.3,
+     "MALAM"
+    ]
+   ],
+   "subs": [
+    [
+     0,
+     "HUJAN *LEBAT*",
+     1.8
+    ],
+    [
+     1.8,
+     "TAK NAMPAK MACAM NAK BERHENTI",
+     3.8
+    ],
+    [
+     3.8,
+     "MACAM MANA AGENDA KITA *BESOK*?",
+     6.5
+    ],
+    [
+     6.5,
+     "GUYS, JADI *TAK JADI*?",
+     8.2
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_11_22_06_IMG_4791.MOV",
+   "in": 0.0,
+   "out": 8.0,
+   "kw": [
+    [
+     0.3,
+     "22:06"
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_04_28_IMG_4792.MOV",
+   "in": 0.0,
+   "out": 6.0,
+   "eq": "gamma=1.4:brightness=0.02",
+   "kw": [
+    [
+     0.3,
+     "04:28 PAGI"
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_04_28_IMG_4793.MOV",
+   "in": 0.0,
+   "out": 10.0,
+   "eq": "gamma=1.4:brightness=0.02",
+   "subs": [
+    [
+     0,
+     "JADI HARI *KEDUA*",
+     2.5
+    ],
+    [
+     2.5,
+     "KITA NAIK KE *PULAI*",
+     5.0
+    ],
+    [
+     5.7,
+     "BAIKLAH GUYS, *SIAP*?",
+     7.6
+    ],
+    [
+     8.9,
+     "SIAP GUYS!",
+     10.0
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_04_36_IMG_4844.MOV",
+   "in": 0.0,
+   "out": 4.0,
+   "eq": "gamma=1.4:brightness=0.02"
+  },
+  {
+   "src": "2022_06_12_04_39_IMG_4846.MOV",
+   "in": 0.0,
+   "out": 13.7,
+   "eq": "gamma=1.4:brightness=0.02",
+   "subs": [
+    [
+     2.4,
+     "EH, SINI *LICIN* TAU",
+     3.8
+    ],
+    [
+     7.0,
+     "TANGAN KENA *GRIP*",
+     8.2
+    ],
+    [
+     12.2,
+     "OH, ADA *TALI* YA",
+     13.7
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_05_51_IMG_4847.MOV",
+   "in": 8.4,
+   "out": 13.0,
+   "eq": "gamma=1.4:brightness=0.02",
+   "subs": [
+    [
+     8.4,
+     "TAK NAMPAK, SEKEJAP",
+     11.4
+    ],
+    [
+     11.9,
+     "*SULUH* SIKIT",
+     13.0
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_06_45_IMG_4848.MOV",
+   "in": 0.0,
+   "out": 8.0,
+   "eq": "gamma=1.2",
+   "kw": [
+    [
+     0.5,
+     "06:45"
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_06_48_IMG_4849.MOV",
+   "in": 0.0,
+   "out": 6.0,
+   "subs": [
+    [
+     1.8,
+     "VIDEO, VIDEO, *BAHAN BUKTI*",
+     5.0
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_06_49_IMG_4795.MOV",
+   "in": 0.0,
+   "out": 7.7,
+   "subs": [
+    [
+     0,
+     "AMBIL LAH VIDEO",
+     2.4
+    ],
+    [
+     2.4,
+     "*STEADY*",
+     3.7
+    ],
+    [
+     3.7,
+     "STEADY BOI, STEADY",
+     4.8
+    ],
+    [
+     6.0,
+     "SENYUM SIKIT",
+     7.7
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_06_49_IMG_4850.MOV",
+   "in": 0.0,
+   "out": 4.0,
+   "punch": [
+    0.3
+   ],
+   "kw": [
+    [
+     0.5,
+     "LAUTAN AWAN LAGI!"
+    ]
+   ]
+  },
+  {
+   "src": "2022_06_12_06_52_IMG_4867.MOV",
+   "in": 0.0,
+   "out": 8.0
+  },
+  {
+   "src": "2022_06_12_06_53_IMG_4796.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_12_06_53_IMG_4885.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_54_IMG_4800.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_54_IMG_4802.MOV",
+   "in": 0.0,
+   "out": 1.44
+  },
+  {
+   "src": "2022_06_12_06_54_IMG_4887.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_54_IMG_4889.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_54_IMG_4893.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_54_IMG_4899.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_55_IMG_4905.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_55_IMG_4911.MOV",
+   "in": 0.0,
+   "out": 2.0
+  },
+  {
+   "src": "2022_06_12_06_55_IMG_4870.MOV",
+   "in": 0.0,
+   "out": 6.0
+  },
+  {
+   "src": "2022_06_12_06_56_IMG_4871.MOV",
+   "in": 0.0,
+   "out": 6.0
+  }
+ ]
+}
