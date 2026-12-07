@@ -1,0 +1,18 @@
+{
+ "id": "01",
+ "out": "renders/reel_01.mp4",
+ "headline": ["PACAT LAGI, 3 JAM LAGI", "MASIH NAK TERUSKAN?"],
+ "music": "emotive",
+ "shots": [
+  {"c": "3611", "in": 0, "out": 11.6, "vol": 1.0, "subs": true, "punch": [10.3], "kw": [{"at": 10.3, "dur": 1.5, "text": "3 JAM LAGI?!"}]},
+  {"c": "3610", "in": 0, "out": 5.6, "vol": 0.7, "look": "film", "flash": "film", "text": [{"at": 0.2, "dur": 5.2, "small": "06:55 PAGI TADI", "big": "Masih semangat"}]},
+  {"c": "3662", "in": 0, "out": 6, "vol": 0.35, "text": [{"at": 0.3, "dur": 5.4, "small": "", "big": "Trek masuk hutan bermula"}]},
+  {"c": "3661", "in": 0, "out": 8, "vol": 0.35, "text": [{"at": 0.5, "dur": 7, "small": "", "big": "Akar, batu, lumpur..."}]},
+  {"c": "3623", "in": 0, "out": 5, "vol": 0.4, "text": [{"at": 0.2, "dur": 4.6, "small": "08:48", "big": "Bunyi air makin kuat"}]},
+  {"c": "3624", "in": 0, "out": 12, "vol": 0.45, "text": [{"at": 5.5, "dur": 6, "small": "", "big": "Sikit lagi katanya..."}]},
+  {"c": "3638", "in": 0, "out": 7, "vol": 0.4},
+  {"c": "3625", "in": 0, "out": 6.9, "vol": 0.5, "text": [{"at": 0.5, "dur": 6, "small": "08:50", "big": "Akhirnya nampak juga"}]},
+  {"c": "3626", "in": 0, "out": 5, "vol": 0.6, "flash": "bw", "punch": [0.15], "kw": [{"at": 0.15, "dur": 2.2, "text": "AIR TERJUN!"}]},
+  {"c": "3640", "in": 0, "out": 5, "vol": 0.6, "text": [{"at": 0.6, "dur": 4.3, "small": "", "big": "Sambung reel seterusnya"}]}
+ ]
+}
