@@ -1,0 +1,22 @@
+{
+  "project": "bukit-wawasan",
+  "card": "projects/trje51nvtuuncltcuwxz",
+  "source": "https://drive.google.com/drive/folders/18LSX8UuUjSLOEhD_tsrKAP4ALHBVGwYI",
+  "shot": "2024-01-14, iPhone menegak 9:16 (4K 60fps), 46 video + 14 Live Photo, jumlah 11.1 min",
+  "note": "Klip = nombor IMG. in/out dalam saat dalam klip itu. Halusinasi whisper (Terima kasih kerana menonton) pada bunyi air terjun diabaikan.",
+  "reels": [
+    {"id": "01", "title": "Redah hutan ke air terjun pertama",
+     "headline": ["PACAT LAGI, 3 JAM LAGI", "DEMI AIR TERJUN NI"],
+     "story": "Pagi berkumpul -> mula trek, pacat, '3 jam lagi' -> trek hutan -> sampai air terjun pertama -> terjun, berenang, kira 1-10 dalam air -> gambar kumpulan.",
+     "clips": [["3610",0,5.6],["3611",0,11.6],["3623",0,5.0],["3624",2,10],["3625",0,6.9],["3626",0,5.0],["3617",0,10.7],["3627",0,18.5],["3629",4,16],["3618",2.5,10.9],["3632",6,14],["3619",0,8],["3638",0,5],["3641",0,8],["3650",0,2.8],["3651",0,2.0],["3652",0,1.9],["3653",0,2.3]]},
+    {"id": "02", "title": "Terlajak ke air terjun kedua",
+     "headline": ["KAMI TERLAJAK", "TAPI JUMPA AIR TERJUN NI"],
+     "story": "Rehat -> 'hari ni kena tekan dengan member belakang' -> salah jalan, terlajak, turun balik -> 'dah sampai second waterfall' -> berdiri bawah air terjun, gambar 1-2-3 -> panjat/turun batu 'penat lah, kau yang tekan' -> kolam akhir.",
+     "clips": [["3642",0,8.1],["3643",0,36.5],["3644",0,13.6],["3645",0,10],["3654",0,2.8],["3655",0,2.8],["3656",0,2.9],["3657",0,1.8],["3646",0,6],["3648",0,6],["3649",0,16],["3649",28,33],["3649",45,51.5],["3658",0,4],["3660",0,6]]},
+    {"id": "03", "title": "Keluar hutan, tiba-tiba masuk bandar",
+     "headline": ["KELUAR HUTAN", "TIBA-TIBA MASUK BANDAR?!"],
+     "story": "Perjalanan pulang dalam hutan -> tergelincir 'oh s**t' -> finishing line, 'budak-budak ni keluar dari mana, tahu-tahu jalan raya' -> pandangan akhir air terjun (klip 3612-3614, 3665-3666) sebagai penutup.",
+     "clips": [["3661",0,10],["3662",0,9],["3663",0,8],["3664",0,35],["3612",0,7],["3613",0,7],["3614",0,7],["3665",0,9.5],["3666",0,7]]}
+  ],
+  "unused": ["3622 (cerita artis & makan maghrib, konteks tak jelas)", "3631, 3639, 3640, 3647, 3659 (b-roll pendua)"]
+}
