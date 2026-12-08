@@ -1,0 +1,475 @@
+{
+ "title": "Bukit Penarikan Versi B: ekspresi & pengalaman (penat > senyum di puncak)",
+ "hook": [
+  "2 JAM",
+  "DALAM GELAP",
+  "DEMI SENYUM NI"
+ ],
+ "hook_end": 3.2,
+ "music": {
+  "preset": "emotive",
+  "gain": 0.2
+ },
+ "segments": [
+  {
+   "src": "IMG_0549.MOV",
+   "in": 10.0,
+   "out": 11.6,
+   "speed": 0.5,
+   "mute": true,
+   "note": "teaser: senyum di puncak (zoom muka)",
+   "face": {
+    "zoom": 2.6,
+    "keys": [
+     [
+      10.0,
+      0.23,
+      0.6
+     ],
+     [
+      10.4,
+      0.22,
+      0.58
+     ],
+     [
+      10.8,
+      0.21,
+      0.56
+     ],
+     [
+      11.4,
+      0.31,
+      0.62
+     ],
+     [
+      11.6,
+      0.31,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "src": "IMG_0460.MOV",
+   "in": 0.0,
+   "out": 6.2,
+   "clock": "06:23",
+   "subs": [
+    [
+     0.21,
+     "AWAL LAH *GUYS*",
+     2.4
+    ],
+    [
+     4.29,
+     "TAK *NAMPAK*?",
+     6.2
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0461.MOV",
+   "in": 4.0,
+   "out": 8.0,
+   "subs": [
+    [
+     6.61,
+     "KAU *OKEY* KE TU?",
+     8.0
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0462.JPG",
+   "dur": 1.6,
+   "shutter": true,
+   "clock": "06:42",
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0463.MOV",
+   "in": 9.6,
+   "out": 13.3,
+   "subs": [
+    [
+     9.9,
+     "SEMALAM DAH *LARI*",
+     11.05
+    ],
+    [
+     11.08,
+     "HARI NI *MENDAKI*",
+     13.3
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 3.5,
+   "out": 17.2,
+   "clock": "06:55",
+   "punch": [
+    15.74
+   ],
+   "kw": [
+    [
+     15.74,
+     "AKU NAK MATI"
+    ]
+   ],
+   "subs": [
+    [
+     5.42,
+     "SETIAP KALI TRIP"
+    ],
+    [
+     6.02,
+     "MEMANG NAK KENA"
+    ],
+    [
+     6.66,
+     "ORANG *DUKUNG* EH",
+     7.8
+    ],
+    [
+     7.86,
+     "MACAM-MACAM EH",
+     9.5
+    ],
+    [
+     12.34,
+     "OKEY KAH?"
+    ],
+    [
+     13.16,
+     "APA *PERASAAN*?",
+     14.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0465.MOV",
+   "in": 0.0,
+   "out": 3.4,
+   "clock": "07:01"
+  },
+  {
+   "src": "IMG_0466.MOV",
+   "in": 3.8,
+   "out": 8.9
+  },
+  {
+   "src": "IMG_0467.MOV",
+   "in": 4.4,
+   "out": 10.0,
+   "clock": "07:27",
+   "subs": [
+    [
+     4.64,
+     "DIA *TIPU* KITA?",
+     6.1
+    ],
+    [
+     6.84,
+     "NAIK BUKIT PUN"
+    ],
+    [
+     7.52,
+     "KENA *SCAM*?",
+     8.6
+    ],
+    [
+     9.12,
+     "ADA ATAS *LAGI*?",
+     10.0
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0475.JPG",
+   "dur": 1.8,
+   "shutter": true,
+   "clock": "07:35",
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 0.0,
+   "out": 6.0,
+   "clock": "07:44",
+   "subs": [
+    [
+     0.0,
+     "KITA DAH SAMPAI *PUNCAK*",
+     1.6
+    ],
+    [
+     1.62,
+     "LEPAS TU BILA"
+    ],
+    [
+     2.72,
+     "KITA *TURUN* BALIK",
+     3.7
+    ],
+    [
+     3.72,
+     "TIBA-TIBA ADA"
+    ],
+    [
+     5.04,
+     "PUNCAK KAT TU"
+    ],
+    [
+     5.54,
+     "*LAGI* SANA",
+     6.0
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 12.6,
+   "out": 16.6,
+   "subs": [
+    [
+     12.64,
+     "WEY DAH PENAT"
+    ],
+    [
+     13.6,
+     "NAK *HIDUP*",
+     14.6
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 16.6,
+   "out": 18.9,
+   "speed": 0.6,
+   "mute": true,
+   "note": "muka penat, slow-mo, badan tak ditunjuk",
+   "face": {
+    "zoom": 2.7,
+    "keys": [
+     [
+      16.6,
+      0.66,
+      0.34
+     ],
+     [
+      17.1,
+      0.54,
+      0.36
+     ],
+     [
+      17.5,
+      0.56,
+      0.43
+     ],
+     [
+      17.9,
+      0.56,
+      0.44
+     ],
+     [
+      18.3,
+      0.53,
+      0.45
+     ],
+     [
+      18.7,
+      0.5,
+      0.48
+     ],
+     [
+      18.9,
+      0.5,
+      0.48
+     ]
+    ]
+   },
+   "kw": [
+    [
+     17.04,
+     "GIVE UP?"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0482.JPG",
+   "dur": 1.5,
+   "shutter": true,
+   "clock": "07:45",
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0494.MOV",
+   "in": 2.0,
+   "out": 6.0,
+   "clock": "08:01"
+  },
+  {
+   "src": "IMG_0494.MOV",
+   "in": 17.0,
+   "out": 21.5
+  },
+  {
+   "src": "IMG_0495.MOV",
+   "in": 3.5,
+   "out": 9.0,
+   "clock": "08:10",
+   "subs": [
+    [
+     5.58,
+     "*ALMOST* THERE!",
+     7.1
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0497.MOV",
+   "in": 0.0,
+   "out": 3.06,
+   "clock": "08:31",
+   "subs": [
+    [
+     1.86,
+     "NAMPAK, NAMPAK, *NAMPAK*",
+     3.06
+    ]
+   ]
+  },
+  {
+   "src": "v23330522.MP4",
+   "in": 0.0,
+   "out": 7.0,
+   "kw": [
+    [
+     1.0,
+     "MERDEKA!"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0507.JPG",
+   "dur": 1.4,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0541.JPG",
+   "dur": 1.4,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 4.0,
+   "out": 10.0,
+   "clock": "08:58"
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 10.0,
+   "out": 11.6,
+   "note": "senyum di puncak (zoom muka)",
+   "face": {
+    "zoom": 2.6,
+    "keys": [
+     [
+      10.0,
+      0.23,
+      0.6
+     ],
+     [
+      10.4,
+      0.22,
+      0.58
+     ],
+     [
+      10.8,
+      0.21,
+      0.56
+     ],
+     [
+      11.4,
+      0.31,
+      0.62
+     ],
+     [
+      11.6,
+      0.31,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "img": "7bdf2391-d986-4e4c-a5ab-ad3e323e5c21.JPG",
+   "dur": 2.0,
+   "fit": true,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "v72186bdf.MP4",
+   "in": 0.0,
+   "out": 4.27,
+   "flash": [
+    [
+     0.3,
+     "31 Ogos 2024",
+     "film"
+    ]
+   ]
+  },
+  {
+   "src": "v5cc059ab.MP4",
+   "in": 5.0,
+   "out": 11.0
+  },
+  {
+   "src": "IMG_0550.MOV",
+   "in": 0.0,
+   "out": 8.0,
+   "clock": "11:44"
+  },
+  {
+   "img": "IMG_0553.JPG",
+   "dur": 2.0,
+   "clock": "16:22"
+  }
+ ]
+}

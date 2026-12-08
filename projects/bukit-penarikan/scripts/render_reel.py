@@ -28,9 +28,9 @@ def has_audio(p):
 
 def seg_filter(sg):
     sp = sg.get("speed", 1.0)
-    d = sg["dur"] if "freeze" in sg else (sg["out"] - sg["in"]) / sp
+    d = sg["dur"] if ("freeze" in sg or "img" in sg) else (sg["out"] - sg["in"]) / sp
     z0 = sg.get("zoom", 1.0)
-    z = [f"{z0}+0.08*max(0\\,1-t/0.3)"]
+    z = [f"{z0}+0.08*max(0\\,1-t/0.3)"] if "img" not in sg else [f"{z0}+0.07*t/{d:.2f}"]
     for p in sg.get("punch", []):
         lt = p - sg["in"]
         z.append(f"1+0.25*min(1\\,max(0\\,(t-{lt:.2f})/0.15))*lt(t\\,{lt + 1.25:.2f})")
@@ -62,8 +62,24 @@ def seg_filter(sg):
         f.append(f"drawbox=c=white@0.85:t=fill:enable='between(t,{lt:.2f},{lt + 0.12:.2f})'")
     if sp != 1.0:
         f.insert(0, f"setpts=PTS/{sp}")
+        f.insert(1, f"framerate=fps={FPS}")
+    if sg.get("shutter"):
+        f.append("drawbox=c=white@0.9:t=fill:enable='lt(t,0.07)'")
     f += ["setsar=1", f"fps={FPS}", "format=yuv420p"]
     return ",".join(f), d
+
+
+def prep_image(path, out, fit):
+    from PIL import Image, ImageFilter, ImageOps
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    cw, ch = 2160, 3840
+    if not fit:
+        im = ImageOps.fit(im, (cw, ch), Image.LANCZOS)
+    else:  # gambar landskap: muat penuh di tengah, latar blur dari gambar sama
+        bg = ImageOps.fit(im, (cw, ch), Image.LANCZOS).filter(ImageFilter.GaussianBlur(60))
+        fg = im.copy(); fg.thumbnail((cw, ch), Image.LANCZOS)
+        bg.paste(fg, ((cw - fg.width) // 2, (ch - fg.height) // 2)); im = bg
+    im.save(out)
 
 
 def esc(s):
@@ -92,16 +108,22 @@ def main(spec_p, src, work, out):
     for i, sg in enumerate(S["segments"]):
         vf, d = seg_filter(sg)
         p = os.path.join(work, f"s{i:02d}.mp4")
-        inp = os.path.join(src, sg["src"])
+        inp = os.path.join(src, sg.get("img") or sg["src"])
         sp = sg.get("speed", 1.0)
-        if "freeze" in sg:
+        if "img" in sg:
+            sg["in"] = 0.0
+            still = os.path.join(work, f"s{i:02d}_still.png")
+            prep_image(inp, still, sg.get("fit", False))
+            cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(d), "-i", still,
+                   "-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
+        elif "freeze" in sg:
             sg["in"] = 0.0
             cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(d), "-i", os.path.join(work, f"s{i:02d}_still.png"),
                    "-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
             run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, "-frames:v", "1", os.path.join(work, f"s{i:02d}_still.png")])
         else:
             cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sg["in"]), "-to", str(sg["out"]), "-i", inp]
-        if "freeze" not in sg and not has_audio(inp):
+        if "freeze" not in sg and "img" not in sg and (sg.get("mute") or not has_audio(inp)):
             cmd += ["-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
         cmd += ["-vf", vf, "-af", (f"atempo={sp}," if sp != 1.0 else "") + "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08",
                 "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
@@ -113,6 +135,8 @@ def main(spec_p, src, work, out):
             sfx.append((name, g(t)))
         for t, w in sg.get("title", []):
             titles.append((g(t), w))
+        if sg.get("clock"):
+            titles.append((off + 0.05, "CLK:" + sg["clock"], off + min(d, 2.8)))
         if sg.get("tag"):
             titles.append((off + 0.05, "TAG:" + sg["tag"], off + d - 0.05))
         for t, w in sg.get("kw", []):
@@ -140,7 +164,9 @@ def main(spec_p, src, work, out):
         ev.append(f"Dialogue: 2,{stylefx.ats(t0)},{stylefx.ats(t1)},Cap,,0,0,0,,"
                   f"{{\\an5\\pos({W // 2},{int(H * 0.76)})\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}}{cap_text(esc(s))}")
     for tt in titles:
-        if tt[1].startswith("TAG:"):
+        if tt[1].startswith("CLK:"):
+            ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},Tag,,0,0,0,,{{\\an7\\pos(60,{int(H * 0.05)})\\fs88\\bord4\\fad(150,300)}}{tt[1][4:]}")
+        elif tt[1].startswith("TAG:"):
             ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},Tag,,0,0,0,,{{\\an7\\pos(60,{int(H * 0.33)})}}{tt[1][4:]}")
         else:
             ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(min(dur, tt[0] + 1.3))},FlashW,,0,0,0,,"
