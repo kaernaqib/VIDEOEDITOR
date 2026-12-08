@@ -387,6 +387,8 @@ button { cursor: pointer; }
   let remote = { draft: null, status: null, sentAt: null, feedback: [], claudeNote: "" };
 
   const segLen = (it) => it.out - it.in;
+  // Photos come as an 8 s still proxy (kind "photo"): added at 3 s, trimmable up to 8 s.
+  const addLen = (c) => (c.kind === "photo" ? Math.min(3, c.dur) : c.dur);
   const total = () => items.reduce((a, it) => a + segLen(it), 0);
   const starts = () => { let acc = 0; return items.map((it) => { const s = acc; acc += segLen(it); return s; }); };
   const usedCount = () => { const c = {}; items.forEach((it) => (c[it.clip] = (c[it.clip] || 0) + 1)); return c; };
@@ -445,13 +447,13 @@ button { cursor: pointer; }
     if (!list.length) { grid.innerHTML = `<div class="empty">Tiada klip yang padan.</div>`; return; }
     grid.innerHTML = list.map((c) => `<div class="item${srcClip && srcClip.id === c.id ? " sel" : ""}" draggable="true" data-clip="${c.id}" tabindex="0" role="button" aria-label="${esc(shortName(c.name))}, ${c.dur.toFixed(1)} saat">
         <div class="thumb" style='${thumbStyle(c)}'></div>
-        <span class="dur">${c.dur.toFixed(1)}s</span>${used[c.id] ? `<span class="used">×${used[c.id]}</span>` : ""}
+        <span class="dur">${c.kind === "photo" ? "FOTO" : c.dur.toFixed(1) + "s"}</span>${used[c.id] ? `<span class="used">×${used[c.id]}</span>` : ""}
         <button class="add" type="button" data-addclip="${c.id}" aria-label="Tambah ${esc(shortName(c.name))} ke susunan" title="Tambah ke hujung susunan">+</button>
         <div class="meta"><b>${esc(shortName(c.name))}</b><span>${when(c.name)}</span></div></div>`).join("");
   }
   $("grid").addEventListener("click", (e) => {
     const add = e.target.closest("[data-addclip]");
-    if (add) { const c = clips.get(add.dataset.addclip); appendClip(c, 0, c.dur); return; }
+    if (add) { const c = clips.get(add.dataset.addclip); appendClip(c, 0, addLen(c)); return; }
     const it = e.target.closest("[data-clip]"); if (it) openSource(clips.get(it.dataset.clip));
   });
   $("grid").addEventListener("keydown", (e) => { const it = e.target.closest("[data-clip]"); if (it && e.key === "Enter") openSource(clips.get(it.dataset.clip)); });
@@ -499,7 +501,7 @@ button { cursor: pointer; }
 
   function openSource(c) {
     if (!c) return;
-    srcClip = c; srcIn = 0; srcOut = c.dur;
+    srcClip = c; srcIn = 0; srcOut = addLen(c);
     setMode("src"); va.currentTime = 0;
     renderBin(); renderButtons();
   }
@@ -706,7 +708,7 @@ button { cursor: pointer; }
     el.addEventListener("pointermove", onMove); el.addEventListener("pointerup", onUp); el.addEventListener("pointercancel", onUp);
   });
   function previewFrame(c, t) {
-    if (mode !== "src" || !srcClip || srcClip.id !== c.id) { srcClip = c; srcIn = 0; srcOut = c.dur; setMode("src"); }
+    if (mode !== "src" || !srcClip || srcClip.id !== c.id) { srcClip = c; srcIn = 0; srcOut = addLen(c); setMode("src"); }
     try { va.currentTime = t; } catch (_) {}
   }
 
@@ -715,7 +717,7 @@ button { cursor: pointer; }
   lane.addEventListener("drop", (e) => {
     const id = e.dataTransfer.getData("text/x-clip"); lane.classList.remove("drop"); showIns(null);
     if (!id) return; e.preventDefault();
-    const c = clips.get(id); appendClip(c, 0, c.dur, insertIndexAt(laneT(e.clientX)));
+    const c = clips.get(id); appendClip(c, 0, addLen(c), insertIndexAt(laneT(e.clientX)));
   });
 
   function dragOn(el, fn) {

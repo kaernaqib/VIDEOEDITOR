@@ -5,8 +5,9 @@ usage:
   PY prep_footage.py finalize --work DIR --urls urls.json
   PY prep_footage.py fetch    --lib library.json --dest DIR [--timeline timeline.json]
 
-ingest   : (Drive) downloads the videos into DIR/src, probes every video, skips broken ones,
+ingest   : (Drive) downloads the videos + photos into DIR/src, probes every file, skips broken ones,
            makes a 360p proxy per clip (DIR/proxy/cNNN.mp4) and one thumbnail sprite (DIR/sprite.jpg),
+           photos (jpg/png/heic/webp) become an 8 s still proxy video, clip "kind": "photo";
            writes DIR/library.json (urls empty) and DIR/uploads.json (files to upload as Susun Klip assets).
            --drive takes a folder link or a file link; the folder must be "Anyone with the link".
            gdown lists at most 50 files per folder: for bigger folders list the files with the Drive
@@ -19,6 +20,9 @@ fetch    : a fresh cloud session has no originals. Downloads (from Drive, by id)
 import argparse, json, os, re, subprocess, sys
 
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".avi", ".mts", ".webm", ".3gp"}
+PHOTO_EXT = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"}
+MEDIA_EXT = VIDEO_EXT | PHOTO_EXT
+PHOTO_DUR = 8.0  # photo proxy length = longest a photo can be trimmed to in Susun Klip (added at 3 s)
 TILE_W, TILE_H, COLS = 160, 90, 10
 
 
@@ -70,7 +74,7 @@ def download_drive(url, listing, src):
             sys.exit("Link Drive tak dikenali.")
         items = [{"id": fid, "name": None}]
     # skip macOS resource forks (._IMG.MOV) and non-video files
-    items = [it for it in items if it.get("name") is None or (os.path.splitext(it["name"])[1].lower() in VIDEO_EXT
+    items = [it for it in items if it.get("name") is None or (os.path.splitext(it["name"])[1].lower() in MEDIA_EXT
                                                               and not os.path.basename(it["name"]).startswith("._"))]
     for k, it in enumerate(items):
         name = it.get("name") or f"{it['id']}.mp4"
@@ -111,6 +115,33 @@ def probe(path):
     return {"dur": round(dur, 3), "w": w, "h": h, "audio": audio}
 
 
+def open_photo(path):
+    """PIL image, upright (EXIF), RGB. HEIC needs pillow-heif."""
+    from PIL import Image, ImageOps
+    if os.path.splitext(path)[1].lower() in (".heic", ".heif"):
+        try:
+            import pillow_heif
+            pillow_heif.register_heif_opener()
+        except ImportError:
+            raise RuntimeError("HEIC perlukan pillow-heif: pip install pillow-heif")
+    im = Image.open(path)
+    return ImageOps.exif_transpose(im).convert("RGB")
+
+
+def photo_proxy(path, proxy):
+    """Still photo -> PHOTO_DUR s silent 360p-ish video, so the page player/trim works unchanged."""
+    im = open_photo(path)
+    w, h = im.size
+    k = 640 / max(w, h)
+    small = im.resize((max(2, round(w * k / 2) * 2), max(2, round(h * k / 2) * 2)))
+    jpg = proxy[:-4] + "_src.jpg"
+    small.save(jpg, quality=88)
+    run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-t", str(PHOTO_DUR), "-i", jpg,
+         "-f", "lavfi", "-t", str(PHOTO_DUR), "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "libx264", "-preset", "veryfast",
+         "-tune", "stillimage", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "32k", "-shortest", "-movflags", "+faststart", proxy])
+    return {"dur": PHOTO_DUR, "w": w, "h": h, "audio": False, "kind": "photo"}
+
+
 def ingest(a):
     work = os.path.abspath(a.work)
     os.makedirs(os.path.join(work, "proxy"), exist_ok=True)
@@ -122,19 +153,25 @@ def ingest(a):
         pairs = []
         for root, _, names in os.walk(folder):
             for n in names:
-                if os.path.splitext(n)[1].lower() in VIDEO_EXT and not n.startswith("._"):
+                if os.path.splitext(n)[1].lower() in MEDIA_EXT and not n.startswith("._"):
                     pairs.append((os.path.join(root, n), None))
     pairs.sort(key=lambda p: os.path.relpath(p[0], folder).lower())
     clips, broken = [], []
     for path, gid in pairs:
         name = os.path.relpath(path, folder).replace("\\", "/")
-        info = probe(path)
-        if not info:
-            broken.append(name); print(f"ROSAK {name}", flush=True); continue
         i = len(clips)
         cid = f"c{i:03d}"
         proxy = os.path.join(work, "proxy", f"{cid}.mp4")
-        if not os.path.exists(proxy):
+        if os.path.splitext(path)[1].lower() in PHOTO_EXT:
+            try:
+                info = photo_proxy(path, proxy)
+            except Exception as e:
+                broken.append(name); print(f"ROSAK (gambar) {name}: {e}", flush=True); continue
+        else:
+            info = probe(path)
+        if not info:
+            broken.append(name); print(f"ROSAK {name}", flush=True); continue
+        if info.get("kind") != "photo" and not os.path.exists(proxy):
             sc = "scale=-2:360" if info["w"] >= info["h"] else "scale=360:-2"
             try:
                 run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", f"{sc},fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30",
@@ -149,7 +186,8 @@ def ingest(a):
         if gid:
             c["gid"] = gid
         clips.append(c)
-        print(f"preview {i + 1}: {name} {info['dur']:.1f}s {info['w']}x{info['h']}", flush=True)
+        tag = "foto" if info.get("kind") == "photo" else f"{info['dur']:.1f}s"
+        print(f"preview {i + 1}: {name} {tag} {info['w']}x{info['h']}", flush=True)
     if not clips:
         sys.exit("Tiada video yang boleh dibaca.")
     # sprite: COLS tiles per row, in clip order (Susun Klip reads background-position from c.i)
@@ -168,7 +206,7 @@ def ingest(a):
     ups = ["sprite.jpg"] + [f"proxy/{c['id']}.mp4" for c in clips]
     json.dump(ups, open(os.path.join(work, "uploads.json"), "w"), indent=0)
     mb = sum(os.path.getsize(os.path.join(work, u)) for u in ups) / 1e6
-    print(json.dumps({"clips": len(clips), "broken": broken, "uploads": len(ups), "upload_mb": round(mb, 1),
+    print(json.dumps({"clips": len(clips), "photos": sum(c.get("kind") == "photo" for c in clips), "broken": broken, "uploads": len(ups), "upload_mb": round(mb, 1),
                       "total_min": round(sum(c["dur"] for c in clips) / 60, 1)}, ensure_ascii=False))
 
 

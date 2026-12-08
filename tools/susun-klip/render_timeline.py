@@ -8,7 +8,7 @@ library.json  : the page's library doc (folder + clips[{id,name,w,h}])
 --folder DIR  : where the originals are (cloud: the folder prep_footage.py fetch printed). Default: library folder.
 
 Look matches the page preview: portrait fills the frame, landscape sits in the middle over a blurred copy;
-fx zin/zout/punch/bw/sepia; speed; transition into a clip (flash white / whip blur / fade from black);
+fx zin/zout/punch/bw/sepia; photo clips (kind "photo") use the full-res still with a slow zoom-in by default; speed; transition into a clip (flash white / whip blur / fade from black);
 text cards as PNG overlays (Montserrat, same sizes as the page: small 2.5% / big 5.4% of height).
 """
 import json, os, subprocess, sys
@@ -31,6 +31,22 @@ os.makedirs(work, exist_ok=True)
 enc = ["-c:v", "libx264", "-preset", "veryfast" if DRAFT else "medium", "-crf", "26" if DRAFT else "18", "-pix_fmt", "yuv420p"]
 
 
+def photo_still(path, k):
+    """Upright full-res JPG of a photo clip (EXIF rotation, HEIC via pillow-heif), long side capped at 2x canvas."""
+    from PIL import ImageOps
+    out = f"{work}/photo{k:03d}.jpg"
+    if os.path.splitext(path)[1].lower() in (".heic", ".heif"):
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    cap = 2 * H
+    if max(im.size) > cap:
+        r = cap / max(im.size)
+        im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    im.save(out, quality=92)
+    return out
+
+
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
@@ -44,7 +60,8 @@ for k, it in enumerate(TL["items"]):
     spd = float(it.get("spd") or 1)
     dur = (it["out"] - it["in"]) / spd
     nf = max(1, round(dur * FPS))
-    fx, tr = it.get("fx", "none"), (it.get("tr", "cut") if k else "cut")
+    photo = c.get("kind") == "photo"
+    fx, tr = it.get("fx", "zin" if photo else "none"), (it.get("tr", "cut") if k else "cut")  # photos: slow zoom by default
     S2 = (W * 2, H * 2)  # work at 2x so zoompan stays smooth
     if c["h"] >= c["w"]:
         base = f"scale={S2[0]}:{S2[1]}:force_original_aspect_ratio=increase,crop={S2[0]}:{S2[1]}"
@@ -71,7 +88,7 @@ for k, it in enumerate(TL["items"]):
     elif tr == "whip":
         vf += ",gblur=sigma=30:enable='lt(t,0.16)'"
     p = f"{work}/p{k:03d}.mp4"
-    has_a = c.get("audio", True)
+    has_a = c.get("audio", True) and not photo
     a_in = (["-f", "lavfi", "-t", f"{dur + 0.5:.3f}", "-i", "anullsrc=r=48000:cl=stereo"])
     if has_a:
         tempo = []
@@ -82,7 +99,9 @@ for k, it in enumerate(TL["items"]):
         afc = f"[0:a]asetpts=PTS-STARTPTS,{','.join(tempo)},aresample=48000,aformat=channel_layouts=stereo[a0];[a0][1:a]amix=inputs=2:duration=longest:normalize=0[a]"
     else:
         afc = "[1:a]anull[a]"
-    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{it['in']:.3f}", "-t", f"{(it['out'] - it['in']) + 0.3:.3f}", "-i", src] + a_in +
+    v_in = (["-loop", "1", "-framerate", str(FPS), "-t", f"{(it['out'] - it['in']) + 0.3:.3f}", "-i", photo_still(src, k)] if photo else
+            ["-ss", f"{it['in']:.3f}", "-t", f"{(it['out'] - it['in']) + 0.3:.3f}", "-i", src])
+    run(["ffmpeg", "-v", "error", "-y"] + v_in + a_in +
         ["-filter_complex", f"[0:v]{vf}[v];{afc}", "-map", "[v]", "-map", "[a]", "-frames:v", str(nf), "-t", f"{nf / FPS:.4f}"] + enc +
         ["-c:a", "aac", "-b:a", "160k", p])
     parts.append(p)
@@ -164,6 +183,9 @@ for i, tx in enumerate(texts):
     chain += f",fade=t=in:st={t0}:d={0.3 if anim != 'pop' else 0.15}:alpha=1,fade=t=out:st={max(t0, t1 - 0.15):.3f}:d=0.15:alpha=1[t{i}];"
     fc += chain + f"{last}[t{i}]overlay={pos}:enable='between(t,{t0:.3f},{t1:.3f})':eval=frame[v{i}];"
     last = f"[v{i}]"
+if not texts:  # no text cards: pass the video through (a bare [0:v] map clashes with -filter_complex)
+    fc += "[0:v]null[vout];"
+    last = "[vout]"
 fc += "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]"
 run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", last, "-map", "[a]"] + enc +
     ["-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", OUT])

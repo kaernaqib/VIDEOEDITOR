@@ -7,8 +7,8 @@ VENV="${SUSUN_VENV:-$HOME/.susun-venv}"
 if ! command -v ffmpeg >/dev/null; then
   (apt-get update -qq && apt-get install -y -qq ffmpeg) >/dev/null
 fi
-if [ ! -x "$VENV/bin/python" ] || ! "$VENV/bin/python" -c "import gdown, PIL, numpy, cv2" 2>/dev/null; then
+if [ ! -x "$VENV/bin/python" ] || ! "$VENV/bin/python" -c "import gdown, PIL, numpy, cv2, pillow_heif" 2>/dev/null; then
   python3 -m venv "$VENV"
-  "$VENV/bin/pip" install -q --disable-pip-version-check "gdown>=5" pillow numpy opencv-python-headless
+  "$VENV/bin/pip" install -q --disable-pip-version-check "gdown>=5" pillow pillow-heif numpy opencv-python-headless
 fi
 echo "$VENV/bin/python"

@@ -10,6 +10,9 @@ Susun Klip: https://claude.ai/artifact/U4ZW7AYfZRFRzamG6KkYKN · Agent Studio: h
 - Subfolder pun dimuat turun sekali (laluan disimpan dalam nama klip). gdown lama hadkan 50 fail satu folder (versi 6.x yang diuji baca 80); kalau ada amaran 50 fail: senaraikan folder dengan connector Google Drive (`search_files`, parent = id folder), tulis `files.json` `[{"id","name"}]`, dan guna `--list files.json`.
 - Sesi cloud bermula kosong: footage asal dimuat turun semula setiap sesi. Masa render, ambil klip yang dipakai dalam timeline sahaja (`fetch --timeline`).
 
+- **Gambar** (jpg, png, heic, webp) pun diambil. Setiap gambar jadi preview "video pegun" 8 s (`"kind": "photo"`): dalam Susun Klip label FOTO, ditambah 3 s, boleh trim sampai 8 s. Masa render, `render_timeline.py` guna gambar asal (tegak ikut EXIF, HEIC melalui pillow-heif) dengan zoom perlahan. Skill gaya lain: anggap klip `photo` sebagai gambar pegun, bukan video.
+- Fail sampah macOS (`._IMG.MOV`) diabaikan.
+
 ## 1. Sediakan footage (komen `[Agent Studio · Sediakan Susun Klip]` dengan "link Google Drive")
 
 ```bash
