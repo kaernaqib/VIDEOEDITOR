@@ -1,0 +1,842 @@
+{
+ "title": "Bukit Penarikan: vlog penuh (6 bab, ikut kronologi)",
+ "hook": [
+  "SATU PAGI",
+  "DI BUKIT",
+  "PENARIKAN"
+ ],
+ "hook_end": 7.6,
+ "music": {
+  "preset": "emotive",
+  "gain": 0.16
+ },
+ "segments": [
+  {
+   "src": "IMG_0467.MOV",
+   "in": 4.6,
+   "out": 8.4,
+   "note": "teaser",
+   "subs": [
+    [
+     4.64,
+     "DIA TIPU KITA?",
+     6.1
+    ],
+    [
+     6.84,
+     "NAIK BUKIT PUN"
+    ],
+    [
+     7.52,
+     "KENA *SCAM*?",
+     8.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 15.6,
+   "out": 16.6,
+   "subs": [
+    [
+     15.7,
+     "AKU *NAK MATI*",
+     16.6
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 17.3,
+   "out": 18.4,
+   "mute": true,
+   "face": {
+    "zoom": 2.7,
+    "keys": [
+     [
+      17.3,
+      0.56,
+      0.43
+     ],
+     [
+      17.9,
+      0.56,
+      0.44
+     ],
+     [
+      18.4,
+      0.53,
+      0.45
+     ]
+    ]
+   }
+  },
+  {
+   "src": "v23330522.MP4",
+   "in": 1.0,
+   "out": 2.4
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 10.2,
+   "out": 11.5,
+   "face": {
+    "zoom": 2.6,
+    "keys": [
+     [
+      10.2,
+      0.22,
+      0.59
+     ],
+     [
+      10.8,
+      0.21,
+      0.56
+     ],
+     [
+      11.4,
+      0.31,
+      0.62
+     ],
+     [
+      11.5,
+      0.31,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "src": "IMG_0460.MOV",
+   "in": 0.0,
+   "out": 19.16,
+   "chapter": "BAB 1|Gelap",
+   "clock": "06:23",
+   "subs": [
+    [
+     0.21,
+     "AWAL LAH *GUYS*",
+     2.4
+    ],
+    [
+     4.29,
+     "TAK *NAMPAK*?",
+     6.1
+    ],
+    [
+     9.7,
+     "DIA *OKEY* YE?",
+     11.1
+    ],
+    [
+     11.94,
+     "TAK TAHU",
+     12.8
+    ],
+    [
+     15.73,
+     "APA BENDA"
+    ],
+    [
+     16.25,
+     "KITA BUAT *DALAM NI*",
+     17.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0461.MOV",
+   "in": 0.0,
+   "out": 18.89,
+   "clock": "06:41",
+   "sfx": [
+    [
+     12.4,
+     "boing"
+    ]
+   ],
+   "subs": [
+    [
+     6.61,
+     "KAU *OKEY* KE TU?",
+     7.6
+    ],
+    [
+     10.88,
+     "TAK OKEY",
+     12.3
+    ],
+    [
+     12.4,
+     "*ADUH*",
+     12.95
+    ],
+    [
+     13.12,
+     "TINGGAL *SIKIT*",
+     15.0
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0462.JPG",
+   "dur": 1.8,
+   "shutter": true,
+   "clock": "06:42",
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0463.MOV",
+   "in": 0.0,
+   "out": 17.38,
+   "subs": [
+    [
+     9.9,
+     "SEMALAM DAH *LARI*",
+     11.05
+    ],
+    [
+     11.08,
+     "HARI NI *MENDAKI*",
+     13.3
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 0.0,
+   "out": 17.2,
+   "chapter": "BAB 2|Subuh",
+   "clock": "06:55",
+   "punch": [
+    15.74
+   ],
+   "kw": [
+    [
+     15.74,
+     "AKU NAK MATI"
+    ]
+   ],
+   "subs": [
+    [
+     5.42,
+     "SETIAP KALI TRIP"
+    ],
+    [
+     6.02,
+     "MEMANG NAK KENA"
+    ],
+    [
+     6.66,
+     "ORANG *DUKUNG* EH",
+     7.8
+    ],
+    [
+     7.86,
+     "MACAM-MACAM EH",
+     9.5
+    ],
+    [
+     12.34,
+     "OKEY KAH?"
+    ],
+    [
+     13.16,
+     "APA *PERASAAN*?",
+     14.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 15.4,
+   "out": 16.6,
+   "speed": 0.5,
+   "zoom": 1.35,
+   "tag": "REPLAY",
+   "sfx": [
+    [
+     15.4,
+     "scratch"
+    ]
+   ],
+   "subs": [
+    [
+     15.7,
+     "AKU *NAK MATI*",
+     16.6
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0464.MOV",
+   "in": 16.4,
+   "out": 22.13,
+   "subs": [
+    [
+     16.44,
+     "NAK MATI?",
+     17.2
+    ],
+    [
+     19.84,
+     "KAU NAK OKEY KAH?",
+     20.98
+    ],
+    [
+     21.0,
+     "AKU *SAMPAI*",
+     22.1
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0465.MOV",
+   "in": 0.0,
+   "out": 3.46,
+   "clock": "07:01"
+  },
+  {
+   "src": "IMG_0466.MOV",
+   "in": 0.0,
+   "out": 10.26,
+   "subs": [
+    [
+     2.2,
+     "AWAN HALUS *NIPIS-NIPIS*",
+     4.4
+    ],
+    [
+     5.03,
+     "*BAIKLAH*",
+     6.15
+    ],
+    [
+     6.21,
+     "BAIKLAH",
+     7.4
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0468.JPG",
+   "dur": 1.6,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0467.MOV",
+   "in": 0.0,
+   "out": 17.4,
+   "chapter": "BAB 3|Puncak Tipu",
+   "clock": "07:27",
+   "punch": [
+    7.52
+   ],
+   "flash": [
+    [
+     7.6,
+     "SCAM?!",
+     "bw"
+    ]
+   ],
+   "subs": [
+    [
+     4.64,
+     "DIA *TIPU* KITA?",
+     6.1
+    ],
+    [
+     6.84,
+     "NAIK BUKIT PUN",
+     7.55
+    ],
+    [
+     9.12,
+     "ADA ATAS *LAGI*?",
+     10.0
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0475.JPG",
+   "dur": 2.0,
+   "shutter": true,
+   "clock": "07:35",
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 0.0,
+   "out": 6.0,
+   "clock": "07:44",
+   "subs": [
+    [
+     0.0,
+     "KITA DAH SAMPAI *PUNCAK*",
+     1.6
+    ],
+    [
+     1.62,
+     "LEPAS TU BILA"
+    ],
+    [
+     2.72,
+     "KITA *TURUN* BALIK",
+     3.7
+    ],
+    [
+     3.72,
+     "TIBA-TIBA ADA"
+    ],
+    [
+     5.04,
+     "PUNCAK KAT TU"
+    ],
+    [
+     5.54,
+     "*LAGI* SANA",
+     6.0
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "freeze": 5.95,
+   "dur": 1.2,
+   "zoom": 1.15,
+   "sfx": [
+    [
+     0.0,
+     "scratch"
+    ]
+   ],
+   "title": [
+    [
+     0.05,
+     "PUNCAK TIPU 2.0"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 6.0,
+   "out": 16.6,
+   "subs": [
+    [
+     6.98,
+     "WEY *BAPAK* LAH",
+     8.0
+    ],
+    [
+     8.0,
+     "SITU APA?"
+    ],
+    [
+     8.72,
+     "*MID VALLEY* KE ATAS TU?",
+     9.9
+    ],
+    [
+     10.26,
+     "*RAMAI* TU",
+     11.7
+    ],
+    [
+     12.64,
+     "WEY DAH PENAT"
+    ],
+    [
+     13.6,
+     "NAK *HIDUP*",
+     14.4
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 16.6,
+   "out": 18.9,
+   "speed": 0.6,
+   "mute": true,
+   "face": {
+    "zoom": 2.7,
+    "keys": [
+     [
+      16.6,
+      0.66,
+      0.34
+     ],
+     [
+      17.1,
+      0.54,
+      0.36
+     ],
+     [
+      17.5,
+      0.56,
+      0.43
+     ],
+     [
+      17.9,
+      0.56,
+      0.44
+     ],
+     [
+      18.3,
+      0.53,
+      0.45
+     ],
+     [
+      18.7,
+      0.5,
+      0.48
+     ],
+     [
+      18.9,
+      0.5,
+      0.48
+     ]
+    ]
+   },
+   "kw": [
+    [
+     17.04,
+     "GIVE UP?"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0478.MOV",
+   "in": 18.9,
+   "out": 21.9,
+   "sfx": [
+    [
+     19.0,
+     "trombone"
+    ]
+   ],
+   "subs": [
+    [
+     18.9,
+     "PENAT *HIDUP*",
+     19.4
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0482.JPG",
+   "dur": 1.5,
+   "shutter": true,
+   "clock": "07:45",
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0485.JPG",
+   "dur": 1.5,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0494.MOV",
+   "in": 0.0,
+   "out": 22.7,
+   "chapter": "BAB 4|Hampir",
+   "clock": "08:01"
+  },
+  {
+   "src": "IMG_0495.MOV",
+   "in": 0.0,
+   "out": 12.8,
+   "clock": "08:10",
+   "subs": [
+    [
+     5.58,
+     "*ALMOST* THERE!",
+     7.1
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0496.MOV",
+   "in": 0.0,
+   "out": 2.06,
+   "chapter": "BAB 5|Puncak",
+   "clock": "08:31"
+  },
+  {
+   "src": "IMG_0497.MOV",
+   "in": 0.0,
+   "out": 3.06,
+   "subs": [
+    [
+     1.86,
+     "NAMPAK, NAMPAK, *NAMPAK*",
+     3.06
+    ]
+   ]
+  },
+  {
+   "src": "v5cc059ab.MP4",
+   "in": 0.0,
+   "out": 13.5,
+   "sfx": [
+    [
+     5.0,
+     "slide"
+    ]
+   ],
+   "kw": [
+    [
+     5.3,
+     "TUMBANG"
+    ]
+   ]
+  },
+  {
+   "src": "vbab64f85.MP4",
+   "in": 0.0,
+   "out": 15.28,
+   "sfx": [
+    [
+     6.35,
+     "ding"
+    ]
+   ],
+   "subs": [
+    [
+     3.76,
+     "*CPR*!",
+     5.5
+    ],
+    [
+     5.52,
+     "CPR!",
+     6.25
+    ],
+    [
+     6.3,
+     "*30 KALI*!",
+     7.5
+    ],
+    [
+     9.56,
+     "SELAMAT *PAGI*!",
+     10.55
+    ],
+    [
+     10.62,
+     "SELAMAT *PAGI*!",
+     11.5
+    ],
+    [
+     11.62,
+     "SELAMAT PAGI!",
+     13.0
+    ]
+   ]
+  },
+  {
+   "src": "v23330522.MP4",
+   "in": 0.0,
+   "out": 15.1,
+   "kw": [
+    [
+     1.0,
+     "MERDEKA!"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0507.JPG",
+   "dur": 1.3,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0524.JPG",
+   "dur": 1.3,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0530.JPG",
+   "dur": 1.3,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0539.JPG",
+   "dur": 1.3,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0541.JPG",
+   "dur": 1.3,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "IMG_0545.JPG",
+   "dur": 1.3,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 0.0,
+   "out": 10.0,
+   "clock": "08:58"
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 10.0,
+   "out": 11.6,
+   "face": {
+    "zoom": 2.6,
+    "keys": [
+     [
+      10.0,
+      0.23,
+      0.6
+     ],
+     [
+      10.4,
+      0.22,
+      0.58
+     ],
+     [
+      10.8,
+      0.21,
+      0.56
+     ],
+     [
+      11.4,
+      0.31,
+      0.62
+     ],
+     [
+      11.6,
+      0.31,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "src": "IMG_0549.MOV",
+   "in": 11.6,
+   "out": 13.96
+  },
+  {
+   "img": "7bdf2391-d986-4e4c-a5ab-ad3e323e5c21.JPG",
+   "dur": 2.0,
+   "fit": true,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "img": "aa764727-c92d-477e-9843-5eb943c448b2.JPG",
+   "dur": 2.0,
+   "fit": true,
+   "shutter": true,
+   "sfx": [
+    [
+     0.0,
+     "click"
+    ]
+   ]
+  },
+  {
+   "src": "v72186bdf.MP4",
+   "in": 0.0,
+   "out": 4.27,
+   "flash": [
+    [
+     0.3,
+     "31 Ogos 2024",
+     "film"
+    ]
+   ]
+  },
+  {
+   "src": "IMG_0550.MOV",
+   "in": 0.0,
+   "out": 12.3,
+   "chapter": "BAB 6|Balik",
+   "clock": "11:44"
+  },
+  {
+   "img": "IMG_0553.JPG",
+   "dur": 3.0,
+   "clock": "16:22",
+   "title": [
+    [
+     0.4,
+     "JUMPA TRIP SETERUSNYA"
+    ]
+   ]
+  }
+ ]
+}

@@ -135,6 +135,8 @@ def main(spec_p, src, work, out):
             sfx.append((name, g(t)))
         for t, w in sg.get("title", []):
             titles.append((g(t), w))
+        if sg.get("chapter"):
+            titles.append((off + 0.15, "CHP:" + sg["chapter"], off + min(d, 2.6)))
         if sg.get("clock"):
             titles.append((off + 0.05, "CLK:" + sg["clock"], off + min(d, 2.8)))
         if sg.get("tag"):
@@ -164,7 +166,11 @@ def main(spec_p, src, work, out):
         ev.append(f"Dialogue: 2,{stylefx.ats(t0)},{stylefx.ats(t1)},Cap,,0,0,0,,"
                   f"{{\\an5\\pos({W // 2},{int(H * 0.76)})\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}}{cap_text(esc(s))}")
     for tt in titles:
-        if tt[1].startswith("CLK:"):
+        if tt[1].startswith("CHP:"):
+            bab, _, nama = tt[1][4:].partition("|")
+            ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},Tag,,0,0,0,,{{\\an5\\pos({W // 2},{int(H * 0.17)})\\fs66\\fad(200,350)}}{bab}")
+            ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},FlashS,,0,0,0,,{{\\an5\\pos({W // 2},{int(H * 0.235)})\\fs170\\fad(200,350)\\fscx115\\fscy115\\t(0,250,\\fscx100\\fscy100)}}{nama}")
+        elif tt[1].startswith("CLK:"):
             ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},Tag,,0,0,0,,{{\\an7\\pos(60,{int(H * 0.05)})\\fs88\\bord4\\fad(150,300)}}{tt[1][4:]}")
         elif tt[1].startswith("TAG:"):
             ev.append(f"Dialogue: 4,{stylefx.ats(tt[0])},{stylefx.ats(tt[2])},Tag,,0,0,0,,{{\\an7\\pos(60,{int(H * 0.33)})}}{tt[1][4:]}")
