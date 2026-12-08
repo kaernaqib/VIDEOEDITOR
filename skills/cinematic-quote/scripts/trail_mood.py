@@ -20,7 +20,8 @@ import json, os, subprocess, sys, tempfile, wave
 import numpy as np
 
 W, H, FPS = 1080, 1920, 30
-FONTS = "D:/CLAUDE/kerja/_fonts"
+FONTS = next(d for d in [os.environ.get("VE_FONTS", ""), "D:/CLAUDE/kerja/_fonts",
+                          os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "fonts")] if d and os.path.isdir(d))
 GRADES = {
     # kontras rendah, hitam diangkat, sedikit sejuk dan pudar
     "soft": "eq=contrast=0.93:saturation=0.82:gamma=1.04,curves=all='0/0.06 0.5/0.52 1/0.96',colorbalance=bs=0.04:bm=0.02",

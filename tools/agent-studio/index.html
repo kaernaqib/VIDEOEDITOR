@@ -1568,9 +1568,10 @@ table.bulk .seg button { padding: 5px 11px; }
   // Zernio accounts are written by Claude to settings/main.zernio = [{id, platform, username}].
   const ZPLAT = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", facebook: "Facebook", threads: "Threads" };
   // Footage folders on D: (Claude scans with tools/agent-studio/scan_footage.py -> settings/main.folders)
-  // Source of footage: D: folder, Google Drive folder (G:, scanned to settings/main.foldersG), or a video link.
+  // Source of footage: D: folder, Google Drive folder (G:, scanned to settings/main.foldersG), a Google Drive link
+  // (gd: works from a cloud session, tools/susun-klip/prep_footage.py --drive), or a video link.
   // Then Susun Klip: Claude prepares previews and writes projects/<id>.susun = key; the button opens Susun Klip#key.
-  const SRC = { d: "Folder D:", g: "Google Drive", url: "Link video" };
+  const SRC = { d: "Folder D:", g: "Google Drive (PC)", gd: "Link Drive (cloud)", url: "Link video" };
   function folderList(fs, d, dis, label, at) {
     if (!fs.length) return `<div class="note">Senarai folder ${esc(label)} belum diimbas. Tekan Sediakan footage dan cerita folder mana dalam ruangan Footage di bawah; Claude akan imbas.</div>`;
     const groups = {};
@@ -1586,11 +1587,13 @@ table.bulk .seg button { padding: 5px 11px; }
     let body;
     if (st === "d") body = folderList(Array.isArray(settings.folders) ? settings.folders : [], d, dis, "D:", settings.foldersAt);
     else if (st === "g") body = folderList(Array.isArray(settings.foldersG) ? settings.foldersG : [], d, dis, "Google Drive", settings.foldersGAt);
+    else if (st === "gd") body = `<input class="input" id="f-srcurl" data-k="srcUrl" type="url" value="${esc(d.srcUrl)}" placeholder="https://drive.google.com/drive/folders/..." ${dis}>
+      <span class="note">Link folder Google Drive. Tukar sharing folder ke "Anyone with the link". Boleh jalan dalam sesi cloud (dari phone / device lain): Claude muat turun footage ke cloud, buat preview, dan render dari situ.</span>`;
     else body = `<input class="input" id="f-srcurl" data-k="srcUrl" type="url" value="${esc(d.srcUrl)}" placeholder="https://www.youtube.com/watch?v=..." ${dis}>
       <span class="note">Hanya video kau sendiri atau yang kau ada hak guna. Claude sahkan nama dan saiz dengan kau sebelum muat turun ke D:\\CLAUDE\\kerja.</span>`;
     const key = d.susun && /^[a-z0-9-]{1,60}$/.test(d.susun) ? d.susun : "";
     const ss = d.susunStatus ? `<span class="note">${esc(d.susunStatus)}</span>` : "";
-    const hasSrc = st === "url" ? /^https:\/\//.test(d.srcUrl || "") : !!(d.source || "").trim();
+    const hasSrc = st === "url" ? /^https:\/\//.test(d.srcUrl || "") : st === "gd" ? /^https:\/\/drive\.google\.com\//.test(d.srcUrl || "") : !!(d.source || "").trim();
     const susun = key
       ? `<div class="copy-line"><a class="btn primary small" href="${LINKS.susun}#${key}" target="_blank" rel="noopener">${svg("video", 14)} Susun footage →</a><button class="btn small" type="button" data-send="susun" ${dis}>Sediakan semula</button>${ss}</div>`
       : `<div class="copy-line"><button class="btn small" type="button" data-send="susun" ${dis || (hasSrc ? "" : "disabled")}>${svg("spark", 14)} Sediakan footage untuk Susun Klip</button><span class="note">${hasSrc ? "Claude buat preview setiap video, semak fail rosak, kemudian butang Susun footage muncul." : "Pilih sumber footage dulu."}</span></div>`;
@@ -1649,6 +1652,10 @@ table.bulk .seg button { padding: 5px 11px; }
     }
     if (kind === "susun") {
       const st = SRC[d.srcType] ? d.srcType : "d";
+      if (st === "gd") return `[Agent Studio · Sediakan Susun Klip]
+${base}
+Sumber footage: link Google Drive ${d.srcUrl || "-"} (boleh buat dalam sesi cloud).
+Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_setup.sh; prep_footage.py ingest --drive "<link>" --work <kerja> --title "${(d.title || "").replace(/"/g, "'")}" (lebih 50 fail: senaraikan folder dengan connector Drive dan guna --list); muat naik sprite.jpg + proxy/*.mp4 ke asset store Susun Klip (${LINKS.susun}), 10 fail satu panggilan; prep_footage.py finalize; tulis db library/<key> (key huruf kecil, cth nama siri). Kemudian tulis projects/${d.id}: susun = key, susunStatus ringkas (bilangan video, fail rosak). Jangan simpan video dalam Drive. Balas ringkas di sini.`;
       const src = st === "url" ? `link video ${d.srcUrl || "-"} (video aku sendiri; sahkan nama + saiz dengan aku dulu sebelum muat turun ke D:\\CLAUDE\\kerja\\<projek>\\footage)` : `${SRC[st]} ${d.source || "(lihat nota)"}`;
       return `[Agent Studio · Sediakan Susun Klip]\n${base}\nSumber footage: ${src}.${st === "g" && !(settings.foldersG || []).length ? " Imbas G: dengan scan_footage.py dan tulis settings/main.foldersG + foldersGAt." : ""}\nLangkah: semak fail rosak, buat preview 360p + thumbnail setiap video, muat naik ke asset store Susun Klip (${LINKS.susun}), tulis db library/<key> (key huruf kecil, cth nama siri). Kemudian tulis projects/${d.id}: susun = key, susunStatus ringkas (bilangan video, fail rosak). Fail kerja dalam D:\\CLAUDE\\kerja. Balas ringkas di sini.`;
     }

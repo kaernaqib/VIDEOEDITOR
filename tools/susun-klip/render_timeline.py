@@ -1,10 +1,11 @@
 """Render a Susun Klip timeline (the page's db doc timelines/<project>) to a 9:16 reel from the full-res originals.
 
-usage: PY render_timeline.py timeline.json library.json out.mp4 [--draft]
+usage: PY render_timeline.py timeline.json library.json out.mp4 [--draft] [--folder DIR]
 
 timeline.json : the doc as ArtifactData returns it ({items:[{clip,in,out,fx,spd,tr}], texts:[{t,d,big,small,sty,anim,pos}]})
 library.json  : the page's library doc (folder + clips[{id,name,w,h}])
 --draft       : 720x1280, fast encode, for the page's Draf tab. Without it: 1080x1920 final.
+--folder DIR  : where the originals are (cloud: the folder prep_footage.py fetch printed). Default: library folder.
 
 Look matches the page preview: portrait fills the frame, landscape sits in the middle over a blurred copy;
 fx zin/zout/punch/bw/sepia; speed; transition into a clip (flash white / whip blur / fade from black);
@@ -16,13 +17,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 TL = json.load(open(sys.argv[1], encoding="utf-8"))
 TL = TL.get("data", TL)
 LIB = json.load(open(sys.argv[2], encoding="utf-8"))
+LIB = LIB.get("data", LIB)
 OUT = sys.argv[3]
 DRAFT = "--draft" in sys.argv
 W, H = (720, 1280) if DRAFT else (1080, 1920)
 FPS = 30
-FONTS = "D:/CLAUDE/kerja/_fonts"
+FONTS = next(d for d in [os.environ.get("VE_FONTS", ""), "D:/CLAUDE/kerja/_fonts",
+                          os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts")] if d and os.path.isdir(d))
 CLIPS = {c["id"]: c for c in LIB["clips"]}
-FOLDER = LIB["folder"]
+FOLDER = sys.argv[sys.argv.index("--folder") + 1] if "--folder" in sys.argv else LIB["folder"]
 work = os.path.splitext(OUT)[0] + "_work"
 os.makedirs(work, exist_ok=True)
 enc = ["-c:v", "libx264", "-preset", "veryfast" if DRAFT else "medium", "-crf", "26" if DRAFT else "18", "-pix_fmt", "yuv420p"]

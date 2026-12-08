@@ -847,7 +847,7 @@ button { cursor: pointer; }
     lib = data; clips = new Map(lib.clips.map((c) => [c.id, c]));
     projName = lib.short || lib.title || PROJECT;
     $("proj").textContent = lib.title || "Susun Klip";
-    $("folder").textContent = `${lib.folder || ""} · ${lib.clips.length} video · preview 360p (Claude edit guna fail asal)`;
+    $("folder").textContent = `${lib.source && lib.source.type === "gdrive" ? "Google Drive" : (lib.folder || "")} ·${lib.clips.length} video · preview 360p (Claude edit guna fail asal)`;
     items = items.filter((it) => clips.has(it.clip));
     renderBin(); renderTimeline(); renderButtons(); renderReq();
   }
