@@ -69,7 +69,9 @@ def download_drive(url, listing, src):
         if not fid:
             sys.exit("Link Drive tak dikenali.")
         items = [{"id": fid, "name": None}]
-    items = [it for it in items if it.get("name") is None or os.path.splitext(it["name"])[1].lower() in VIDEO_EXT]
+    # skip macOS resource forks (._IMG.MOV) and non-video files
+    items = [it for it in items if it.get("name") is None or (os.path.splitext(it["name"])[1].lower() in VIDEO_EXT
+                                                              and not os.path.basename(it["name"]).startswith("._"))]
     for k, it in enumerate(items):
         name = it.get("name") or f"{it['id']}.mp4"
         out = os.path.join(src, name)
