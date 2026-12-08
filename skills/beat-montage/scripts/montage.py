@@ -13,6 +13,14 @@ FOOT = P.get("footage", "D:/CLAUDE/kerja/berekeh/footage")
 IDX = json.load(open(P.get("index", "D:/CLAUDE/kerja/berekeh/sheets/index.json")))
 FONTS = os.environ.get("REEL_FONTS", "D:/CLAUDE/kerja/_fonts")
 W, H, FPS = 1080, 1920, 30
+# grade per shot (sebelum teks dibakar, supaya warna teks kekal). "cinematic" = teal-orange lembut, kontras S, vignette, grain (4 Dis, Lata Perangin)
+GRADES = {
+    "default": "eq=contrast=1.06:saturation=1.12",
+    "cinematic": ("eq=contrast=1.06:saturation=0.9:gamma=0.97,"
+                  "colorbalance=rs=-0.06:gs=0.0:bs=0.07:rm=0.03:gm=-0.01:bm=-0.02:rh=0.05:gh=-0.01:bh=-0.05,"
+                  "curves=master='0/0.03 0.2/0.16 0.5/0.5 0.8/0.84 1/0.96',vignette=PI/5.5,noise=alls=3:allf=t"),
+}
+GRADE = GRADES.get(P.get("grade", "default"), P.get("grade", GRADES["default"]))
 work = os.path.splitext(OUT)[0] + "_work"
 os.makedirs(work, exist_ok=True)
 
@@ -49,7 +57,7 @@ for k, sh in enumerate(P["shots"]):
     elif "punch" in fx:
         z = f"if(lt(on,4),1.18-0.045*on,1.0)"
     vf = (f"setpts=PTS/{speed},fps={FPS},{base},zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-          f"setsar=1,eq=contrast=1.06:saturation=1.12,tpad=stop_mode=clone:stop_duration=3")
+          f"setsar=1,{GRADE},tpad=stop_mode=clone:stop_duration=3")
     if "flash" in fx:
         vf += ",fade=t=in:st=0:d=0.16:color=white"
     vol = sh.get("vol", 0.0)

@@ -30,7 +30,7 @@ Shot pertama = sekilas view terbaik (janji pada penonton), barulah cerita bermul
 6. `PY scripts/montage.py OUTDIR/plan.json` → MP4 1080x1920, loudnorm -14 LUFS. Buat contact sheet 1 fps dan semak sebelum hantar.
 7. Satu sampel dulu. Lepas lulus: copy ke `D:\Video\<projek>\`, muat naik preview 720p ke Agent Studio.
 
-Plan keys untuk `montage.py`: `out`, `music`, `music_vol` (0.9), `footage`, `index` (senarai fail ikut nombor #), `shots` [{`c`, `s`, `d`, `fx` [zin|zout|punch|flash|fast], `vol`}], `texts` [{`t0`, `t1`, `small`, `big` (\n = baris baru), `y`}].
+Plan keys untuk `montage.py`: `grade` (`default` | `cinematic` = teal-orange lembut, kontras S, vignette, grain; dibuat per shot sebelum teks supaya warna teks kekal; atau rentetan filter ffmpeg sendiri), `out`, `music`, `music_vol` (0.9), `footage`, `index` (senarai fail ikut nombor #), `shots` [{`c`, `s`, `d`, `fx` [zin|zout|punch|flash|fast], `vol`}], `texts` [{`t0`, `t1`, `small`, `big` (\n = baris baru), `y`}].
 
 PY = `~/.claude/skills/video-effect/.venv/Scripts/python.exe`. Fon `D:\CLAUDE\kerja\_fonts\Montserrat-VF.ttf`.
 
