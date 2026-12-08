@@ -1,0 +1,823 @@
+{
+ "id": "vlog",
+ "out": "renders/vlog_bukit_wawasan.mp4",
+ "headline": [
+  "VLOG HIKING",
+  "BUKIT WAWASAN"
+ ],
+ "hook_s": 3.0,
+ "music": "piano",
+ "shots": [
+  {
+   "c": "3627",
+   "in": 12.0,
+   "out": 16.5,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    0.6
+   ],
+   "kw": [
+    {
+     "at": 0.6,
+     "dur": 1.4,
+     "text": "BOOM!"
+    }
+   ]
+  },
+  {
+   "c": "3645",
+   "in": 9,
+   "out": 12,
+   "vol": 0.6
+  },
+  {
+   "c": "3649",
+   "in": 8,
+   "out": 11,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3658",
+   "in": 0,
+   "out": 3,
+   "vol": 0.6
+  },
+  {
+   "c": "3664",
+   "in": 20,
+   "out": 24,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    2.1
+   ],
+   "kw": [
+    {
+     "at": 2.1,
+     "dur": 1.6,
+     "text": "JALAN RAYA?!"
+    }
+   ]
+  },
+  {
+   "c": "3610",
+   "in": 0,
+   "out": 8.1,
+   "vol": 0.7,
+   "look": "film",
+   "flash": "film",
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 7,
+     "small": "06:55 · PAGI",
+     "big": "Isi perut dulu"
+    }
+   ]
+  },
+  {
+   "c": "3611",
+   "in": 0,
+   "out": 11.6,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    10.4
+   ],
+   "kw": [
+    {
+     "at": 10.4,
+     "dur": 1.2,
+     "text": "3 JAM LAGI?!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "07:52",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3622",
+   "in": 0,
+   "out": 12,
+   "vol": 0.35,
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 5,
+     "small": "08:35",
+     "big": "Masuk hutan dengan geng"
+    }
+   ]
+  },
+  {
+   "c": "3623",
+   "in": 0,
+   "out": 5,
+   "vol": 0.5
+  },
+  {
+   "c": "3624",
+   "in": 0,
+   "out": 12,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "08:48",
+     "big": "Bunyi air makin kuat"
+    }
+   ]
+  },
+  {
+   "c": "3625",
+   "in": 0,
+   "out": 6.9,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "08:50",
+     "big": "Akhirnya!"
+    }
+   ]
+  },
+  {
+   "c": "3626",
+   "in": 0,
+   "out": 5,
+   "vol": 0.8,
+   "flash": "bw",
+   "punch": [
+    0.15
+   ],
+   "kw": [
+    {
+     "at": 0.15,
+     "dur": 2.2,
+     "text": "AIR TERJUN!"
+    }
+   ]
+  },
+  {
+   "c": "3627",
+   "in": 0,
+   "out": 23.4,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    12.6
+   ],
+   "kw": [
+    {
+     "at": 12.6,
+     "dur": 1.6,
+     "text": "BOOM!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "08:51",
+     "big": "Siapa terjun dulu?"
+    }
+   ]
+  },
+  {
+   "c": "3617",
+   "in": 0,
+   "out": 10.7,
+   "vol": 0.8,
+   "text": [
+    {
+     "at": 4.5,
+     "dur": 5.5,
+     "small": "",
+     "big": "Gaya bintang laut"
+    }
+   ]
+  },
+  {
+   "c": "3629",
+   "in": 4,
+   "out": 27,
+   "vol": 0.8,
+   "punch": [
+    17.3
+   ],
+   "kw": [
+    {
+     "at": 17.3,
+     "dur": 1.6,
+     "text": "SPLASH!"
+    }
+   ],
+   "text": [
+    {
+     "at": 9.3,
+     "dur": 4.3,
+     "small": "",
+     "big": "Lama sangat fikir..."
+    }
+   ]
+  },
+  {
+   "c": "3618",
+   "in": 0,
+   "out": 10.9,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    9.6
+   ],
+   "kw": [
+    {
+     "at": 9.6,
+     "dur": 1.3,
+     "text": "10!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.4,
+     "small": "",
+     "big": "Cabaran terapung"
+    }
+   ]
+  },
+  {
+   "c": "3631",
+   "in": 0,
+   "out": 16.9,
+   "vol": 0.8,
+   "punch": [
+    10.5
+   ],
+   "kw": [
+    {
+     "at": 10.5,
+     "dur": 1.6,
+     "text": "TERBAIK!"
+    }
+   ],
+   "text": [
+    {
+     "at": 3.3,
+     "dur": 4.5,
+     "small": "",
+     "big": "Gaya terjun kepala"
+    }
+   ]
+  },
+  {
+   "c": "3632",
+   "in": 0,
+   "out": 16.4,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    9.8
+   ],
+   "kw": [
+    {
+     "at": 9.8,
+     "dur": 1.6,
+     "text": "LULUS!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 5,
+     "small": "",
+     "big": "Giliran kawan pulak"
+    }
+   ]
+  },
+  {
+   "c": "3619",
+   "in": 0,
+   "out": 15,
+   "vol": 0.8,
+   "punch": [
+    11
+   ],
+   "kw": [
+    {
+     "at": 11,
+     "dur": 1.6,
+     "text": "GAYA BEBAS!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4.5,
+     "small": "",
+     "big": "Jalan atas kayu dulu"
+    }
+   ]
+  },
+  {
+   "c": "3638",
+   "in": 0,
+   "out": 8,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 6,
+     "small": "09:15",
+     "big": "Lepak tepi air"
+    }
+   ]
+  },
+  {
+   "c": "3639",
+   "in": 0,
+   "out": 5.3,
+   "vol": 0.6
+  },
+  {
+   "c": "3640",
+   "in": 0,
+   "out": 7.4,
+   "vol": 0.6
+  },
+  {
+   "c": "3641",
+   "in": 0,
+   "out": 20,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 1,
+     "dur": 6,
+     "small": "",
+     "big": "Air jernih sampai nampak dasar"
+    }
+   ]
+  },
+  {
+   "c": "3650",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.6,
+     "small": "09:20",
+     "big": "Sesi gambar bermula"
+    }
+   ]
+  },
+  {
+   "c": "3650",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3651",
+   "in": 0,
+   "out": 2.0,
+   "vol": 1.0
+  },
+  {
+   "c": "3651",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3616",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter",
+   "text": [
+    {
+     "at": 0.2,
+     "dur": 2.2,
+     "small": "",
+     "big": "Pose wajib dalam air"
+    }
+   ]
+  },
+  {
+   "c": "3620",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3652",
+   "in": 0,
+   "out": 1.9,
+   "vol": 1.0
+  },
+  {
+   "c": "3652",
+   "in": 0,
+   "out": 2.3,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3653",
+   "in": 0,
+   "out": 2.3,
+   "vol": 1.0
+  },
+  {
+   "c": "3653",
+   "in": 0,
+   "out": 2.3,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3635",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter",
+   "text": [
+    {
+     "at": 0.2,
+     "dur": 2.2,
+     "small": "",
+     "big": "Bawah air terjun"
+    }
+   ]
+  },
+  {
+   "c": "3636",
+   "in": 0,
+   "out": 2.5,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3642",
+   "in": 0,
+   "out": 8.1,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 7.5,
+     "small": "10:03",
+     "big": "Rehat dulu, ramai orang"
+    }
+   ]
+  },
+  {
+   "c": "3643",
+   "in": 0,
+   "out": 39.4,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    26.3
+   ],
+   "kw": [
+    {
+     "at": 26.3,
+     "dur": 1.6,
+     "text": "TERLAJAK!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "10:19",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3644",
+   "in": 0,
+   "out": 14.9,
+   "vol": 1.0,
+   "subs": true,
+   "kw": [
+    {
+     "at": 6.6,
+     "dur": 1.6,
+     "text": "AIR TERJUN KEDUA!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "10:24",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3648",
+   "in": 0,
+   "out": 17.1,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 6,
+     "small": "",
+     "big": "Tinggi dia lain macam"
+    }
+   ]
+  },
+  {
+   "c": "3646",
+   "in": 0,
+   "out": 12.8,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 6,
+     "dur": 6.5,
+     "small": "",
+     "big": "Masuk bawah air terjun"
+    }
+   ]
+  },
+  {
+   "c": "3645",
+   "in": 0,
+   "out": 22,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 13.5,
+     "dur": 6,
+     "small": "",
+     "big": "Urut percuma"
+    }
+   ]
+  },
+  {
+   "c": "3654",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3654",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3655",
+   "in": 0,
+   "out": 2.8,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3655",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3656",
+   "in": 0,
+   "out": 2.9,
+   "vol": 1.0,
+   "subs": true
+  },
+  {
+   "c": "3656",
+   "in": 0,
+   "out": 2.2,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3657",
+   "in": 0,
+   "out": 1.8,
+   "vol": 1.0
+  },
+  {
+   "c": "3657",
+   "in": 0,
+   "out": 3.0,
+   "vol": 0,
+   "img": true,
+   "kb": true,
+   "flash": "shutter"
+  },
+  {
+   "c": "3647",
+   "in": 3,
+   "out": 17.8,
+   "vol": 0.6,
+   "text": [
+    {
+     "at": 8,
+     "dur": 6,
+     "small": "",
+     "big": "Lepas ni: panjat bukit pacak"
+    }
+   ]
+  },
+  {
+   "c": "3649",
+   "in": 0,
+   "out": 70.8,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    8.2
+   ],
+   "kw": [
+    {
+     "at": 8.2,
+     "dur": 1.6,
+     "text": "LAJU GILA!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "10:36",
+     "big": ""
+    }
+   ]
+  },
+  {
+   "c": "3658",
+   "in": 0,
+   "out": 9.1,
+   "vol": 0.8,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 7,
+     "small": "11:26",
+     "big": "Hadiah: nasi lemak tepi air terjun"
+    }
+   ]
+  },
+  {
+   "c": "3659",
+   "in": 0,
+   "out": 21.9,
+   "vol": 0.7,
+   "text": [
+    {
+     "at": 4,
+     "dur": 7.5,
+     "small": "",
+     "big": "Makan atas kayu, kaki dalam air"
+    }
+   ]
+  },
+  {
+   "c": "3665",
+   "in": 0,
+   "out": 11.9,
+   "vol": 0.8,
+   "punch": [
+    4.6
+   ],
+   "kw": [
+    {
+     "at": 4.6,
+     "dur": 1.6,
+     "text": "TAKE OFF!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4,
+     "small": "",
+     "big": "Terjun terakhir sebelum balik"
+    }
+   ]
+  },
+  {
+   "c": "3662",
+   "in": 0,
+   "out": 14.2,
+   "vol": 0.4,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "12:38",
+     "big": "Perjalanan pulang"
+    }
+   ]
+  },
+  {
+   "c": "3663",
+   "in": 0,
+   "out": 12,
+   "vol": 0.4,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5,
+     "small": "12:58",
+     "big": "Hampir sampai"
+    }
+   ]
+  },
+  {
+   "c": "3664",
+   "in": 0,
+   "out": 35,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    22.1
+   ],
+   "kw": [
+    {
+     "at": 22.1,
+     "dur": 1.6,
+     "text": "JALAN RAYA?!"
+    }
+   ],
+   "text": [
+    {
+     "at": 0.5,
+     "dur": 4,
+     "small": "13:11",
+     "big": ""
+    },
+    {
+     "at": 9.5,
+     "dur": 5,
+     "small": "",
+     "big": "Garisan penamat"
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 20,
+   "out": 25.6,
+   "vol": 0.5,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 5.2,
+     "small": "BUKIT WAWASAN",
+     "big": "Follow untuk trip seterusnya"
+    }
+   ]
+  }
+ ]
+}
