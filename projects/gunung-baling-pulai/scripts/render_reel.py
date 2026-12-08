@@ -17,6 +17,31 @@ W, H, FPS = 1080, 1920, 30
 YEL = "#f6d34a"
 
 
+def make_extra_sfx(d):
+    """SFX kelakar dijana kod: shutter (kamera), boing, ding, scratch (record scratch)."""
+    import wave, numpy as np
+    SR = 48000; rng = np.random.default_rng(3)
+    def w(name, x):
+        p = os.path.join(str(d), name + ".wav")
+        if os.path.exists(p): return
+        x = np.clip(x, -1, 1)
+        with wave.open(p, "wb") as f:
+            f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype(np.int16).tobytes())
+    def env(n, a, k):
+        t = np.arange(n) / SR; return np.minimum(1, t / a) * np.exp(-t * k)
+    n = int(0.16 * SR); x = rng.standard_normal(n) * env(n, 0.0004, 70) * 0.6
+    x[int(0.07 * SR):] += rng.standard_normal(n - int(0.07 * SR)) * env(n - int(0.07 * SR), 0.0004, 90) * 0.5
+    w("shutter", x)
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 180 + 260 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4) + 120 * t
+    w("boing", 0.8 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 5))
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    w("ding", 0.5 * (np.sin(2 * np.pi * 1568 * t) + 0.5 * np.sin(2 * np.pi * 2352 * t)) * env(n, 0.002, 5))
+    n = int(0.35 * SR); t = np.arange(n) / SR
+    f = 900 * (1 - t / t[-1]) ** 2 + 80
+    w("scratch", 0.6 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(n, 0.005, 6) * 0.5 + rng.standard_normal(n) * env(n, 0.001, 12) * 0.15)
+
+
 def run(c):
     subprocess.run(c, check=True)
 
@@ -98,6 +123,8 @@ def main(spec_p, src, work, out):
             pops.append((g(t), w)); sfx.append(("pop", g(t)))
         for t in sg.get("punch", []):
             sfx.append(("thud", g(t)))
+        for t, name in sg.get("sfx", []):
+            sfx.append((name, g(t)))
         for t, w, kind in sg.get("flash", []):
             flashes.append({"t": g(t), "word": w, "kind": kind}); sfx.append(("whoosh", max(0, g(t) - 0.08)))
         ss = sg.get("subs", [])
@@ -127,6 +154,7 @@ def main(spec_p, src, work, out):
                 "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n")
 
     sd = stylefx.make_sfx(os.path.join(work, "sfx"))
+    make_extra_sfx(sd)
     mus = os.path.join(work, "music.wav")
     make_music(S["music"]["preset"], dur, mus)
     ins = ["-i", body, "-i", mus]

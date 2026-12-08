@@ -91,5 +91,5 @@ for ci, ch in enumerate(v["chapters"]):
         segs.append(s)
 spec = {"title": "Gunung Baling Pulai: vlog penuh 2 gunung 2 hari", "hook": ["2 GUNUNG", "2 HARI", "BALING & PULAI"], "hook_end": 4.0,
         "music": {"preset": "emotive", "gain": 0.10}, "segments": segs}
-json.dump(spec, open(os.path.join(D, "data", "vlog.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(spec, open(os.path.join(D, "data", "vlog_v1.json"), "w"), ensure_ascii=False, indent=1)
 print("vlog", len(segs), round(sum(s["out"] - s["in"] for s in segs), 1), sum(len(s.get("subs", [])) for s in segs), "subs")
