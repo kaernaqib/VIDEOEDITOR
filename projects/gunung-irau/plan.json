@@ -45,51 +45,63 @@
      }
     ],
     [
-     "IMG_7609",
-     1.0,
-     2.0,
-     "teaser tangga",
+     "IMG_7697",
+     0.2,
+     1.2,
+     "teaser hutan lumut berkabus",
      {
-      "zoom": 1.12,
+      "zoom": 1.08,
       "flash": true,
-      "vol": 0.4,
-      "whoosh": true,
-      "shutter": false
+      "vol": 0.15,
+      "shutter": false,
+      "whoosh": true
      }
     ],
     [
      "IMG_7452",
-     11.0,
-     12.0,
-     "teaser tali lumut",
+     14.5,
+     15.5,
+     "teaser barisan pendaki tali lumut",
      {
-      "zoom": 1.12,
+      "zoom": 1.08,
       "flash": true,
-      "vol": 0.4,
+      "vol": 0.15,
       "shutter": false
      }
     ],
     [
-     "IMG_7691",
-     4.8,
-     5.8,
-     "teaser Mini Irau",
+     "IMG_7609",
+     1.0,
+     2.0,
+     "teaser panjat tangga",
      {
-      "zoom": 1.12,
+      "zoom": 1.08,
       "flash": true,
-      "vol": 0.4,
+      "vol": 0.15,
       "shutter": false
      }
     ],
     [
-     "IMG_7522",
-     0.3,
-     1.3,
-     "teaser puncak",
+     "IMG_7414",
+     0.5,
+     1.5,
+     "teaser selfie group hutan lumut",
      {
-      "zoom": 1.12,
+      "zoom": 1.08,
       "flash": true,
-      "vol": 0.4,
+      "vol": 0.15,
+      "shutter": false
+     }
+    ],
+    [
+     "IMG_7537",
+     1.0,
+     2.0,
+     "teaser group bendera puncak",
+     {
+      "zoom": 1.08,
+      "flash": true,
+      "vol": 0.15,
       "shutter": false
      }
     ],
@@ -99,7 +111,7 @@
      10.6,
      "kawan ke kamera (drop)",
      {
-      "vol": 0.6
+      "vol": 0.3
      }
     ],
     [
@@ -108,7 +120,7 @@
      19.4,
      "panjat pickup",
      {
-      "vol": 0.5
+      "vol": 0.25
      }
     ],
     [
@@ -117,7 +129,7 @@
      2.0,
      "dalam pickup",
      {
-      "vol": 0.5
+      "vol": 0.25
      }
     ],
     [
@@ -168,7 +180,7 @@
      3.0,
      "jalan",
      {
-      "vol": 0.25,
+      "vol": 0.12,
       "speed": 2
      }
     ],
@@ -178,7 +190,7 @@
      16.0,
      "jalan",
      {
-      "vol": 0.25,
+      "vol": 0.12,
       "speed": 3
      }
     ],
@@ -188,7 +200,7 @@
      10.0,
      "jalan kebun teh",
      {
-      "vol": 0.25,
+      "vol": 0.12,
       "speed": 4
      }
     ],
@@ -198,7 +210,7 @@
      20.0,
      "jalan kebun teh",
      {
-      "vol": 0.25,
+      "vol": 0.12,
       "speed": 4
      }
     ],
@@ -267,7 +279,7 @@
      14.4,
      "group jalan kebun teh",
      {
-      "vol": 0.3
+      "vol": 0.15
      }
     ],
     [
@@ -287,7 +299,7 @@
      "photo",
      {
       "flash": true,
-      "vol": 0.4,
+      "vol": 0.2,
       "shutter": false
      }
     ],
@@ -298,7 +310,7 @@
      "photo",
      {
       "flash": true,
-      "vol": 0.4,
+      "vol": 0.2,
       "shutter": false
      }
     ],
@@ -309,7 +321,7 @@
      "photo",
      {
       "flash": true,
-      "vol": 0.4,
+      "vol": 0.2,
       "shutter": false
      }
     ],
@@ -319,7 +331,7 @@
      6.0,
      "masuk kabus",
      {
-      "vol": 0.25,
+      "vol": 0.12,
       "speed": 3,
       "whoosh": true
      }
@@ -330,7 +342,7 @@
      13.0,
      "hutan kabus",
      {
-      "vol": 0.25,
+      "vol": 0.12,
       "speed": 3
      }
     ],
@@ -340,7 +352,7 @@
      6.5,
      "parking kabus",
      {
-      "vol": 0.25
+      "vol": 0.12
      }
     ],
     [
@@ -349,7 +361,7 @@
      9.0,
      "papan MOSSY FOREST",
      {
-      "vol": 0.5
+      "vol": 0.25
      }
     ],
     [
@@ -358,7 +370,7 @@
      3.0,
      "posing kabus",
      {
-      "vol": 0.6
+      "vol": 0.3
      }
     ],
     [
@@ -402,7 +414,7 @@
      2.0,
      "warm-up",
      {
-      "vol": 0.5,
+      "vol": 0.25,
       "whoosh": true
      }
     ],
@@ -456,8 +468,8 @@
    ],
    "render": {
     "bpm": 120,
-    "music_offset": 8,
-    "music_gain": 0.5,
+    "music_offset": 7,
+    "music_gain": 0.3,
     "sfx_gain": 0.6
    }
   },
