@@ -14,12 +14,12 @@ shots = [
  S("3622", 2, 8, 0.35, text=[T(0.3, 5.5, "Masuk hutan dengan geng", "08:35")]),
  # 2. jumpa air terjun pertama
  S("3624", 3, 9, 0.5, text=[T(0.3, 5.5, "Bunyi air makin kuat", "08:48")]),
- S("3626", 0, 5, 0.8, flash="bw", punch=[0.15], kw=[K(0.15, "AIR TERJUN!", 2.2)]),
- # 3. terjun: satu shot untuk setiap orang / aksi
- S("3627", 6, 17, 1.0, subs=True, punch=[6.6], kw=[K(6.6, "BOOM!")], text=[T(0.3, 5, "Siapa terjun dulu?", "08:51")]),
- S("3629", 15, 24, 0.8, punch=[6.3], kw=[K(6.3, "SPLASH!")], text=[T(0.3, 4.5, "Lama sangat fikir...")]),
- S("3631", 4, 14, 0.8, punch=[6.5], kw=[K(6.5, "TERBAIK!")], text=[T(0.3, 4.5, "Gaya terjun kepala")]),
- S("3618", 0, 10.9, 1.0, subs=True, punch=[9.6], kw=[K(9.6, "10!", 1.3)], text=[T(0.1, 2.4, "Cabaran terapung")]),
+ # 3. air terjun pertama: B-roll terjun & terapung sahaja, lagu latar, tiada SFX / bunyi asal / teks (dia minta 9 Dis)
+ S("3627", 10.5, 16, 0),
+ S("3617", 3, 8.5, 0),
+ S("3629", 18.5, 24, 0),
+ S("3618", 3, 8.5, 0),
+ S("3631", 7.5, 13, 0),
  # 4. lepak & gambar (ringkas)
  S("3641", 0, 6, 0.6, text=[T(0.3, 5.5, "Air jernih sampai nampak dasar", "09:20")]),
  S("3650", 0, 2.8, 1.0, subs=True),

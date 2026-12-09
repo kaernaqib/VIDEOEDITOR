@@ -94,119 +94,34 @@
    ]
   },
   {
-   "c": "3626",
-   "in": 0,
-   "out": 5,
-   "vol": 0.8,
-   "flash": "bw",
-   "punch": [
-    0.15
-   ],
-   "kw": [
-    {
-     "at": 0.15,
-     "dur": 2.2,
-     "text": "AIR TERJUN!"
-    }
-   ]
+   "c": "3627",
+   "in": 10.5,
+   "out": 16,
+   "vol": 0
   },
   {
-   "c": "3627",
-   "in": 6,
-   "out": 17,
-   "vol": 1.0,
-   "subs": true,
-   "punch": [
-    6.6
-   ],
-   "kw": [
-    {
-     "at": 6.6,
-     "dur": 1.6,
-     "text": "BOOM!"
-    }
-   ],
-   "text": [
-    {
-     "at": 0.3,
-     "dur": 5,
-     "small": "08:51",
-     "big": "Siapa terjun dulu?"
-    }
-   ]
+   "c": "3617",
+   "in": 3,
+   "out": 8.5,
+   "vol": 0
   },
   {
    "c": "3629",
-   "in": 15,
+   "in": 18.5,
    "out": 24,
-   "vol": 0.8,
-   "punch": [
-    6.3
-   ],
-   "kw": [
-    {
-     "at": 6.3,
-     "dur": 1.6,
-     "text": "SPLASH!"
-    }
-   ],
-   "text": [
-    {
-     "at": 0.3,
-     "dur": 4.5,
-     "small": "",
-     "big": "Lama sangat fikir..."
-    }
-   ]
-  },
-  {
-   "c": "3631",
-   "in": 4,
-   "out": 14,
-   "vol": 0.8,
-   "punch": [
-    6.5
-   ],
-   "kw": [
-    {
-     "at": 6.5,
-     "dur": 1.6,
-     "text": "TERBAIK!"
-    }
-   ],
-   "text": [
-    {
-     "at": 0.3,
-     "dur": 4.5,
-     "small": "",
-     "big": "Gaya terjun kepala"
-    }
-   ]
+   "vol": 0
   },
   {
    "c": "3618",
-   "in": 0,
-   "out": 10.9,
-   "vol": 1.0,
-   "subs": true,
-   "punch": [
-    9.6
-   ],
-   "kw": [
-    {
-     "at": 9.6,
-     "dur": 1.3,
-     "text": "10!"
-    }
-   ],
-   "text": [
-    {
-     "at": 0.1,
-     "dur": 2.4,
-     "small": "",
-     "big": "Cabaran terapung"
-    }
-   ]
+   "in": 3,
+   "out": 8.5,
+   "vol": 0
+  },
+  {
+   "c": "3631",
+   "in": 7.5,
+   "out": 13,
+   "vol": 0
   },
   {
    "c": "3641",
