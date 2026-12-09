@@ -110,7 +110,6 @@
    "src": "IMG_0460.MOV",
    "in": 0.0,
    "out": 19.16,
-   "chapter": "BAB 1|Gelap",
    "clock": "06:23",
    "subs": [
     [
@@ -211,7 +210,6 @@
    "src": "IMG_0464.MOV",
    "in": 0.0,
    "out": 17.2,
-   "chapter": "BAB 2|Subuh",
    "clock": "06:55",
    "punch": [
     15.74
@@ -338,7 +336,6 @@
    "src": "IMG_0467.MOV",
    "in": 0.0,
    "out": 17.4,
-   "chapter": "BAB 3|Puncak Tipu",
    "clock": "07:27",
    "punch": [
     7.52
@@ -566,7 +563,6 @@
    "src": "IMG_0494.MOV",
    "in": 0.0,
    "out": 22.7,
-   "chapter": "BAB 4|Hampir",
    "clock": "08:01"
   },
   {
@@ -586,7 +582,6 @@
    "src": "IMG_0496.MOV",
    "in": 0.0,
    "out": 2.06,
-   "chapter": "BAB 5|Puncak",
    "clock": "08:31"
   },
   {
@@ -824,7 +819,6 @@
    "src": "IMG_0550.MOV",
    "in": 0.0,
    "out": 12.3,
-   "chapter": "BAB 6|Balik",
    "clock": "11:44"
   },
   {
