@@ -1,7 +1,7 @@
 """Vlog v2 (8 Dis): lebih banyak momen bermakna & kelakar.
 Tambahan: warm-up jam 5 pagi (2 hari), lagu tidur 01:33, punchline 'kambing bakar' & 'simple as pimple', 'macam mana nak live ni',
 'sebelah sini Baling, sana Pulai' -> callback 'semalam kita dekat sana' dengan flashback papan Baling, running gag CARBO LOADING #1-#5,
-'nak nampak muka?', 'bahan bukti', photoshoot 'tunggu! / photobomb', montaj stop-motion Live Photo (bunyi shutter), penutup 'driver siapa?'.
+'nak nampak muka?', 'bahan bukti', jatuh dalam air (4882, 9 Dis), photoshoot 'tunggu! / photobomb', montaj stop-motion Live Photo (bunyi shutter), penutup 'driver siapa?'.
 Subtitle diambil dari spesifikasi reel bila sumber sama; klip baru ada subtitle sendiri (ayat sebenar, whisper medium)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "..")
@@ -67,10 +67,10 @@ CH = [
    B("4988 4989 4990 4991 4992 4993 4994 4995", 0.35)]),
  ("BALIK", [
    C("4879", 0, 6.7), C("4860", 0, 5), C("4864", 1.1, 7.6), C("4864", 19.4, 23.0),
-   C("4865", 5.0, 15.6), C("5003", 0, 2), C("4880", 0, 5), C("5175", 2.0, 7.2),
-   C("4882", 0, 12.5, punch=[7.2], sfx=[[10.4, "ding"]]), C("4883", 0, 14.0), C("5176", 0, 6),
+   C("4865", 5.0, 15.6), C("4880", 0, 5), C("5175", 2.0, 7.2),
+   C("4882", 0, 18.6, punch=[7.2, 15.7], sfx=[[10.4, "ding"], [15.7, "scratch"], [16.0, "boing"]], kw=[[15.9, "TERJATUH!"]]), C("4883", 0, 14.0), C("5176", 0, 6),
    C("4884", 0, 6), C("4794", 0, 7.7, kw=[[0.4, "CARBO LOADING #5"]], sfx=[[0.5, "ding"]]),
-   C("5202", 0, 6), C("5226", 0, 6),
+   C("5202", 0, 6), C("5226", 2.0, 8.0),
    C("5227", 0, 5, subs=[[0, "YA, DIA JADI *DRIVER* SIAPA?", 2.6]], kw=[[3.0, "JUMPA LAGI!"]], sfx=[[3.0, "pop"]])]),
 ]
 
