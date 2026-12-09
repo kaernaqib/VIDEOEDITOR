@@ -28,7 +28,7 @@ Shot pertama = sekilas view terbaik (janji pada penonton), barulah cerita bermul
 4. `PY scripts/auto_montage.py reels.json 02 OUTDIR` → `OUTDIR/plan.json` (setiap potongan jatuh tepat pada beat; jumlah mesti 60 s). Atau tulis plan sendiri (contoh `examples/berekeh_r01_plan.json`).
 5. Muzik: `PY scripts/beat.py OUTDIR/beat.wav <variant 0-9>` (kunci + progression berbeza setiap reel). Kalau dia bagi lagu sendiri, potong ke 60 s pada 120 BPM dan letak sebagai `music`.
 6. `PY scripts/montage.py OUTDIR/plan.json` → MP4 1080x1920, loudnorm -14 LUFS. Buat contact sheet 1 fps dan semak sebelum hantar.
-7. Satu sampel dulu. Lepas lulus: copy ke `D:\Video\<projek>\`, muat naik preview 720p ke Agent Studio.
+7. Satu sampel dulu. Lepas lulus: copy ke `D:\Video\<projek>\`, muat naik preview 540p bawah 8 MB ke Agent Studio.
 
 Plan keys untuk `montage.py`: `out`, `music`, `music_vol` (0.9), `footage`, `index` (senarai fail ikut nombor #), `shots` [{`c`, `s`, `d`, `fx` [zin|zout|punch|flash|fast], `vol`}], `texts` [{`t0`, `t1`, `small`, `big` (\n = baris baru), `y`}].
 

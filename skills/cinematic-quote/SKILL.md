@@ -37,7 +37,7 @@ Skrip: `skills/cinematic-quote/scripts/cinematic_quote.py` (salinan di `~/.claud
 3. **Tulis quote** ikut `references/quotes.md` (tulis sendiri, original, BM atau EN ikut akaun; jangan salin quote rujukan atau penulis terkenal). Mod quote: masa video ≈ perkataan ÷ 3.2 saat (minimum 7 s).
 4. **Tulis plan** `D:\CLAUDE\kerja\<projek>\trail\<nama>.json` (contoh: `examples/quote_berekeh.json`, `examples/phrases_berekeh.json`).
 5. **Render:** `PY cinematic_quote.py <plan.json>` → MP4 1080x1920 30 fps, -14 LUFS. Buat contact sheet 1 fps dan tengok sebelum hantar (teks terbaca? orang yang tak patut ada? shot goyang?).
-6. **Satu sampel dulu.** Hantar satu reel, tunggu dia OK. Lepas lulus: salin ke `D:\Video\<projek>\`, salinan 720p untuk telefon / Agent Studio.
+6. **Satu sampel dulu.** Hantar satu reel, tunggu dia OK. Lepas lulus: salin ke `D:\Video\<projek>\`, salinan preview 540p bawah 8 MB untuk telefon / Agent Studio.
 
 ## Kunci plan
 
