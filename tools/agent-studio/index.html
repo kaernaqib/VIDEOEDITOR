@@ -1597,8 +1597,17 @@ table.bulk .seg button { padding: 5px 11px; }
     const susun = key
       ? `<div class="copy-line"><a class="btn primary small" href="${LINKS.susun}#${key}" target="_blank" rel="noopener">${svg("video", 14)} Susun footage →</a><button class="btn small" type="button" data-send="susun" ${dis}>Sediakan semula</button>${ss}</div>`
       : `<div class="copy-line"><button class="btn small" type="button" data-send="susun" ${dis || (hasSrc ? "" : "disabled")}>${svg("spark", 14)} Sediakan footage untuk Susun Klip</button><span class="note">${hasSrc ? "Claude buat preview setiap video, semak fail rosak, kemudian butang Susun footage muncul." : "Pilih sumber footage dulu."}</span></div>`;
+    // Pecah jadi reel: Claude studies the pool, makes one Susun Klip project per reel (library/<key>-rNN = {alias: key},
+    // timeline already arranged) and one card per reel (projects/<id>-rNN, parent = this card).
+    const kids = (Array.isArray(projects) ? projects : []).filter((p) => p.parent === d.id).sort((a, b) => String(a.reel || a.id).localeCompare(String(b.reel || b.id)));
+    const kidSusun = kids.filter((p) => p.susun && /^[a-z0-9-]{1,60}$/.test(p.susun));
+    const pecah = key && !d.parent ? `<div class="copy-line"><button class="btn small" type="button" data-send="pecah" ${dis}>${svg("spark", 14)} ${kidSusun.length ? "Cadang reel lagi" : "Pecah jadi reel"}</button><span class="note">${kidSusun.length
+        ? `${kidSusun.length} reel dah disusun. Buka setiap satu, betulkan susunan, tekan Claude edit.`
+        : "Claude tengok semua footage, cadang berapa reel boleh jadi, dan susun timeline setiap reel dalam Susun Klip. Satu reel = satu kad."}</span></div>
+      ${kidSusun.length ? `<div class="list">${kidSusun.map((p) => `<div class="li" style="--lc:var(--c-video)"><span class="li-ic">${svg("video", 16)}</span><div><b>${esc(p.title || p.id)}</b><small>${esc(stageName({ ...p, kind: "video" }))}${p.length ? " · " + esc(p.length) : ""}${p.susunStatus ? " · " + esc(p.susunStatus) : ""}</small></div>
+        <div class="links"><button class="btn small ghost" type="button" data-open="video:${esc(p.id)}">Kad</button><a class="btn small primary" href="${LINKS.susun}#${esc(p.susun)}" target="_blank" rel="noopener">Susun ↗</a></div></div>`).join("")}</div>` : ""}` : "";
     return `<div class="field"><span class="lbl">Sumber footage</span><div class="seg">${Object.entries(SRC).map(([k, v]) => `<button type="button" data-seg="srcType" data-val="${k}" aria-pressed="${st === k}" ${dis}>${esc(v)}</button>`).join("")}</div>
-      ${body}${susun}</div>`;
+      ${body}${susun}${pecah}</div>`;
   }
   function videoPanel(d, dis) {
     const acc = Array.isArray(settings.zernio) ? settings.zernio : [];
@@ -1649,6 +1658,13 @@ table.bulk .seg button { padding: 5px 11px; }
       const ri = Number(btn?.dataset?.reel || 0), r = (d.teks?.reels || [])[ri] || {};
       r.status = "menunggu render";
       return `[Agent Studio · Teks reel]\n${base}\nReel ${r.id || ri + 1} "${r.title || ""}": teks dah diubah dalam db projects/${d.id}.teks.reels[${ri}].rows (medan small / big). Guna teks tu sebiji (jangan tulis semula ayat), kekalkan masa, render semula reel ni, buat 720p, muat naik dan tulis url ke teks.reels[${ri}].preview, set status "siap". Balas ringkas di sini.`;
+    }
+    if (kind === "pecah") {
+      const n = (Array.isArray(projects) ? projects : []).filter((p) => p.parent === d.id && p.susun).length;
+      return `[Agent Studio · Pecah jadi reel]
+${base}
+Kolam footage Susun Klip: library/${d.susun} (${LINKS.susun}#${d.susun}).${n ? ` Dah ada ${n} reel: cadang reel BARU sahaja, elak klip yang dah dipakai.` : ""}${d.notes ? `\nNota aku: ${d.notes}` : ""}
+Langkah (ikut CLAUDE.md, tools/susun-klip/PECAH.md): tengok semua klip (sprite + frame), cadang berapa reel boleh jadi, setiap reel satu cerita penuh dengan gaya yang sesuai (beat-montage, cinematic-quote, utama ...). Untuk setiap reel NN: tulis library/${d.susun}-rNN = {alias: "${d.susun}", title, reel, parent} dan timelines/${d.susun}-rNN (items {clip,in,out} dah disusun, style, opts, claudeNote kenapa reel ni, status null) dalam db Susun Klip; kemudian kad projects/${d.id}-rNN dalam Agent Studio (parent, reel, susun, title, hook, length, note, stage "render", susunStatus "Disusun Claude, tunggu semakan"). Jangan render lagi: aku semak susunan dulu dalam Susun Klip dan tekan Claude edit. Balas ringkas di sini dengan senarai reel.`;
     }
     if (kind === "susun") {
       const st = SRC[d.srcType] ? d.srcType : "d";

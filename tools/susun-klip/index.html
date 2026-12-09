@@ -87,6 +87,11 @@ button { cursor: pointer; }
 .thumb { aspect-ratio: 16 / 9; max-width: 100%; background-color: #111; background-repeat: no-repeat; }
 .item .dur { position: absolute; right: 6px; top: 6px; font-family: var(--font-mono); font-size: 10.5px; background: rgba(0,0,0,.72); padding: 1px 5px; border-radius: 5px; }
 .item .used { position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 800; background: var(--accent); color: var(--accent-ink); padding: 1px 6px; border-radius: 5px; }
+.item .tags { position: absolute; left: 6px; top: 6px; display: flex; flex-wrap: wrap; gap: 3px; max-width: calc(100% - 54px); }
+.item .tags .used { position: static; }
+.item .tags .oth { font-size: 10px; font-weight: 800; background: rgba(0,0,0,.72); color: #cfc6ff; border: 1px solid rgba(167,115,248,.6); padding: 0 5px; border-radius: 5px; }
+.scard .qimg { aspect-ratio: 864 / 384; display: grid; align-content: center; padding: 10px 16px; background: linear-gradient(180deg, #3a4a44, #10140f); color: #f3efe6; font: 14px/1.35 "Playfair Display", Georgia, serif; }
+.scard .qimg em { font-style: italic; color: #fff3c4; }
 .item .meta { padding: 6px 8px 7px; display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; }
 .item .meta b { font-weight: 700; font-family: var(--font-mono); font-size: 11px; }
 .item .meta span { color: var(--dim); }
@@ -355,7 +360,20 @@ button { cursor: pointer; }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const uid = () => Math.random().toString(36).slice(2, 9);
   const BULAN = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
-  const shortName = (n) => { const m = /IMG_(\d+)/.exec(n); return m ? "IMG " + m[1] : n.replace(/\.[^.]+$/, ""); };
+  // Drive exports name files "<folder>/<uuid>.JPG": those get a short label ("Foto 3", "Video 2") made in applyLibrary.
+  let labels = new Map();
+  const shortName = (n) => { if (labels.has(n)) return labels.get(n); const m = /IMG_(\d+)/.exec(n); return m ? "IMG " + m[1] : n.split("/").pop().replace(/\.[^.]+$/, ""); };
+  function makeLabels(list) {
+    labels = new Map(); const k = { photo: 0, video: 0 };
+    list.forEach((c) => {
+      const base = String(c.name || "").split("/").pop().replace(/\.[^.]+$/, "");
+      if (/IMG_\d+/.test(base) || !/^[0-9a-f]{8}-[0-9a-f-]{20,}$/i.test(base)) return;
+      const kind = c.kind === "photo" ? "photo" : "video"; k[kind] += 1;
+      labels.set(c.name, `${kind === "photo" ? "Foto" : "Video"} ${k[kind]}`);
+    });
+  }
+  // Reels cut from one shared pool (library/<key> = {alias}): which other reel uses each clip, e.g. {c004: ["R02"]}.
+  let sibUse = {}, aliasOf = "";
   const when = (n) => { const m = /^(\d{4})_(\d{2})_(\d{2})_(\d{2})_(\d{2})/.exec(n); return m ? `${+m[3]} ${BULAN[+m[2] - 1]} ${m[4]}:${m[5]}` : ""; };
   const stamp = (ms) => new Date(ms).toLocaleString("ms-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   let toastT;
@@ -372,6 +390,9 @@ button { cursor: pointer; }
     { key: "omgadrian", name: "Sinematik (omgadrian)", img: "/_blob/bd6a702059f6662fac8fd46a31990820", fit: "Talking-head, perkataan kabur ke tajam", ref: "Diluluskan 23 Nov" , opts: [] },
     { key: "newera", name: "New Era", img: "/_blob/0e51eafb25bc9e4ba65be75704bc5975", fit: "Promo / pengumuman talking-head dengan grafik", ref: "Diluluskan 23 Nov",
       opts: [["theme", "select", "Tema", "gold", [["gold", "Gold"], ["red", "Merah"]]]] },
+    { key: "cinematic-quote", name: "Cinematic quote", img: "", quote: "Kau tak perlu tahu semua jawapan sebelum mula mendaki. <em>Cukup ambil langkah pertama.</em>", fit: "Pemandangan tenang 15-30 s dengan quote Playfair", ref: "Diluluskan 4 Dis · hiking aesthetic",
+      opts: [["mode", "select", "Teks", "quote", [["quote", "Satu perenggan quote"], ["phrases", "Frasa pendek bertukar"]]], ["grade", "select", "Grade", "cinematic", [["cinematic", "Cinematic"], ["moody", "Moody"], ["overcast", "Mendung"], ["golden", "Golden"]]],
+        ["quoteText", "text", "Quote (kosongkan untuk Claude tulis)", ""]] },
   ];
   const styleOf = (k) => STYLES.find((s) => s.key === k) || STYLES[0];
 
@@ -442,12 +463,12 @@ button { cursor: pointer; }
     const grid = $("grid");
     if (!lib) return;
     const q = $("q").value.trim().toLowerCase(), onlyUnused = $("unused").checked, used = usedCount();
-    const list = lib.clips.filter((c) => (!q || (c.name + " " + when(c.name)).toLowerCase().includes(q)) && (!onlyUnused || !used[c.id]));
+    const list = lib.clips.filter((c) => (!q || (c.name + " " + shortName(c.name) + " " + when(c.name)).toLowerCase().includes(q)) && (!onlyUnused || (!used[c.id] && !sibUse[c.id])));
     $("bin-count").textContent = `${list.length} / ${lib.clips.length} klip`;
     if (!list.length) { grid.innerHTML = `<div class="empty">Tiada klip yang padan.</div>`; return; }
     grid.innerHTML = list.map((c) => `<div class="item${srcClip && srcClip.id === c.id ? " sel" : ""}" draggable="true" data-clip="${c.id}" tabindex="0" role="button" aria-label="${esc(shortName(c.name))}, ${c.dur.toFixed(1)} saat">
         <div class="thumb" style='${thumbStyle(c)}'></div>
-        <span class="dur">${c.kind === "photo" ? "FOTO" : c.dur.toFixed(1) + "s"}</span>${used[c.id] ? `<span class="used">×${used[c.id]}</span>` : ""}
+        <span class="dur">${c.kind === "photo" ? "FOTO" : c.dur.toFixed(1) + "s"}</span>${used[c.id] || sibUse[c.id] ? `<span class="tags">${used[c.id] ? `<span class="used">×${used[c.id]}</span>` : ""}${(sibUse[c.id] || []).map((r) => `<span class="oth" title="Dah dipakai dalam ${esc(r)}">${esc(r)}</span>`).join("")}</span>` : ""}
         <button class="add" type="button" data-addclip="${c.id}" aria-label="Tambah ${esc(shortName(c.name))} ke susunan" title="Tambah ke hujung susunan">+</button>
         <div class="meta"><b>${esc(shortName(c.name))}</b><span>${when(c.name)}</span></div></div>`).join("");
   }
@@ -734,7 +755,7 @@ button { cursor: pointer; }
   function optVal(o) { return meta.opts[o[0]] !== undefined ? meta.opts[o[0]] : o[3]; }
   function renderStyles() {
     $("cards").innerHTML = STYLES.map((s) => `<button type="button" class="scard" data-style="${s.key}" aria-pressed="${meta.style === s.key}">
-        <img src="${s.img}" alt="Frame contoh gaya ${esc(s.name)}" loading="lazy">
+        ${s.img ? `<img src="${s.img}" alt="Frame contoh gaya ${esc(s.name)}" loading="lazy">` : `<div class="qimg" aria-label="Contoh teks gaya ${esc(s.name)}">${s.quote || esc(s.name)}</div>`}
         <div class="body"><b>${esc(s.name)}<span class="tick" aria-hidden="true">${meta.style === s.key ? "✓" : ""}</span></b><span class="fit">${esc(s.fit)}</span><span class="ref">${esc(s.ref)}</span></div></button>`).join("");
     const st = styleOf(meta.style);
     $("opts").innerHTML = st.opts.map((o) => {
@@ -846,10 +867,13 @@ button { cursor: pointer; }
 
   // ---------------------------------------------------------------- boot
   function applyLibrary(data) {
-    lib = data; clips = new Map(lib.clips.map((c) => [c.id, c]));
+    lib = data; clips = new Map(lib.clips.map((c) => [c.id, c])); makeLabels(lib.clips);
     projName = lib.short || lib.title || PROJECT;
     $("proj").textContent = lib.title || "Susun Klip";
-    $("folder").textContent = `${lib.source && lib.source.type === "gdrive" ? "Google Drive" : (lib.folder || "")} ·${lib.clips.length} video · preview 360p (Claude edit guna fail asal)`;
+    const src = lib.source && lib.source.type === "gdrive" ? "Google Drive" : (lib.folder || "");
+    $("folder").textContent = aliasOf
+      ? `Reel dari kolam ${lib.poolTitle || aliasOf} · ${lib.clips.length} klip dikongsi${Object.keys(sibUse).length ? " · label R01, R02 = dah dipakai reel lain" : ""}`
+      : `${src} · ${lib.clips.length} video · preview 360p (Claude edit guna fail asal)`;
     items = items.filter((it) => clips.has(it.clip));
     renderBin(); renderTimeline(); renderButtons(); renderReq();
   }
@@ -928,17 +952,39 @@ button { cursor: pointer; }
     };
     // A reel can share another project's footage: library/<key> = {alias: "<shared key>", title}
     let aliasUnsub = null, aliasKey = null, ownTitle = "";
+    let poolData = null;
     const onLib = (s) => {
       if (!s.exists) return;
       if (!s.metadata.fromCache) clearTimeout(timer);
-      const d = s.data();
-      applyLibrary(ownTitle ? { ...d, title: ownTitle, short: ownTitle } : d); tryApplyTl();
+      poolData = s.data();
+      applyLibrary(ownTitle ? { ...poolData, title: ownTitle, short: ownTitle, poolTitle: poolData.title } : poolData); tryApplyTl();
     };
+    // Other reels on the same pool: read their timelines so the bin can mark clips they already use.
+    const reelTag = (id, d) => { const r = d && d.reel ? String(d.reel) : (/-r(\d+)$/.exec(id) || [])[1]; return r ? "R" + r.padStart(2, "0") : String((d && d.title) || id).slice(0, 14); };
+    let sibBusy = false;
+    async function loadSiblings() {
+      if (!aliasOf || sibBusy) return; sibBusy = true;
+      try {
+        const [ls, ts] = await Promise.all([db.collection("library").get(), db.collection("timelines").get()]);
+        const sibs = ls.docs.map((d) => ({ id: d.id, d: d.data() })).filter((x) => x.id !== PROJECT && x.d && x.d.alias === aliasOf);
+        const tl = {}; ts.docs.forEach((d) => (tl[d.id] = d.data()));
+        const use = {};
+        sibs.forEach((x, i) => {
+          const items0 = tl[x.id] && Array.isArray(tl[x.id].items) ? tl[x.id].items : [];
+          const tag = reelTag(sibs[i].id, sibs[i].d);
+          new Set(items0.map((it) => it && it.clip)).forEach((c) => { if (c) (use[c] = use[c] || []).push(tag); });
+        });
+        Object.values(use).forEach((a) => a.sort());
+        sibUse = use;
+        if (poolData) applyLibrary(ownTitle ? { ...poolData, title: ownTitle, short: ownTitle, poolTitle: poolData.title } : poolData);
+      } catch (_) {} finally { sibBusy = false; }
+    }
+    window.addEventListener("focus", loadSiblings);
     libRef.onSnapshot((s) => {
       const d0 = s.exists ? s.data() : null;
       if (d0 && typeof d0.alias === "string" && /^[a-z0-9-]{1,60}$/.test(d0.alias)) {
         ownTitle = typeof d0.title === "string" ? d0.title.slice(0, 120) : "";
-        if (aliasKey !== d0.alias) { if (aliasUnsub) aliasUnsub(); aliasKey = d0.alias; aliasUnsub = db.doc(`library/${aliasKey}`).onSnapshot(onLib, () => setSave("off", "Storan terputus")); }
+        if (aliasKey !== d0.alias) { if (aliasUnsub) aliasUnsub(); aliasKey = aliasOf = d0.alias; aliasUnsub = db.doc(`library/${aliasKey}`).onSnapshot(onLib, () => setSave("off", "Storan terputus")); loadSiblings(); }
         return;
       }
       if (!s.exists) { if (!s.metadata.fromCache) { clearTimeout(timer); $("proj").textContent = `Projek ${PROJECT}`; $("folder").textContent = "Footage belum disediakan"; $("grid").innerHTML = `<div class="empty">Footage projek ni belum disediakan. Dalam Agent Studio, buka projek video, pilih sumber footage dan tekan Sediakan footage untuk Susun Klip.</div>`; } return; }
