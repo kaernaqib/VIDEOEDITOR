@@ -89,6 +89,28 @@ button { cursor: pointer; }
   background: var(--glass); border: 1px solid var(--stroke); position: relative; flex: none;
 }
 .icon-btn:hover { color: var(--fg); border-color: var(--stroke-2); }
+/* Hantaran ke Claude: every send is logged in db inbox/<id>; Claude writes status back (diterima / jalan / siap / gagal) */
+.icon-btn .badge.wait { background: var(--warn); color: #1b1203; }
+.sent-pop { position: fixed; top: 64px; right: 16px; width: min(400px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow: auto; z-index: 45;
+  background: var(--glass-strong); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--stroke-2); border-radius: 16px; padding: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.sent-pop h3 { margin: 2px 4px 4px; font-size: 14px; }
+.sent-pop > p { margin: 0 4px 10px; color: var(--dim); font-size: 12px; }
+.sent-row { padding: 10px; border-radius: 12px; border: 1px solid var(--stroke); background: var(--glass); margin-top: 6px; }
+.sent-row b { display: block; font-size: 13px; }
+.sent-row small { color: var(--dim); font-size: 11.5px; display: block; margin-top: 2px; overflow-wrap: anywhere; }
+.sent-st { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; font-weight: 700; }
+.sent-st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.sent-st.dihantar { color: var(--warn); } .sent-st.lambat { color: var(--bad); }
+.sent-st.diterima, .sent-st.jalan { color: var(--c-ads); } .sent-st.siap { color: var(--good); }
+.sent-st.gagal, .sent-st.gagal_hantar { color: var(--bad); }
+.sent-st.dihantar::before, .sent-st.jalan::before { animation: sentPulse 1.2s ease-in-out infinite; }
+@keyframes sentPulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .sent-st::before { animation: none !important; } }
+.sent-note { margin-top: 4px; font-size: 12px; color: var(--sub); overflow-wrap: anywhere; }
+.sent-card { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(340px, calc(100vw - 32px)); z-index: 46;
+  background: var(--glass-strong); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--stroke-2); border-radius: 14px; padding: 12px 38px 12px 12px; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+.sent-card .x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--sub); font-size: 18px; cursor: pointer; }
+.sent-card .x:hover { color: var(--fg); background: var(--glass-2); }
 .icon-btn .badge {
   position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
   background: var(--bad); color: #fff; font-size: 10.5px; font-weight: 800; display: grid; place-items: center;
@@ -528,6 +550,10 @@ table.bulk .seg button { padding: 5px 11px; }
         <div class="results" id="results" hidden></div>
       </div>
       <div class="top-right">
+        <button class="icon-btn" type="button" id="sent" aria-label="Hantaran ke Claude" aria-expanded="false" aria-controls="sent-pop" title="Hantaran ke Claude">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          <span class="badge wait" id="sent-n" hidden>0</span>
+        </button>
         <button class="icon-btn" type="button" id="bell" aria-label="Perlu perhatian">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
           <span class="badge" id="bell-n" hidden>0</span>
@@ -541,6 +567,8 @@ table.bulk .seg button { padding: 5px 11px; }
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" hidden role="status"></div>
+<div class="sent-pop" id="sent-pop" hidden role="dialog" aria-label="Hantaran ke Claude"></div>
+<div class="sent-card" id="sent-card" hidden role="status" aria-live="polite"></div>
 <dialog class="prev" id="prev" aria-labelledby="prev-title"><div class="prev-in" id="prev-in"></div></dialog>
 
 <script>
@@ -1679,6 +1707,51 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     return `[Agent Studio · Post guna Zernio]\n${base}\nVideo dah diluluskan. Akaun: ${acc.map((x) => `${x.platform} @${x.username} (${x.id})`).join(", ") || "-"}.\nBila: ${d.postWhen === "jadual" ? `jadual ${d.postAt}` : "sekarang"}.\nCaption:\n${d.caption || "-"}\nLangkah: cari fail final versi penuh dalam ${d.finalDir || "folder final"}, upload ke Zernio (presigned URL), sahkan dengan aku sekali (akaun, caption, masa) sebelum post, kemudian posts_create. Lepas berjaya, kemas kini projects/${d.id}: stage "posted", posts [{platform, id, when}].`;
   }
 
+  // ------------------------------------------------------------------ Hantaran ke Claude (receipt log)
+  // Comments are write-only for the page, so each send is also logged in db inbox/<id> {label, title, at, status, note}.
+  // The comment carries "Ref: inbox/<id>"; the watching Claude session writes status "diterima" as soon as it reads it,
+  // then "jalan" / "siap" / "gagal" (+ note). The page shows this live: a card after each send and the ✈ tray in the top bar.
+  let sends = [], sentCardId = null, sentCardT = null;
+  const SENT_ST = { dihantar: "Dihantar · menunggu Claude terima…", lambat: "Belum diterima. Pastikan chat Claude yang memantau Agent Studio terbuka di PC.", diterima: "Claude dah terima ✓", jalan: "Claude sedang buat…", siap: "Siap ✓", gagal: "Gagal", gagal_hantar: "Tak sampai ke Claude" };
+  const sentState = (s) => (s.status === "dihantar" && Date.now() - (s.at || 0) > 3 * 60e3 ? "lambat" : s.status || "dihantar");
+  const sentAgo = (t) => { const m = Math.round((Date.now() - (t || 0)) / 60e3); return m < 1 ? "baru tadi" : m < 60 ? `${m} min lalu` : m < 1440 ? `${Math.round(m / 60)} jam lalu` : new Date(t).toLocaleDateString("ms-MY", { day: "numeric", month: "short" }); };
+  const sentRow = (s) => { const st = sentState(s); return `<b>${esc(s.label || "Arahan")}</b>${s.title ? `<small>${esc(s.title)}</small>` : ""}<small>${esc(sentAgo(s.at))}</small><span class="sent-st ${st}">${esc(SENT_ST[st] || st)}</span>${s.note ? `<div class="sent-note">${esc(s.note)}</div>` : ""}`; };
+  function renderSends() {
+    const open = sends.filter((s) => ["dihantar", "diterima", "jalan"].includes(s.status));
+    const n = $("#sent-n"); if (n) { n.hidden = !open.length; n.textContent = open.length; n.classList.toggle("wait", open.some((s) => s.status === "dihantar")); }
+    const pop = $("#sent-pop");
+    if (pop && !pop.hidden) pop.innerHTML = `<h3>Hantaran ke Claude</h3><p>Status setiap arahan yang kau hantar. Claude tanda "diterima" sebaik baca arahan, kemudian "siap".</p>${sends.slice(0, 25).map((s) => `<div class="sent-row">${sentRow(s)}</div>`).join("") || '<p>Belum ada hantaran.</p>'}`;
+    const card = $("#sent-card"), s = sends.find((x) => x.id === sentCardId);
+    if (card && sentCardId) {
+      if (!s) { card.hidden = true; return; }
+      card.innerHTML = `<button class="x" type="button" data-sent-close aria-label="Tutup">×</button>${sentRow(s)}`;
+      card.hidden = false;
+      clearTimeout(sentCardT);
+      if (["siap", "gagal", "gagal_hantar"].includes(s.status)) sentCardT = setTimeout(() => { card.hidden = true; sentCardId = null; }, 8000);
+    }
+  }
+  async function inboxStart(text) {                 // log the send, return text with the ref line added (2nd line, so trimming never cuts it)
+    if (!db) return { id: null, text };
+    const id = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const lines = text.split("\n");
+    const label = (lines[0] || "").replace(/^\[(Agent Studio · )?/, "").replace(/\]$/, "").slice(0, 120);
+    const doc = { label, title: (lines[1] || "").slice(0, 140), at: Date.now(), status: "dihantar" };
+    try { await db.doc(`inbox/${id}`).set(doc); } catch (_) { return { id: null, text }; }
+    sends = [{ id, ...doc }, ...sends.filter((x) => x.id !== id)];
+    lines.splice(1, 0, `Ref: inbox/${id} (tulis status "diterima" dulu, kemudian "siap" + note)`);
+    return { id, text: lines.join("\n") };
+  }
+  function inboxShow(id) { if (!id) return; sentCardId = id; renderSends(); }
+  function inboxFail(id, msg) { if (!id || !db) return; db.doc(`inbox/${id}`).update({ status: "gagal_hantar", note: msg }).catch(() => {}); }
+  setInterval(renderSends, 30e3);                   // "belum diterima" after 3 min, relative times
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-sent-close]")) { $("#sent-card").hidden = true; sentCardId = null; return; }
+    const b = ev.target.closest("#sent"), pop = $("#sent-pop");
+    if (b) { pop.hidden = !pop.hidden; b.setAttribute("aria-expanded", String(!pop.hidden)); renderSends(); return; }
+    if (!pop.hidden && !ev.target.closest("#sent-pop")) { pop.hidden = true; $("#sent").setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$("#sent-pop").hidden) { $("#sent-pop").hidden = true; $("#sent").setAttribute("aria-expanded", "false"); $("#sent").focus(); } });
+
   // ------------------------------------------------------------------ send to Claude (artifact comments)
   // The instruction is posted as a comment on this page and handed to the Claude session watching it;
   // Claude replies in that comment thread.
@@ -1703,19 +1776,23 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     const extra = ($("#f-extra")?.value || "").trim();
     let text = kind ? sendText(kind, draft, b) : `[Agent Studio · ${AGENTS[draft.agent]?.name || "Agent"} · ${draft.title || "Tanpa tajuk"}]\n${promptFor(draft)}${extra ? `\n\nArahan tambahan: ${extra}` : ""}`;
     text = text.replace(new RegExp("[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]", "g"), " ");
-    while (new TextEncoder().encode(text).length > 3900) text = text.slice(0, -50);
+    while (new TextEncoder().encode(text).length > 3780) text = text.slice(0, -50);
     b.disabled = true; n.textContent = "Menghantar…";
+    let rid = null;
     try {
+      ({ id: rid, text } = await inboxStart(text));
       const anchor = await cm.anchorFor($("#prompt"));
       try { await cm.sendToClaude({ anchor, text }); }
       catch (e) { if (e?.code !== "invalid") throw e; await cm.sendToClaude({ anchor, text: text.replace(/\n+/g, " · ") }); }
       if ($("#f-extra") && !kind) $("#f-extra").value = "";
-      n.textContent = "Dihantar. Balasan Claude muncul dalam komen halaman ni.";
+      inboxShow(rid);
+      n.textContent = "Dihantar. Status di kad bawah kanan dan ikon ✈ atas.";
       toast(kind === "caption" ? "Diminta: caption" : kind === "post" ? "Diminta: post. Claude akan sahkan dulu." : "Dihantar ke Claude");
       if (kind && !readOnly) saveItem(draft).catch(() => {});
     } catch (e) {
       const why = { claude_unavailable: "Claude tak dapat terima sekarang. Pastikan chat Claude Code projek ni terbuka.", rate_limited: "Terlalu cepat. Tunggu sekejap.", consent_required: "Benarkan komen dulu, kemudian cuba lagi.", forbidden: SEND_WHY.writers_only };
       n.textContent = why[e?.code] || "Tak berjaya hantar. Guna Salin sebagai ganti.";
+      inboxFail(rid, why[e?.code] || "Tak berjaya hantar"); inboxShow(rid);
       if (kind) toast(why[e?.code] || "Tak berjaya hantar");
       if (btn) btn.disabled = false;
     } finally { setTimeout(refreshSend, 1500); }
@@ -1894,17 +1971,21 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     if (!cmTried) { cmTried = true; cm = window.claude?.use ? await window.claude.use("comments").catch(() => null) : null; }
     if (!cm) { toast("Hantar ke Claude tak ada dalam paparan ni"); return false; }
     text = text.replace(new RegExp("[\u0000-\u0009\u000b-\u001f\u007f​-‏ -‮⁠-⁯﻿]", "g"), " ");
-    while (new TextEncoder().encode(text).length > 3900) text = text.slice(0, -50);
+    while (new TextEncoder().encode(text).length > 3780) text = text.slice(0, -50);
     if (btn) btn.disabled = true;
+    let rid = null;
     try {
+      ({ id: rid, text } = await inboxStart(text));
       const anchor = await cm.anchorFor(anchorEl || $("#page"));
       try { await cm.sendToClaude({ anchor, text }); }
       catch (e) { if (e?.code !== "invalid") throw e; await cm.sendToClaude({ anchor, text: text.replace(/\n+/g, " · ") }); }
-      n.textContent = "Dihantar. Balasan Claude muncul dalam komen halaman ni.";
+      inboxShow(rid);
+      n.textContent = "Dihantar. Status di kad bawah kanan dan ikon ✈ atas.";
       return true;
     } catch (e) {
       const why = { claude_unavailable: "Claude tak dapat terima sekarang. Buka chat Claude Code projek VIDEOEDITOR dulu.", rate_limited: "Terlalu cepat. Tunggu sekejap.", consent_required: "Benarkan komen dulu, kemudian cuba lagi.", forbidden: SEND_WHY.writers_only };
       const m = why[e?.code] || "Tak berjaya hantar. Cuba lagi.";
+      inboxFail(rid, m); inboxShow(rid);
       n.textContent = m; toast(m); return false;
     } finally { if (btn) btn.disabled = false; }
   }
@@ -2396,6 +2477,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     };
     db.collection("projects").onSnapshot((s) => { projects = s.docs.map((d) => { const x = { id: d.id, ...d.data() }; x.stage = normStage(x.stage); return x; }); keepDraft(); syncDraft(); update(); ready(s.metadata.fromCache); }, err);
     db.collection("tasks").onSnapshot((s) => { tasks = s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => AGENTS[t.agent] && t.agent !== "video"); keepDraft(); update(); ready(s.metadata.fromCache); }, err);
+    db.collection("inbox").onSnapshot((s) => { sends = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.at || 0) - (a.at || 0)); renderSends(); }, () => {});
     db.collection("audio").onSnapshot((s) => { audios = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderNav(); if (view === "audio") renderAudio(); }, err);
     db.collection("hooks").orderBy("created", "desc").onSnapshot((s) => { hooks = s.docs.map((d) => ({ id: d.id, ...d.data() })); update(); ready(s.metadata.fromCache); }, err);
     db.collection("autopost").onSnapshot((s) => {
