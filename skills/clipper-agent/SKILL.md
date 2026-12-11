@@ -160,7 +160,7 @@ Butang dalam studio hantar komen ke sesi Claude yang memantau (`[Clipper Studio 
 
 1. Copy klip siap ke `D:\Video\clippersfarm\<kempen>\` (semak saiz sama).
 2. Semakan: guna skill `video-review` (Artifact dengan komen ikut saat) atau kad Agent Studio (preview 540p < 8 MB ke asset store, tulis `projects/<id>.preview`).
-3. Jadual post: skill `autopost-zernio` dengan `post_caption` setiap klip. SAHKAN akaun, caption dan masa dengan dia dulu. Kandungan kempen ClippersFarm bukan kandungan FIRA: jangan post ke @firaworldwide / @firaindicator tanpa dia sahkan akaun mana untuk clipping.
+3. Jadual post: skill `autopost-zernio` dengan `post_caption` setiap klip. SAHKAN akaun, caption dan masa dengan dia dulu. Kandungan kempen ClippersFarm bukan kandungan FIRA: jangan post ke @therollersmy (IG + TikTok, dulu @firaworldwide / @firaindicator) tanpa dia sahkan akaun mana untuk clipping.
 4. Lepas post, dia hantar link post ke dashboard ClippersFarm untuk dikira views (Claude tak boleh log masuk ClippersFarm bagi pihak dia).
 
 Laporan akhir pada dia: jadual ringkas setiap klip (id, masa sumber, durasi, skor, hook, layout) + lokasi fail + apa yang gagal semakan (kalau ada).
