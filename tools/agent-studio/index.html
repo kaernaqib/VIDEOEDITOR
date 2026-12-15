@@ -1,6 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-
-
 <title>Agent Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1811,17 +1808,21 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     const opts = [["all", "Semua"], ...Object.entries(MODES).map(([k, v]) => [k, v.name])];
     $("#v-filter").innerHTML = opts.map(([k, n]) => `<button type="button" data-filter="${k}" aria-pressed="${fmtFilter === k}">${esc(n)}</button>`).join("");
   }
+  // A Google Doc chip sits inside a card (a button): open the doc instead of the card. Capture phase runs before the card handlers.
+  const openHref = (ev) => { const l = ev.target.closest("[data-href]"); if (!l) return; if (ev.type === "keydown" && ev.key !== "Enter") return; ev.preventDefault(); ev.stopPropagation(); window.open(l.dataset.href, "_blank", "noopener"); };
+  document.addEventListener("click", openHref, true);
+  document.addEventListener("keydown", openHref, true);
   function cardHtml(x, chipsHtml, pct, meta) {
     const key = `${x.kind}:${x.id}`;
     return `<button type="button" class="card ${key === selectedKey ? "sel" : ""}" draggable="${!readOnly}" data-open="${key}" data-key="${key}">
-      <div class="card-title">${esc(x.title || "Tanpa tajuk")}</div><div class="chips">${chipsHtml}${x.example ? '<span class="chip">Contoh</span>' : ""}${isLate(x) ? '<span class="chip late">Lewat</span>' : ""}</div>
+      <div class="card-title">${esc(x.title || "Tanpa tajuk")}</div><div class="chips">${chipsHtml}${x.doc && /^https:\/\/docs\.google\.com\//.test(x.doc) ? `<span class="chip k" style="--kc:#6aa6f4;cursor:pointer" role="link" tabindex="0" title="Buka script dalam Google Docs" data-href="${esc(x.doc)}">📄 Google Doc</span>` : ""}${x.example ? '<span class="chip">Contoh</span>' : ""}${isLate(x) ? '<span class="chip late">Lewat</span>' : ""}</div>
       ${pct !== null ? `<div class="progress" title="Checklist ${pct}%"><i style="width:${pct}%"></i></div>` : ""}<div class="card-meta"><span>${esc(fmtDate(x.due))}</span><span>${esc(meta)}</span></div></button>`;
   }
   // Optional groupKey: cards of the same series in one column fold into a group row (open state remembered per browser).
   let openGrps = new Set();
   try { openGrps = new Set(JSON.parse(localStorage.getItem("as-grp") || "[]")); } catch (_) {}
   const saveGrps = () => { try { localStorage.setItem("as-grp", JSON.stringify([...openGrps])); } catch (_) {} };
-  function boardHtml(stages, list, cardFn, emptyFirst, groupKey) {
+  function boardHtml(stages, list, cardFn, emptyFirst, groupKey, unit = "reel", prefix = "") {
     return stages.map((s, i) => {
       const items = list.filter((x) => x.stage === s.id).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
       let body = "";
@@ -1830,8 +1831,8 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
         for (const x of items) { const g = groupKey(x) || ""; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(x); }
         for (const [g, its] of groups) {
           if (!g || its.length < 2) { body += its.map(cardFn).join(""); continue; }
-          const gid = `${s.id}|${g}`, open = openGrps.has(gid) || its.some((x) => `${x.kind}:${x.id}` === selectedKey);
-          body += `<div class="cgrp ${open ? "open" : ""}"><button type="button" class="cgrp-h" data-grp="${esc(gid)}" aria-expanded="${open}"><span class="cgrp-car" aria-hidden="true">▸</span><span class="cgrp-n">${esc(g)}</span><small>${its.length} reel</small></button>${open ? its.map(cardFn).join("") : ""}</div>`;
+          const gid = `${prefix}${s.id}|${g}`, open = openGrps.has(gid) || its.some((x) => `${x.kind}:${x.id}` === selectedKey);
+          body += `<div class="cgrp ${open ? "open" : ""}"><button type="button" class="cgrp-h" data-grp="${esc(gid)}" aria-expanded="${open}"><span class="cgrp-car" aria-hidden="true">▸</span><span class="cgrp-n">${esc(g)}</span><small>${its.length} ${unit}</small></button>${open ? its.map(cardFn).join("") : ""}</div>`;
         }
       } else body = items.map(cardFn).join("");
       return `<div class="col" data-stage="${s.id}"><div class="col-head"><span class="dot" style="background:${s.color}"></span>${s.name}<small>${items.length}</small></div>
@@ -1846,13 +1847,20 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     }, "Tekan “+ Video baru” untuk mula.", (p) => p.series || (String(p.title || "").includes(" · ") ? String(p.title).split(" · ")[0].trim() : ""));
     $("#board").classList.add("compact");
   }
+  // Task boards fold by brand / product (Script, Copywriting), objective (FB Ads), else the title part before " · ".
+  const taskGroup = (t) => {
+    const pre = String(t.title || "").includes(" · ") ? String(t.title).split(" · ")[0].trim() : "";
+    if (t.agent === "ads") return t.objective ? lab("ads", "objective", t.objective) : pre;
+    return String(t.product || "").trim().slice(0, 50) || pre;
+  };
   function renderTaskBoard() {
     const a = AGENTS[view];
     const list = tasks.filter((t) => t.agent === view).map((t) => ({ ...t, kind: "task" }));
     $("#board").innerHTML = boardHtml(TSTAGES, list, (t) => {
-      const chip = a.fields[0].options ? `<span class="chip k" style="--kc:${a.color}">${esc(lab(view, a.fields[0].k, t[a.fields[0].k]))}</span>` : "";
+      const chip = a.fields[0].options && t[a.fields[0].k] ? `<span class="chip k" style="--kc:${a.color}">${esc(lab(view, a.fields[0].k, t[a.fields[0].k]))}</span>` : "";
       return cardHtml(t, chip, tCheckPct(t), t.updated ? ago(t.updated) : "");
-    }, "Tekan “+ Tugas baru” untuk brief agent.");
+    }, "Tekan “+ Tugas baru” untuk brief agent.", (t) => taskGroup(t), "tugas", `t|${view}|`);
+    $("#board").classList.add("compact");
   }
 
   // ---- drawer
@@ -1948,6 +1956,7 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
       }
       if (d.stage === "semak" || d.stage === "siap") checks = a.checks;
     }
+    if (d.kind !== "video") left += `<div class="field"><label for="f-doc">Link Google Doc (script / hasil siap)</label><div class="copy-line"><input class="input" id="f-doc" data-k="doc" value="${esc(d.doc)}" placeholder="https://docs.google.com/document/..." style="flex:1;min-width:0" ${dis}>${d.doc && /^https:\/\/docs\.google\.com\//.test(d.doc) ? `<a class="btn small" href="${esc(d.doc)}" target="_blank" rel="noopener">📄 Buka</a>` : ""}</div></div>`;
     left += `<div class="field"><label for="f-notes">Nota untuk agent</label><textarea class="input" id="f-notes" data-k="notes" placeholder="Apa-apa yang agent perlu tahu" ${dis}>${esc(d.notes)}</textarea></div>`;
     const c = d.checks || {};
     const right = (d.kind === "video" ? videoPanel(d, dis) : "") + `<div class="field"><span class="lbl">Arahan untuk ${esc(a.name)}</span><div class="prompt-box" id="prompt">${esc(promptFor(d))}</div>
@@ -2645,7 +2654,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     const t = ev.target.closest("button, a[href^='#'], [data-open]");
     if (!t) { if (!ev.target.closest(".search")) $("#results").hidden = true; return; }
     if (t.matches("a[href^='#']") && !t.dataset.open) { ev.preventDefault(); go(t.getAttribute("href").slice(1)); return; }
-    if (t.dataset.grp) { const g = t.dataset.grp; openGrps.has(g) ? openGrps.delete(g) : openGrps.add(g); saveGrps(); if (g.startsWith("ap|")) renderApBoard(); else renderVideoBoard(); return; }
+    if (t.dataset.grp) { const g = t.dataset.grp; openGrps.has(g) ? openGrps.delete(g) : openGrps.add(g); saveGrps(); if (g.startsWith("ap|")) renderApBoard(); else if (g.startsWith("t|")) renderTaskBoard(); else renderVideoBoard(); return; }
     if (t.id === "open-side") { if (matchMedia("(max-width: 900px)").matches) return openSide(); return toggleRail(); }
     if (t.id === "close-side") return closeSide();
     if (t.id === "bell") { go("overview"); setTimeout(() => $("#ov-attn")?.scrollIntoView({ behavior: "auto", block: "center" }), 0); return; }
@@ -2888,4 +2897,3 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
 })();
 </script>
 
-</body></html>
