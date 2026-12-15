@@ -522,31 +522,160 @@ table.bulk .seg button { padding: 5px 11px; }
 .bulk-cap { max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .late-t { color: var(--bad) !important; }
 .linkish { background: none; border: 0; padding: 0; color: var(--fg); font-weight: 700; text-align: left; text-decoration: underline; text-decoration-color: var(--stroke-2); text-underline-offset: 3px; }
+/* ===== Layout v2 (15 Dis): icon rail + centred search + greeting home, colours unchanged ===== */
+.menu-btn { display: grid; }
+.topbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+.search { justify-self: center; width: min(560px, 100%); max-width: none; }
+.search input { padding-right: 68px; }
+.kbd { position: absolute; right: 10px; top: 9px; font-family: var(--font-mono); font-size: 11px; color: var(--dim); padding: 2px 7px; border-radius: 7px; background: var(--glass-2); border: 1px solid var(--stroke); pointer-events: none; }
+.rail-new { width: 100%; justify-content: center; margin: 0 0 12px; height: 42px; font-size: 14px; }
+.rail-new > span:first-child { font-size: 20px; line-height: 1; }
+.nav a { position: relative; }
+.nav a[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--nav-c, var(--accent)); }
+.side-foot .me { border-left: 0; padding: 4px 2px 6px; }
+@media (min-width: 901px) {
+  .app.rail { grid-template-columns: 78px minmax(0, 1fr); }
+  .app.rail .side { padding-left: 10px; padding-right: 10px; }
+  .app.rail .logo-t, .app.rail .nav a > span:not(.count), .app.rail .me > div, .app.rail .status span, .app.rail .rail-new .lbl-long { display: none; }
+  .app.rail .side-top { justify-content: center; padding: 2px 0 16px; }
+  .app.rail .logo { margin: 0; }
+  .app.rail .rail-new { width: 50px; height: 50px; border-radius: 50%; padding: 0; margin: 0 auto 16px; box-shadow: 0 10px 26px -8px rgba(229, 142, 94, .9); }
+  .app.rail .rail-new > span:first-child { font-size: 24px; }
+  .app.rail .nav { justify-items: center; }
+  .app.rail .nav-label { font-size: 0; padding: 0; height: 1px; width: 32px; margin: 10px auto; background: var(--stroke); }
+  .app.rail .nav a { grid-template-columns: 1fr; justify-items: center; width: 48px; height: 46px; padding: 0; align-content: center; }
+  .app.rail .nav a[aria-current="page"]::before { left: -10px; }
+  .app.rail .nav a .count { position: absolute; top: 3px; right: 1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 800; font-family: var(--font-ui); }
+  .app.rail .nav a .count.zero { display: none; }
+  .app.rail .side-foot { justify-items: center; padding: 12px 0 0; }
+  .app.rail .me { padding: 0; }
+  .app.rail .status { justify-content: center; }
+}
+.nav a .count.zero { opacity: .55; }
+/* page headers: no box, big type (all views) */
+.glass.banner { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 4px 2px 2px; overflow: visible; }
+.banner h1 { font-size: 30px; letter-spacing: -.8px; }
+.banner p { font-size: 14.5px; }
+.h2c { display: flex; align-items: center; gap: 9px; }
+.cnt { font-size: 12px; font-weight: 700; color: var(--sub); padding: 2px 8px; border-radius: 7px; background: var(--glass-2); border: 1px solid var(--stroke); font-variant-numeric: tabular-nums; }
+.cnt:empty { display: none; }
+.lnk { color: var(--sub); font-weight: 700; font-size: 13px; text-decoration: none; }
+.lnk:hover { color: var(--fg); }
+/* home */
+.ov-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; justify-content: space-between; padding: 6px 2px 0; }
+.ov-eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.6px; color: var(--accent); font-weight: 600; }
+.ov-head h1 { margin: 8px 0 4px; font-size: 36px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.05; text-wrap: balance; }
+.ov-head p { margin: 0; color: var(--sub); font-size: 15px; }
+.ov-head .select { width: auto; height: 40px; padding: 0 12px; }
+.ov-hero { display: grid; grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1250px) { .ov-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ov-hero { grid-template-columns: minmax(0, 1fr); } }
+.hcard { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-height: 232px; min-width: 0; }
+.hcard h3 { margin: 0; font-size: 13.5px; color: var(--sub); font-weight: 700; }
+.hnum { font-size: 42px; font-weight: 800; letter-spacing: -1.6px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hfoot { margin: auto 0 0; color: var(--dim); font-size: 12.5px; }
+.hrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hrow.top { align-items: flex-start; }
+.hcard.hot { background: linear-gradient(135deg, #eea47a 0%, var(--accent) 38%, #b8602f 100%); border-color: rgba(255, 255, 255, .18); color: var(--accent-ink); box-shadow: 0 22px 50px -24px rgba(229, 142, 94, .75); }
+.hot h3 { color: var(--accent-ink); }
+.hot .hrow a { color: var(--accent-ink); font-weight: 800; font-size: 12.5px; text-decoration: none; }
+.hot .hrow a:hover { text-decoration: underline; }
+.hot .hnum { font-size: 50px; }
+.hsub { margin-top: 6px; font-weight: 700; font-size: 13px; opacity: .8; }
+.streak { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(27, 14, 7, .14); border: 1px solid rgba(27, 14, 7, .22); white-space: nowrap; }
+.mprog { margin-top: auto; display: grid; gap: 7px; font-size: 12.5px; font-weight: 700; }
+.mprog b { font-size: 16px; }
+.mbar { height: 9px; border-radius: 6px; background: rgba(27, 14, 7, .2); overflow: hidden; }
+.mbar i { display: block; height: 100%; border-radius: 6px; background: repeating-linear-gradient(-45deg, var(--accent-ink) 0 7px, rgba(27, 14, 7, .72) 7px 14px); }
+.wdots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; justify-items: center; }
+.wd { display: grid; justify-items: center; gap: 4px; }
+.wd span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(27, 14, 7, .16); }
+.wd.done span { background: var(--accent-ink); color: var(--accent); }
+.wd.today span { background: transparent; box-shadow: 0 0 0 2px var(--accent-ink) inset; }
+.wd.future span { background: transparent; box-shadow: 0 0 0 1.5px rgba(27, 14, 7, .3) inset; }
+.wd small { font-size: 10.5px; font-weight: 800; opacity: .75; }
+.spark { width: 100%; height: 72px; margin-top: auto; display: block; }
+.today-pill { align-self: flex-start; margin-left: 0; }
+.sblocks { margin-top: auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.sb { display: grid; gap: 5px; justify-items: center; }
+.sb i { display: block; width: 100%; height: 38px; border-radius: 7px; background: var(--glass-2); border: 1px solid var(--stroke); }
+.sb.on i { background: var(--accent); border-color: transparent; opacity: var(--o); }
+.sb small { font-size: 10.5px; color: var(--dim); font-weight: 700; }
+.hcard .sbar { margin-top: auto; }
+.ov-main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1100px) { .ov-main { grid-template-columns: minmax(0, 1fr); } }
+.ov-col { display: grid; gap: 18px; min-width: 0; }
+.ov-col > * { min-width: 0; }
+#ov-agents { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.cdots { display: flex; flex-wrap: wrap; gap: 5px; }
+.cdot { width: 12px; height: 12px; border-radius: 50%; padding: 0; border: 0; background: var(--ic, var(--accent)); cursor: pointer; }
+.cdot.sq { border-radius: 3px; }
+.cdot:hover, .cdot:focus-visible { transform: scale(1.25); }
+.cday.has { border-color: var(--stroke-2); }
+.nlist { display: grid; }
+.nrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto auto; gap: 12px; align-items: center; padding: 11px 2px; border-bottom: 1px solid var(--stroke); width: 100%; text-align: left; color: var(--fg); background: none; border-left: 0; border-right: 0; border-top: 0; }
+.nrow:last-child { border-bottom: 0; }
+.nrow.link { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.nrow.link:hover b { color: var(--accent); }
+.nthumb { width: 44px; height: 44px; border-radius: 11px; overflow: hidden; display: grid; place-items: center; color: var(--lc); background: color-mix(in srgb, var(--lc) 16%, transparent); border: 1px solid var(--stroke); }
+.nthumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nmain { min-width: 0; }
+.nmain b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nmain small { color: var(--dim); font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nago { color: var(--dim); font-size: 12px; white-space: nowrap; }
+.nrow .tag, .nrow .chip { white-space: nowrap; }
+@media (max-width: 640px) { .nrow { grid-template-columns: 44px minmax(0, 1fr) auto; } .nrow .nago, .nrow > .chip, .nrow > .tag { display: none; } .nrow.link > .tag { display: inline; } }
+.bars { height: 150px; display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; align-items: end; }
+.bars i { display: block; border-radius: 7px 7px 3px 3px; background: var(--accent); min-height: 3px; }
+.bars i.zero { background: var(--stroke-2); }
+.bars i.now { box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+.bars-ax { display: flex; justify-content: space-between; color: var(--dim); font-size: 12px; margin-top: 8px; }
+.ogrp { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.4px; color: var(--dim); text-transform: uppercase; padding: 12px 2px 4px; }
+.ogrp:first-child { padding-top: 0; }
+.orow { display: grid; grid-template-columns: 50px 10px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; text-align: left; padding: 9px 2px; border: 0; background: none; color: var(--fg); border-radius: 10px; }
+.orow:hover { background: var(--glass); }
+.orow.past { opacity: .55; }
+.ot { font-family: var(--font-mono); font-weight: 600; font-size: 13px; padding-top: 1px; }
+.od { width: 8px; height: 8px; border-radius: 50%; background: var(--oc, var(--accent)); margin-top: 6px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--oc, var(--accent)) 22%, transparent); }
+.om { min-width: 0; }
+.om b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.om small { display: block; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 640px) { .cday { min-height: 70px; padding: 5px; } .cd span { display: none; } .cday .more { display: none; } }
+.cday { min-height: 86px; padding: 7px; border-radius: 11px; background: rgba(255, 255, 255, .03); border: 1px solid var(--stroke); display: grid; align-content: start; gap: 4px; min-width: 0; }
+.cday.today { border-color: var(--accent); background: var(--accent-soft); }
+.cd { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; font-weight: 800; color: var(--dim); text-transform: uppercase; }
+.cd b { font-family: var(--font-mono); font-size: 13px; color: var(--fg); }
+.cday .day-item { font-size: 11px; padding: 3px 6px; }
+.cday .more { color: var(--dim); font-size: 10.5px; }
+
 </style>
 
 <div class="app">
   <aside class="side" id="side" aria-label="Navigasi">
     <div class="side-top">
-      <div class="logo"><span class="logo-mark" aria-hidden="true">AS</span><div>Agent Studio<small>Content &amp; ads</small></div></div>
+      <div class="logo"><span class="logo-mark" aria-hidden="true">AS</span><div class="logo-t">Agent Studio<small>Content &amp; ads</small></div></div>
       <button class="icon-btn" type="button" id="close-side" aria-label="Tutup menu" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
+    <button class="btn primary rail-new" type="button" id="quick-new" aria-label="Tugas baru" title="Tugas baru"><span aria-hidden="true">+</span><span class="lbl-long">Tugas baru</span></button>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
+      <div class="me"><span class="avatar" aria-hidden="true">A</span><div><b>Anda</b><small>Pemilik studio</small></div></div>
       <div class="status" id="status"><i></i><span>Menyambung ke storan…</span></div>
     </div>
   </aside>
 
   <div class="content">
     <header class="topbar">
-      <button class="icon-btn menu-btn" type="button" id="open-side" aria-label="Buka menu">
+      <button class="icon-btn menu-btn" type="button" id="open-side" aria-label="Buka atau kecilkan menu" title="Menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="visually-hidden" for="q" hidden>Cari tugas</label>
-        <input id="q" type="search" placeholder="Cari tugas, video, poster…" autocomplete="off">
+        <input id="q" type="search" placeholder="Cari projek, video, post…" autocomplete="off"><kbd class="kbd" aria-hidden="true">Ctrl K</kbd>
         <div class="results" id="results" hidden></div>
       </div>
       <div class="top-right">
@@ -558,8 +687,6 @@ table.bulk .seg button { padding: 5px 11px; }
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
           <span class="badge" id="bell-n" hidden>0</span>
         </button>
-        <button class="btn primary" type="button" id="quick-new" aria-label="Tugas baru">+<span class="lbl-long"> Tugas baru</span></button>
-        <div class="me"><span class="avatar" aria-hidden="true">A</span><div><b>Anda</b><small>Pemilik studio</small></div></div>
       </div>
     </header>
     <main class="page" id="page"></main>
@@ -845,7 +972,7 @@ table.bulk .seg button { padding: 5px 11px; }
     const items = allItems();
     const active = (a) => items.filter((x) => x.agent === a && !x.done).length;
     const link = (id, label, ic, extra = "", color = "") =>
-      `<a href="#${id}" ${view === id ? 'aria-current="page"' : ""} ${color ? `style="--nav-c:${color}"` : ""}>${svg(ic)}<span>${label}</span>${extra}</a>`;
+      `<a href="#${id}" title="${esc(label)}" ${view === id ? 'aria-current="page"' : ""} ${color ? `style="--nav-c:${color}"` : ""}>${svg(ic)}<span>${label}</span>${extra}</a>`;
     $("#nav").innerHTML = `
       <div class="nav-label">Utama</div>
       ${link("overview", "Overview", "home")}
@@ -858,6 +985,7 @@ table.bulk .seg button { padding: 5px 11px; }
       ${link("style", "Gaya & Brand", "palette")}
       ${link("susun", "Susun Klip", "video", `<span class="count">${projects.filter((p) => p.susun).length}</span>`)}
       ${link("audio", "Pustaka Audio", "music", `<span class="count">${audios.length}</span>`)}`;
+    $("#nav").querySelectorAll(".count").forEach((c) => c.classList.toggle("zero", c.textContent.trim() === "0"));
     const attn = items.filter((x) => isLate(x) || x.inReview).length;
     const b = $("#bell-n"); b.hidden = !attn; b.textContent = attn;
   }
@@ -877,12 +1005,18 @@ table.bulk .seg button { padding: 5px 11px; }
     const page = $("#page");
     draft = null; selectedKey = null; apDraft = null;
     if (view === "overview") {
-      page.innerHTML = banner({ icon: "spark", title: "Overview", sub: "Semua agent dan tugas kau dalam satu skrin", actions: periodSelect() + refreshBtn }) +
-        `<section class="kpis" id="ov-kpis"></section>
-         <section><div class="sec-head"><div><h2>Agent kau</h2><p>Buka agent untuk brief tugas baru, atau tambah agent lain.</p></div><a class="btn small" href="#agent-baru">${svg("plus", 15)} Tambah agent</a></div><div class="agents" id="ov-agents"></div></section>
-         <section class="two"><div class="glass block"><div class="sec-head"><div><h2>Perlu perhatian</h2><p>Tunggu semak atau dah lewat.</p></div></div><div class="list" id="ov-attn"></div></div>
-           <div class="glass block"><div class="sec-head"><div><h2>Aktiviti terkini</h2><p>Kemas kini terbaru merentas agent.</p></div></div><div class="list" id="ov-activity"></div></div></section>
-         <section class="glass block"><div class="sec-head"><div><h2>7 hari akan datang</h2><p>Ikut tarikh siap / post.</p></div></div><div class="days-scroll"><div class="days" id="ov-week"></div></div></section>`;
+      const head = (t, id, link) => `<div class="sec-head"><div class="h2c"><h2>${t}</h2><span class="cnt" id="${id}"></span></div>${link || ""}</div>`;
+      page.innerHTML = `<section class="ov-head"><div><div class="ov-eyebrow" id="ov-date"></div><h1 id="ov-greet"></h1><p id="ov-sum"></p></div><div class="banner-actions">${periodSelect()}${refreshBtn}</div></section>
+        <section class="ov-hero" id="ov-hero"></section>
+        <section class="ov-main"><div class="ov-col">
+            <div class="glass block">${head("Perlu kau", "ov-attn-n", `<a class="lnk" href="#video">Buka Video</a>`)}<div class="nlist" id="ov-attn"></div></div>
+            <div class="glass block">${head("Kerja siap", "ov-bars-n", `<a class="lnk" href="#jadual">Jadual Post</a>`)}<div id="ov-bars"></div></div>
+          </div><div class="ov-col">
+            <div class="glass block">${head("Akan keluar", "ov-out-n", `<a class="lnk" href="#jadual">Kalendar</a>`)}<div id="ov-out"></div></div>
+            <div class="glass block">${head("Dua minggu akan datang", "ov-cal-n")}<div class="cal" id="ov-cal"></div></div>
+            <div class="glass block">${head("Baru siap", "ov-recent-n")}<div class="nlist" id="ov-recent"></div></div>
+          </div></section>
+        <section><div class="sec-head"><div class="h2c"><h2>Agent kau</h2></div><a class="btn small" href="#agent-baru">${svg("plus", 15)} Tambah agent</a></div><div class="agents" id="ov-agents"></div></section>`;
     } else if (view === "video") {
       page.innerHTML = banner({ icon: "video", color: AGENTS.video.color, title: "Video Agent", pill: '<span class="pill live">Aktif</span>', sub: "Footage → pecah cerita → poster-frame + gaya Utama → semak → final", actions: `<a class="btn" href="${LINKS.styleBoard}" target="_blank" rel="noopener">${svg("palette", 16)} Papan gaya</a>` + refreshBtn + `<button class="btn primary" type="button" data-act="new">+ Video baru</button>` }) +
         `<section class="vtop"><div class="glass target" id="v-target"></div><div class="glass stages" id="v-stages"></div></section>
@@ -969,7 +1103,7 @@ table.bulk .seg button { padding: 5px 11px; }
 
   function update() {
     renderNav();
-    if (view === "overview") { renderKpis(); renderAgentCards(); renderAttention(); renderActivity(); renderWeek(); }
+    if (view === "overview") { renderOverview(); renderAgentCards(); }
     else if (view === "agent-baru") renderAgentCards();
     else if (view === "video") { renderTarget(); renderStageTiles(); renderSeries(); renderFilter(); renderVideoBoard(); if (!draft) renderDrawer(); }
     else if (view === "ads") renderAds();
@@ -1370,6 +1504,119 @@ table.bulk .seg button { padding: 5px 11px; }
     ];
     $("#ov-kpis").innerHTML = tiles.map((t) => `<article class="glass kpi"><div class="kpi-head"><span class="kpi-icon">${svg(t.ic, 17)}</span>${esc(t.label)}</div>
       <div class="kpi-num">${esc(t.num)}</div><div class="kpi-foot"><div><span>${esc(t.a[0])}</span><b>${esc(t.a[1])}</b></div><div><span>${esc(t.b[0])}</span><b>${esc(t.b[1])}</b></div></div></article>`).join("");
+  }
+
+  // ---- overview (home): greeting, hero cards, needs-you, finished, going out, two-week calendar
+  const fmtK = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : String(n));
+  const day0 = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayLabel = (t) => { const td = day0(Date.now()), d = day0(t); if (d === td) return "Hari ni"; if (d === td + 864e5) return "Esok"; const x = new Date(t); return `${HARI[x.getDay()]} ${x.getDate()} ${BULAN[x.getMonth()]}`; };
+  const hhmm = (t) => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const firstLine = (s) => String(s || "").split("\n").map((x) => x.trim()).find(Boolean) || "";
+  const FLAME = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg>';
+  const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
+  function ovFinished() {
+    const ev = [];
+    for (const p of projects) if (p.stage === "posted" && p.postedAt) ev.push({ t: p.postedAt, kind: "video", agent: "video", title: p.title, open: `data-open="video:${esc(p.id)}"`, preview: p.preview });
+    for (const x of tasks) if (x.stage === "siap" && x.doneAt) ev.push({ t: x.doneAt, kind: "tugas", agent: x.agent, title: x.title, open: `data-open="task:${esc(x.id)}"` });
+    for (const x of autoposts) if (x.status === "posted") { const t = x.postAt ? new Date(x.postAt).getTime() : x.updated; if (t && !isNaN(t)) ev.push({ t, kind: "post", agent: "jadual", title: firstLine(x.caption) || x.title, open: `data-ap-open="${esc(x.id)}"`, preview: x.preview }); }
+    return ev.sort((a, b) => b.t - a.t);
+  }
+  function ovUpcoming() {
+    const from = day0(Date.now()), out = [];
+    for (const x of autoposts) if (x.status === "jadual" && x.postAt) out.push({ t: new Date(x.postAt).getTime(), title: firstLine(x.caption) || x.title || "Tanpa tajuk", sub: (x.zAccounts || []).map(accLabel).join(" · ") || "Zernio", open: `data-ap-open="${esc(x.id)}"`, color: "var(--c-copy)" });
+    for (const p of projects) if (p.stage !== "posted" && p.postWhen === "jadual" && p.postAt) out.push({ t: new Date(p.postAt).getTime(), title: p.title || "Tanpa tajuk", sub: "Video · " + ((p.platforms || []).map((k) => ({ ig: "Instagram", tiktok: "TikTok", yt: "YouTube" }[k] || k)).join(" · ") || "Zernio"), open: `data-open="video:${esc(p.id)}"`, color: "var(--c-video)" });
+    return out.filter((u) => !isNaN(u.t) && u.t >= from).sort((a, b) => a.t - b.t);
+  }
+  function ovNeeds() {
+    const l = allItems().filter((x) => isLate(x) || x.inReview).map((x) => ({
+      t: x.updated || 0, title: x.title || "Tanpa tajuk", sub: `${AGENTS[x.agent]?.short || ""} · ${stageName(x)}`, color: itemColor(x), icon: AGENTS[x.agent]?.icon || "spark",
+      chip: isLate(x) ? `<span class="tag late">Lewat ${esc(fmtDate(x.due))}</span>` : `<span class="chip">${esc(AGENTS[x.agent]?.short || "Tugas")}</span>`,
+      btn: `<button class="btn small primary" type="button" data-open="${x.kind}:${esc(x.id)}">Semak</button>`, preview: x.kind === "video" ? x.preview : null }));
+    for (const x of autoposts) if ((x.status === "pilih" || x.status === "gagal") && !x.waiting) l.push({
+      t: x.updated || 0, title: x.title || "Tanpa tajuk", sub: x.status === "gagal" ? `Jadual Post · gagal${x.error ? ": " + x.error : ""}` : "Jadual Post · 3 caption sedia", color: "var(--c-copy)", icon: "clock",
+      chip: x.status === "gagal" ? `<span class="tag late">Gagal</span>` : `<span class="chip">Post</span>`,
+      btn: `<button class="btn small primary" type="button" data-ap-open="${esc(x.id)}">${x.status === "gagal" ? "Buka" : "Pilih caption"}</button>`, preview: x.preview });
+    return l.sort((a, b) => b.t - a.t);
+  }
+  const thumb = (x) => `<span class="nthumb" style="--lc:${x.color}">${x.preview ? `<video src="${esc(x.preview)}#t=1" preload="metadata" muted playsinline aria-hidden="true"></video>` : svg(x.icon || "spark", 17)}</span>`;
+  function renderOverview() {
+    if (!$("#ov-hero")) return;
+    const now = new Date(), nowT = now.getTime(), today = day0(nowT), h = now.getHours();
+    const fin = ovFinished(), ups = ovUpcoming(), needs = ovNeeds();
+    const upToday = ups.filter((u) => day0(u.t) === today);
+    $("#ov-date").textContent = `// ${HARI[now.getDay()].toUpperCase()} ${now.getDate()} ${BULAN[now.getMonth()].toUpperCase()}`;
+    $("#ov-greet").textContent = h < 12 ? "Selamat pagi" : h < 15 ? "Selamat tengah hari" : h < 19 ? "Selamat petang" : "Selamat malam";
+    $("#ov-sum").textContent = `${needs.length} tunggu kelulusan kau · ${upToday.length} post keluar hari ni`;
+
+    // hero 1: finished this week (accent card)
+    const wk0 = startOfWeek(), wk = fin.filter((e) => e.t >= wk0);
+    const cnt = (k) => wk.filter((e) => e.kind === k).length;
+    const parts = [[cnt("post"), "post"], [cnt("video"), "video"], [cnt("tugas"), "tugas"]].filter(([n]) => n).map(([n, l]) => `${n} ${l}`);
+    const m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), mN = fin.filter((e) => e.t >= m0).length;
+    const mT = Math.max(1, (settings.weeklyTarget || 4) * 4), mPct = Math.min(100, Math.round((100 * mN) / mT));
+    const days = new Set(fin.map((e) => day0(e.t)));
+    let streak = 0; for (let d = days.has(today) ? today : today - 864e5; days.has(d); d -= 864e5) streak++;
+    const L = ["I", "S", "R", "K", "J", "S", "A"];
+    const dots = L.map((l, i) => { const d = wk0 + i * 864e5; const st = days.has(d) ? "done" : d === today ? "today" : d > today ? "future" : "miss";
+      return `<div class="wd ${st}"><span>${st === "done" ? CHECK : ""}</span><small>${l}</small></div>`; }).join("");
+    // hero 2: views over 14 days (from the "Prestasi" fields on posted videos)
+    const v0 = today - 13 * 864e5, vs = Array(14).fill(0);
+    for (const p of projects) if (p.stage === "posted" && p.postedAt >= v0 && Number(p.stats?.views) > 0) vs[Math.min(13, Math.floor((day0(p.postedAt) - v0) / 864e5))] += Number(p.stats.views);
+    const vTot = vs.reduce((a, b) => a + b, 0), vMax = Math.max(1, ...vs);
+    const pts = vs.map((v, i) => [(i * 200) / 13, 56 - (v / vMax) * 48]);
+    const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    const spark = `<svg class="spark" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="${line} L200 60 L0 60 Z" fill="var(--accent-soft)"></path><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"></path><circle cx="${pts[13][0]}" cy="${pts[13][1]}" r="3.5" fill="var(--accent)"></circle></svg>`;
+    // hero 3: scheduled, next 7 days
+    const fut = ups.filter((u) => u.t >= nowT);
+    const blocks = Array.from({ length: 7 }, (_, i) => { const d = today + i * 864e5, n = ups.filter((u) => day0(u.t) === d).length;
+      return `<div class="sb ${n ? "on" : ""}" style="--o:${n ? Math.min(1, 0.45 + 0.28 * n) : 1}" title="${n} post · ${esc(dayLabel(d))}"><i></i><small>${HARI[new Date(d).getDay()].slice(0, 1)}</small></div>`; }).join("");
+    // hero 4: active work by agent
+    const act = allItems().filter((x) => !x.done), late = act.filter(isLate).length, run = act.filter((x) => x.stage === "render" || x.stage === "jalan").length;
+    const byA = Object.entries(AGENTS).map(([k, a]) => [a, act.filter((x) => x.agent === k).length]).filter(([, n]) => n);
+    $("#ov-hero").innerHTML = `
+      <article class="glass hcard hot"><div class="hrow"><h3>Siap minggu ni</h3><a href="#video">Lihat semua</a></div>
+        <div class="hrow top"><div><div class="hnum">${wk.length}</div><div class="hsub">${esc(parts.join(", ") || "Belum ada yang siap lagi")}</div></div>${streak ? `<span class="streak">${FLAME} ${streak} hari berturut</span>` : ""}</div>
+        <div class="mprog"><div class="hrow"><span><b>${mN}</b> / ${mT}</span><span>bulan ni</span></div><div class="mbar" role="img" aria-label="${mN} daripada ${mT} bulan ni"><i style="width:${mPct}%"></i></div></div>
+        <div class="wdots">${dots}</div></article>
+      <article class="glass hcard"><h3>Views, 14 hari</h3><div class="hnum">${vTot ? fmtK(vTot) : "—"}</div>${vTot ? spark : `<p class="hfoot">Isi views dalam kad video yang dah posted, dan graf muncul di sini.</p>`}</article>
+      <article class="glass hcard"><h3>Dijadualkan</h3><div class="hnum">${fut.length}</div>${upToday.length ? `<span class="pill live today-pill">${upToday.length} hari ni</span>` : ""}<div class="sblocks">${blocks}</div></article>
+      <article class="glass hcard"><h3>Tugas aktif</h3><div class="hnum">${act.length}</div>
+        ${byA.length ? `<div class="sbar">${byA.map(([a, n]) => `<i style="width:${(100 * n) / act.length}%;background:${a.color}" title="${esc(a.short)}: ${n}"></i>`).join("")}</div><div class="slegend">${byA.map(([a, n]) => `<span style="--lc:${a.color}">${esc(a.short)} ${n}</span>`).join("")}</div>` : ""}
+        <p class="hfoot">${late} lewat · ${run} agent sedang jalan</p></article>`;
+
+    // needs you
+    $("#ov-attn-n").textContent = needs.length;
+    $("#ov-attn").innerHTML = needs.length ? needs.slice(0, 6).map((x) => `<div class="nrow">${thumb(x)}<div class="nmain"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div><span class="nago">${x.t ? esc(ago(x.t)) : ""}</span>${x.chip}${x.btn}</div>`).join("")
+      : `<div class="empty">Tiada apa yang tunggu kau. Bila agent hantar hasil untuk disemak, ia muncul di sini.</div>`;
+    // finished work, 14 days
+    const b0 = today - 13 * 864e5, bc = Array(14).fill(0);
+    for (const e of fin) if (e.t >= b0) bc[Math.min(13, Math.floor((day0(e.t) - b0) / 864e5))]++;
+    const bMax = Math.max(1, ...bc), bd = new Date(b0);
+    $("#ov-bars-n").textContent = "14 hari";
+    $("#ov-bars").innerHTML = `<div class="bars" role="img" aria-label="Kerja siap setiap hari, 14 hari lepas">${bc.map((n, i) => `<i class="${n ? "" : "zero"} ${i === 13 ? "now" : ""}" style="height:${n ? Math.max(10, (100 * n) / bMax) : 3}%" title="${n} siap · ${esc(dayLabel(b0 + i * 864e5))}"></i>`).join("")}</div>
+      <div class="bars-ax"><span>${bd.getDate()} ${BULAN[bd.getMonth()]}</span><span>Hari ni</span></div>`;
+    // recently finished
+    const rec = fin.slice(0, 6), kindL = { video: "Video posted", tugas: "Tugas siap", post: "Post keluar" };
+    $("#ov-recent-n").textContent = fin.filter((e) => e.t >= today - 13 * 864e5).length;
+    $("#ov-recent").innerHTML = rec.length ? rec.map((e) => `<button type="button" class="nrow link" ${e.open}>${thumb({ color: e.agent === "jadual" ? "var(--c-copy)" : AGENTS[e.agent]?.color || "var(--accent)", icon: e.agent === "jadual" ? "clock" : AGENTS[e.agent]?.icon, preview: e.preview })}<div class="nmain"><b>${esc(e.title || "Tanpa tajuk")}</b><small>${kindL[e.kind]} · ${esc(ago(e.t))}</small></div><span class="tag done">Siap</span></button>`).join("")
+      : `<div class="empty">Belum ada kerja yang siap.</div>`;
+    // going out
+    $("#ov-out-n").textContent = ups.length;
+    let lastD = null;
+    $("#ov-out").innerHTML = ups.length ? ups.slice(0, 8).map((u) => { const d = day0(u.t), hd = d !== lastD ? `<div class="ogrp">${esc(dayLabel(u.t))}</div>` : ""; lastD = d;
+        return `${hd}<button type="button" class="orow ${u.t < nowT ? "past" : ""}" ${u.open}><span class="ot">${hhmm(u.t)}</span><i class="od" style="--oc:${u.color}"></i><span class="om"><b>${esc(u.title)}</b><small>${esc(u.sub)}</small></span></button>`; }).join("")
+      : `<div class="empty">Tiada post dijadualkan. Jadualkan dari halaman Jadual Post.</div>`;
+    // two weeks ahead
+    const dues = allItems().filter((x) => x.due && !x.done);
+    const end = new Date(today + 13 * 864e5);
+    $("#ov-cal-n").textContent = `${now.getDate()} ${BULAN[now.getMonth()]} – ${end.getDate()} ${BULAN[end.getMonth()]}`;
+    $("#ov-cal").innerHTML = Array.from({ length: 14 }, (_, i) => {
+      const d = today + i * 864e5, key = ymd(new Date(d));
+      const its = [...ups.filter((u) => day0(u.t) === d).map((u) => `<button type="button" class="cdot" style="--ic:${u.color}" ${u.open} title="${esc(hhmm(u.t) + " · " + u.title)}" aria-label="${esc(hhmm(u.t) + " " + u.title)}"></button>`),
+        ...dues.filter((x) => x.due === key).map((x) => `<button type="button" class="cdot sq" style="--ic:${itemColor(x)}" data-open="${x.kind}:${esc(x.id)}" title="Tarikh: ${esc(x.title)}" aria-label="Tarikh: ${esc(x.title)}"></button>`)];
+      const dd = new Date(d);
+      return `<div class="cday ${i === 0 ? "today" : ""} ${its.length ? "has" : ""}"><div class="cd"><span>${HARI[dd.getDay()].slice(0, 3)}</span><b>${dd.getDate()}</b></div><div class="cdots">${its.slice(0, 6).join("")}</div>${its.length ? `<small class="more">${its.length} item</small>` : ""}</div>`;
+    }).join("");
   }
   function renderAgentCards() {
     const items = allItems(), since = periodStart();
@@ -2246,6 +2493,10 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
 
   function go(v) { if (!VIEWS.includes(v)) v = "overview"; if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); view = v; closeSide(); mount(); window.scrollTo(0, 0); }
   window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== view) { view = VIEWS.includes(v) ? v : "overview"; closeSide(); mount(); window.scrollTo(0, 0); } });
+  // Desktop: the sidebar is a slim icon rail by default; the menu button widens it (remembered per browser).
+  const toggleRail = () => { const r = $(".app").classList.toggle("rail"); try { localStorage.setItem("as-rail", r ? "rail" : "wide"); } catch (_) {} };
+  try { if (localStorage.getItem("as-rail") !== "wide") $(".app").classList.add("rail"); } catch (_) { $(".app").classList.add("rail"); }
+  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#q").focus(); $("#q").select(); } });
   const openSide = () => { $("#side").classList.add("open"); $("#scrim").hidden = false; $("#close-side").hidden = false; };
   const closeSide = () => { $("#side").classList.remove("open"); $("#scrim").hidden = true; $("#close-side").hidden = true; };
 
@@ -2258,7 +2509,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     const t = ev.target.closest("button, a[href^='#'], [data-open]");
     if (!t) { if (!ev.target.closest(".search")) $("#results").hidden = true; return; }
     if (t.matches("a[href^='#']") && !t.dataset.open) { ev.preventDefault(); go(t.getAttribute("href").slice(1)); return; }
-    if (t.id === "open-side") return openSide();
+    if (t.id === "open-side") { if (matchMedia("(max-width: 900px)").matches) return openSide(); return toggleRail(); }
     if (t.id === "close-side") return closeSide();
     if (t.id === "bell") { go("overview"); setTimeout(() => $("#ov-attn")?.scrollIntoView({ behavior: "auto", block: "center" }), 0); return; }
     if (t.id === "quick-new") { if (view === "jadual") { newAp(); return; } return newItem(AGENTS[view] ? view : "video"); }
@@ -2492,10 +2743,10 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
           if (changed) renderApDrawer();
         }
       }
-      renderNav(); if (view === "jadual") { renderJadual(); if (!apDraft) renderApDrawer(); }
+      renderNav(); if (view === "jadual") { renderJadual(); if (!apDraft) renderApDrawer(); } if (view === "overview") renderOverview();
       ready(s.metadata.fromCache);
     }, err);
-    db.doc("settings/main").onSnapshot((s) => { const sig = () => JSON.stringify([settings.zernio, settings.zernioWorkspaces, settings.folders]); const had = sig(); if (s.exists) settings = { weeklyTarget: 4, ...s.data() }; if (view === "video") renderTarget(); if (draft && sig() !== had) renderDrawer(); if (sig() !== had && view === "jadual") { renderApBoard(); if (apDraft) renderApDrawer(); } ready(s.metadata.fromCache); }, err);
+    db.doc("settings/main").onSnapshot((s) => { const sig = () => JSON.stringify([settings.zernio, settings.zernioWorkspaces, settings.folders]); const had = sig(); if (s.exists) settings = { weeklyTarget: 4, ...s.data() }; if (view === "video") renderTarget(); if (view === "overview") renderOverview(); if (draft && sig() !== had) renderDrawer(); if (sig() !== had && view === "jadual") { renderApBoard(); if (apDraft) renderApDrawer(); } ready(s.metadata.fromCache); }, err);
   })();
 })();
 </script>
