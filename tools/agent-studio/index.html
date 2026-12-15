@@ -649,6 +649,72 @@ table.bulk .seg button { padding: 5px 11px; }
 .cday .day-item { font-size: 11px; padding: 3px 6px; }
 .cday .more { color: var(--dim); font-size: 10.5px; }
 
+/* ===== Layout v2, all pages (15 Dis): components match the home page ===== */
+.glass { border-radius: 20px; }
+.block { padding: 20px 22px; }
+.sec-head { margin-bottom: 14px; }
+.sec-head h2 { font-size: 17.5px; font-weight: 800; letter-spacing: -.3px; }
+.sec-head p { font-size: 12.5px; max-width: 70ch; }
+.pstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.scard { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; min-height: 148px; min-width: 0; }
+.scard h3 { margin: 0; font-size: 13.5px; color: var(--sub); font-weight: 700; }
+.snum { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+.scard p { margin: auto 0 0; color: var(--dim); font-size: 12.5px; }
+.scard.hot { background: linear-gradient(135deg, #eea47a 0%, var(--accent) 38%, #b8602f 100%); border-color: rgba(255, 255, 255, .18); color: var(--accent-ink); box-shadow: 0 22px 50px -24px rgba(229, 142, 94, .75); }
+.scard.hot h3, .scard.hot p { color: var(--accent-ink); opacity: .85; }
+/* stage tiles (Video, Jadual Post) become hero-style number cards */
+.stages { padding: 14px; gap: 10px; }
+.stage-tile { border-radius: 16px; padding: 14px 16px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; background: rgba(255, 255, 255, .03); }
+.stage-tile span { font-size: 12.5px; }
+.stage-tile b { font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-top: 10px; }
+.stage-tile:hover { background: var(--glass-2); }
+.target { padding: 18px 20px; }
+/* list rows: divider rows with a thumbnail tile, like "Perlu kau" */
+.list:has(> .li) { gap: 0; }
+.li { background: none; border: 0; border-bottom: 1px solid var(--stroke); border-radius: 0; padding: 12px 4px; grid-template-columns: 42px minmax(0, 1fr) auto; color: var(--fg); }
+.li:last-child { border-bottom: 0; }
+button.li:hover, a.li:hover { background: var(--glass); border-radius: 12px; border-bottom-color: transparent; }
+.li:hover { border-color: var(--stroke); }
+.li-ic { width: 42px; height: 42px; border-radius: 11px; background: color-mix(in srgb, var(--lc, var(--accent)) 16%, transparent); border: 1px solid var(--stroke); }
+.li b { font-size: 14px; }
+.au-row, .series-row, .ws-row { background: rgba(255, 255, 255, .025); border-radius: 16px; }
+.au-row:hover, .series-row:hover, .ws-row:hover { border-color: var(--stroke-2); }
+.formula, .hook { border-radius: 14px; padding: 14px 16px; background: rgba(255, 255, 255, .025); }
+.formula:hover, .hook:hover { border-color: var(--stroke-2); }
+/* boards */
+.board { gap: 12px; grid-auto-columns: minmax(230px, 1fr); }
+.col { background: rgba(255, 255, 255, .02); border-radius: 18px; padding: 12px; gap: 10px; }
+.col-head { font-size: 13.5px; padding: 2px 4px 6px; border-bottom: 1px solid var(--stroke); margin-bottom: 2px; }
+.col-head small { padding: 1px 7px; border-radius: 7px; background: var(--glass-2); border: 1px solid var(--stroke); font-family: var(--font-ui); font-weight: 700; color: var(--sub); }
+.card { background: var(--glass-2); border-radius: 14px; padding: 13px 14px; gap: 9px; box-shadow: 0 10px 24px -18px rgba(0, 0, 0, .9); }
+.card:hover { border-color: var(--stroke-2); transform: translateY(-1px); }
+.card-title { font-size: 14px; }
+.chip { border-radius: 7px; padding: 3px 8px; }
+.tag { border-radius: 7px !important; }
+/* drawer = a sheet with a header rule */
+.drawer { padding: 22px 24px 22px; gap: 18px; background: var(--glass-strong); border-color: var(--stroke-2); }
+.drawer > .sec-head:first-child { border-bottom: 1px solid var(--stroke); padding-bottom: 14px; margin-bottom: 0; }
+.select, .input, textarea.input { border-radius: 12px; background: rgba(255, 255, 255, .035); }
+.select, .input { min-height: 42px; }
+.field > label, .field > .lbl { font-size: 12.5px; }
+.check { border-radius: 12px; padding: 10px 12px; }
+.prompt-box { border-radius: 14px; }
+/* week strip (Jadual Post) like the home calendar */
+.day { border-radius: 12px; min-height: 104px; padding: 9px; background: rgba(255, 255, 255, .03); }
+.day-label { font-size: 10.5px; color: var(--dim); }
+.day-item { border-radius: 8px; }
+/* tables */
+.bulk-wrap { border-radius: 16px; }
+table.bulk th { font-family: var(--font-mono); font-weight: 600; letter-spacing: 1.2px; background: rgba(255, 255, 255, .02); }
+table.bulk tbody tr:hover td { background: rgba(255, 255, 255, .025); }
+table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
+.style-card { border-radius: 18px; background: rgba(255, 255, 255, .025); }
+.style-card:hover { border-color: var(--stroke-2); }
+.tl-row { border-radius: 10px; }
+.warn-box { border-radius: 14px; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s, background .15s, transform .15s; } }
+@media (max-width: 640px) { .stage-tile { min-height: 86px; } .stage-tile b { font-size: 26px; } .snum { font-size: 34px; } .scard { min-height: 124px; } }
+
 </style>
 
 <div class="app">
@@ -1098,11 +1164,12 @@ table.bulk .seg button { padding: 5px 11px; }
           <div class="list">${ideas.map(([n, d]) => `<div class="li" style="--lc:var(--accent)"><span class="li-ic">${svg("spark", 16)}</span><div><b>${n}</b><small>${d}</small></div><span class="tag neutral">Idea</span></div>`).join("")}</div></div></section>
          <section><div class="sec-head"><div><h2>Status agent</h2></div></div><div class="agents" id="ov-agents"></div></section>`;
     }
+    if (STRIP_VIEWS(view)) { const h = $("#page").firstElementChild; if (h) h.insertAdjacentHTML("afterend", `<section class="pstats" id="pstats"></section>`); }
     update();
   }
 
   function update() {
-    renderNav();
+    renderNav(); renderStrip();
     if (view === "overview") { renderOverview(); renderAgentCards(); }
     else if (view === "agent-baru") renderAgentCards();
     else if (view === "video") { renderTarget(); renderStageTiles(); renderSeries(); renderFilter(); renderVideoBoard(); if (!draft) renderDrawer(); }
@@ -1617,6 +1684,31 @@ table.bulk .seg button { padding: 5px 11px; }
       const dd = new Date(d);
       return `<div class="cday ${i === 0 ? "today" : ""} ${its.length ? "has" : ""}"><div class="cd"><span>${HARI[dd.getDay()].slice(0, 3)}</span><b>${dd.getDate()}</b></div><div class="cdots">${its.slice(0, 6).join("")}</div>${its.length ? `<small class="more">${its.length} item</small>` : ""}</div>`;
     }).join("");
+  }
+
+  // ---- summary cards on top of each page (same look as the home hero cards)
+  const STRIP_VIEWS = (v) => ["hooks", "audio", "susun"].includes(v) || (AGENTS[v] && v !== "video" && v !== "ads");
+  function renderStrip() {
+    const el = $("#pstats"); if (!el) return;
+    let cards = [];
+    if (AGENTS[view]) {
+      const mine = tasks.filter((t) => t.agent === view), since = periodStart();
+      const act = mine.filter((t) => t.stage !== "siap"), late = act.filter((t) => t.due && t.due < ymd(new Date())).length;
+      const rev = mine.filter((t) => t.stage === "semak").length, done = mine.filter((t) => t.stage === "siap" && (t.doneAt || 0) >= since).length;
+      cards = [["Tugas aktif", act.length, late ? `${late} lewat` : "Tiada yang lewat", true], ["Tunggu semak", rev, rev ? "Buka kad di lajur Semak" : "Tiada yang tunggu kau"],
+        [`Siap · ${PERIODS[period].toLowerCase()}`, done, `${mine.filter((t) => t.stage === "siap").length} siap semua masa`], ["Jumlah brief", mine.length, `${mine.filter((t) => t.stage === "brief").length} masih brief`]];
+    } else if (view === "hooks") {
+      const used = hooks.filter((h) => h.used).length;
+      cards = [["Hook disimpan", hooks.length, "Hook kau sendiri", true], ["Dah diguna", used, `${hooks.reduce((a, h) => a + (h.used || 0), 0)} kali semua`], ["Belum diguna", hooks.length - used, "Sedia untuk video baru"]];
+    } else if (view === "audio") {
+      const sec = audios.reduce((a, x) => a + (Number(x.duration) || 0), 0);
+      cards = [["Lagu & bunyi", audios.length, "Dalam pustaka", true], ["Jumlah masa", sec ? `${Math.round(sec / 60)} min` : "—", "Semua audio"], ["Fail asal di PC", audios.filter((x) => x.localFile).length, "D:\\CLAUDE\\kerja\\_audio"]];
+    } else if (view === "susun") {
+      const vids = projects.filter((p) => p.stage !== "posted");
+      cards = [["Sedia disusun", projects.filter((p) => p.susun).length, "Footage dah ada preview", true], ["Belum disediakan", vids.filter((p) => !p.susun).length, "Projek video aktif"],
+        ["Lulus", projects.filter((p) => p.susunStatus === "lulus").length, "Susunan dah diluluskan"]];
+    }
+    el.innerHTML = cards.map(([l, n, sub, hot]) => `<article class="glass scard ${hot ? "hot" : ""}"><h3>${esc(l)}</h3><div class="snum">${esc(n)}</div><p>${esc(sub)}</p></article>`).join("");
   }
   function renderAgentCards() {
     const items = allItems(), since = periodStart();
@@ -2729,7 +2821,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     db.collection("projects").onSnapshot((s) => { projects = s.docs.map((d) => { const x = { id: d.id, ...d.data() }; x.stage = normStage(x.stage); return x; }); keepDraft(); syncDraft(); update(); ready(s.metadata.fromCache); }, err);
     db.collection("tasks").onSnapshot((s) => { tasks = s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => AGENTS[t.agent] && t.agent !== "video"); keepDraft(); update(); ready(s.metadata.fromCache); }, err);
     db.collection("inbox").onSnapshot((s) => { sends = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.at || 0) - (a.at || 0)); renderSends(); }, () => {});
-    db.collection("audio").onSnapshot((s) => { audios = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderNav(); if (view === "audio") renderAudio(); }, err);
+    db.collection("audio").onSnapshot((s) => { audios = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderNav(); renderStrip(); if (view === "audio") renderAudio(); }, err);
     db.collection("hooks").orderBy("created", "desc").onSnapshot((s) => { hooks = s.docs.map((d) => ({ id: d.id, ...d.data() })); update(); ready(s.metadata.fromCache); }, err);
     db.collection("autopost").onSnapshot((s) => {
       autoposts = s.docs.map((d) => ({ id: d.id, ...d.data() }));
