@@ -715,6 +715,24 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s, background .15s, transform .15s; } }
 @media (max-width: 640px) { .stage-tile { min-height: 86px; } .stage-tile b { font-size: 26px; } .snum { font-size: 34px; } .scard { min-height: 124px; } }
 
+/* board: bounded columns, series groups, compact video cards */
+.board .col { max-height: min(76vh, 780px); overflow-y: auto; align-content: start; overscroll-behavior: contain; scrollbar-width: thin; }
+.board .col-head { position: sticky; top: -12px; z-index: 2; margin: -12px -12px 2px; padding: 12px 16px 8px; background: #171925; border-radius: 18px 18px 0 0; }
+.cgrp { display: grid; gap: 8px; border: 1px solid var(--stroke); border-radius: 14px; padding: 6px; background: rgba(255, 255, 255, .02); }
+.cgrp.open { border-color: var(--stroke-2); }
+.cgrp-h { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 8px 8px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--c-poster) 14%, transparent); color: var(--fg); font-weight: 800; font-size: 13px; text-transform: capitalize; }
+.cgrp-h:hover { background: color-mix(in srgb, var(--c-poster) 22%, transparent); }
+.cgrp-n { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: #cbb8f7; overflow-wrap: anywhere; }
+.cgrp-h small { color: var(--sub); font-weight: 700; text-transform: none; letter-spacing: 0; padding: 1px 7px; border-radius: 7px; background: var(--glass-2); }
+.cgrp-car { color: var(--sub); transition: transform .15s; }
+.cgrp.open .cgrp-car { transform: rotate(90deg); }
+.board.compact .card { padding: 10px 12px; gap: 6px; }
+.board.compact .card-title { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.board.compact .chips { flex-wrap: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.board.compact .chip { font-size: 10px; padding: 2px 7px; flex: none; }
+.board.compact .progress { height: 3px; }
+.board.compact .card-meta { font-size: 11px; }
+
 </style>
 
 <div class="app">
@@ -1799,11 +1817,25 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
       <div class="card-title">${esc(x.title || "Tanpa tajuk")}</div><div class="chips">${chipsHtml}${x.example ? '<span class="chip">Contoh</span>' : ""}${isLate(x) ? '<span class="chip late">Lewat</span>' : ""}</div>
       ${pct !== null ? `<div class="progress" title="Checklist ${pct}%"><i style="width:${pct}%"></i></div>` : ""}<div class="card-meta"><span>${esc(fmtDate(x.due))}</span><span>${esc(meta)}</span></div></button>`;
   }
-  function boardHtml(stages, list, cardFn, emptyFirst) {
+  // Optional groupKey: cards of the same series in one column fold into a group row (open state remembered per browser).
+  let openGrps = new Set();
+  try { openGrps = new Set(JSON.parse(localStorage.getItem("as-grp") || "[]")); } catch (_) {}
+  const saveGrps = () => { try { localStorage.setItem("as-grp", JSON.stringify([...openGrps])); } catch (_) {} };
+  function boardHtml(stages, list, cardFn, emptyFirst, groupKey) {
     return stages.map((s, i) => {
       const items = list.filter((x) => x.stage === s.id).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
+      let body = "";
+      if (groupKey) {
+        const groups = new Map();
+        for (const x of items) { const g = groupKey(x) || ""; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(x); }
+        for (const [g, its] of groups) {
+          if (!g || its.length < 2) { body += its.map(cardFn).join(""); continue; }
+          const gid = `${s.id}|${g}`, open = openGrps.has(gid) || its.some((x) => `${x.kind}:${x.id}` === selectedKey);
+          body += `<div class="cgrp ${open ? "open" : ""}"><button type="button" class="cgrp-h" data-grp="${esc(gid)}" aria-expanded="${open}"><span class="cgrp-car" aria-hidden="true">▸</span><span class="cgrp-n">${esc(g)}</span><small>${its.length} reel</small></button>${open ? its.map(cardFn).join("") : ""}</div>`;
+        }
+      } else body = items.map(cardFn).join("");
       return `<div class="col" data-stage="${s.id}"><div class="col-head"><span class="dot" style="background:${s.color}"></span>${s.name}<small>${items.length}</small></div>
-        ${items.map(cardFn).join("")}${!items.length ? `<div class="col-hint">${i === 0 ? emptyFirst : "Kosong"}</div>` : ""}</div>`;
+        ${body}${!items.length ? `<div class="col-hint">${i === 0 ? emptyFirst : "Kosong"}</div>` : ""}</div>`;
     }).join("");
   }
   function renderVideoBoard() {
@@ -1811,7 +1843,8 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     $("#board").innerHTML = boardHtml(VSTAGES, list, (p) => {
       const f = FORMATS[p.format] || FORMATS.vlog;
       return cardHtml(p, `${p.series ? `<span class="chip k" style="--kc:var(--c-poster)">${esc(p.series)}</span>` : ""}<span class="chip k" style="--kc:var(--c-video)">${esc(MODES[normMode(p.mode)].name)}</span><span class="chip">${esc(STYLES[normStyle(p.style, p.format)].name)}</span>${p.review ? '<span class="chip">Ada semakan</span>' : ""}${p.preview ? '<span class="chip">▶ Preview</span>' : ""}${p.approved && p.stage !== "posted" ? '<span class="chip k" style="--kc:var(--good)">Lulus</span>' : ""}`, vCheckPct(p), p.length ? `${p.length} s` : ((p.platforms || []).map((k) => ({ ig: "IG", tiktok: "TT", yt: "YT" }[k])).join(" · ") || "—"));
-    }, "Tekan “+ Video baru” untuk mula.");
+    }, "Tekan “+ Video baru” untuk mula.", (p) => p.series || (String(p.title || "").includes(" · ") ? String(p.title).split(" · ")[0].trim() : ""));
+    $("#board").classList.add("compact");
   }
   function renderTaskBoard() {
     const a = AGENTS[view];
@@ -2601,6 +2634,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     const t = ev.target.closest("button, a[href^='#'], [data-open]");
     if (!t) { if (!ev.target.closest(".search")) $("#results").hidden = true; return; }
     if (t.matches("a[href^='#']") && !t.dataset.open) { ev.preventDefault(); go(t.getAttribute("href").slice(1)); return; }
+    if (t.dataset.grp) { const g = t.dataset.grp; openGrps.has(g) ? openGrps.delete(g) : openGrps.add(g); saveGrps(); renderVideoBoard(); return; }
     if (t.id === "open-side") { if (matchMedia("(max-width: 900px)").matches) return openSide(); return toggleRail(); }
     if (t.id === "close-side") return closeSide();
     if (t.id === "bell") { go("overview"); setTimeout(() => $("#ov-attn")?.scrollIntoView({ behavior: "auto", block: "center" }), 0); return; }
