@@ -47,6 +47,12 @@ Langkah:
 3. `PY scripts/retime.py plan.json lagu.mp3 BPM DROP plan_ncs.json` → semua tempoh x (beat lagu / 0.5 s), drop video (16 s) jatuh tepat pada drop lagu, potongan lagu jadi `music.wav`. Lagu 120-130 BPM paling sesuai (reel ~56-60 s); 101 BPM → 71 s; 88-90 BPM terlalu perlahan (82 s).
 4. Render, kemudian semak gelombang audio output dengan garis pada 7.44/14.88/... s (masa bahagian x faktor) sebelum hantar.
 
+Reel pilih tangan (bukan struktur 60 s): `PY scripts/ncs_plan.py plan.json lagu.mp3 BPM DROP_LAGU DROP_VIDEO OUTDIR` → semua tempoh x (beat / 0.5 s), lagu dipotong supaya drop jatuh pada saat video pilihan, fade masuk/keluar.
+
+ncs.io kini minta cookie / log masuk untuk muat turun: dari sesi awan, minta dia muat turun dan upload mp3 ke Drive, kemudian gdown.
+
+Lata Perangin (15 Dis): Feel Good Funk 124 BPM (versi 96 s, drop 17.12), Sky High 129 (drop sebenar 46.77, bukan 46.30), Sky Verse 117.5 (masuk semula 57.55), On & On 87 (drop ~55).
+
 Berekeh: Heroes Tonight 129 BPM (drop 22.3 / 67.4 / 156.7), Sky High 129 (46.3 / 191.0), Feel Good Funk 124 (17.6 / 46.2), Invincible 101 (70.3 / 145.2 / 204.0).
 
 ## Nota
