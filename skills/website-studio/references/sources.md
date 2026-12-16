@@ -22,9 +22,30 @@ Dikaji 16 Dis 2026 (kajian visual mendalam: lihat `patterns.md`, `text-effects.m
 | **Hallmark** (Nutlope/hallmark, commit 04977e1) | Skill anti-AI-slop: 3 tema ditawar, hero dulu, `sloplint` semak kod + render, mod audit / redesign | MIT | **DIPASANG 16 Dis** di `~/.claude/skills/hallmark` (salin folder `skills/hallmark` dari repo, tanpa `install.mjs` / `install-hook.mjs` yang ubah settings.json). Linter: `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <fail>`. `--render` perlu `npm i -g puppeteer-core` + Chrome (belum dipasang). `imagegen.mjs` hantar ke api.together.xyz hanya jika `TOGETHER_API_KEY` ada. Panggil `/hallmark` atau sebut namanya |
 | **Astryx** | Design system Meta (open source), CLI + MCP, sesuai untuk app / dashboard | MIT | `npx skills add akillness/jeo-skills --skill astryx --agent claude-code` (wrapper komuniti; semak repo dulu) |
 | **Hairline** (lucasmarkes/hairline) | Ilustrasi garis isometrik yang ikut kursor, fail HTML ~35 kB, tiada dependency. `hairline-create` + `hairline-adopt` (tukar ikon/logo SVG jadi wireframe interaktif) | MIT | `npx skills add https://github.com/lucasmarkes/hairline --skill hairline-create` |
-| **Unslop** | Tak dijumpai sebagai skill design (16 Dis). Hallmark sebut "Unslop" untuk penulisan. Peraturan copy anti-slop dah ada dalam `anti-slop.md` | - | Tanya dia link sebenar |
+| **unslop-anything** (erkamyaman/unslop-anything, sebelum ni dicatat "Unslop tak dijumpai") | Penyemak: skor /24 sebelum dan selepas, 57 peraturan detector kod, mod `review` (skor sahaja), `treat` (baiki + before/after), `style`, `chart` (catat peraturan brand). Uji: tutup logo, halaman masih nampak macam brand tu | Lihat repo | `npx unslop-anything` (detector: `npx unslop-anything detect <folder>`). Belum dipasang |
 | **MCP Kage** (DISAMBUNG 16 Dis, user scope dalam `~/.claude.json`; tool `mcp__kage__*` muncul dalam chat baru) | PERCUMA, tiada akaun/key. Tool: `design_brief` ("site macam Linear untuk klinik gigi" → prompt + screenshot design terdekat), `search_designs`, `get_design` (prompt, taksonomi, komponen, screenshot), `get_component`, `list_taxonomy`. Prompt menerangkan layout, tipografi, ruang, warna, bukan jenama/copy | Percuma | `claude mcp add --transport http kage https://kage.design/mcp` (minta izin dulu: ubah config) |
 | MCP Refero | 145,000+ skrin + 12,000 user flow dengan metadata UX | Perlu langganan Pro | Kalau dia langgan. Ada juga **Refero Skill** percuma (metodologi: kaji rujukan dulu, kemudian reka): `npx skills add https://github.com/referodesign/refero_skill` |
 | MCP scrolltide / motionsites | Prompt template sinematik | Berbayar ($299 / "Go Unlimited") | Hanya kalau dia beli |
+
+## Kit tiga peranan (artikel "23 tools to build websites that aren't AI slop", AI Builder Space, 14 Dis 2026)
+Artikel: https://aibuilderspace.substack.com/p/23-tools-to-build-websites-that-arent (hanya 11 tool pertama boleh dibaca, selebihnya berbayar). Semua repo di bawah disahkan wujud 16 Dis. **Belum dipasang** kecuali Hallmark.
+
+Urutan: **pereka** (sebelum bina: fon, warna, layout) → **animator** (semasa bina: gerak) → **penyemak** (selepas bina: cari rupa AI, baiki). Ikut urutan supaya bila rosak, tahu peringkat mana punca.
+
+| Peranan | Skill | Kegunaan | Pasang |
+|---|---|---|---|
+| Pereka | Hallmark | 50 rupa siap, tawar 3, hero dulu, semak 8 lebar skrin, foto sebenar berkredit, tak reka angka/review. `/hallmark redesign` | Dah dipasang |
+| Pereka | frontend-design (Anthropic) | Rancang fon, warna, layout dulu, elak pilihan template | `npx skills add anthropics/skills --skill frontend-design` |
+| Pereka | Taste (Leonxlnx) | Foto sebenar, sedikit animasi kuat, semak paparan phone | `npx skills add Leonxlnx/taste-skill` |
+| Pereka | UI UX Pro Max | 80 gaya, 194 palet, 74 pasangan fon | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` |
+| Pereka | Superdesign | Tukar halaman generik jadi berselera | `npx skills add superdesigndev/superdesign-skill` |
+| Animator | genjutsu | `cast` (satu benda bergerak), `paint` (satu rupa penuh), `bunshin` (satu site, pasukan agent). Terangkan apa bergerak dan kenapa, tunggu lulus sebelum kod | `npx skills add https://genjutsu.athevon.dev -g` |
+| Animator | GSAP skills (rasmi greensock) | Teks muncul ikut scroll, seksyen pegun (pin) | `npx skills add greensock/gsap-skills` |
+| Animator | Emil Kowalski skills | Gerak kecil yang licin, dan bila TAK perlu animasi | `npx skills add emilkowalski/skills` |
+| Animator | Three.js skills (cloudai-x) | 3D sebenar, objek ikut tetikus | `npx skills add cloudai-x/threejs-skills` |
+| Penyemak | unslop-anything | Skor /24, senarai tanda AI, baiki, before/after; halaman sihat dibiar | `npx unslop-anything` |
+| Penyemak | Impeccable (pbakaus) | 68 corak rupa AI; terima arahan satu perkataan ("bolder", "quieter") | `npx skills add pbakaus/impeccable` |
+
+Contoh prompt dari artikel: "Use genjutsu cast: make the pricing cards feel physical on hover. Tell me what will move and why before you write code." / "/unslop-anything review my site" (skor sahaja) / "/unslop-anything treat the home page".
 
 Pemasangan skill/MCP luar = muat turun kod pihak ketiga. Minta izin dulu, baca SKILL.md sebelum guna.

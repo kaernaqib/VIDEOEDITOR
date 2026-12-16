@@ -38,3 +38,17 @@ Tutup mata, buka hero 5 saat:
 - Tahu ini untuk siapa dan apa? 
 - Ada satu benda visual yang hanya brand ni ada (gambar sebenar, fon, warna, signature move)?
 - Kalau tukar logo ke brand lain, masih sesuai? Kalau YA, terlalu generik: ulang langkah 3.
+
+## Skor /24 (wajib, sebelum dan selepas)
+Enam paksi, 0-4 setiap satu. Tulis skor dalam mesej serah (contoh "14 → 21 / 24") dan sebut paksi paling lemah. Jangan serah di bawah 18.
+
+| Paksi | 0 | 4 |
+|---|---|---|
+| **Gambar** | Tiada gambar, atau UI/orang dilukis dengan kod sebagai ganti | Foto/visual sebenar (bahan dia, screenshot sebenar, atau imej AI yang dijana khas) mengisi 35-55% skrin pertama dan muncul lagi di seksyen bawah |
+| **Typography** | Fon default, saiz sederhana semua | Skala ekstrem, pasangan fon dengan sebab, teks tak pecah |
+| **Warna** | Palet default / tasteful default (kad putih, garis kelabu, satu accent biru) | Warna brand dalam medan rata sampai tepi, satu accent tajam |
+| **Susun atur** | Kad sama lebar berulang, kotak bergaris di mana-mana | Grid sengaja tak simetri, ruang kosong berani, setiap seksyen satu objek |
+| **Gerak** | Tiada, atau semua benda bergerak | Satu momen bergerak yang orang ingat, selebihnya tenang |
+| **Copy & kebenaran** | Ayat kosong, angka/testimoni rekaan tanpa label | Ayat spesifik, angka sebenar, contoh ditanda sekali |
+
+Ujian tutup logo: tutup logo, halaman masih nampak macam brand tu? Kalau tak, Warna dan Gambar maksimum 2.
