@@ -26,8 +26,9 @@ Jangan guna bahasa ads dalam script Amway (contoh: "Shop Now", "klik link untuk 
 | `references/compliance.md` | **Setiap kali.** Peraturan platform + undang-undang Malaysia |
 | `references/style/forex-house-style.md` | **Wajib untuk semua kerja forex & academy forex** — gaya, format copy, perbendaharaan kata, sistem variasi user |
 | `references/style/storytelling-and-hooks.md` | Bila tulis cerita (Hero's Journey, Man in a Hole, About Me) atau perlukan hook viral ikut kategori. Perkenalan character baru → About Me |
-| `references/characters/<nama>.md` | Profil character/jurucakap (cth. `fira.md`). Baca bila brief sebut nama character |
-| `references/campaigns/<kempen>.md` | Brief kempen/event (cth. `new-era-launch.md` — The New Era, High Rollers, FIRA ONE). Kempen boleh dipadankan dengan mana-mana character |
+| `references/brands/<brand>.md` | **Fakta brand semasa** (cth. `the-rollers.md`: funnel Telegram, nama produk, angka yang boleh dipakai). Baca untuk SEMUA script forex The Rollers; menang atas fail kempen / character lama |
+| `references/characters/<nama>.md` | Profil character/jurucakap (`abang-g.md`, `arif.md`; `fira.md` = arkib). Baca bila brief sebut nama character |
+| `references/campaigns/<kempen>.md` | Brief kempen/event (cth. `new-era-launch.md` — arkib The New Era / High Rollers zaman Fira). Kempen boleh dipadankan dengan mana-mana character |
 | `references/niches/forex-trading.md` | Content/ads untuk trader, broker, signal, edukasi trading umum |
 | `references/niches/forex-academy.md` | Jual kelas, mentorship, webinar, komuniti academy forex |
 | `references/niches/amway/README.md` | **Mula di sini untuk semua kerja Amway** — ada playbook viral + tunjuk sub-fail mana nak baca |
@@ -37,7 +38,7 @@ Jangan guna bahasa ads dalam script Amway (contoh: "Shop Now", "klik link untuk 
 ## Workflow
 
 1. **Kategori** → tentukan `niche` + `sub-kategori` + `jenis` (Ads / Organic / Viral). Amway → Organic atau Viral sahaja.
-2. **Character + kempen** → kalau brief sebut character (Fira, dll.) atau event/produk (New Era, High Rollers, FIRA ONE),
+2. **Brand + character + kempen** → forex The Rollers: baca `references/brands/the-rollers.md` dulu (Fira dah keluar). Kalau brief sebut character (Abang G, Sir Arif, dll.) atau event/produk (High Rollers, Smart Rollers, Rollers One),
    baca fail `characters/` + `campaigns/` berkaitan. Character tentukan suara; kempen tentukan fakta, tarikh, offer & fasa.
    Semak tarikh hari ini untuk tentukan fasa kempen. Kalau character baru belum ada fail, tanya ringkas profil dia atau guna template dalam `characters/fira.md`.
    **Brief** → platform, durasi, funnel stage (Cold/Warm/Hot), audience, offer, CTA, bahasa.
@@ -69,7 +70,7 @@ Skill ni pegang **apa yang dikatakan** (suara character, house style forex, fakt
 |---|---|
 | Organic / viral | Archetype hook + susun hook (cakap + teks + visual), struktur badan (default ST4 3P), teknik retention, resipi editing |
 | Ads forex | Struktur 3P (masalah → usaha → hasil → CTA) dan susun hook, ditulis dalam house style + 3 level agresif |
-| Launch / event / produk baru (cth. New Era, FIRA ONE) | `story-selling.md`: 3P tawaran + ayat penghubung, launch 4 fasa (tunjuk → kunci → jual → skala) |
+| Launch / event / produk baru (cth. High Rollers batch baru, Rollers One) | `story-selling.md`: 3P tawaran + ayat penghubung, launch 4 fasa (tunjuk → kunci → jual → skala) |
 | Batch / content calendar character | `creator-vision.md`: mesej, 3 tiang, lombong cerita, nisbah usaha 5:2 |
 
 Kalau bercanggah, **skill ni menang**: house style forex, CTA sedia ada character, peraturan Amway (tiada ads, tiada claim kesihatan) dan compliance tak boleh diubah oleh gaya viral.

@@ -37,7 +37,7 @@ Beritahu ringkas yang Amway untuk organic/viral sahaja, dan terus tulis versi or
    setiap satu dengan tag "⚠️ Risiko Meta". User tapis sendiri masa shooting. Level HIGH tetap tak tulis
    janji untung pasti atau angka/testimoni/slot rekaan — guna placeholder `[ISI ANGKA SEBENAR]`.
 4. **Character & kempen.** Baca `references/characters/<nama>.md` untuk suara jurucakap, dan `references/campaigns/<kempen>.md`
-   untuk fakta event/offer (cth. The New Era / High Rollers / FIRA ONE). Kempen sama boleh dijalankan oleh character lain — tukar suara, kekalkan fakta.
+   untuk fakta event/offer. Forex The Rollers: baca `references/brands/the-rollers.md` dulu (Fira dah keluar; produk Smart Rollers / Rollers One; CTA join Telegram, jangan sebut broker). Kempen sama boleh dijalankan oleh character lain — tukar suara, kekalkan fakta.
 5. **Pilih framework** dari `references/formats.md` yang sesuai dengan jenis + funnel stage.
    Load juga skill `viral-content` untuk hook (archetype + susun hook), struktur 3P, retention dan editing; untuk launch/event guna `story-selling.md` (4 fasa). Ikut bahagian "Gabung dengan viral-content" dalam `social-video-scripts`: house style, character dan compliance tetap menang.
 6. **Tulis 3 variasi hook** dan **1 script penuh** (atau berapa yang user minta) guna template output dalam skill. Forex: ikut sistem variasi house style.

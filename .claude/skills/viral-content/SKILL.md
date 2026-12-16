@@ -6,7 +6,7 @@ description: Cipta script video viral (Reels, TikTok, Shorts) untuk APA-APA nich
 # Viral Content
 
 Skill umum untuk hasilkan video short-form yang direka untuk tahan scroll dan ditonton sampai habis.
-Tak terikat pada satu niche atau character. Untuk forex (Fira, Abang G, Arif) dan Amway, guna kedua-dua skill: `social-video-scripts` pegang peraturan niche, house style, character dan kempen; skill ni tambah enjin hook, struktur, story selling, launch dan editing. Kalau bercanggah, peraturan niche menang.
+Tak terikat pada satu niche atau character. Untuk forex (The Rollers: Abang G, Sir Arif) dan Amway, guna kedua-dua skill: `social-video-scripts` pegang peraturan niche, house style, character dan kempen; skill ni tambah enjin hook, struktur, story selling, launch dan editing. Kalau bercanggah, peraturan niche menang.
 
 ## Fail rujukan
 

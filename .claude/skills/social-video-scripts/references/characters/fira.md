@@ -1,4 +1,6 @@
-# Character: FIRA
+# Character: FIRA (ARKIB)
+
+> ⚠️ **Arkib sejak 16 Dis 2026.** Fira dah tak terlibat dengan brand. Jangan guna Fira sebagai jurucakap untuk The Rollers (`../brands/the-rollers.md`). Fail ni disimpan sebagai contoh suara / rujukan gaya sahaja.
 
 | | |
 |---|---|

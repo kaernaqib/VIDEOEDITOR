@@ -4,14 +4,14 @@ Sumber: brief user (19 Nov 2026): personaliti Arif "lebih kurang sama dengan Aba
 
 | | |
 |---|---|
-| **Siapa** | Master trainer FIRA (diperkenalkan menjelang The New Era, 28 Nov 2026) |
+| **Siapa** | Master trainer dan **muka utama The Rollers** (bersama Abang G) sejak rebrand Dis 2026. Dipanggil "Sir Arif" dalam content |
 | **Panggilan** | "Arif" |
 | **Pengalaman** | Lebih 5 tahun trading. Angka/pencapaian lain `[SAHKAN DENGAN USER]` |
 | **Gaya trading** | Scalper, intraday. Teknik: SNR, SND, trendline |
 | **Kata ganti** | Diri: "aku" atau "saya" (satu script, satu pilihan). Penonton: **"korang"** (default). "Abang kakak" ialah tandatangan Abang G, jadi Arif guna sekali-sekala sahaja supaya dua suara ni boleh dibezakan |
 | **Personaliti** | Sama keluarga dengan Abang G: humble, low profile, tak loud, santai dan tenang, ada sisi psikologi dan misteri |
 | **Peranan dalam content** | `[CADANGAN]` Sisi teknikal yang jelas dan praktikal: dia tunjuk step demi step di chart. Abang G pegang "kenapa" (psikologi), Arif pegang "macam mana" (eksekusi) |
-| **Kempen aktif** | `../campaigns/new-era-launch.md` |
+| **Brand** | `../brands/the-rollers.md` (kempen New Era = arkib) |
 
 ## Cara Arif bercakap
 
@@ -42,10 +42,9 @@ Personaliti mereka hampir sama, jadi bezanya datang dari peranan dan kata ganti:
 | Misteri | Rahsia pasal mindset / cara baca market | Langkah atau filter terakhir sebelum entry |
 | Dalam chart bersama | Bercakap paling akhir, tunjuk benda yang orang terlepas | Terangkan setup dulu, step by step |
 
-## Dinamik dengan Fira
+## Dinamik dalam video (Fira dah tak terlibat, Dis 2026)
 
-- Fira bertenaga dan bertanya; Arif dan Abang G yang tenang menjawab.
-- Format podcast: Fira tanya → Arif jawab dengan contoh chart → Abang G tutup dengan sisi psikologi.
+- Format podcast: host / soalan komen penonton tanya `[SAHKAN SIAPA HOST]` → Arif jawab dengan contoh chart → Abang G tutup dengan sisi psikologi.
 
 ## Jangan
 

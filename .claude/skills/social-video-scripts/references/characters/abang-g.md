@@ -4,14 +4,14 @@ Sumber: brief user (19 Nov 2026). Bahagian bertanda `[CADANGAN]` ialah tafsiran 
 
 | | |
 |---|---|
-| **Siapa** | Master trainer FIRA (diperkenalkan menjelang The New Era, 28 Nov 2026) |
-| **Panggilan** | "Abang G" |
+| **Siapa** | Master trainer dan **muka utama The Rollers** (bersama Sir Arif) sejak rebrand Dis 2026. Brand: `../brands/the-rollers.md` |
+| **Panggilan** | "Abang G" / "Big G" |
 | **Pengalaman** | Lebih 5 tahun trading. Angka/pencapaian lain `[SAHKAN DENGAN USER]` |
 | **Gaya trading** | Scalper, intraday. Teknik: SNR, SND, trendline |
 | **Kata ganti** | Diri: "saya" atau "aku" (satu script, satu pilihan). Penonton: **"abang kakak"** (tandatangan dia), boleh juga "korang" |
 | **Personaliti** | Humble, low profile, tak loud. Santai dan tenang. Penuh psikologi. Suka elemen misteri |
-| **Peranan dalam content** | Suara tenang yang bawa sisi psikologi trading. Kontras dengan Fira yang bertenaga |
-| **Kempen aktif** | `../campaigns/new-era-launch.md` |
+| **Peranan dalam content** | Suara tenang yang bawa sisi psikologi trading. Kontras dengan Sir Arif yang tunjuk langkah di chart |
+| **Brand** | `../brands/the-rollers.md` (kempen New Era = arkib) |
 
 ## Cara Abang G bercakap
 
@@ -35,10 +35,10 @@ Sumber: brief user (19 Nov 2026). Bahagian bertanda `[CADANGAN]` ialah tafsiran 
 SNR (support & resistance) · SND (supply & demand) · zone · trendline · break & retest · rejection · candle reject · bias H1, entry timeframe kecil (M5/M15) `[SAHKAN TIMEFRAME]` · tunggu harga masuk zone · invalid · SL bawah/atas zone.
 Untuk audience Cold, terangkan sekali lalu: "SND tu maksudnya kawasan yang ramai orang nak beli atau nak jual."
 
-## Dinamik dengan Fira
+## Dinamik dengan Sir Arif (Fira dah tak terlibat, Dis 2026)
 
-- Fira tanya, Abang G jawab. Fira bertenaga dan ekspresif; Abang G tenang dan ringkas. Kontras ni yang buat dialog menarik.
-- Fira boleh "kenalkan" misteri dia: "Abang G ni jarang cakap. Tapi bila dia cakap, satu bilik diam."
+- Dua-dua tenang, jadi tenaga dialog datang dari soalan, bukan dari nada. Kalau perlu penanya, guna host / admin / soalan komen penonton `[SAHKAN SIAPA HOST]`, bukan Fira.
+- Sir Arif terangkan setup; Abang G tutup dengan "kenapa" (psikologi).
 - Dalam format chart bersama: Abang G biasanya orang terakhir bercakap, dan tunjuk benda yang orang lain terlepas.
 
 ## Jangan

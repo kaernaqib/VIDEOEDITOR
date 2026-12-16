@@ -4,6 +4,8 @@ Diekstrak daripada bank script dan copy forex user yang sebenar (Fira Smart Desk
 Misya Liquidity, UAI, Sinyal Bank Entry versi Indonesia).
 **Ini gaya default untuk SEMUA script & copy niche forex dan academy forex.** Kalau user minta gaya lain, ikut user.
 
+> **The Rollers (Dis 2026):** contoh "Fira", "Smart Desk", "channel Fira" dalam fail ni ialah contoh gaya dari bank script lama. Untuk The Rollers, tukar jurucakap ke Abang G / Sir Arif dan nama produk ikut `../brands/the-rollers.md` (Smart Rollers, Rollers One, channel Telegram The Rollers).
+
 > Prinsip: **tiru suara, rentak, struktur dan perkataan — bukan claim yang berisiko.**
 > Gaya ni memang punchy dan provokatif. Kekalkan semua tu. Cuma claim untung/win rate/jaminan
 > ditukar ikut jadual di Bahagian 9 supaya akaun ads tak kena ban.

@@ -1,4 +1,6 @@
-# Campaign: THE NEW ERA → HIGH ROLLERS → FIRA ONE
+# Campaign: THE NEW ERA → HIGH ROLLERS → FIRA ONE (ARKIB)
+
+> ⚠️ **Arkib sejak 16 Dis 2026.** Event dah lepas dan brand dah jadi **The Rollers**: Fira keluar, Smart Desk → Smart Rollers, FIRA ONE → Rollers One. Fakta semasa (funnel Telegram, model deposit, nama produk, angka) ada dalam `../brands/the-rollers.md` dan fail tu menang. Kandungan program High Rollers di bawah masih boleh dirujuk, tapi tukar nama produk dan sahkan harga batch semasa.
 
 Sumber: deck dalaman "Alignment — Update Progress Event Fira WW" (28 Okt 2026).
 **Campaign ni tak terikat pada satu character.** Sekarang dijalankan oleh **Fira** (`../characters/fira.md`).

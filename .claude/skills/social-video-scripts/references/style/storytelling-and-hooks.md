@@ -6,6 +6,8 @@ Sumber (rujukan luar yang user kongsi, 20 Nov 2026):
 
 > Versi umum (semua niche) dengan 40 archetype hook, struktur badan dan resipi editing: skill `viral-content` (`.claude/skills/viral-content/`). Fail ni ialah adaptasi forex.
 
+Contoh "Fira" di bawah ialah placeholder jurucakap dari zaman Fira Worldwide; untuk The Rollers ganti dengan Abang G / Sir Arif (`../brands/the-rollers.md`).
+
 Fail ni ringkaskan struktur dan diadaptasi untuk BM + niche forex. Jangan salin template English secara pukal ke dalam script; adapt ke suara character (Fira, Abang G, Arif).
 **Semua "result" atau "social proof" dalam struktur ni mesti benar.** Kalau tiada data, guna `[ISI CERITA/ANGKA SEBENAR]` (garis merah house style bahagian 11).
 
