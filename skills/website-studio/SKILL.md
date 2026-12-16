@@ -46,7 +46,7 @@ Bina hero + navbar sahaja dulu, mula dari `templates/starter.html`. Terbitkan se
 Lepas hero lulus, bina seksyen lain. Pakai komponen siap bila padan (skill `21st:21st-ui` untuk React/Tailwind; fail tunggal: tulis sendiri ikut `craft.md`). Gambar: bahan dia sendiri. Tiada gambar? Guna tipografi + bentuk + screenshot sebenar, bukan blok gradient kosong.
 
 ### 6. Semak sebelum serah
-1. Lalu `anti-slop.md` satu-satu (copy dan visual).
+1. Lalu `anti-slop.md` satu-satu (copy dan visual). Kemudian jalankan linter Hallmark (dipasang 16 Dis): `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <fail.html>`. Betulkan semua `FAIL`, betulkan atau tulis sebab untuk `REFLEX`. Tambah `--render` hanya kalau puppeteer-core dipasang.
 2. Buka dalam browser pane: lebar 1440, 768, 375. Ambil screenshot, semak hero muat 1280x800, teks tak pecah, kontras.
 3. Semak `prefers-reduced-motion` dan halaman masih boleh dibaca tanpa JS.
 4. Lighthouse kasar: imej `loading="lazy"` bawah fold, fon `display=swap`, tiada lib berat tak perlu.

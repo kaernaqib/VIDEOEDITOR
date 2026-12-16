@@ -19,7 +19,7 @@ Dikaji 16 Dis 2026. Galeri = untuk lihat corak (jangan salin site orang bulat-bu
 | Nama | Apa | Lesen | Pasang |
 |---|---|---|---|
 | **21st-ui** | Cari / pasang / jana komponen 21st.dev | - | Dah ada (`21st:21st-ui`) |
-| **Hallmark** (Nutlope/hallmark) | Skill anti-AI-slop: 3 tema ditawar, hero dulu, `sloplint` semak kod + render, mod audit / redesign | MIT | `npx skills add nutlope/hallmark -g --agent claude-code` (perlu Node 18+, Chrome + puppeteer-core untuk semakan render) |
+| **Hallmark** (Nutlope/hallmark, commit 04977e1) | Skill anti-AI-slop: 3 tema ditawar, hero dulu, `sloplint` semak kod + render, mod audit / redesign | MIT | **DIPASANG 16 Dis** di `~/.claude/skills/hallmark` (salin folder `skills/hallmark` dari repo, tanpa `install.mjs` / `install-hook.mjs` yang ubah settings.json). Linter: `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <fail>`. `--render` perlu `npm i -g puppeteer-core` + Chrome (belum dipasang). `imagegen.mjs` hantar ke api.together.xyz hanya jika `TOGETHER_API_KEY` ada. Panggil `/hallmark` atau sebut namanya |
 | **Astryx** | Design system Meta (open source), CLI + MCP, sesuai untuk app / dashboard | MIT | `npx skills add akillness/jeo-skills --skill astryx --agent claude-code` (wrapper komuniti; semak repo dulu) |
 | **Hairline** (lucasmarkes/hairline) | Ilustrasi garis isometrik yang ikut kursor, fail HTML ~35 kB, tiada dependency. `hairline-create` + `hairline-adopt` (tukar ikon/logo SVG jadi wireframe interaktif) | MIT | `npx skills add https://github.com/lucasmarkes/hairline --skill hairline-create` |
 | **Unslop** | Tak dijumpai sebagai skill design (16 Dis). Hallmark sebut "Unslop" untuk penulisan. Peraturan copy anti-slop dah ada dalam `anti-slop.md` | - | Tanya dia link sebenar |
