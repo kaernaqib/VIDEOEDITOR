@@ -52,7 +52,7 @@ Tunjuk pelan (blok Picks + gambar yang akan dipakai) sebelum tulis kod. Bina her
 Satu momen bergerak setiap halaman (yang orang ingat); selebihnya tenang. Sebelum tulis kod gerak, terangkan apa yang bergerak dan kenapa. Lepas hero lulus, bina seksyen lain. Pakai komponen siap bila padan (skill `21st:21st-ui` untuk React/Tailwind; fail tunggal: tulis sendiri ikut `craft.md`). Gambar: ikut "Peraturan gambar" di atas; seksyen bawah juga perlukan visual, bukan kotak bergaris dan teks sahaja.
 
 ### 6. Semak sebelum serah
-0. Skor /24 ikut `anti-slop.md` § "Skor /24" SEBELUM baiki, kemudian SELEPAS. Tulis "sebelum → selepas" dalam mesej serah. Jangan serah di bawah 18. Skill `unslop-anything` (kalau dipasang) boleh jadi penilai kedua.
+0. Skor /24 ikut `anti-slop.md` § "Skor /24" SEBELUM baiki, kemudian SELEPAS. Tulis "sebelum → selepas" dalam mesej serah. Jangan serah di bawah 18. Penilai kedua (dipasang 16 Dis): `node ~/.claude/skills/unslop-anything/scripts/detect.js <folder>` (tanpa internet), atau `/unslop-anything review` untuk diagnosis penuh. Untuk gambar berlesen bila dia tiada foto, skill `design-taste-frontend` (Taste) ada `scripts/photos.mjs`.
 1. Lalu `anti-slop.md` satu-satu (copy dan visual). Kemudian jalankan linter Hallmark (dipasang 16 Dis): `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <fail.html>`. Betulkan semua `FAIL`, betulkan atau tulis sebab untuk `REFLEX`. Tambah `--render` hanya kalau puppeteer-core dipasang.
 2. Buka dalam browser pane: 8 lebar, 320, 375, 414, 768, 1024, 1280, 1440, 1920. Ambil screenshot, semak hero muat 1280x800, teks tak pecah, kontras.
 3. Semak `prefers-reduced-motion` dan halaman masih boleh dibaca tanpa JS.
