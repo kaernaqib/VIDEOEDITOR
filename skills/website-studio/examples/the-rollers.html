@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Rollers 2.0</title>
+<meta name="claude:search" content="Landing page gelap untuk bootcamp trading dua hari, dengan navbar, hero berilustrasi carta lilin, senarai masalah pembaca, dua trainer dan seksyen tempahan. Gaya studio antarabangsa, hijau hutan gelap dengan aksen koral. Juga dikenali sebagai event page, sales page atau halaman pendaftaran bootcamp.">
+<meta name="description" content="Bootcamp High Rollers 2.0, 19 dan 20 Disember. Dua hari dengan Abang G dan Sir Arif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --display:"Schibsted Grotesk",system-ui,sans-serif;
+  --text:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --paper:oklch(0.17 0.025 165);
+  --deep:oklch(0.13 0.02 165);
+  --surface:oklch(0.21 0.028 165);
+  --rule:oklch(0.32 0.03 165);
+  --ink:oklch(0.95 0.015 95);
+  --muted:oklch(0.76 0.02 120);
+  --up:oklch(0.78 0.12 160);
+  --down:oklch(0.50 0.03 165);
+  --accent:oklch(0.74 0.16 38);
+  --accent-ink:oklch(0.18 0.03 38);
+  --gutter:clamp(16px,4vw,48px);
+  --container:min(1240px,100% - 2*var(--gutter));
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:-0.03em}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:var(--container);margin-inline:auto}
+.fill{background:oklch(0.74 0.16 38 / .14);color:var(--accent);padding:0 .3em;border-radius:4px;font-family:var(--mono);font-size:.82em;white-space:nowrap}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+nav.on{background:oklch(0.17 0.025 165 / .82);backdrop-filter:blur(14px);border-color:var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.logo{font:800 18px/1 var(--display);letter-spacing:-0.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted)}
+nav ul a{text-decoration:none;transition:color .15s var(--ease-out)}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:820px){nav ul{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px/1 var(--text);text-decoration:none;transition:transform .15s var(--ease-out),background-color .15s var(--ease-out)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.main:hover{transform:translateY(-1px);background:oklch(0.78 0.16 38)}
+.btn.line{border:1px solid var(--rule);color:var(--ink)}
+.btn.line:hover{border-color:var(--muted)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,112px);background:radial-gradient(120% 80% at 80% 0%,oklch(0.24 0.04 165),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.4rem,1.2rem + 4vw,4.8rem);line-height:1.0}
+.hero h1 span{display:block;color:var(--muted);white-space:nowrap}
+.hero .sub{margin-top:24px;font-size:clamp(17px,1rem + .4vw,21px);color:var(--muted);max-width:46ch}
+.hero .sub b{color:var(--ink);font-weight:500}
+.ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.facts{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.facts div{padding:16px 16px 0 0}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:4px 0 0;font:500 16px/1.3 var(--text)}
+.chart{background:var(--deep);border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2vw,24px);position:relative}
+.chart svg{width:100%;height:auto}
+.chart small{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.chart{order:2}}
+@media(max-width:480px){.facts{grid-template-columns:1fr 1fr}}
+
+/* sections */
+section.band{padding:clamp(72px,10vw,144px) 0;border-top:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.4rem);line-height:1.05}
+.head p{color:var(--muted);max-width:52ch}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+
+.pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,80px)}
+.pains li{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.pains svg{width:28px;height:28px;color:var(--accent);margin-top:2px}
+.pains h3{font-size:22px;line-height:1.2;letter-spacing:-0.015em}
+.pains p{margin-top:8px;color:var(--muted)}
+@media(max-width:720px){.pains{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.duo article{background:var(--paper);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:20px}
+.duo .who{display:flex;align-items:center;gap:16px}
+.duo .face{width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--rule);display:grid;place-items:center;font:800 22px/1 var(--display);color:var(--up)}
+.duo h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem);line-height:1.05}
+.duo .role{color:var(--muted);font-size:15px}
+.duo .fix{font:800 clamp(1.3rem,1rem + 1vw,1.8rem)/1.2 var(--display);letter-spacing:-0.02em}
+.duo .fix em{font-style:normal;color:var(--accent)}
+.duo ul{margin:0;padding-left:20px;color:var(--muted)}
+.duo li+li{margin-top:6px}
+.review{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:28px clamp(20px,3vw,40px);background:var(--surface);border-radius:16px}
+.review p{font:500 clamp(18px,1rem + .6vw,22px)/1.4 var(--display)}
+.review span{color:var(--muted);font-size:15px}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+
+.book{background:var(--accent);color:var(--accent-ink);padding:clamp(72px,10vw,144px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:end}
+.book h2{font-size:clamp(2.4rem,1.4rem + 4vw,5rem);line-height:1}
+.book p{margin-top:20px;font-size:19px;max-width:40ch}
+.ticket{background:var(--accent-ink);color:var(--ink);border-radius:16px;padding:28px;display:grid;gap:18px}
+.ticket .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--rule);padding-bottom:14px}
+.ticket .row span:first-child{color:var(--muted);font-size:15px}
+.ticket .row span:last-child{font-weight:500;text-align:right}
+.ticket .btn{width:100%}
+.ticket a.tg{text-align:center;font-size:15px;color:var(--muted)}
+@media(max-width:820px){.book .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--deep);padding:48px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;gap:20px}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .risk{max-width:80ch;border-left:2px solid var(--accent);padding-left:16px}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="The Rollers, laman utama">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="13" r="5" fill="oklch(0.74 0.16 38)"/></svg>
+      The Rollers
+    </a>
+    <ul>
+      <li><a href="#untuk">Untuk siapa</a></li>
+      <li><a href="#trainer">Trainer</a></li>
+      <li><a href="#daftar">Tempahan</a></li>
+    </ul>
+    <a class="btn main" href="#daftar">Tempah tempat</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="rv">Lepas ni, kau tak trade <span>sorang-sorang lagi.</span></h1>
+      <p class="sub rv" style="--i:1">Bootcamp High Rollers 2.0. Dua hari dengan <b>Abang G</b>, yang betulkan kenapa kau entry, dan <b>Sir Arif</b>, yang tunjuk bila dan macam mana nak entry, terus atas chart.</p>
+      <div class="ctas rv" style="--i:2">
+        <a class="btn main" href="#daftar">Tempah tempat</a>
+        <a class="btn line" href="#trainer">Kenal trainer</a>
+      </div>
+      <dl class="facts rv" style="--i:3">
+        <div><dt>Tarikh</dt><dd>19 &amp; 20 Disember</dd></div>
+        <div><dt>Tempat</dt><dd><span class="fill">sahkan lokasi</span></dd></div>
+        <div><dt>Seat</dt><dd><span class="fill">isi bilangan</span></dd></div>
+      </dl>
+    </div>
+    <figure class="chart rv" style="--i:2" aria-label="Ilustrasi carta lilin dengan dua soalan: kenapa entry, dan bila serta macam mana">
+      <svg id="candles" viewBox="0 0 560 440" role="img"></svg>
+      <small>Ilustrasi, bukan data pasaran sebenar.</small>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="untuk">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="rv">Kalau ini kau, bootcamp ni untuk kau.</h2>
+        <p class="rv" style="--i:1">Bukan untuk orang yang cari signal free atau jalan pintas. Untuk trader yang dah cuba, dah penat, dan nak tahu kenapa benda sama berulang.</p>
+      </div>
+      <ul class="pains" id="pains"></ul>
+    </div>
+  </section>
+
+  <section class="band" id="trainer">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="rv">Dua orang. Dua kerja.</h2>
+        <p class="rv" style="--i:1">Seorang betulkan kepala. Seorang betulkan cara. Kebanyakan kelas ajar satu sahaja, sebab tu trader tahu teori tapi tetap ulang silap sama.</p>
+      </div>
+      <div class="duo">
+        <article class="rv">
+          <div class="who"><div class="face" aria-hidden="true">G</div><div><h3>Abang G</h3><div class="role">Psikologi trading</div></div></div>
+          <p class="fix">Betulkan <em>kenapa</em> kau entry.</p>
+          <ul><li>Kenapa kau masuk trade bila sepatutnya duduk diam</li><li>Apa jadi dalam kepala lepas loss berturut</li><li><span class="fill">isi cerita sebenar Abang G</span></li></ul>
+        </article>
+        <article class="rv" style="--i:1">
+          <div class="who"><div class="face" aria-hidden="true">A</div><div><h3>Sir Arif</h3><div class="role">Eksekusi atas chart</div></div></div>
+          <p class="fix">Betulkan <em>bila</em> dan <em>macam mana</em>.</p>
+          <ul><li>Baca structure sebelum fikir entry</li><li>Hari yang kau patut tak trade langsung</li><li><span class="fill">isi cerita sebenar Sir Arif</span></li></ul>
+        </article>
+      </div>
+      <div class="review rv">
+        <p>Ada orang review trade kau.</p>
+        <span>Bukan tengok video sorang-sorang lepas tu hilang.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="daftar">
+    <div class="wrap">
+      <div>
+        <h2>Dua hari. Satu plan yang kau faham sendiri.</h2>
+        <p>Trade dengan plan, dan tahu bila tak payah trade. Itu yang kau bawa balik.</p>
+      </div>
+      <div class="ticket">
+        <div class="row"><span>Program</span><span>High Rollers 2.0</span></div>
+        <div class="row"><span>Tarikh</span><span>19 &amp; 20 Disember</span></div>
+        <div class="row"><span>Yuran</span><span><span class="fill">sahkan harga</span></span></div>
+        <a class="btn main" href="#daftar">Tempah tempat</a>
+        <a class="tg" href="#daftar">Nak belajar dulu? Join channel Telegram The Rollers</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top"><strong style="color:var(--ink)">The Rollers</strong><span>Sampel reka bentuk. Bahagian bertanda koral belum disahkan.</span></div>
+    <p class="risk">Amaran risiko: trading forex dan CFD melibatkan risiko tinggi dan anda boleh kehilangan sebahagian atau semua modal. Prestasi lalu tidak menjamin hasil akan datang. Bootcamp ini program pendidikan, bukan nasihat pelaburan dan tiada jaminan keuntungan.</p>
+  </div>
+</footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+
+  const pains=[
+    ['Dah bertahun trade sorang-sorang','Belajar dari YouTube, cuba sendiri, tiada siapa betulkan bila salah.'],
+    ['Ikut signal group','Masuk bila orang suruh masuk. Bila signal berhenti, kau tak tahu nak buat apa.'],
+    ['Loss ulang benda sama','Lain pair, lain minggu, tapi silap yang sama berulang.'],
+    ['Tahu teori, eksekusi lari','Faham bila tengok video. Depan chart sebenar, tangan buat lain.']
+  ];
+  const icon='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('pains').innerHTML=pains.map(([h,p],i)=>`<li class="rv" style="--i:${i%2}">${icon}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('');
+
+  const closes=[230,222,236,214,206,218,200,190,204,196,182,170,178,164,172,158,150,162,176,168,184,196,188,204,214,206,222,234];
+  const W=560,H=440,pad=24,n=closes.length,step=(W-pad*2)/n,bw=step*.56;
+  const y=v=>H-70-(v-130)*2.6;
+  let prev=238,out='';
+  for(let g=1;g<5;g++)out+=`<line x1="${pad}" x2="${W-pad}" y1="${g*H/5}" y2="${g*H/5}" stroke="oklch(0.30 0.03 165)" stroke-dasharray="2 6"/>`;
+  closes.forEach((c,i)=>{
+    const o=prev,hi=Math.max(o,c)+6+(i*7%9),lo=Math.min(o,c)-6-(i*5%8),x=pad+i*step+step/2,up=c>o;
+    const col=up?'var(--up)':'var(--down)';
+    out+=`<line x1="${x}" x2="${x}" y1="${y(hi)}" y2="${y(lo)}" stroke="${col}" stroke-width="1.5"/>`;
+    out+=`<rect x="${x-bw/2}" y="${y(Math.max(o,c))}" width="${bw}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" rx="1.5" fill="${col}"/>`;
+    prev=c;
+  });
+  const p1x=pad+3*step+step/2,p1y=y(250);
+  const p2x=pad+16*step+step/2,p2y=y(142);
+  out+=`<circle cx="${p1x}" cy="${p1y}" r="5" fill="var(--accent)"/><line x1="${p1x}" y1="${p1y}" x2="${p1x+40}" y2="${p1y+32}" stroke="var(--accent)" stroke-width="1.5"/>`;
+  out+=`<text x="${p1x+46}" y="${p1y+50}" fill="var(--ink)" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="22">Kenapa entry sini?</text>`;
+  out+=`<text x="${p1x+46}" y="${p1y+72}" fill="var(--muted)" font-family="Inter, sans-serif" font-size="15">Abang G</text>`;
+  out+=`<circle cx="${p2x}" cy="${p2y}" r="5" fill="var(--accent)"/><line x1="${p2x}" y1="${p2y}" x2="${p2x-30}" y2="${p2y+30}" stroke="var(--accent)" stroke-width="1.5"/>`;
+  out+=`<text x="${p2x-200}" y="${p2y+56}" fill="var(--ink)" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="22">Bila, dan macam mana?</text>`;
+  out+=`<text x="${p2x-200}" y="${p2y+78}" fill="var(--muted)" font-family="Inter, sans-serif" font-size="15">Sir Arif</text>`;
+  document.getElementById('candles').innerHTML=out;
+
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('on',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))));
+}
+</script>
+</body>
+</html>
