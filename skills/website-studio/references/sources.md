@@ -1,6 +1,6 @@
 # Sumber rujukan
 
-Dikaji 16 Dis 2026. Galeri = untuk lihat corak (jangan salin site orang bulat-bulat; ambil prinsip). Komponen/prompt = boleh guna ikut lesen.
+Dikaji 16 Dis 2026 (kajian visual mendalam: lihat `patterns.md`, `text-effects.md`, `fonts.md`). Galeri = untuk lihat corak (jangan salin site orang bulat-bulat; ambil prinsip). Komponen/prompt = boleh guna ikut lesen.
 
 | Sumber | Apa | Percuma? | Cara Claude guna |
 |---|---|---|---|
@@ -23,6 +23,8 @@ Dikaji 16 Dis 2026. Galeri = untuk lihat corak (jangan salin site orang bulat-bu
 | **Astryx** | Design system Meta (open source), CLI + MCP, sesuai untuk app / dashboard | MIT | `npx skills add akillness/jeo-skills --skill astryx --agent claude-code` (wrapper komuniti; semak repo dulu) |
 | **Hairline** (lucasmarkes/hairline) | Ilustrasi garis isometrik yang ikut kursor, fail HTML ~35 kB, tiada dependency. `hairline-create` + `hairline-adopt` (tukar ikon/logo SVG jadi wireframe interaktif) | MIT | `npx skills add https://github.com/lucasmarkes/hairline --skill hairline-create` |
 | **Unslop** | Tak dijumpai sebagai skill design (16 Dis). Hallmark sebut "Unslop" untuk penulisan. Peraturan copy anti-slop dah ada dalam `anti-slop.md` | - | Tanya dia link sebenar |
-| MCP kage / scrolltide / motionsites | Tarik design/prompt terus dari galeri | Ikut akaun | Tambah sebagai connector bila dia mahu (akaun dia) |
+| **MCP Kage** (disyorkan) | PERCUMA, tiada akaun/key. Tool: `design_brief` ("site macam Linear untuk klinik gigi" → prompt + screenshot design terdekat), `search_designs`, `get_design` (prompt, taksonomi, komponen, screenshot), `get_component`, `list_taxonomy`. Prompt menerangkan layout, tipografi, ruang, warna, bukan jenama/copy | Percuma | `claude mcp add --transport http kage https://kage.design/mcp` (minta izin dulu: ubah config) |
+| MCP Refero | 145,000+ skrin + 12,000 user flow dengan metadata UX | Perlu langganan Pro | Kalau dia langgan. Ada juga **Refero Skill** percuma (metodologi: kaji rujukan dulu, kemudian reka): `npx skills add https://github.com/referodesign/refero_skill` |
+| MCP scrolltide / motionsites | Prompt template sinematik | Berbayar ($299 / "Go Unlimited") | Hanya kalau dia beli |
 
 Pemasangan skill/MCP luar = muat turun kod pihak ketiga. Minta izin dulu, baca SKILL.md sebelum guna.

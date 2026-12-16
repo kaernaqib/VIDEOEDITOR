@@ -14,7 +14,10 @@ Baca dulu ikut keperluan (jangan muat semua):
 | `references/craft.md` | SETIAP kali: peraturan typography, warna, ruang, komponen, motion |
 | `references/anti-slop.md` | SETIAP kali sebelum serah: senarai larangan + semakan copy |
 | `references/directions.md` | Langkah 3: 8 arah gaya + pasangan fon |
-| `references/sections.md` | Langkah 4: corak hero, navbar, features, pricing, footer |
+| `references/patterns.md` | Langkah 2-4: 5 hukum hero, resipi H1-H8 dengan site rujukan sebenar, navbar, seksyen, format analisis design |
+| `references/sections.md` | Langkah 4: susunan seksyen ikut jenis halaman |
+| `references/fonts.md` | Langkah 3: fon display unik (usemodify + Google Fonts) |
+| `references/text-effects.md` | Bila hero perlukan tajuk beranimasi (aimotions, 195 gaya) |
 | `references/motion.md` | Bila ada animasi: scroll, text reveal, shader, gaya teks aimotions |
 | `references/sources.md` | Bila perlu rujukan visual, komponen siap, atau skill luar |
 | `templates/starter.html` | Titik mula fail tunggal (token, reset, nav, hero, reveal) |
@@ -37,7 +40,7 @@ Forex: ikut `compliance.md` skill social-video-scripts (tiada janji profit / win
 Tentukan kerja halaman dalam satu ayat, kemudian susun 5-8 seksyen (lihat `sections.md`, "Susunan ikut jenis"). Setiap seksyen ada satu tugas. Buang seksyen yang tak ada bahan sebenar.
 
 ### 3. Arah gaya
-Cadangkan 3 arah dari `directions.md` yang padan dengan brand, setiap satu: nama, fon, palet (3 swatch), satu ayat rasa, satu site rujukan. Dia pilih (atau Claude pilih kalau dia kata "kau pilih"). Tulis blok **Picks** ringkas dalam fail kerja: arah, fon, token warna, susunan seksyen, satu "signature move" (satu benda yang orang ingat: contoh teks besar ikut scroll, shader latar, grid hairline).
+Kalau ada site rujukan (dari dia atau `patterns.md`), tulis analisis ikut format kage (`patterns.md` § 5) dulu. Kalau MCP Kage disambung, panggil `design_brief` dengan permintaan dia untuk dapat rujukan terdekat. Cadangkan 3 arah dari `directions.md` yang padan dengan brand, setiap satu: nama, fon, palet (3 swatch), satu ayat rasa, satu site rujukan. Dia pilih (atau Claude pilih kalau dia kata "kau pilih"). Tulis blok **Picks** ringkas dalam fail kerja: arah, resipi hero (H1-H8), fon, token warna, susunan seksyen, satu "signature move" (satu benda yang orang ingat: contoh teks besar ikut scroll, shader latar, grid hairline).
 
 ### 4. Hero dulu (satu sampel)
 Bina hero + navbar sahaja dulu, mula dari `templates/starter.html`. Terbitkan sebagai Artifact (tool `claude-artifacts`, baca `guide` topik pages + design sebelum publish pertama sesi) dan hantar link. Tunggu dia OK. Ini peraturan "satu sampel dulu" repo ni.
