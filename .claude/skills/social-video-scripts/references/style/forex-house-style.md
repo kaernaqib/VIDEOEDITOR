@@ -357,6 +357,14 @@ LAST CALL — batch ni tutup [ISI TARIKH SEBENAR]. TEKAN SEKARANG →
 
 ## 12. Script VIDEO yang dicakap (spoken) — beza dengan ad copy
 
+### Format serahan untuk talent (disahkan user 16 Dis 2026, contoh: "Content Hardsell New Era" + video `D:\NEW ERA 28HB\CONTENT 1-7.mp4`)
+Video ads/organic forex = **talking head penuh** (talent cakap terus ke kamera sepanjang video). Editor yang tambah motion graphics (kad tajuk, checklist, chart neon, caption 2 tingkat gaya New Era) di atas audio talent. Jadi script yang diserah:
+- Tajuk `Content N`, kemudian **satu ayat / satu nafas sebaris, satu baris kosong antara setiap baris** supaya mudah dibaca dan dihafal.
+- **Tiada jadual, tiada masa (0-3s), tiada [arahan visual] dalam badan script.** Nota untuk editor (chart trade ahli, kiraan item demi item) letak di atas konsep sebagai "Nota:".
+- ~80-120 patah perkataan (30-45s). Hook = baris pertama. CTA = baris terakhir.
+- Hook alternatif untuk A/B letak di bawah sebagai "Hook lain untuk test".
+- Disclaimer dalam caption, bukan dalam VO.
+
 Diekstrak daripada script video sebenar Fira (Smart Desk launch, Back in The Game, Organic Ogos, July).
 Ad copy (Format A) penuh CAPS, emoji dan ".". **Script yang talent baca depan kamera lain.** Dia ayat cakap biasa.
 
