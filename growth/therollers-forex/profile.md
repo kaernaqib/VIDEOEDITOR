@@ -1,5 +1,5 @@
 # Profil: The Rollers (edukasi + komuniti forex)
-Dikemas kini: 17 Dis 2026 · **DRAF v1**: diisi Claude dari repo (`brands/the-rollers.md`, `characters/abang-g.md`, `characters/arif.md`, `niches/forex-trading.md`, `compliance.md`, script ads lulus 16 Dis). Semua `[SAHKAN]` / `[ISI SEBENAR]` perlu jawapan dia.
+Dikemas kini: 17 Dis 2026 · **v2**: avatar + authority statement disahkan dia 17 Dis. Selebihnya diisi Claude dari repo (`brands/the-rollers.md`, `characters/abang-g.md`, `characters/arif.md`, `niches/forex-trading.md`, `compliance.md`, script ads lulus 16 Dis). Semua `[SAHKAN]` / `[ISI SEBENAR]` perlu jawapan dia.
 
 ## Bisnes
 
@@ -14,7 +14,7 @@ Dikemas kini: 17 Dis 2026 · **DRAF v1**: diisi Claude dari repo (`brands/the-ro
 - **Matlamat content:** `[SAHKAN]` (draf: leads ke Telegram dan PM admin, bukan views semata-mata).
 - **Apa yang paling banyak bawa revenue:** `[lihat data/private.md]` (VIP / Smart Rollers lawan High Rollers?)
 
-## Avatar: "Hafiz", 31 `[DRAF, sahkan atau ganti]`
+## Avatar: "Hafiz", 31 (disahkan 17 Dis)
 
 - Lelaki, 27-38, Lembah Klang / bandar besar, makan gaji (kerja pejabat / teknikal), pendapatan RM3,500-7,000, ada komitmen (kereta, rumah sewa / ansuran, mungkin anak kecil).
 - **Dah cuba:** buka akaun broker, ikut signal group / "sifu" TikTok, mungkin beli robot atau kelas murah. Rugi beberapa kali, akaun pernah burn.
@@ -24,7 +24,6 @@ Dikemas kini: 17 Dis 2026 · **DRAF v1**: diisi Claude dari repo (`brands/the-ro
 - **Scroll:** TikTok malam lepas kerja, IG Reels, group Telegram trading.
 - Segmen lain dari fail niche (untuk gelang luar): newbie curious 20-35, intermediate tak konsisten, side-hustle seeker.
 
-`[SAHKAN]` Dari data VIP / Telegram sebenar: umur, jantina, kerja, berapa ramai dah ada pengalaman rugi sebelum join?
 
 ## Hasil impian
 
@@ -41,12 +40,9 @@ Perkataan di bawah dari **script yang dah lulus**, bukan dari DM sebenar. `[ISI 
 - Tak ada masa tengok chart, kerja 9-5.
 - Tak tahu mana betul, mana scam.
 
-## Authority statement
+## Authority statement (dipilih 17 Dis)
 
-> `[DRAF, pilih / ubah]`
-> A. "Psikologi dan eksekusi trading forex, diterangkan dengan tenang, untuk trader Malaysia yang dah rugi sekali dan tak nak ulang."
-> B. "Dua trainer, satu pegang kenapa, satu pegang macam mana: cara bertahan lama dalam market untuk orang yang makan gaji."
-> C. "Trading tanpa hype: kami tunjuk trade yang kami skip, bukan cuma yang profit."
+> Psikologi dan eksekusi trading forex, diterangkan dengan tenang, untuk trader Malaysia yang dah rugi sekali dan tak nak ulang.
 
 ## Kelebihan tak adil `[SAHKAN setiap satu]`
 
