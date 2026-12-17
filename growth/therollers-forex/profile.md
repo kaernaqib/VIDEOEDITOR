@@ -62,7 +62,7 @@ Perkataan di bawah dari **script yang dah lulus**, bukan dari DM sebenar. `[ISI 
 
 - TikTok ~100k · IG ~40k (@therollersmy, Zernio 1 melalui connector) · Telegram ~20k.
 - Kekerapan sekarang ~5 content seminggu.
-- `[SAHKAN]` Platform utama untuk growth: TikTok atau IG? (Kallaway: IG Reels paling bernilai 2026.)
+- **Platform utama untuk growth: TikTok** (disahkan 17 Dis). IG terima salinan yang sama.
 
 ## Bahasa & pasaran
 
@@ -72,7 +72,7 @@ BM santai dengan istilah English trading. Malaysia `[SAHKAN: Singapura / Brunei 
 
 - Muka: Big G dan Sir Arif (talking head, office, chart di skrin). Host / penanya untuk format podcast `[SAHKAN siapa]`.
 - Editor: Claude (skill edit dalam repo) + editor motion graphics.
-- Realistik seminggu: 5 sekarang; boleh naik ke 7 (3-2-1)?
+- **7 video seminggu** (disahkan 17 Dis): campuran 3-2-1 penuh.
 
 ## Compliance (ringkas; penuh: `social-video-scripts/references/compliance.md`)
 
