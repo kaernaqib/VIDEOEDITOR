@@ -1,0 +1,330 @@
+{
+ "updated": "2026-12-17",
+ "source": "19 akaun tier A, 5 outlier trading teratas setiap akaun, caption sahaja",
+ "attributes": [
+  "topik",
+  "kedalaman",
+  "bukti",
+  "avatar",
+  "penyampaian",
+  "struktur",
+  "visual"
+ ],
+ "accounts": [
+  {
+   "handle": "danial.fx",
+   "tier": "A",
+   "values": {
+    "topik": "relatable trader, news gold",
+    "kedalaman": "1-2",
+    "bukti": "tiada / reaction",
+    "avatar": "trader muda",
+    "penyampaian": "humor, meme",
+    "struktur": "POV, reaction",
+    "visual": "talking head, meme"
+   }
+  },
+  {
+   "handle": "journeyareman_education",
+   "tier": "A",
+   "values": {
+    "topik": "profit malam, coaching",
+    "kedalaman": "1",
+    "bukti": "profit, juara tournament",
+    "avatar": "newbie nak profit",
+    "penyampaian": "hype geng",
+    "struktur": "journey, live",
+    "visual": "live trade, panjang (95 s)"
+   }
+  },
+  {
+   "handle": "realhaiqalhashim",
+   "tier": "A",
+   "values": {
+    "topik": "broker, anti sifu palsu",
+    "kedalaman": "2",
+    "bukti": "\"7-figures\", profit USD",
+    "avatar": "trader yang kena tipu",
+    "penyampaian": "keras, tegur",
+    "struktur": "pendapat",
+    "visual": "**slideshow teks**"
+   }
+  },
+  {
+   "handle": "hafiz_hunter_usd",
+   "tier": "A",
+   "values": {
+    "topik": "broker scam, soalan forex, news",
+    "kedalaman": "2",
+    "bukti": "tiada",
+    "avatar": "trader lama + newbie",
+    "penyampaian": "tegur",
+    "struktur": "soal jawab",
+    "visual": "talking head"
+   }
+  },
+  {
+   "handle": "sirmalu.fx",
+   "tier": "A",
+   "values": {
+    "topik": "trading bukan judi, SNR / RBS, order",
+    "kedalaman": "2",
+    "bukti": "komuniti sell CPI",
+    "avatar": "newbie",
+    "penyampaian": "cikgu",
+    "struktur": "senarai, penerangan",
+    "visual": "talking head panjang, slideshow"
+   }
+  },
+  {
+   "handle": "abamcartell",
+   "tier": "A",
+   "values": {
+    "topik": "news CPI / FOMC / NFP",
+    "kedalaman": "1",
+    "bukti": "menang berjemaah",
+    "avatar": "geng news",
+    "penyampaian": "hype santai",
+    "struktur": "reaction",
+    "visual": "talking head"
+   }
+  },
+  {
+   "handle": "cikgufx_",
+   "tier": "A",
+   "values": {
+    "topik": "gaya trade, 1-2 setup sehari, ulang silap",
+    "kedalaman": "2",
+    "bukti": "30→2,000 USD",
+    "avatar": "trader tak konsisten",
+    "penyampaian": "**tenang**",
+    "struktur": "nasihat pendek",
+    "visual": "teks / talking head pendek"
+   }
+  },
+  {
+   "handle": "rahsiatrader",
+   "tier": "A",
+   "values": {
+    "topik": "MC Jumaat, SL berturut, pattern",
+    "kedalaman": "1-2",
+    "bukti": "tiada",
+    "avatar": "trader lot besar",
+    "penyampaian": "meme",
+    "struktur": "senario \"sorang… sorang…\"",
+    "visual": "animasi / meme, ebook di bio"
+   }
+  },
+  {
+   "handle": "wan.owlfx",
+   "tier": "A",
+   "values": {
+    "topik": "flip account, emosi, kereta",
+    "kedalaman": "1",
+    "bukti": "profit, kereta",
+    "avatar": "geng trader",
+    "penyampaian": "humor persona",
+    "struktur": "journey",
+    "visual": "live, lifestyle"
+   }
+  },
+  {
+   "handle": "saufymasa",
+   "tier": "A",
+   "values": {
+    "topik": "1 hari 1 ilmu, 100 pips, kenapa MC",
+    "kedalaman": "**2-3**",
+    "bukti": "pips",
+    "avatar": "newbie",
+    "penyampaian": "cikgu",
+    "struktur": "tutorial panjang (3 min)",
+    "visual": "skrin chart"
+   }
+  },
+  {
+   "handle": "thetraderlondon",
+   "tier": "A",
+   "values": {
+    "topik": "SND / DBD, market structure",
+    "kedalaman": "2",
+    "bukti": "London, kelas",
+    "avatar": "newbie",
+    "penyampaian": "cikgu santai",
+    "struktur": "penerangan",
+    "visual": "slideshow, talking head"
+   }
+  },
+  {
+   "handle": "demisekepingusd",
+   "tier": "A",
+   "values": {
+    "topik": "setup holy grail, CPI",
+    "kedalaman": "1",
+    "bukti": "tiada",
+    "avatar": "geng",
+    "penyampaian": "humor",
+    "struktur": "meme",
+    "visual": "meme"
+   }
+  },
+  {
+   "handle": "uotacademy",
+   "tier": "A",
+   "values": {
+    "topik": "tak paksa entry, elak floating, emosi",
+    "kedalaman": "**2-3**",
+    "bukti": "tiada",
+    "avatar": "newbie → intermediate",
+    "penyampaian": "cikgu tenang",
+    "struktur": "tutorial",
+    "visual": "skrin chart, CTA webinar"
+   }
+  },
+  {
+   "handle": "realprincekl",
+   "tier": "A",
+   "values": {
+    "topik": "anti IB, motivasi SPM, isu semasa",
+    "kedalaman": "1-2",
+    "bukti": "kisah sendiri",
+    "avatar": "anak muda",
+    "penyampaian": "emosi, isu",
+    "struktur": "pendapat",
+    "visual": "talking head"
+   }
+  },
+  {
+   "handle": "nabilguruforex",
+   "tier": "A",
+   "values": {
+    "topik": "pattern gold, broker data leak, kelas",
+    "kedalaman": "1-2",
+    "bukti": "tiada",
+    "avatar": "newbie",
+    "penyampaian": "santai",
+    "struktur": "reply komen",
+    "visual": "slideshow, talking head"
+   }
+  },
+  {
+   "handle": "vinnxpresidentboom",
+   "tier": "A",
+   "values": {
+    "topik": "news night, freedom, kereta",
+    "kedalaman": "1",
+    "bukti": "700 pips, kereta",
+    "avatar": "anak muda",
+    "penyampaian": "aspirasi",
+    "struktur": "journey",
+    "visual": "lifestyle + chart"
+   }
+  },
+  {
+   "handle": "kakisnrisbackboss",
+   "tier": "A",
+   "values": {
+    "topik": "teknik rahsia scalping, indicator",
+    "kedalaman": "2",
+    "bukti": "live trade",
+    "avatar": "scalper",
+    "penyampaian": "motivasi",
+    "struktur": "senarai teknik",
+    "visual": "live trade highlight"
+   }
+  },
+  {
+   "handle": "shahrizal_salleh",
+   "tier": "A",
+   "values": {
+    "topik": "robot / EA, modal kecil, fatwa",
+    "kedalaman": "2",
+    "bukti": "robot",
+    "avatar": "trader nak automasi",
+    "penyampaian": "jujur, refleksi",
+    "struktur": "pendapat",
+    "visual": "slideshow"
+   }
+  },
+  {
+   "handle": "traderlamaa",
+   "tier": "A",
+   "values": {
+    "topik": "anti IB, real trade, agama",
+    "kedalaman": "2",
+    "bukti": "10 tahun",
+    "avatar": "trader lama",
+    "penyampaian": "nasihat, agama",
+    "struktur": "pendapat",
+    "visual": "**slideshow teks**"
+   }
+  }
+ ],
+ "summary": {
+  "topik": {
+   "sesak": "news night (CPI / NFP / FOMC), setup / teknik \"rahsia\", broker / IB / scam, flip account / profit, lifestyle kereta",
+   "kosong": "**apa jadi dalam kepala lepas loss** (cuma `wan.owlfx` sekali, 15x); **trade yang di-skip / tak entry**; **trader makan gaji 9-5** (tiada siapa sasar); jurnal / review trade ahli; risk sebenar (cuma meme `danial.fx`)"
+  },
+  "kedalaman": {
+   "sesak": "tahap 1-2: tips, \"holy grail\", senarai teknik",
+   "kosong": "tahap 3 (aplikasi di chart sebenar): hanya `saufymasa`, `uotacademy` (panjang 2-3 min); tahap 4 cerita sendiri tanpa flex: hampir tiada"
+  },
+  "bukti": {
+   "sesak": "profit, pips, kereta, \"7-figures\", juara tournament",
+   "kosong": "**bukti proses**: trade yang dielak, loss yang dibedah, jurnal, disiplin. Tiada siapa tunjuk"
+  },
+  "avatar": {
+   "sesak": "newbie nak kaya / anak muda / geng news",
+   "kosong": "**trader yang dah rugi + makan gaji** (Hafiz): disebut dalam meme (`rahsiatrader`) tapi tiada siapa cakap terus kepada dia"
+  },
+  "penyampaian": {
+   "sesak": "hype / geng / humor, tegur keras (anti IB), motivasi agama",
+   "kosong": "**tenang + psikologi + sedikit misteri**: cuma `cikgufx_` (5.6k, kecil) dan `uotacademy` separuh"
+  },
+  "struktur": {
+   "sesak": "tips / senarai, POV meme, reaction news, journey profit",
+   "kosong": "**kes kajian satu trade** (sebelum → keputusan → kenapa), **dua orang berbincang**, siri bernombor dengan mekanisme bernama"
+  },
+  "visual": {
+   "sesak": "talking head, live MT4, slideshow teks, lifestyle kereta, meme",
+   "kosong": "**dua trainer satu meja di depan chart**; **lukis / tanda atas chart sambil cakap tenang**; whiteboard"
+  }
+ },
+ "lanes": [
+  {
+   "name": "Bilik tenang lepas loss",
+   "attributes": {
+    "avatar": "trader yang dah rugi",
+    "topik": "psikologi lepas loss, trade yang di-skip",
+    "bukti": "proses, bedah trade sebenar",
+    "struktur": "kes satu trade, Arif → Big G",
+    "visual": "dua trainer satu meja depan chart",
+    "penyampaian": "tenang, misteri"
+   },
+   "statement": "Satu-satunya akaun forex Malaysia yang duduk dengan kau lepas loss: Sir Arif tunjuk apa jadi di chart, Big G tunjuk apa jadi dalam kepala.",
+   "why": "semua jual profit / teknik; nada tenang cuma cikgufx_ (kecil)",
+   "risk": "hook mesti tajam walaupun nada perlahan"
+  },
+  {
+   "name": "Trader makan gaji",
+   "attributes": {
+    "avatar": "kerja 9-5",
+    "topik": "rutin 1-2 setup lepas kerja, risk kecil, session Malaysia"
+   },
+   "statement": "Trading untuk orang yang masih kerja: satu setup, satu malam, kepala tenang.",
+   "why": "semua persona jual full time / freedom",
+   "risk": "mesti jujur tentang status trainer"
+  },
+  {
+   "name": "Anti-hype jujur",
+   "attributes": {
+    "topik": "bongkar flex / signal",
+    "penyampaian": "tenang"
+   },
+   "statement": "Tiada rahsia, tiada kereta: proses yang bertahan.",
+   "why": "lawan nada marah",
+   "risk": "anti IB sesak; funnel kita ada deposit broker"
+  }
+ ],
+ "recommended": 0,
+ "chosen": null
+}
