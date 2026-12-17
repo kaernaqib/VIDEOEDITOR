@@ -1,0 +1,157 @@
+{
+ "updated": "2026-12-17",
+ "status": "cadangan, tunggu dia pilih",
+ "rings": [
+  {
+   "n": 1,
+   "who": "Hafiz: lelaki 27-38, makan gaji, akaun pernah burn 2-3 kali, cari mentor telus"
+  },
+  {
+   "n": 2,
+   "who": "Trader aktif tak konsisten: kerap MC, revenge trade, naik lot, buang SL"
+  },
+  {
+   "n": 3,
+   "who": "Dah cuba signal / sifu / robot / kelas murah dan kecewa, atau nak mula belajar serius"
+  },
+  {
+   "n": 4,
+   "who": "Makan gaji nak pendapatan kedua, atau curious forex judi / scam / macam mana"
+  },
+  {
+   "n": 5,
+   "who": "Semua content duit / kaya / motivasi / kereta / crypto meme: JANGAN"
+  }
+ ],
+ "buckets": [
+  {
+   "name": "Lepas Loss",
+   "kind": "sempit",
+   "ring": 2,
+   "chosen": true,
+   "evidence": "loss/MC 12 akaun, med 0.48, top 69x; pesaing buat meme sahaja"
+  },
+  {
+   "name": "Trade Yang Kami Skip",
+   "kind": "sempit",
+   "ring": 2,
+   "chosen": true,
+   "evidence": "5 akaun sahaja; uotacademy 14.6x, cikgufx_ 5.1x"
+  },
+  {
+   "name": "Malam News Kami Tutup Chart",
+   "kind": "sempit",
+   "ring": 2,
+   "chosen": false,
+   "evidence": "news 10 akaun, med 0.41; sudut tak entry kosong"
+  },
+  {
+   "name": "Bedah MC",
+   "kind": "sempit",
+   "ring": 2,
+   "chosen": false,
+   "evidence": "rahsiatrader MC Jumaat 1.7x; perlu kes sebenar"
+  },
+  {
+   "name": "Lot & Risk Tenang",
+   "kind": "sempit",
+   "ring": 2,
+   "chosen": false,
+   "evidence": "risk/lot 11 akaun, med 0.36, top 14.9x"
+  },
+  {
+   "name": "Signal Sifu & Kau",
+   "kind": "sempit",
+   "ring": 3,
+   "chosen": false,
+   "evidence": "broker/scam med 0.62"
+  },
+  {
+   "name": "Trader Makan Gaji",
+   "kind": "luas",
+   "ring": 4,
+   "chosen": true,
+   "evidence": "ruang kosong, belum terbukti (0% >=2x, n=13); uji 2 batch"
+  },
+  {
+   "name": "Trading Bukan Judi",
+   "kind": "luas",
+   "ring": 4,
+   "chosen": false,
+   "evidence": "data terkuat: med 0.98, 38% >=2x, sirmalu.fx 69x; simpanan pertama"
+  },
+  {
+   "name": "Kepala Duit",
+   "kind": "luas",
+   "ring": 4,
+   "chosen": false,
+   "evidence": "belum diuji"
+  }
+ ],
+ "chaos": [
+  {
+   "idea": "Slideshow teks: surat Big G kepada diri masa akaun pertama burn",
+   "ring": 1
+  },
+  {
+   "idea": "Kuliah chart tanpa potong (Sir Arif, 60 s satu take)",
+   "ring": 2
+  },
+  {
+   "idea": "Kos sebenar ikut signal 1 tahun (contoh kiraan berlabel)",
+   "ring": 3
+  },
+  {
+   "idea": "Big G jawab komen marah dengan tenang",
+   "ring": 4
+  },
+  {
+   "idea": "Jurnal satu malam tanpa entry",
+   "ring": 2
+  }
+ ],
+ "batch1": [
+  {
+   "day": 1,
+   "bucket": "Lepas Loss",
+   "idea": "Apa jadi dalam kepala 5 minit lepas kena SL",
+   "speaker": "Big G"
+  },
+  {
+   "day": 2,
+   "bucket": "Trader Makan Gaji",
+   "idea": "Kerja 9-5? Satu-satunya session yang masuk akal waktu Malaysia",
+   "speaker": "Sir Arif"
+  },
+  {
+   "day": 3,
+   "bucket": "Trade Yang Kami Skip",
+   "idea": "Setup ni cantik. Kami tak entry. Ni sebab.",
+   "speaker": "Arif → Big G"
+  },
+  {
+   "day": 4,
+   "bucket": "Lepas Loss",
+   "idea": "Kenapa kau tarik SL jauh sikit",
+   "speaker": "Big G"
+  },
+  {
+   "day": 5,
+   "bucket": "Trader Makan Gaji",
+   "idea": "Balik kerja penat: 3 soalan sebelum buka chart",
+   "speaker": "Big G"
+  },
+  {
+   "day": 6,
+   "bucket": "Trade Yang Kami Skip",
+   "idea": "Malam CPI semua entry. Kami tutup chart.",
+   "speaker": "Arif → Big G"
+  },
+  {
+   "day": 7,
+   "bucket": "Chaos",
+   "idea": "Slideshow teks: surat Big G kepada diri masa akaun pertama burn",
+   "speaker": "Big G"
+  }
+ ]
+}
