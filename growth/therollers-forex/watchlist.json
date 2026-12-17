@@ -1,0 +1,161 @@
+{
+ "slug": "therollers-forex",
+ "updated": "2026-12-17",
+ "status": "DRAF: tunggu dia sahkan",
+ "platform": "tiktok",
+ "own": {
+  "handle": "therollersmy",
+  "followers": 110500,
+  "note": "median 1,054 views (180 hari), kebanyakan video zaman Fira"
+ },
+ "accounts": [
+  {
+   "handle": "danial.fx",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@danial.fx",
+   "followers": 156900,
+   "tier": "A",
+   "why": "Financial entertainment: meme / POV trader, reaction news. Avatar sama (trader muda Malaysia), median 15k views.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "journeyareman_education",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@journeyareman_education",
+   "followers": 43500,
+   "tier": "A",
+   "why": "Edukasi + persona 'champion trading tournament', coaching. Median 14k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "realhaiqalhashim",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@realhaiqalhashim",
+   "followers": 26100,
+   "tier": "A",
+   "why": "Full time trader, anti-sifu palsu, broker. Sedikit video (8) tapi median 17k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "hafiz_hunter_usd",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hafiz_hunter_usd",
+   "followers": 18300,
+   "tier": "A",
+   "why": "Broker scam, soalan forex, NFP / news. Nada tegur. Median 0.8k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "sirmalu.fx",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@sirmalu.fx",
+   "followers": 12800,
+   "tier": "A",
+   "why": "Edukasi teknikal (SNR, RBS, jenis order), satu video 69x ('trading bukan judi').",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "abamcartell",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@abamcartell",
+   "followers": 6824,
+   "tier": "A",
+   "why": "News (CPI, FOMC, NFP), nada santai geng. Sedikit video.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "cikgufx_",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@cikgufx_",
+   "followers": 5654,
+   "tier": "A",
+   "why": "Paling dekat nada kita: tenang, 'tak perlu kejar banyak setup', coaching 1-1.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "rahsiatrader",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@rahsiatrader",
+   "followers": 5432,
+   "tier": "A",
+   "why": "Edu meme 'rahsia chart', ebook lead magnet di bio. Akaun baru, post banyak (25 dalam 4 hari).",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "bangbobreturn",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@bangbobreturn",
+   "followers": 341600,
+   "tier": "B",
+   "why": "Persona / lifestyle (fight, vlog), funnel 'belajar free dengan Bob'. Hampir tiada video trading: gelang 5. Untuk positioning (lorong flex) dan hook.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "therealmaskhan",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@therealmaskhan",
+   "followers": 189500,
+   "tier": "B",
+   "why": "Cerita dari bawah, motivasi, kelas. Gelang 4-5.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "padei_",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@padei_",
+   "followers": 50600,
+   "tier": "B",
+   "why": "Persona fight / duit, 'champion trading tournament'. Gelang 5.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "atufusamahh",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@atufusamahh",
+   "followers": 44800,
+   "tier": "B",
+   "why": "Lifestyle kereta mewah + #tradermalaysia. Lorong flex. Gelang 5.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "edghazaliefendi",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@edghazaliefendi",
+   "followers": 233300,
+   "tier": "B",
+   "why": "Bukan trader: bisnes / viral umum. Simpan untuk format hook sahaja, keluar dari analisis topik.",
+   "lang": "ms",
+   "status": "aktif"
+  }
+ ],
+ "dropped": [
+  {
+   "handle": "mfm.news",
+   "why": "berhenti post sejak Okt, median 337"
+  },
+  {
+   "handle": "inspfx_official",
+   "why": "2 video dalam 180 hari"
+  },
+  {
+   "handle": "hish365",
+   "why": "tiada video dalam 180 hari / tak dapat ditarik"
+  },
+  {
+   "handle": "aiqaall10",
+   "why": "tiada video dalam 180 hari / tak dapat ditarik"
+  }
+ ]
+}
