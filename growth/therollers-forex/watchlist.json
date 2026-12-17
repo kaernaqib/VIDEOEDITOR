@@ -1,7 +1,7 @@
 {
  "slug": "therollers-forex",
  "updated": "2026-12-17",
- "status": "DRAF: tunggu dia sahkan",
+ "status": "disahkan dia 17 Dis (semua calon hashtag dimasukkan)",
  "platform": "tiktok",
  "own": {
   "handle": "therollersmy",
@@ -138,6 +138,166 @@
    "why": "Bukan trader: bisnes / viral umum. Simpan untuk format hook sahaja, keluar dari analisis topik.",
    "lang": "ms",
    "status": "aktif"
+  },
+  {
+   "handle": "wan.owlfx",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@wan.owlfx",
+   "followers": 212900,
+   "tier": "A",
+   "why": "Persona trader + humor MT4 / geng; 34/50 video trading. Median 5.3k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "saufymasa",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@saufymasa",
+   "followers": 120200,
+   "tier": "A",
+   "why": "Edukasi (pips, tips) + sesekali rumah tangga. Median 4.4k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "thetraderlondon",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@thetraderlondon",
+   "followers": 99800,
+   "tier": "A",
+   "why": "Gold trader di London, edukasi SND / DBD, kelas. Median 6.3k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "demisekepingusd",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@demisekepingusd",
+   "followers": 88300,
+   "tier": "A",
+   "why": "'Ajim', setup, teknik legit. Median 0.6k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "uotacademy",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@uotacademy",
+   "followers": 71700,
+   "tier": "A",
+   "why": "Edukasi setup, 'tak perlu paksa entry' (nada dekat kita). Median 7.2k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "realprincekl",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@realprincekl",
+   "followers": 64200,
+   "tier": "A",
+   "why": "'Penyelamat trader Malaysia', lawan IB, kebenaran pahit. Median 13k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "nabilguruforex",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nabilguruforex",
+   "followers": 46900,
+   "tier": "A",
+   "why": "Pattern gold, 'ilmu rahsia percuma'. Median 7.7k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "vinnxpresidentboom",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@vinnxpresidentboom",
+   "followers": 39600,
+   "tier": "A",
+   "why": "Volume based XAUUSD, news night, lawan arus. Median 21k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "kakisnrisbackboss",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kakisnrisbackboss",
+   "followers": 24300,
+   "tier": "A",
+   "why": "Teknik rahsia scalping, mentorship. Median 31k, satu video 1.3M.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "shahrizal_salleh",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@shahrizal_salleh",
+   "followers": 21100,
+   "tier": "A",
+   "why": "Pencipta indicator / EA; 11/34 video trading. Median 3.9k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "traderlamaa",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@traderlamaa",
+   "followers": 18600,
+   "tier": "A",
+   "why": "10 tahun market, anti-IB. Median 5.2k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "malapis",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@malapis",
+   "followers": 72600,
+   "tier": "B",
+   "why": "Persona; 1/27 video trading. Median 78k. Lorong hiburan.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "faham.duluu",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@faham.duluu",
+   "followers": 66500,
+   "tier": "B",
+   "why": "Channel video AI umum (agama, akhir zaman); satu video forex haram. Format sahaja.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "zackgb7",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@zackgb7",
+   "followers": 82000,
+   "tier": "B",
+   "why": "Pelajar + rumah / derma, lorong flex. Median 161k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "maoyifx",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@maoyifx",
+   "followers": 93900,
+   "tier": "B",
+   "why": "'Teenage trader', English. Median 20k.",
+   "lang": "ms",
+   "status": "aktif"
+  },
+  {
+   "handle": "financialsaja.podcast",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@financialsaja.podcast",
+   "followers": 45200,
+   "tier": "B",
+   "why": "Format podcast kewangan (tetamu, broker, rebate). Idea format podcast.",
+   "lang": "ms",
+   "status": "aktif"
   }
  ],
  "dropped": [
@@ -155,7 +315,33 @@
   },
   {
    "handle": "aiqaall10",
-   "why": "tiada video dalam 180 hari / tak dapat ditarik"
+   "why": "aktif dalam hashtag (ebook Full Swing Formula) tapi profil tak dapat ditarik, 2 kali"
+  },
+  {
+   "handle": "edtraderruncit",
+   "why": "profil tak dapat ditarik"
+  },
+  {
+   "handle": "metatrade.academy",
+   "why": "profil tak dapat ditarik / tiada video 180 hari"
+  },
+  {
+   "handle": "tradersmalaysia",
+   "why": "profil tak dapat ditarik / tiada video 180 hari"
+  },
+  {
+   "handle": "ariffhanafiah",
+   "why": "profil tak dapat ditarik"
+  },
+  {
+   "handle": "sirkamaltb40",
+   "why": "4 video, tiada trading"
   }
+ ],
+ "sources": [
+  "akaun dari dia (11)",
+  "carian TikTok (profil + video)",
+  "hashtag #tradermalaysia #forexmalaysia #tradingmalaysia",
+  "graf following: hanya danial.fx terbuka, hasil tiada"
  ]
 }
