@@ -45,17 +45,21 @@ Tunjuk jadual (handle, platform, follower, tier, kenapa, link). Tanya: tambah / 
 
 ## D. Gate 2: kos, kemudian tarik data
 
+Dalam arahan bawah, `S=.claude/skills/growth-system/scripts/growth.py`.
+
 1. Kira anggaran: bilangan akaun × ~35 video × harga actor (`growth-system/references/data-sources.md`). Beritahu dia. Lebih USD 5: tunggu "OK".
-2. Kalau actor IG / TikTok tak ada dalam sesi: berhenti, minta dia tambah di mcp.apify.com (YouTube via YTPuller tetap boleh jalan).
-3. Jalankan scraper, 180 hari terakhir, tanpa transkrip. Simpan output mentah dalam `data/raw/<platform>-<tarikh>.json`.
-4. Normalise dan skor:
+2. Jalankan scraper melalui `growth.py apify` (REST, token dah disimpan; input standard dalam `data-sources.md`), 180 hari terakhir, tanpa transkrip, dengan `--max-usd`:
    ```
-   S=.claude/skills/growth-system/scripts/growth.py
+   python $S apify apify/instagram-reel-scraper growth/<slug>/data/ig_input.json -o growth/<slug>/data/raw/ig-<tarikh>.json --max-usd 3
+   ```
+   YouTube: YTPuller.
+3. Normalise dan skor:
+   ```
    python $S normalize --platform ig -o growth/<slug>/data/videos.jsonl growth/<slug>/data/raw/ig-*.json
    python $S normalize --platform tiktok --append -o growth/<slug>/data/videos.jsonl growth/<slug>/data/raw/tiktok-*.json
    python $S score growth/<slug>/data/videos.jsonl -o growth/<slug>/data/scored.jsonl
    ```
-5. Laporkan: bilangan video setiap akaun, berapa dibuang dan kenapa (output `score`), 5 outlier teratas. Akaun dengan < 5 video dalam tempoh: tanda `status: "sedikit data"`.
+4. Laporkan: bilangan video setiap akaun, berapa dibuang dan kenapa (output `score`), 5 outlier teratas. Akaun dengan < 5 video dalam tempoh: tanda `status: "sedikit data"`.
 
 ## Kemas kini kemudian
 

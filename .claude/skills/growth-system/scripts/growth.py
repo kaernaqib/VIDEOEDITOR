@@ -11,6 +11,7 @@ Subcommand:
   report     agregat dari analysis.jsonl: bucket topik, hook, format, piramid, gelang
   matrix     matriks format (struktur x visual): bilangan, median outlier, ruang kosong
   powerwords frasa hook yang menang (lift ikut outlier), BM + English
+  apify      jalankan actor Apify terus (REST) dan simpan dataset ke fail
   coach      audit channel sendiri: N video terakhir vs sebelumnya, ikut bucket / hook / format
 
 Fail kerja: growth/<slug>/ (lihat growth-system/SKILL.md).
@@ -504,6 +505,55 @@ def cmd_coach(a):
     print("## Terbaik\n" + "".join(f"- {fmt(r['outlier'])}x {r.get('bucket')} / {r.get('hook_type')}: {(r.get('hook_spoken') or r.get('caption') or '')[:80]}\n" for r in best))
     print("\n## Terlemah\n" + "".join(f"- {fmt(r['outlier'])}x {r.get('bucket')} / {r.get('hook_type')}: {(r.get('hook_spoken') or r.get('caption') or '')[:80]}\n" for r in worst))
 
+
+# ---------- apify (REST terus; token disuntik oleh proxy / env APIFY_TOKEN) ----------
+
+def apify_req(method, path, body=None, timeout=120):
+    import os, ssl, urllib.request
+    url = "https://api.apify.com/v2" + path
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Content-Type", "application/json")
+    tok = os.environ.get("APIFY_TOKEN")
+    if tok and tok != "proxy-injected":
+        req.add_header("Authorization", "Bearer " + tok)
+    ctx = None
+    for ca in (os.environ.get("SSL_CERT_FILE"), "/root/.ccr/ca-bundle.crt"):
+        if ca and os.path.exists(ca):
+            ctx = ssl.create_default_context(cafile=ca)
+            break
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+        return json.loads(r.read().decode())
+
+
+def cmd_apify(a):
+    import time
+    actor = a.actor.replace("/", "~")
+    body = json.load(open(a.input, encoding="utf-8")) if a.input.endswith(".json") else json.loads(a.input)
+    q = f"?maxTotalChargeUsd={a.max_usd}" if a.max_usd else ""
+    run = apify_req("POST", f"/acts/{actor}/runs{q}", body)["data"]
+    rid, ds = run["id"], run["defaultDatasetId"]
+    print(f"run {rid} dimulakan ({a.actor})", flush=True)
+    t0 = time.time()
+    while True:
+        st_ = apify_req("GET", f"/actor-runs/{rid}")["data"]
+        if st_["status"] in ("SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT"):
+            break
+        if time.time() - t0 > a.wait:
+            print(f"masih {st_['status']} selepas {a.wait}s; sambung kemudian: GET /actor-runs/{rid}")
+            return
+        time.sleep(10)
+    items, off = [], 0
+    while True:
+        page = apify_req("GET", f"/datasets/{ds}/items?clean=true&format=json&offset={off}&limit=1000")
+        items += page
+        if len(page) < 1000:
+            break
+        off += 1000
+    json.dump(items, open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
+    cost = st_.get("usageTotalUsd")
+    print(f"{st_['status']}: {len(items)} item -> {a.out}" + (f", kos ${cost:.3f}" if cost is not None else ""))
+
 # ---------- main ----------
 
 def main():
@@ -565,6 +615,14 @@ def main():
     s.add_argument("--last", type=int, default=7)
     s.add_argument("--hit", type=float, default=2.0)
     s.set_defaults(f=cmd_coach)
+
+    s = sp.add_parser("apify", help="jalankan actor Apify dan simpan dataset")
+    s.add_argument("actor", help="cth. apify/instagram-reel-scraper")
+    s.add_argument("input", help="fail .json atau JSON terus")
+    s.add_argument("-o", "--out", required=True)
+    s.add_argument("--max-usd", type=float, help="had caj satu run (actor pay-per-event)")
+    s.add_argument("--wait", type=int, default=1500, help="saat maksimum menunggu")
+    s.set_defaults(f=cmd_apify)
 
     a = p.parse_args()
     a.f(a)

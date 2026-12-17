@@ -2,14 +2,24 @@
 
 | Data | Alat | Nota |
 |---|---|---|
-| Reel IG pesaing | Apify `apify/instagram-reel-scraper` | **Perlu ditambah** ke connector Apify (mcp.apify.com → tambah actor → sambung semula connector). |
-| Video TikTok pesaing | Apify `clockworks/tiktok-profile-scraper` (ada transkrip) atau `apidojo/tiktok-profile-scraper` (murah, tiada transkrip) | Sama, perlu ditambah. |
+| Reel IG pesaing | Apify `apify/instagram-reel-scraper` | Jalankan melalui `growth.py apify` (REST). |
+| Video TikTok pesaing | Apify `clockworks/tiktok-profile-scraper` (ada transkrip) atau `apidojo/tiktok-profile-scraper` (murah, tiada transkrip) | Sama, `growth.py apify`. |
 | Cari akaun ikut kata kunci | Apify `clockworks/tiktok-scraper` (`searchQueries`; semak `fetch-actor-details` untuk pilihan cari akaun), atau Google via `apify--rag-web-browser` ("site:instagram.com <kata kunci>") | rag-web-browser dah ada. |
 | YouTube / Shorts | YTPuller: `ytpuller_get_channel`, `ytpuller_get_metadata`, `ytpuller_get_transcript` | Dah ada. Kadang-kadang `fetch_failed`: cuba semula kemudian. |
 | Channel sendiri | Zernio: `accounts_list` → `analytics_get_analytics` / `analytics_get_post_timeline` | Dah ada. Semak workspace ikut CLAUDE.md (Zernio 1/2/3), jangan guna ID tetap. |
 | Transkrip IG yang tiada | WhisperAI `transcribe_url` (URL video dari scraper) | Guna minit plan; untuk top 50 sahaja. |
 
-Kalau actor tak wujud sebagai tool dalam sesi, **berhenti** dan beritahu dia untuk tambah actor tu dalam config Apify MCP di mcp.apify.com. Jangan cuba jalan lain.
+## Cara jalankan actor: REST terus (bukan connector)
+
+Token Apify (akaun `vivacious_zouave`, plan SCALE) disimpan sebagai network secret untuk `api.apify.com` dalam environment cloud Default (17 Dis 2026); proxy suntik token secara automatik. Di PC, set `APIFY_TOKEN`. Jadi **mana-mana actor** boleh dijalankan tanpa ditambah ke connector:
+
+```
+python .claude/skills/growth-system/scripts/growth.py apify <actor> <input.json | 'JSON'> -o growth/<slug>/data/raw/<platform>-<tarikh>.json --max-usd <had>
+```
+
+Skrip mula run, tunggu, ambil dataset ikut halaman, tulis ke fail, dan cetak kos sebenar. Sentiasa beri `--max-usd` (had caj). Connector Apify (`mcp__Apify__*`) cuma untuk `search-actors` / `fetch-actor-details` (semak input dan harga) dan web browser.
+
+Ujian 17 Dis: `apify/instagram-reel-scraper`, 3 reel, $0.001.
 
 ## Input standard
 
@@ -29,7 +39,7 @@ Subtitle / transkrip: `downloadSubtitlesOptions` (semak nilai yang sah dengan `f
 
 Simpan output mentah setiap run dalam `growth/<slug>/data/raw/<platform>-<tarikh>.json` (baca dataset ikut halaman, tulis ke fail; jangan tampal dataset besar dalam chat), kemudian `growth.py normalize`.
 
-## Anggaran kos (tier FREE, Dis 2026; semak `fetch-actor-details` sebelum run)
+## Anggaran kos (harga tier FREE, Dis 2026; akaun kita SCALE jadi lebih murah, dan `growth.py apify` cetak kos sebenar)
 
 | Item | Harga | Satu imbasan niche biasa |
 |---|---|---|

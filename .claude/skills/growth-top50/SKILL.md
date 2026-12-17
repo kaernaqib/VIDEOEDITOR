@@ -30,7 +30,7 @@ Tujuan: jangan bazir kos transkrip pada video yang tak relevan. Laporkan: "130 d
 
 Ikut urutan outlier. Sumber (`growth-system/references/data-sources.md`):
 - YouTube: `ytpuller_get_transcript`.
-- IG: re-run `apify/instagram-reel-scraper` pada URL tu dengan `includeTranscript: true`.
+- IG: `growth.py apify apify/instagram-reel-scraper` pada URL tu (`directUrls`, semak nama medan dengan `fetch-actor-details`) dengan `includeTranscript: true`.
 - TikTok: subtitle dari scraper.
 - Fallback: WhisperAI `transcribe_url`.
 
