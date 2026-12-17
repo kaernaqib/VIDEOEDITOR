@@ -17,7 +17,10 @@ Guna semua sumber ni, gabung, buang ulangan:
    - Google: `apify--rag-web-browser` dengan `site:instagram.com <kata kunci>` dan `site:tiktok.com/@ <kata kunci>` (BM dan English).
    - TikTok search (`clockworks/tiktok-scraper`, kalau aktif).
    - YouTube: carian channel ikut kata kunci, kemudian `ytpuller_get_channel`.
-3. **Graf "following"** (trik Kallaway): buka satu pesaing yang padan tepat, lihat siapa dia follow. Rakan seniche biasanya ada di situ. Claude tak boleh log masuk: minta dia buka IG / TikTok, salin 5-10 handle yang nampak relevan, tampal dalam chat.
+3. **Graf "following"** (trik Kallaway): siapa yang pesaing tepat follow. Rakan seniche biasanya ada di situ.
+   - TikTok, automatik: `clockworks/tiktok-scraper` dengan `{"profiles":["<satu akaun>"],"resultsPerPage":1,"maxFollowingPerProfile":100}`. **Satu profil satu run** (dengan banyak profil, actor cuma tarik following akaun pertama). Senarai ada dalam dataset `authorMeta.followDatasetUrl`, bukan dataset utama: ambil dengan `growth.apify_req("GET", "/datasets/<id>/items?clean=true&offset=..&limit=100")`. Kos ~$0.40 / 100 akaun.
+   - Pilih akaun yang follow sedikit orang (< 400): senarai mereka lebih padat dengan rakan seniche. Akaun yang follow ribuan orang (cth. `danial.fx` 1,451) kebanyakannya rawak. Ujian 17 Dis: 100 following `danial.fx` = 4 akaun trading, tiada BM.
+   - IG: minta dia buka profil, salin 5-10 handle yang relevan.
 4. **Transposisi** (DCT): 2-3 akaun luar pasaran (cth. English / global) yang buat format menarik untuk avatar serupa. Masuk **tier B**, untuk idea format dan hook, bukan untuk topik tempatan.
 
 ## B. Tapis dan tier
