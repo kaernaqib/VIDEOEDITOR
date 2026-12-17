@@ -37,6 +37,8 @@ Kalau dia tak pasti, tawar 2-3 jawapan draf untuk dia pilih (Kallaway sendiri gu
 
 ## Output: `growth/<slug>/profile.md`
 
+Fail ni masuk git. **Angka bisnes dalaman** (harga dalaman, revenue, bilangan klien, margin) jangan tulis di sini: simpan dalam `growth/<slug>/data/private.md` (tak masuk git) dan tulis `[lihat data/private.md]` dalam profil. Untuk The Rollers ini wajib (CLAUDE.md: angka bisnes dalaman tak masuk repo).
+
 ```markdown
 # Profil: <brand> (<niche>)
 Dikemas kini: <tarikh>
