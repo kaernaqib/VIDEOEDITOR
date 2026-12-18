@@ -14,10 +14,10 @@
   "gain": 0.1
  },
  "voice": "VbhRlZCHaUh9hxeUyRBD",
- "model": "eleven_v3",
+ "model": "eleven_multilingual_v2",
  "beats": [
   {
-   "vo": "Dua gunung. Dua hari. Tidur cuma tiga jam. Dan pagi terakhir... jambatan untuk balik dah *hilang*, dibawa arus.",
+   "vo": "Dua gunung. Dua hari. Tidur cuma tiga jam. Dan pagi terakhir, jambatan untuk balik dah *hilang*, dibawa arus.",
    "clips": [
     [
      "4627",
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "vo": "Gunung Baling ni bukit *batu kapur*. Tinggi dia *{546 meter|lima ratus empat puluh enam meter}*. Nampak macam tak tinggi mana. Tapi trek dia curam, berbatu, dan masa ni... gelap gelita.",
+   "vo": "Gunung Baling ni bukit *batu kapur*. Tinggi dia *{546 meter|lima ratus empat puluh enam meter}*. Nampak macam tak tinggi mana. Tapi trek dia curam, berbatu, dan masa ni, gelap gelita.",
    "clips": [
     [
      "4617",
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "vo": "Kambing apa yang diorang cari tu? Rupanya checkpoint kedua trek ni memang ada gua... nama dia *Gua Kambing*.",
+   "vo": "Kambing apa yang diorang cari tu? Rupanya checkpoint kedua trek ni memang ada gua, nama dia *Gua Kambing*.",
    "clips": [
     [
      "4622",
@@ -161,7 +161,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "pad": 2.0
   },
   {
    "clips": [
@@ -181,7 +182,7 @@
    ]
   },
   {
-   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil. Tapi langit... dah mula *terang*.",
+   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil. Tapi langit, dah mula *terang*.",
    "clips": [
     [
      "4624",
@@ -310,7 +311,15 @@
       ]
      ]
     }
-   ]
+   ],
+   "pad": 1.6
   }
- ]
+ ],
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.15
+ }
 }

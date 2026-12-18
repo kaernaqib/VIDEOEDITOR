@@ -3,7 +3,7 @@ python render_doc.py data/doc/part1.json <folder footage> <folder kerja> <out.mp
 
 Spesifikasi part:
   {"part": 1, "of": 5, "hook": [3 baris], "hook_end": 4.2, "music": {"preset": "emotive", "gain": 0.09},
-   "voice": "<voice_id ElevenLabs>", "model": "eleven_v3",
+   "voice": "<voice_id ElevenLabs>", "model": "eleven_multilingual_v2", "voice_settings": {"speed": 1.15, "style": 0.5, ...},
    "beats": [ {"vo": "skrip", "clips": [...], "cards": [...]}, {"clips": [...]} (bunyi asal), ... ]}
 Skrip VO: *kata* = kata kunci kuning dalam caption; {546 M|lima ratus empat puluh enam meter} = papar | sebut.
 Klip: ["4589", in, out] (out null = ikut baki masa VO), ["4627", 9.2, "freeze"] = freeze frame,
@@ -50,13 +50,18 @@ def parse_units(script):
     return units
 
 
-def tts(text, voice, model, work, prev="", nxt=""):
+def tts(text, voice, model, work, prev="", nxt="", vs=None):
     os.makedirs(os.path.join(work, "vo"), exist_ok=True)
-    key = h(text, voice, model)
+    key = h(text, voice, model, vs, prev, nxt) if vs else h(text, voice, model)
     mp3, js = os.path.join(work, "vo", key + ".mp3"), os.path.join(work, "vo", key + ".json")
     if not os.path.exists(js):
         body = {"text": text, "model_id": model}
-        if model == "eleven_v3":
+        if vs:
+            body["voice_settings"] = vs
+            if model != "eleven_v3":
+                if prev: body["previous_text"] = prev
+                if nxt: body["next_text"] = nxt
+        elif model == "eleven_v3":
             body["voice_settings"] = {"stability": 0.5}
         else:
             body["voice_settings"] = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True}
@@ -180,7 +185,9 @@ def main(spec_p, src, work, out):
         if b.get("vo"):
             units = parse_units(b["vo"])
             spoken = " ".join(u["spoken"] for u in units)
-            mp3, words = tts(spoken, voice, model, work)
+            sp = lambda v: " ".join(x["spoken"] for x in parse_units(v)) if v else ""
+            mp3, words = tts(spoken, voice, model, work, sp(vos[bi - 1] if bi else ""),
+                             sp(vos[bi + 1] if bi + 1 < len(vos) else ""), S.get("voice_settings"))
             a = trim_silence(decode(mp3))
             vo_d = len(a) / SR
             if sum(u["n"] for u in units) != len(words):
