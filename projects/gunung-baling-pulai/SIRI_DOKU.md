@@ -13,6 +13,10 @@ Yang ada dalam setiap part:
 - lagu dijana ElevenLabs Music ikut bahagian (`music.eleven.sections`, setiap bahagian tamat pada `to_beat`, `gain` sendiri): adventurous masa mendaki, hopeful dan melonjak masa sampai puncak, piano reflektif masa freeze ilmu. Lagu turun sendiri bila VO bercakap. Epidemic Sound tak boleh dimuat turun (akaun tiada hak muat turun, 18 Dis);
 - -14 LUFS.
 
+## Status (18 Dis)
+
+Part 1 v5 diluluskan sebagai gaya. Part 2-5 dirender dengan gaya sama dari `scripts/build_doc_specs.py`, dan menunggu semakan. Kad Agent Studio: `projects/aermlkblkw55kz2a097y-p1` hingga `-p5`. Fail penuh 1080x1920 untuk `D:\Video\gunung-baling-pulai\partN.mp4` belum ada: render di PC dari spesifikasi. VO dan lagu dicache dalam folder kerja; kalau folder kerja baru, ia dijana semula guna kredit ElevenLabs.
+
 ## Pelan
 
 | Part | Tajuk | Footage | Ilmu (kad / freeze) |
