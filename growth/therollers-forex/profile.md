@@ -31,14 +31,17 @@ Dikemas kini: 17 Dis 2026 · **v2**: avatar + authority statement disahkan dia 1
 
 ## Titik sakit
 
-Perkataan di bawah dari **script yang dah lulus**, bukan dari DM sebenar. `[ISI SEBENAR]`: ganti / tambah dengan ayat sebenar dari DM, komen, group Telegram, soalan admin (minimum 5).
+**Draf ayat prospek (dicipta Claude atas arahan dia 18 Dis, bukan DM sebenar).** Guna untuk hook / slideshow "suara penonton" sebagai suara umum trader, bukan testimoni orang tertentu. Ganti dengan ayat betul bila admin dapat.
 
-- "Aku kena dapat balik." (lepas loss)
-- "Kali ni confirm naik."
-- "Nanti dia patah balik." (buang stop loss)
-- Ikut signal group lepas tu loss.
-- Tak ada masa tengok chart, kerja 9-5.
-- Tak tahu mana betul, mana scam.
+- "Bang, akaun saya MC lagi. Ni dah kali ketiga tahun ni."
+- "Kena SL je terus geram, masuk balik lot double. Last-last habis satu malam."
+- "Floating ratus pips, tak berani cut. Tunggu patah balik, tak patah-patah."
+- "Dah join tiga group signal, semua sama je. Ikut entry pun loss."
+- "Saya kerja office, takde masa nak tengok chart. Boleh ke belajar?"
+- "Isteri tanya untung ke tak, saya cakap on track. Padahal akaun merah."
+- "Ni scam ke tak? Saya dah serik."
+
+Ayat dari script lulus (16 Dis): "Aku kena dapat balik." · "Kali ni confirm naik." · "Nanti dia patah balik."
 
 ## Authority statement (dipilih 17 Dis)
 
