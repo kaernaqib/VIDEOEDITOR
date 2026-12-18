@@ -1,5 +1,5 @@
 # Hari 1 · "Penyakit trader" (Lepas Kena SL · Big G)
-18 Dis 2026 · Status: **draf untuk semakan** · Skill: `growth-video`
+18 Dis 2026 · Status: **draf untuk semakan** · Skill: `growth-video` · Google Doc untuk dia edit: https://docs.google.com/document/d/1D-B93h415DrAeV1eU-RFgCt3gUj-7cq89QyIQy5_i9c/edit (versi doc menang bila berbeza)
 
 ## 1. Topik
 - **Bucket:** Lepas Kena SL · **Gelang:** 2 (trader aktif yang kerap MC, revenge, buang SL)
