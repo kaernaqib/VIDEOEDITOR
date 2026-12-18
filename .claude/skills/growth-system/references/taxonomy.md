@@ -43,6 +43,7 @@ Guna label ni tepat (huruf kecil, ejaan sama) dalam `analysis.jsonl`, supaya `gr
 | `cerita` | "tahun lepas aku hampir ..." |
 | `kontras` | "semua orang buat X, aku buat Y" |
 | `rahsia` | "benda yang tak ada orang ajar" |
+| `suara penonton` | ayat sakit penonton dalam petikan atas gambar: “asyik mc trade xauusd” “sekali entry, floating ratus pips” (slideshow forex BM, Dis 2026) |
 
 ## `structure` (cara susun maklumat)
 
@@ -50,7 +51,7 @@ Guna label ni tepat (huruf kecil, ejaan sama) dalam `analysis.jsonl`, supaya `gr
 
 ## `visual` (cara tayang)
 
-`talking head`, `klip podcast`, `green screen`, `rakaman skrin`, `skrin carta`, `b-roll vo`, `teks skrin sahaja`, `dua orang`, `tunjuk / lukis` (whiteboard, cermin, atas carta), `jalanan / temubual`, `pov`, `demo produk`.
+`talking head`, `slideshow foto + teks`, `klip podcast`, `green screen`, `rakaman skrin`, `skrin carta`, `b-roll vo`, `teks skrin sahaja`, `dua orang`, `tunjuk / lukis` (whiteboard, cermin, atas carta), `jalanan / temubual`, `pov`, `demo produk`.
 
 `format` = `structure` × `visual`.
 
