@@ -12,7 +12,7 @@ Subcommand:
   matrix     matriks format (struktur x visual): bilangan, median outlier, ruang kosong
   powerwords frasa hook yang menang (lift ikut outlier), BM + English
   apify      jalankan actor Apify terus (REST) dan simpan dataset ke fail
-  coach      audit channel sendiri: N video terakhir vs sebelumnya, ikut bucket / hook / format
+  research   cari video pesaing yang sentuh topik sama, untuk substance sheet\n  coach      audit channel sendiri: N video terakhir vs sebelumnya, ikut bucket / hook / format
 
 Fail kerja: growth/<slug>/ (lihat growth-system/SKILL.md).
 """
@@ -554,6 +554,43 @@ def cmd_apify(a):
     cost = st_.get("usageTotalUsd")
     print(f"{st_['status']}: {len(items)} item -> {a.out}" + (f", kos ${cost:.3f}" if cost is not None else ""))
 
+
+# ---------- research (fasa 2: satu video) ----------
+
+def cmd_research(a):
+    """Cari video pesaing yang sentuh topik sama: transkrip + caption, susun ikut outlier."""
+    import os
+    d=a.data
+    rows={}
+    for fn in ("analysis.jsonl","scoredA.jsonl","scored.jsonl"):
+        p=os.path.join(d,fn)
+        if os.path.exists(p):
+            for r in load(p):
+                rows.setdefault(str(r["id"]),r)
+    T={}
+    tp=os.path.join(d,"transcripts.json")
+    if os.path.exists(tp):
+        T=json.load(open(tp,encoding="utf-8"))
+    kws=[k.lower() for k in a.keywords]
+    hits=[]
+    for vid,r in rows.items():
+        cap=(r.get("caption") or "")
+        tx=(T.get(vid) or {}).get("transcript") or ""
+        hay=(cap+" \n "+tx).lower()
+        found=[k for k in kws if k in hay]
+        if len(found)<a.min_match: continue
+        hits.append((len(found),r.get("outlier") or 0,vid,r,cap,tx,found))
+    hits.sort(key=lambda h:(-h[0],-h[1]))
+    print(f"{len(hits)} video sentuh topik ({', '.join(kws)}), {sum(1 for h in hits if h[5])} ada transkrip\n")
+    for n,o,vid,r,cap,tx,found in hits[:a.n]:
+        print(f"## {r.get('handle')} · {fmt(o)}x · padan: {', '.join(found)} · {r.get('url','')}")
+        print("CAP: "+cap.replace("\n"," ")[:200])
+        if tx:
+            low=tx.lower(); i=min([low.find(k) for k in found if low.find(k)>=0] or [0])
+            print("TX: ..."+tx[max(0,i-150):i+450].replace("\n"," ")+"...")
+        if r.get("angle"): print("SUDUT: "+str(r["angle"]))
+        print()
+
 # ---------- main ----------
 
 def main():
@@ -615,6 +652,13 @@ def main():
     s.add_argument("--last", type=int, default=7)
     s.add_argument("--hit", type=float, default=2.0)
     s.set_defaults(f=cmd_coach)
+
+    s = sp.add_parser("research", help="cari video pesaing yang sentuh topik sama (fasa 2)")
+    s.add_argument("data", help="folder growth/<slug>/data")
+    s.add_argument("keywords", nargs="+")
+    s.add_argument("--min-match", type=int, default=1)
+    s.add_argument("-n", type=int, default=12)
+    s.set_defaults(f=cmd_research)
 
     s = sp.add_parser("apify", help="jalankan actor Apify dan simpan dataset")
     s.add_argument("actor", help="cth. apify/instagram-reel-scraper")
