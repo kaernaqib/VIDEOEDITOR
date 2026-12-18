@@ -19,8 +19,8 @@ Bukti data = tema kata kunci caption dalam 676 video tier A (180 hari), median o
 
 | Bucket | Apa | Contoh video | Gelang | Bukti |
 |---|---|---|---|---|
-| **Lepas Loss** ★ | Bedah apa jadi dalam kepala dan tangan selepas SL: "aku kena dapat balik", naik lot, buang SL | "Apa jadi dalam kepala 5 minit lepas kena SL" · "Loss pertama tak bunuh akaun. Yang kedua bunuh." · "Kenapa kau tarik SL jauh sikit" | 2 | loss / MC: 12 akaun, med 0.48, top 69x. Pesaing buat dalam bentuk meme (`rahsiatrader`, `danial.fx`), tiada siapa bedah psikologinya |
-| **Trade Yang Kami Skip** ★ | Sir Arif tunjuk setup yang nampak cantik tapi tak cukup syarat; Big G: "tak entry pun satu keputusan" | "Setup ni cantik. Kami tak entry. Ni sebab." · "3 syarat sebelum aku tekan BUY" · "Malam CPI semua entry. Kami tutup chart." | 2-3 | hanya 5 akaun sentuh; `uotacademy` "tak perlu paksa entry" 14.6x, `cikgufx_` "1-2 setup sehari" 5.1x |
+| **Lepas Kena SL** ★ | Bedah apa jadi dalam kepala dan tangan selepas SL: "aku kena dapat balik", naik lot, buang SL | "Apa jadi dalam kepala 5 minit lepas kena SL" · "Loss pertama tak bunuh akaun. Yang kedua bunuh." · "Kenapa kau tarik SL jauh sikit" | 2 | loss / MC: 12 akaun, med 0.48, top 69x. Pesaing buat dalam bentuk meme (`rahsiatrader`, `danial.fx`), tiada siapa bedah psikologinya |
+| **Setup Yang Kami Tak Sentuh** ★ | Sir Arif tunjuk setup yang nampak cantik tapi tak cukup syarat; Big G: "tak entry pun satu keputusan" | "Setup ni cantik. Kami tak entry. Ni sebab." · "3 syarat sebelum aku tekan BUY" · "Malam CPI semua entry. Kami tutup chart." | 2-3 | hanya 5 akaun sentuh; `uotacademy` "tak perlu paksa entry" 14.6x, `cikgufx_` "1-2 setup sehari" 5.1x |
 | Malam News, Kami Tutup Chart | Counter kepada geng news night: kenapa newbie patut duduk diam, apa nak buat sebaliknya | "NFP malam ni. Ni apa kami buat: tak buat apa-apa." | 2 | news: 10 akaun (sesak), med 0.41, top 21x; sudut "tak entry" kosong |
 | Bedah MC | Kes akaun burn sebenar (ahli, tanpa nama, dengan izin): apa jadi langkah demi langkah | "Akaun RM[ISI] burn dalam 3 hari. Ni urutannya." | 2 | `rahsiatrader` "MC Jumaat" 1.7x, "5 kali SL" 1.6x. Perlu kes sebenar `[ISI SEBENAR]` |
 | Lot & Risk Tenang | Saiz lot, risk 1-2%, kenapa lot besar bunuh kepala dulu sebelum akaun | "0.01 lot pun boleh buat kau MC. Ni macam mana." | 2 | risk / lot: 11 akaun, med 0.36, top 14.9x (`wan.owlfx` "emosi bila capital besar") |
@@ -44,8 +44,8 @@ Bukti data = tema kata kunci caption dalam 676 video tier A (180 hari), median o
 
 ## 3. Pilihan 3-2-1 (cadangan)
 
-- Sempit 1: **Lepas Loss** (gelang 2)
-- Sempit 2: **Trade Yang Kami Skip** (gelang 2-3)
+- Sempit 1: **Lepas Kena SL** (gelang 2)
+- Sempit 2: **Setup Yang Kami Tak Sentuh** (gelang 2-3)
 - Luas: **Trader Makan Gaji** (gelang 4)
 - Chaos: 1 slot seminggu dari senarai chaos
 
@@ -53,17 +53,17 @@ Simpanan: Trading Bukan Judi (luas, data terkuat), Malam News Kami Tutup Chart, 
 
 ## 4. Pelan batch 1 (7 hari)
 
-Topik sebenar akan diganti / diperkuat dengan Top 50 (`growth-top50`). Jurucakap ikut peranan: Sir Arif = chart, Big G = kenapa.
+Ditulis dalam suara character (`social-video-scripts/references/characters/`, `style/forex-house-style.md`). Ayat dalam petikan = cadangan hook / teks skrin, bukan script penuh. Topik akan diperkuat dengan Top 50.
 
-| Hari | Bucket | Gelang | Idea | Jurucakap |
-|---|---|---|---|---|
-| 1 | Lepas Loss | 2 | Apa jadi dalam kepala 5 minit lepas kena SL | Big G |
-| 2 | Trader Makan Gaji | 4 | Kerja 9-5? Satu-satunya session yang masuk akal waktu Malaysia | Sir Arif |
-| 3 | Trade Yang Kami Skip | 2-3 | Setup ni cantik. Kami tak entry. Ni sebab. | Arif → Big G |
-| 4 | Lepas Loss | 2 | Kenapa kau tarik SL "jauh sikit" (dan apa sebenarnya yang kau takut) | Big G |
-| 5 | Trader Makan Gaji | 4 | Balik kerja penat: 3 soalan sebelum buka chart | Big G |
-| 6 | Trade Yang Kami Skip | 2 | Malam CPI semua entry. Kami tutup chart. | Arif → Big G |
-| 7 | Chaos | 1-4 | Slideshow teks: surat Big G kepada diri dia masa akaun pertama burn `[ISI SEBENAR]` | Big G |
+| Hari | Bucket | Hook | Siapa |
+|---|---|---|---|
+| 1 | Lepas Kena SL | "Abang kakak kena SL sekali, lepas tu terus jadi orang lain." (5 minit lepas SL tu waktu paling bahaya) | Big G |
+| 2 | Trader Makan Gaji | "Balik kerja terus buka chart? Korang trade waktu yang salah." (session yang masuk akal waktu Malaysia) | Sir Arif |
+| 3 | Setup Yang Kami Tak Sentuh | "Setup ni cantik gila. Kami tak sentuh langsung." (Arif tunjuk di chart, Big G tutup dengan kenapa) | Arif → Big G |
+| 4 | Lepas Kena SL | "SL nak kena cium, terus tarik jauh sikit. Abang kakak sebenarnya takut apa?" | Big G |
+| 5 | Trader Makan Gaji | "Balik kerja penat, kepala serabut, tangan gatal nak entry. Tanya 3 benda ni dulu." | Big G |
+| 6 | Setup Yang Kami Tak Sentuh | "Malam CPI semua orang sauk. Kami tutup laptop." | Arif → Big G |
+| 7 | Chaos | Slideshow teks: "Kalau saya boleh cakap dengan diri saya masa akaun pertama MC..." `[ISI CERITA SEBENAR]` | Big G |
 
 Nota: hook "Loss pertama tak pernah bunuh akaun" dah dipakai dalam ads batch 16 Dis (versi ujian). Untuk organic, guna sudut lain supaya tak ulang.
 

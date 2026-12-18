@@ -66,6 +66,8 @@ Outlier = views ÷ purata views channel tu dalam 90 hari **sebelum** video (perl
 
 ## Peraturan
 
+- **Bahasa manusia, bukan bahasa AI.** Nama bucket, idea video dan hook ditulis dalam suara character brand tu (forex: `social-video-scripts/references/characters/` + `style/forex-house-style.md`: "abang kakak", "korang", kena SL, MC, floating, sauk, entry rasa-rasa). Laporan kepada dia pun BM santai macam bercakap: ayat pendek, kurang jadual dan istilah formal.
+
 - Data awam sahaja. Jangan scrape akaun peribadi orang biasa.
 - **Beritahu anggaran kos sebelum scrape.** Lebih USD 5: tanya dulu.
 - Setiap laporan nyatakan julat tarikh dan bilangan video. Corak = hipotesis dari set data tu, bukan hukum. n < 3 = jangan buat kesimpulan.

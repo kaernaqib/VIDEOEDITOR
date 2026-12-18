@@ -25,14 +25,14 @@
  ],
  "buckets": [
   {
-   "name": "Lepas Loss",
+   "name": "Lepas Kena SL",
    "kind": "sempit",
    "ring": 2,
    "chosen": true,
    "evidence": "loss/MC 12 akaun, med 0.48, top 69x; pesaing buat meme sahaja"
   },
   {
-   "name": "Trade Yang Kami Skip",
+   "name": "Setup Yang Kami Tak Sentuh",
    "kind": "sempit",
    "ring": 2,
    "chosen": true,
@@ -113,44 +113,44 @@
  "batch1": [
   {
    "day": 1,
-   "bucket": "Lepas Loss",
-   "idea": "Apa jadi dalam kepala 5 minit lepas kena SL",
+   "bucket": "Lepas Kena SL",
+   "idea": "Abang kakak kena SL sekali, lepas tu terus jadi orang lain.",
    "speaker": "Big G"
   },
   {
    "day": 2,
    "bucket": "Trader Makan Gaji",
-   "idea": "Kerja 9-5? Satu-satunya session yang masuk akal waktu Malaysia",
+   "idea": "Balik kerja terus buka chart? Korang trade waktu yang salah.",
    "speaker": "Sir Arif"
   },
   {
    "day": 3,
-   "bucket": "Trade Yang Kami Skip",
-   "idea": "Setup ni cantik. Kami tak entry. Ni sebab.",
+   "bucket": "Setup Yang Kami Tak Sentuh",
+   "idea": "Setup ni cantik gila. Kami tak sentuh langsung.",
    "speaker": "Arif → Big G"
   },
   {
    "day": 4,
-   "bucket": "Lepas Loss",
-   "idea": "Kenapa kau tarik SL jauh sikit",
+   "bucket": "Lepas Kena SL",
+   "idea": "SL nak kena cium, terus tarik jauh sikit. Abang kakak sebenarnya takut apa?",
    "speaker": "Big G"
   },
   {
    "day": 5,
    "bucket": "Trader Makan Gaji",
-   "idea": "Balik kerja penat: 3 soalan sebelum buka chart",
+   "idea": "Balik kerja penat, kepala serabut, tangan gatal nak entry. Tanya 3 benda ni dulu.",
    "speaker": "Big G"
   },
   {
    "day": 6,
-   "bucket": "Trade Yang Kami Skip",
-   "idea": "Malam CPI semua entry. Kami tutup chart.",
+   "bucket": "Setup Yang Kami Tak Sentuh",
+   "idea": "Malam CPI semua orang sauk. Kami tutup laptop.",
    "speaker": "Arif → Big G"
   },
   {
    "day": 7,
    "bucket": "Chaos",
-   "idea": "Slideshow teks: surat Big G kepada diri masa akaun pertama burn",
+   "idea": "Kalau saya boleh cakap dengan diri saya masa akaun pertama MC... [ISI CERITA SEBENAR]",
    "speaker": "Big G"
   }
  ]
