@@ -1,0 +1,494 @@
+{
+ "part": 4,
+ "of": 5,
+ "series": "2 GUNUNG 2 HARI",
+ "title": "Part 4: Gunung Pulai (warm-up lagi, daki gelap, puncak 620 m, photobomb, kilas balik Baling) + artifak 17,000 tahun",
+ "hook": [
+  "GUNUNG PULAI",
+  "620 M",
+  "17,000 TAHUN"
+ ],
+ "hook_end": 6.5,
+ "voice": "VbhRlZCHaUh9hxeUyRBD",
+ "model": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.15
+ },
+ "music": {
+  "gain": 0.2,
+  "vo_duck": 0.42,
+  "speech_duck": 0.4,
+  "eleven": {
+   "global": [
+    "modern cinematic travel vlog music",
+    "instrumental",
+    "balanced drama, not epic",
+    "acoustic and electronic blend"
+   ],
+   "avoid": [
+    "vocals",
+    "singing",
+    "lyrics",
+    "epic trailer",
+    "heavy orchestral",
+    "braams",
+    "extreme drama"
+   ],
+   "sections": [
+    {
+     "name": "1 intro",
+     "styles": [
+      "light ambient pulse",
+      "curious",
+      "anticipation",
+      "soft"
+     ],
+     "gain": 0.9,
+     "to_beat": 2
+    },
+    {
+     "name": "2 climb",
+     "styles": [
+      "adventurous",
+      "hype",
+      "upbeat percussion",
+      "indie folk electronic",
+      "claps and stomps",
+      "driving but light",
+      "fun"
+     ],
+     "gain": 0.9,
+     "to_beat": 8
+    },
+    {
+     "name": "3 build",
+     "styles": [
+      "building",
+      "anticipation",
+      "rising swell",
+      "drum build"
+     ],
+     "gain": 1.0,
+     "to_beat": 9
+    },
+    {
+     "name": "4 summit",
+     "styles": [
+      "relief",
+      "euphoric but calm",
+      "peaceful travel music",
+      "airy acoustic guitar",
+      "warm pads",
+      "gentle piano",
+      "breathtaking",
+      "serene"
+     ],
+     "gain": 1.15,
+     "to_beat": 12
+    },
+    {
+     "name": "5 story",
+     "styles": [
+      "calm",
+      "soft piano",
+      "ambient",
+      "reflective"
+     ],
+     "gain": 0.9,
+     "to_beat": 13
+    },
+    {
+     "name": "6 outro",
+     "styles": [
+      "hopeful",
+      "light travel groove",
+      "warm acoustic guitar",
+      "curious"
+     ],
+     "gain": 1.0,
+     "to_beat": null
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "vo": "Gunung kedua. Lebih tinggi, lebih curam. Dan dalam gua-gua gunung ni, ada jejak manusia berusia *{17,000|tujuh belas ribu}* tahun.",
+   "clips": [
+    [
+     "4854",
+     0,
+     null
+    ],
+    [
+     "4853",
+     6.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4792",
+     2.0,
+     10.0,
+     {
+      "kw": [
+       [
+        2.3,
+        "WARM-UP LAGI!"
+       ]
+      ],
+      "sfx": [
+       [
+        2.3,
+        "boing"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Ni Part empat. Jam empat pagi, hujan dah berhenti. Misi diteruskan.",
+   "clips": [
+    [
+     "4844",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4793",
+     0,
+     10
+    ]
+   ]
+  },
+  {
+   "vo": "Gunung Pulai tak boleh naik suka-suka. Kena ada *guide* tempatan, dan permit Jabatan Perhutanan. Trek dia? Hampir *menegak*.",
+   "clips": [
+    [
+     "4848",
+     0,
+     null,
+     {
+      "eq": "gamma=1.2"
+     }
+    ],
+    [
+     "4850",
+     0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Kena",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "GUNUNG PULAI"
+      ],
+      [
+       "text",
+       "Wajib guide tempatan + permit perhutanan"
+      ],
+      [
+       "text",
+       "Naik ~2 jam, panjat batu hampir menegak"
+      ],
+      [
+       "src",
+       "Sumber: Gunung Bagging (2024)"
+      ]
+     ]
+    }
+   ],
+   "pad": 1.2
+  },
+  {
+   "clips": [
+    [
+     "4846",
+     2.0,
+     8.5
+    ],
+    [
+     "4846",
+     11.8,
+     13.7
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4847",
+     16.8,
+     21.5,
+     {
+      "sfx": [
+       [
+        20.5,
+        "boing"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4849",
+     0,
+     6,
+     {
+      "punch": [
+       1.8
+      ]
+     }
+    ],
+    [
+     "4795",
+     0,
+     7.7
+    ]
+   ]
+  },
+  {
+   "vo": "Dan bila langit mula cerah...",
+   "clips": [
+    [
+     "4870",
+     0,
+     null
+    ],
+    [
+     "4871",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4872",
+     0,
+     6,
+     {
+      "kw": [
+       [
+        0.3,
+        "PUNCAK PULAI"
+       ]
+      ]
+     }
+    ],
+    [
+     "4875",
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4856",
+     0,
+     4.5,
+     {
+      "kw": [
+       [
+        0.3,
+        "PHOTOSHOOT"
+       ]
+      ]
+     }
+    ],
+    [
+     "4857",
+     0,
+     7.5,
+     {
+      "kw": [
+       [
+        4.0,
+        "PHOTOBOMB!"
+       ]
+      ],
+      "sfx": [
+       [
+        4.0,
+        "scratch"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4799",
+     0,
+     6.6
+    ],
+    [
+     "4603",
+     0,
+     1.6,
+     {
+      "flash": [
+       [
+        0.05,
+        "SEMALAM",
+        "film"
+       ]
+      ],
+      "kw": [
+       [
+        0.1,
+        "SEMALAM: BALING"
+       ]
+      ]
+     }
+    ],
+    [
+     "4799",
+     6.6,
+     10.0,
+     {
+      "punch": [
+       6.7
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Tapi rahsia sebenar Gunung Pulai ada dalam perut dia. Tahun 2020, Jabatan Warisan Negara jumpa lebih *100 artifak* zaman batu dalam gua-gua di sini. Alat batu, serpihan tembikar, cengkerang siput. Umur dia? Dianggar *{17,000|tujuh belas ribu}* tahun. Dan orang tempatan ada cerita sendiri: di Gua Kelambu, kononnya Sang Kelembai sumpah tetamu kenduri yang bising, jadi *batu*.",
+   "clips": [
+    [
+     "4854",
+     8.0,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Tahun",
+     "end": "Umur",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "GUA GUNUNG PULAI"
+      ],
+      [
+       "big",
+       "100+"
+      ],
+      [
+       "text",
+       "artifak Paleolitik: alat batu, tembikar, cengkerang siput (Gua Kelambu, Gua Tembus, Gua Akar)"
+      ]
+     ]
+    },
+    {
+     "at": "Umur",
+     "end": "Dan",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "GUA GUNUNG PULAI"
+      ],
+      [
+       "big",
+       "17,000"
+      ],
+      [
+       "text",
+       "tahun: anggaran umur penempatan awal di sini"
+      ],
+      [
+       "src",
+       "Sumber: Jabatan Warisan Negara (Jan 2020)"
+      ]
+     ]
+    },
+    {
+     "at": "Dan",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "LEGENDA"
+      ],
+      [
+       "title",
+       "SANG KELEMBAI"
+      ],
+      [
+       "text",
+       "Cerita orang tempatan: tetamu kenduri yang bising disumpah jadi batu di Gua Kelambu"
+      ],
+      [
+       "src",
+       "Sumber: Kosmo"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Dua gunung, *settle*. Tapi cabaran sebenar belum habis. Jambatan untuk balik, dah tak ada. Tengok *Part 5* lepas ni.",
+   "clips": [
+    [
+     "4878",
+     3.0,
+     null
+    ],
+    [
+     "5194",
+     0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Tengok",
+     "y": 0.4,
+     "rows": [
+      [
+       "pill",
+       "BERSAMBUNG"
+      ],
+      [
+       "title",
+       "TENGOK PART 5 LEPAS NI →"
+      ],
+      [
+       "text",
+       "Jambatan dah roboh"
+      ]
+     ]
+    }
+   ],
+   "pad": 2.6
+  }
+ ]
+}

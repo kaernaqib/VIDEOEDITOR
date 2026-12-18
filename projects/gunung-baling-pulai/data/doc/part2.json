@@ -1,0 +1,716 @@
+{
+ "part": 2,
+ "of": 5,
+ "series": "2 GUNUNG 2 HARI",
+ "title": "Part 2: Atas puncak Baling (live, lautan awan, ESOK: PULAI, turun) + bukit batu kapur gudang biodiversiti",
+ "hook": [
+  "ATAS",
+  "PUNCAK",
+  "BALING"
+ ],
+ "hook_end": 6.5,
+ "voice": "VbhRlZCHaUh9hxeUyRBD",
+ "model": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.15
+ },
+ "music": {
+  "gain": 0.2,
+  "vo_duck": 0.42,
+  "speech_duck": 0.4,
+  "eleven": {
+   "global": [
+    "modern cinematic travel vlog music",
+    "instrumental",
+    "balanced drama, not epic",
+    "acoustic and electronic blend"
+   ],
+   "avoid": [
+    "vocals",
+    "singing",
+    "lyrics",
+    "epic trailer",
+    "heavy orchestral",
+    "braams",
+    "extreme drama"
+   ],
+   "sections": [
+    {
+     "name": "1 fun",
+     "styles": [
+      "playful",
+      "light",
+      "ukulele and claps",
+      "quirky pizzicato",
+      "fun travel vlog"
+     ],
+     "gain": 0.9,
+     "to_beat": 2
+    },
+    {
+     "name": "2 summit",
+     "styles": [
+      "relief",
+      "euphoric but calm",
+      "peaceful travel music",
+      "airy acoustic guitar",
+      "warm pads",
+      "gentle piano",
+      "breathtaking",
+      "serene"
+     ],
+     "gain": 1.15,
+     "to_beat": 8
+    },
+    {
+     "name": "3 story",
+     "styles": [
+      "calm",
+      "soft piano",
+      "ambient",
+      "reflective"
+     ],
+     "gain": 0.9,
+     "to_beat": 9
+    },
+    {
+     "name": "4 climb",
+     "styles": [
+      "adventurous",
+      "hype",
+      "upbeat percussion",
+      "indie folk electronic",
+      "claps and stomps",
+      "driving but light",
+      "fun"
+     ],
+     "gain": 0.9,
+     "to_beat": 12
+    },
+    {
+     "name": "5 outro",
+     "styles": [
+      "hopeful",
+      "light travel groove",
+      "warm acoustic guitar",
+      "curious"
+     ],
+     "gain": 1.0,
+     "to_beat": null
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "vo": "Sampai je puncak, semua orang sibuk nak *live*. Masalahnya...",
+   "clips": [
+    [
+     "4627",
+     17.5,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4627",
+     22.4,
+     23.87,
+     {
+      "sfx": [
+       [
+        23.2,
+        "boing"
+       ]
+      ],
+      "punch": [
+       22.5
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Ni Part dua. Atas puncak Gunung Baling, bawah kaki diorang... *lautan awan*.",
+   "clips": [
+    [
+     "4594",
+     0,
+     null
+    ],
+    [
+     "4629",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4765",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4766",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4767",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4768",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4769",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4770",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4771",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4772",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4773",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4774",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4775",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4776",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4628",
+     3.0,
+     9.5,
+     {
+      "kw": [
+       [
+        7.0,
+        "ESOK: PULAI"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Yang sana tu, Gunung *Pulai*. Target esok. Lebih tinggi, *{620 meter|enam ratus dua puluh meter}*. Jarak dua puncak ni, lebih kurang *{3 km|tiga kilometer}* je.",
+   "clips": [
+    [
+     "4628",
+     9.5,
+     null
+    ],
+    [
+     "4630",
+     4.0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Gunung",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "BALING VS PULAI"
+      ],
+      [
+       "bars",
+       [
+        [
+         "Gunung Baling",
+         546
+        ],
+        [
+         "Gunung Pulai",
+         620
+        ]
+       ],
+       "m"
+      ],
+      [
+       "text",
+       "Jarak antara dua puncak: ~3 km"
+      ],
+      [
+       "src",
+       "Sumber: Gunung Bagging (2024)"
+      ]
+     ]
+    }
+   ],
+   "pad": 1.5
+  },
+  {
+   "clips": [
+    [
+     "4640",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4641",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4642",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4643",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4644",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4645",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4646",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4647",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4648",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4649",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4650",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4651",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4652",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4653",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4631",
+     0,
+     4,
+     {
+      "kw": [
+       [
+        0.3,
+        "TAHNIAH!"
+       ]
+      ],
+      "sfx": [
+       [
+        0.4,
+        "ding"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Tapi tahu tak, bukit batu kapur macam ni sebenarnya *gudang* biodiversiti? Lebih seribu dua ratus spesies tumbuhan berbunga hidup atas bukit batu kapur Semenanjung. Tu kira-kira *14 peratus* flora Semenanjung. Dan satu daripada lima spesies tu *endemik*. Tak jumpa tempat lain dalam dunia.",
+   "clips": [
+    [
+     "4594",
+     3.0,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Lebih",
+     "end": "Dan",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "BUKIT BATU KAPUR"
+      ],
+      [
+       "big",
+       "1,216"
+      ],
+      [
+       "text",
+       "spesies tumbuhan berbunga hidup di bukit batu kapur Semenanjung, kira-kira 14% flora Semenanjung"
+      ]
+     ]
+    },
+    {
+     "at": "Dan",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "BUKIT BATU KAPUR"
+      ],
+      [
+       "big",
+       "21%"
+      ],
+      [
+       "text",
+       "daripadanya endemik: hanya ada di Semenanjung, tiada di tempat lain"
+      ],
+      [
+       "src",
+       "Sumber: Clements et al., \"Limestone Karsts of Southeast Asia\", BioScience (2006)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Lepas puas tengok awan, misi seterusnya: *turun*. Dan turun batu kapur ni, lagi seram dari naik.",
+   "clips": [
+    [
+     "4630",
+     0,
+     null
+    ],
+    [
+     "4607",
+     0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4632",
+     3.0,
+     8.1
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4633",
+     14.5,
+     22.0,
+     {
+      "sfx": [
+       [
+        15.2,
+        "boing"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Gunung pertama, *settle*. Tapi perut dah mula berbunyi. Part tiga: *carbo loading*. Tengok lepas ni.",
+   "clips": [
+    [
+     "4633",
+     0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Part",
+     "y": 0.4,
+     "rows": [
+      [
+       "pill",
+       "BERSAMBUNG"
+      ],
+      [
+       "title",
+       "TENGOK PART 3 LEPAS NI →"
+      ],
+      [
+       "text",
+       "Carbo loading & malam hujan"
+      ]
+     ]
+    }
+   ],
+   "pad": 2.6
+  }
+ ]
+}

@@ -60,7 +60,7 @@ def render(card, out):
             y += 14
         elif k == "big":
             f = F(ANTON, r[3] if len(r) > 3 else 200); col = hexrgb(r[2]) if len(r) > 2 else YEL
-            d.text((pad, y - 10), r[1], font=f, fill=col); y += int(f.size * 1.08)
+            bb = d.textbbox((pad, y), r[1], font=f); d.text((pad, y - (bb[1] - y)), r[1], font=f, fill=col); y += (bb[3] - bb[1]) + 28
         elif k == "text":
             f = F(INTER_B, card.get("text_size", 40))
             for ln in wrap(d, r[1], f, inner):

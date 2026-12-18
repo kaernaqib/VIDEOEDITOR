@@ -1,0 +1,523 @@
+{
+ "part": 3,
+ "of": 5,
+ "series": "2 GUNUNG 2 HARI",
+ "title": "Part 3: Carbo loading (#1-#4) & malam hujan di pekan Baling + Peristiwa Baling 1955",
+ "hook": [
+  "CARBO",
+  "LOADING",
+  "DULU GUYS"
+ ],
+ "hook_end": 6.5,
+ "voice": "VbhRlZCHaUh9hxeUyRBD",
+ "model": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.15
+ },
+ "music": {
+  "gain": 0.2,
+  "vo_duck": 0.42,
+  "speech_duck": 0.4,
+  "eleven": {
+   "global": [
+    "modern cinematic travel vlog music",
+    "instrumental",
+    "balanced drama, not epic",
+    "acoustic and electronic blend"
+   ],
+   "avoid": [
+    "vocals",
+    "singing",
+    "lyrics",
+    "epic trailer",
+    "heavy orchestral",
+    "braams",
+    "extreme drama"
+   ],
+   "sections": [
+    {
+     "name": "1 fun",
+     "styles": [
+      "playful",
+      "light",
+      "ukulele and claps",
+      "quirky pizzicato",
+      "fun travel vlog"
+     ],
+     "gain": 0.9,
+     "to_beat": 7
+    },
+    {
+     "name": "2 rain",
+     "styles": [
+      "mellow",
+      "lo-fi",
+      "night rain mood",
+      "soft keys",
+      "slightly uncertain"
+     ],
+     "gain": 0.9,
+     "to_beat": 10
+    },
+    {
+     "name": "3 story",
+     "styles": [
+      "calm",
+      "soft piano",
+      "ambient",
+      "reflective"
+     ],
+     "gain": 0.9,
+     "to_beat": 11
+    },
+    {
+     "name": "4 outro",
+     "styles": [
+      "hopeful",
+      "light travel groove",
+      "warm acoustic guitar",
+      "curious"
+     ],
+     "gain": 1.0,
+     "to_beat": null
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "clips": [
+    [
+     "4599",
+     0,
+     1.7
+    ],
+    [
+     "4753",
+     2.3,
+     4.2
+    ],
+    [
+     "4591",
+     0,
+     1.8
+    ],
+    [
+     "4785",
+     0,
+     2.0,
+     {
+      "sfx": [
+       [
+        1.6,
+        "boing"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Ni Part tiga. Dalam dua hari, ayat ni keluar *berkali-kali*. Carbo loading. Dan sebenarnya, benda ni memang wujud dalam sains sukan.",
+   "clips": [
+    [
+     "4598",
+     0,
+     null
+    ],
+    [
+     "4635",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "vo": "Atlet ketahanan makan lebih karbohidrat sebelum acara, supaya otot simpan lebih banyak *glikogen*, bahan api tenaga. Geng ni? Ambil serius. Sangat serius.",
+   "clips": [
+    [
+     "4636",
+     0,
+     null
+    ],
+    [
+     "4707",
+     0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Atlet",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "CARBO LOADING"
+      ],
+      [
+       "title",
+       "ISI TANGKI GLIKOGEN"
+      ],
+      [
+       "text",
+       "Strategi atlet ketahanan: tambah karbohidrat sebelum aktiviti panjang supaya otot simpan lebih glikogen, sumber tenaga utama."
+      ]
+     ]
+    }
+   ],
+   "pad": 1.2
+  },
+  {
+   "clips": [
+    [
+     "4599",
+     0,
+     6,
+     {
+      "kw": [
+       [
+        0.4,
+        "CARBO LOADING #1"
+       ]
+      ],
+      "sfx": [
+       [
+        0.5,
+        "ding"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4753",
+     2.3,
+     8.6,
+     {
+      "kw": [
+       [
+        2.5,
+        "CARBO LOADING #2"
+       ]
+      ],
+      "sfx": [
+       [
+        2.5,
+        "ding"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4736",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4737",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4738",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4739",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4740",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4741",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4742",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4743",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4744",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4745",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ],
+    [
+     "4746",
+     0.6,
+     0.9,
+     {
+      "sfx": [
+       [
+        0.62,
+        "shutter"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4591",
+     0,
+     13,
+     {
+      "kw": [
+       [
+        0.4,
+        "CARBO LOADING #3"
+       ]
+      ],
+      "punch": [
+       11.2
+      ],
+      "sfx": [
+       [
+        0.5,
+        "ding"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Malam tu, hujan turun lebat atas pekan Baling. Tapi tetap...",
+   "clips": [
+    [
+     "4791",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4785",
+     0,
+     11,
+     {
+      "kw": [
+       [
+        0.4,
+        "CARBO LOADING #4"
+       ]
+      ],
+      "sfx": [
+       [
+        0.5,
+        "ding"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4786",
+     0,
+     11.1
+    ]
+   ]
+  },
+  {
+   "vo": "Pekan kecil ni sebenarnya pernah masuk buku sejarah. Disember 1955, Tunku Abdul Rahman duduk semeja dengan ketua komunis, *Chin Peng*, di sebuah sekolah di Baling. Rundingan tu gagal. Tapi ia jadi antara detik penting sebelum *merdeka*.",
+   "clips": [
+    [
+     "4786",
+     2.5,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Disember",
+     "end": "Rundingan",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "PERISTIWA BALING"
+      ],
+      [
+       "big",
+       "28-29 DIS 1955",
+       "#f6d34a",
+       110
+      ],
+      [
+       "text",
+       "Tunku Abdul Rahman bertemu Chin Peng (PKM) di Government English School, Baling"
+      ]
+     ]
+    },
+    {
+     "at": "Rundingan",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "PERISTIWA BALING"
+      ],
+      [
+       "title",
+       "RUNDINGAN GAGAL"
+      ],
+      [
+       "text",
+       "PKM tolak tawaran pengampunan. Tunku teruskan langkah ke kemerdekaan 1957."
+      ],
+      [
+       "src",
+       "Sumber: Nor Azlah Sham Rambely, AHJMM UUM (2026); rekod Baling Talks"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Hujan tak berhenti. Esok subuh, gunung kedua. Jadi ke tak? Tengok *Part 4* lepas ni.",
+   "clips": [
+    [
+     "4786",
+     6.0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Tengok",
+     "y": 0.4,
+     "rows": [
+      [
+       "pill",
+       "BERSAMBUNG"
+      ],
+      [
+       "title",
+       "TENGOK PART 4 LEPAS NI →"
+      ],
+      [
+       "text",
+       "Gunung Pulai, 620 m"
+      ]
+     ]
+    }
+   ],
+   "pad": 2.6
+  }
+ ]
+}
