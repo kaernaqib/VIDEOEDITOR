@@ -13,83 +13,93 @@
   "gain": 0.3,
   "eleven": {
    "global": [
-    "cinematic adventure documentary score",
+    "modern cinematic travel vlog music",
     "instrumental",
-    "110 bpm",
-    "modern orchestral hybrid"
+    "balanced drama, not epic",
+    "acoustic and electronic blend"
+   ],
+   "avoid": [
+    "vocals",
+    "singing",
+    "lyrics",
+    "epic trailer",
+    "heavy orchestral",
+    "braams",
+    "extreme drama"
    ],
    "sections": [
     {
-     "name": "Night intro",
+     "name": "Intro",
      "styles": [
-      "mysterious",
-      "low drone",
-      "ticking percussion",
+      "light ambient pulse",
+      "curious",
       "anticipation",
-      "building"
+      "soft"
      ],
      "to_beat": 1,
      "gain": 0.9
     },
     {
-     "name": "Adventure climb",
+     "name": "Climb",
      "styles": [
       "adventurous",
-      "driving toms",
-      "pulsing staccato strings",
-      "determined",
-      "energetic"
-     ],
-     "to_beat": 7,
-     "gain": 0.75
-    },
-    {
-     "name": "Rising to dawn",
-     "styles": [
-      "crescendo",
-      "rising strings",
-      "tension building",
-      "drum roll"
+      "hype",
+      "upbeat percussion",
+      "indie folk electronic",
+      "claps and stomps",
+      "driving but light",
+      "fun"
      ],
      "to_beat": 8,
-     "gain": 0.95
+     "gain": 0.9
     },
     {
-     "name": "Summit reveal",
+     "name": "Almost there",
      "styles": [
-      "hopeful",
-      "soaring",
-      "inspiring",
-      "triumphant",
-      "full orchestra",
-      "uplifting piano",
-      "climax"
+      "building",
+      "anticipation",
+      "rising swell",
+      "drum build"
      ],
      "to_beat": 9,
-     "gain": 1.35
+     "gain": 1.0
+    },
+    {
+     "name": "Summit relief",
+     "styles": [
+      "relief",
+      "euphoric but calm",
+      "peaceful travel music",
+      "airy acoustic guitar",
+      "warm pads",
+      "gentle piano",
+      "breathtaking",
+      "serene"
+     ],
+     "to_beat": 11,
+     "gain": 1.15
     },
     {
      "name": "Story",
      "styles": [
-      "reflective",
+      "calm",
       "soft piano",
-      "warm strings",
-      "gentle",
-      "calm"
+      "ambient",
+      "reflective"
      ],
-     "to_beat": 10,
-     "gain": 1.0
+     "to_beat": 12,
+     "gain": 0.9
     },
     {
      "name": "Outro",
      "styles": [
-      "inspiring",
-      "uplifting",
-      "hopeful resolve",
-      "warm"
+      "hopeful",
+      "light travel groove",
+      "warm acoustic guitar",
+      "curious"
      ],
      "to_beat": null,
-     "gain": 1.15
+     "gain": 1.0
     }
    ]
   }
@@ -123,7 +133,7 @@
    ]
   },
   {
-   "vo": "Ni Part satu. Jam *{1:33|satu tiga puluh tiga}* pagi. Kereta dah gerak ke Baling, Kedah. Sasaran pertama, Gunung *Baling*.",
+   "vo": "Jam *{1:33|satu tiga puluh tiga}* pagi. Misi bermula. Destinasi pertama, Gunung *Baling*, Kedah.",
    "clips": [
     [
      "4589",
@@ -156,7 +166,7 @@
    ]
   },
   {
-   "vo": "Gunung Baling ni bukit *batu kapur*. Tinggi dia *{546 meter|lima ratus empat puluh enam meter}*. Nampak macam tak tinggi mana. Tapi trek dia curam, berbatu, dan masa ni, gelap gelita.",
+   "vo": "Gunung Baling. Bukit *batu kapur*, tinggi *{546 meter|lima ratus empat puluh enam meter}*. Tak tinggi mana? Tunggu. Trek dia curam, berbatu, dan gelap gelita.",
    "clips": [
     [
      "4617",
@@ -263,7 +273,7 @@
    ]
   },
   {
-   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil. Tapi langit, dah mula *terang*.",
+   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil.",
    "clips": [
     [
      "4624",
@@ -274,11 +284,20 @@
      "4592",
      0,
      null
-    ],
+    ]
+   ]
+  },
+  {
+   "clips": [
     [
      "4626",
-     9.0,
-     null
+     4.9,
+     16.2,
+     {
+      "punch": [
+       13.0
+      ]
+     }
     ]
    ]
   },
@@ -300,7 +319,16 @@
    ]
   },
   {
-   "vo": "Tapi korang tahu tak, kenapa tempat ni dipanggil *Baling*? Ada dua cerita. Hikayat Merong Mahawangsa kaitkan dengan *Raja Bersiong*, raja zalim yang lari ke pedalaman. Tapi ahli sejarah lebih yakin nama ni datang dari bahasa Siam. *Ban Ling*. Ban, kampung. Ling, kera. Maksud dia... *Kampung Kera*.",
+   "clips": [
+    [
+     "4627",
+     11.0,
+     17.3
+    ]
+   ]
+  },
+  {
+   "vo": "Tapi korang tahu tak, kenapa tempat ni dipanggil *Baling*? Hikayat Merong Mahawangsa kaitkan dengan *Raja Bersiong*. Tapi ahli sejarah lebih yakin nama ni datang dari bahasa Siam. *Ban Ling*. Ban, kampung. Ling, kera. Maksud dia... *Kampung Kera*.",
    "clips": [
     [
      "4627",
@@ -310,7 +338,7 @@
    ],
    "cards": [
     {
-     "at": "Ada",
+     "at": "Hikayat",
      "end": "Ban",
      "y": 0.38,
      "rows": [
@@ -364,7 +392,7 @@
    ]
   },
   {
-   "vo": "Dan pagi ni, kampung kera tu ada bawah kaki diorang. Gunung pertama, *settle*. Part dua: apa yang jadi atas puncak.",
+   "vo": "Gunung pertama, *settle*. Tapi apa yang diorang jumpa atas puncak? Tengok *Part 2* lepas ni.",
    "clips": [
     [
      "4603",
@@ -379,7 +407,7 @@
    ],
    "cards": [
     {
-     "at": "Part",
+     "at": "Tengok",
      "y": 0.4,
      "rows": [
       [
@@ -388,12 +416,16 @@
       ],
       [
        "title",
-       "PART 2: APA JADI ATAS PUNCAK?"
+       "TENGOK PART 2 LEPAS NI →"
+      ],
+      [
+       "text",
+       "Atas puncak Gunung Baling"
       ]
      ]
     }
    ],
-   "pad": 1.6
+   "pad": 2.6
   }
  ],
  "voice_settings": {
@@ -401,6 +433,6 @@
   "similarity_boost": 0.8,
   "style": 0.5,
   "use_speaker_boost": true,
-  "speed": 1.15
+  "speed": 1.08
  }
 }
