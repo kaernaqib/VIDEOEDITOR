@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Studio</title>
+<meta name="claude:search" content="Papan strategi content gaya Sandcastles untuk satu brand: profil avatar, pesaing, positioning, bullseye 3-2-1, Top 50 video outlier dengan pilihan Ambil atau Langkau, matriks format, bank hook, pelan video dan laporan coach mingguan. Pengguna menanda pilihan dan menghantar arahan terus kepada Claude. Gelap hijau hutan dengan aksen koral.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Growth Studio: data lives in db (n/<slug> + n/<slug>/p/<part>), written by Claude (skills growth-*).
+   The page only writes the viewer's picks (c/<slug>, hk/<slug>) and sends (inbox/<id> + artifact comment). */
+:root{color-scheme:dark;--d:"Schibsted Grotesk",system-ui,sans-serif;--t:"Inter",system-ui,sans-serif;
+--bg:oklch(0.17 0.025 165);--deep:oklch(0.13 0.02 165);--sf:oklch(0.21 0.028 165);--sf2:oklch(0.25 0.03 165);--rule:oklch(0.32 0.03 165);
+--ink:oklch(0.95 0.015 95);--mu:oklch(0.76 0.02 120);--up:oklch(0.78 0.12 160);--ac:oklch(0.74 0.16 38);--ac-ink:oklch(0.18 0.03 38);--ac-bg:oklch(0.74 0.16 38 / .14)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--t);overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:12px}h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 10px}a{color:var(--ac)}small,.mu{color:var(--mu)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:var(--sf2);cursor:pointer}
+button.pri{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select,textarea{font-size:16px;background:var(--deep);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--deep);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.brand{font-family:var(--d);font-weight:800;font-size:20px;margin-right:auto}
+#niche{width:auto;min-height:44px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav a{flex:none;color:var(--mu);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a[aria-current]{background:var(--sf2);color:var(--ink)}
+main{padding:28px 0 80px}
+section[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.fig{background:var(--sf);border-radius:12px;padding:12px 14px}.fig b{display:block;font-family:var(--d);font-size:28px}
+.card{background:var(--sf);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.bars .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0}
+.bars .bar{height:14px;border-radius:7px;background:var(--rule)}.bars .bar i{display:block;height:100%;border-radius:7px;background:var(--up)}
+.bars .row.lo .bar i{background:var(--mu)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--sf2);margin:2px 4px 2px 0}
+.tag.ac{background:var(--ac-bg);color:var(--ac)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--mu);font-weight:500;position:sticky;top:0;background:var(--bg)}
+.pick{display:flex;gap:6px}.pick button{min-height:36px;padding:0 10px;font-size:14px}
+.pick button[aria-pressed=true].ya{background:var(--up);color:var(--ac-ink);border-color:var(--up)}
+.pick button[aria-pressed=true].no{background:var(--rule)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters button{min-height:36px;font-size:14px}.filters button[aria-pressed=true]{background:var(--ac-bg);color:var(--ac);border-color:var(--ac)}
+.mx{display:grid;gap:4px}.mx div{padding:8px;border-radius:8px;font-size:13px;background:var(--sf)}
+.mx .h{background:none;color:var(--mu)}.mx .e{border:1px dashed var(--ac);color:var(--ac);background:none}
+.lane{border-left:4px solid var(--rule);padding-left:12px;margin:12px 0}.lane.on{border-color:var(--ac)}
+.words{display:flex;flex-wrap:wrap;gap:8px}.words span{background:var(--sf);border-radius:8px;padding:6px 10px}
+.frame{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--rule);padding:10px 0}
+.frame button{min-height:36px;font-size:14px;flex:none}.frame button[aria-pressed=true]{background:var(--ac-bg);color:var(--ac);border-color:var(--ac)}
+.send{position:fixed;inset:auto 12px 12px auto;max-width:min(420px,calc(100% - 24px));background:var(--deep);border:1px solid var(--ac);border-radius:14px;padding:14px;z-index:9}
+.send[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:10px 16px;border-radius:10px;z-index:10}
+#toast[hidden]{display:none}
+.empty{padding:40px 0;color:var(--mu)}
+svg text{font:13px var(--t);fill:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><span class="brand">Growth Studio</span>
+    <label class="mu" for="niche">Niche</label><select id="niche"><option>Memuatkan…</option></select>
+    <button id="ask-btn" type="button">Hantar arahan ke Claude</button></div>
+  <nav id="nav">
+    <a href="#ringkasan">Ringkasan</a><a href="#pesaing">Pesaing</a><a href="#positioning">Positioning</a><a href="#bullseye">Bullseye</a><a href="#top50">Top 50</a><a href="#format">Format</a><a href="#hook">Hook</a><a href="#video">Video</a><a href="#coach">Coach</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p id="loading" class="empty">Memuatkan data niche…</p>
+
+  <section id="v-ringkasan" hidden>
+    <div class="hero">
+      <div>
+        <p class="mu" id="r-name"></p>
+        <h1 id="r-finding"></h1>
+        <div class="figs" id="r-figs"></div>
+        <p id="r-statement"></p>
+        <p class="mu" id="r-next"></p>
+      </div>
+      <div><svg id="r-bull" viewBox="0 0 400 400" role="img" aria-label="Bullseye 5 gelang dengan bucket yang dipilih" style="width:100%;max-width:440px;display:block;margin:auto"></svg></div>
+    </div>
+  </section>
+
+  <section id="v-pesaing" hidden><h2>Pesaing yang kita pantau</h2><p class="mu" id="w-meta"></p><div class="scroll"><table class="stack"><thead><tr><th>Akaun</th><th>Tier</th><th>Follower</th><th>Kenapa</th></tr></thead><tbody id="w-rows"></tbody></table></div></section>
+
+  <section id="v-positioning" hidden><h2>Mana sesak, mana kosong</h2><div class="grid" id="p-sum"></div><h2 style="margin-top:28px">Lorong</h2><div id="p-lanes"></div></section>
+
+  <section id="v-bullseye" hidden><h2>Bullseye dan 3-2-1</h2><div class="hero"><div id="b-rings"></div><div><h3>Bucket</h3><div id="b-buckets"></div></div></div><h2 style="margin-top:28px">Pelan batch 1</h2><div id="b-batch"></div></section>
+
+  <section id="v-top50" hidden>
+    <h2>Top 50 outlier</h2><p class="mu" id="t-meta">Tanya satu benda je: video ni kena dengan avatar kita, dan kitorang ada benda lain nak cakap? Ya, ambil. Tak, langkau.</p>
+    <div class="filters" id="t-filters"></div>
+    <div class="scroll"><table class="stack" id="t-table"><thead><tr><th>#</th><th>Akaun</th><th>Outlier</th><th>Bucket</th><th>Hook</th><th>Format</th><th>Ambil?</th></tr></thead><tbody id="t-rows"></tbody></table></div>
+    <p style="margin-top:14px"><button class="pri" id="t-send" type="button">Hantar pilihan ke Claude</button> <small id="t-count"></small></p>
+  </section>
+
+  <section id="v-format" hidden><h2>Format: struktur × visual</h2><p class="mu">Sel = bilangan video / median outlier. Garis putus = takde pesaing buat.</p><div class="scroll"><div class="mx" id="f-mx"></div></div></section>
+
+  <section id="v-hook" hidden><h2>Perkataan yang menang</h2><div class="words" id="h-win"></div><h3 style="margin-top:18px">Elak</h3><div class="words" id="h-lose"></div>
+    <h2 style="margin-top:28px">Bingkai hook bercakap</h2><p class="mu">Tekan "Suka" pada bingkai yang kena dengan suara kita. Claude utamakan yang ni.</p><div id="h-frames"></div>
+    <h2 style="margin-top:28px">Hook yang dah lulus</h2><div id="h-ok"></div></section>
+
+  <section id="v-video" hidden><h2>Video batch semasa</h2><div class="grid" id="v-cards"></div></section>
+
+  <section id="v-coach" hidden><h2 id="c-title">Coach</h2><p id="c-line"></p><div class="bars card" id="c-bars"></div>
+    <div class="grid" style="margin-top:14px"><div class="card"><h3>Buat lebih</h3><ul id="c-more"></ul></div><div class="card"><h3>Buat kurang</h3><ul id="c-less"></ul></div></div>
+    <p style="margin-top:14px"><button id="c-run" type="button">Minta Claude jalankan coach sekarang</button></p></section>
+</main>
+
+<div class="send" id="send" hidden role="dialog" aria-labelledby="s-h">
+  <h3 id="s-h">Hantar ke Claude</h3>
+  <p class="mu" id="s-what"></p>
+  <label for="s-extra" class="mu">Arahan tambahan (pilihan)</label>
+  <textarea id="s-extra" rows="3"></textarea>
+  <p style="margin-top:10px;display:flex;gap:8px"><button class="pri" id="s-go" type="button">Hantar</button><button id="s-x" type="button">Batal</button></p>
+  <p class="mu" id="s-note"></p>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>n==null?"-":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+"k":String(Math.round(n));
+const VIEWS=["ringkasan","pesaing","positioning","bullseye","top50","format","hook","video","coach"];
+let db=null,slug=null,N={},P={},picks={},likes={},filt="semua",pending=null;
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"ringkasan";
+  for(const x of VIEWS){$("#v-"+x).hidden=x!==v||!slug;}
+  for(const a of document.querySelectorAll("nav a"))a.toggleAttribute("aria-current",a.hash==="#"+v);}
+addEventListener("hashchange",route);
+
+/* ---------- render ---------- */
+function rBull(svg,b,big){
+  const rings=(b?.rings||[]).slice(0,5),cx=200,cy=200,R=[190,150,112,76,40];
+  const col=["oklch(0.25 0.03 165)","oklch(0.32 0.05 200)","oklch(0.45 0.1 95)","oklch(0.55 0.14 55)","oklch(0.62 0.18 30)"];
+  let s="";R.forEach((r,i)=>{s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col[i]}" stroke="oklch(0.17 0.025 165)" stroke-width="2"/>`});
+  const chosen=(b?.buckets||[]).filter(x=>x.chosen);
+  chosen.forEach((x,i)=>{const r=R[5-(x.ring||3)]-18,a=-Math.PI/2+i*2.1;const tx=cx+Math.cos(a)*r,ty=cy+Math.sin(a)*r;
+    const lx=Math.min(330,Math.max(70,tx));
+    s+=`<circle cx="${tx}" cy="${ty}" r="7" fill="var(--ink)"/><text x="${lx}" y="${ty+24}" text-anchor="middle" style="paint-order:stroke;stroke:oklch(0.13 0.02 165);stroke-width:4px">${esc(x.name)}</text>`});
+  s+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" style="font-weight:600">${esc((rings[0]?.who||"").split(":")[0].split(",")[0])}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" class="mu" style="fill:var(--mu)">gelang 1</text>`;
+  svg.innerHTML=s;}
+
+function render(){
+  const pr=N.profile||{},co=P.coach||{},b=P.bull||{};
+  $("#r-name").textContent=N.name||slug;
+  $("#r-finding").textContent=N.finding||"";
+  $("#r-figs").innerHTML=(N.figs||[]).map(f=>`<div class="fig"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("");
+  $("#r-statement").textContent=pr.statement?`Authority statement: ${pr.statement}`:"";
+  $("#r-next").textContent=N.next||"";
+  rBull($("#r-bull"),b);
+  const w=P.watch?.accounts||[];$("#w-meta").textContent=P.watch?.meta||"";
+  $("#w-rows").innerHTML=w.map(a=>`<tr><td><a href="https://www.tiktok.com/@${encodeURIComponent(a.handle)}">@${esc(a.handle)}</a></td><td>${esc(a.tier)}</td><td>${num(a.followers)}</td><td>${esc(a.why)}</td></tr>`).join("");
+  const pos=P.pos||{};
+  $("#p-sum").innerHTML=Object.entries(pos.summary||{}).map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><p><small>Sesak</small><br>${esc(v.sesak)}</p><p><small>Kosong</small><br><span style="color:var(--ac)">${esc(v.kosong)}</span></p></div>`).join("");
+  $("#p-lanes").innerHTML=(pos.lanes||[]).map((l,i)=>`<div class="lane ${i===pos.chosen?"on":""}"><h3>${esc(l.name)} ${i===pos.chosen?'<span class="tag ac">dipilih</span>':""}</h3><p>${esc(l.statement)}</p><small>Kenapa: ${esc(l.why)} · Risiko: ${esc(l.risk)}</small></div>`).join("");
+  $("#b-rings").innerHTML=(b.rings||[]).map(r=>`<p><span class="tag ${r.n===5?"":"ac"}">Gelang ${r.n}</span> ${esc(r.who)}</p>`).join("");
+  $("#b-buckets").innerHTML=(b.buckets||[]).map(x=>`<p>${x.chosen?'<span class="tag ac">dipilih</span>':'<span class="tag">simpanan</span>'} <b>${esc(x.name)}</b> <small>(${esc(x.kind)}, gelang ${esc(x.ring)})</small><br><small>${esc(x.evidence)}</small></p>`).join("");
+  $("#b-batch").innerHTML=`<div class="grid">${(b.batch1||[]).map(d=>`<div class="card"><small>Hari ${esc(d.day)} · ${esc(d.bucket)} · ${esc(d.speaker||"")}</small><p style="margin-top:6px">"${esc(d.idea)}"</p></div>`).join("")}</div>`;
+  rTop();rFmt();rHooks();
+  const V=P.videos?.items||[];
+  $("#v-cards").innerHTML=V.map(v=>`<div class="card"><small>Hari ${esc(v.day)} · ${esc(v.bucket)} · ${esc(v.who)}</small><h3 style="margin-top:6px">${esc(v.title)}</h3><p>"${esc(v.hook)}"</p><p><span class="tag">${esc(v.status||"draf")}</span> ${/^https:\/\//.test(v.doc||"")?`<a href="${esc(v.doc)}">Buka Google Doc</a>`:""}</p><button type="button" data-vid="${esc(v.day)}">Minta Claude ubah video ni</button></div>`).join("")||'<p class="empty">Belum ada video.</p>';
+  $("#c-title").textContent=co.date?`Coach · ${co.date}`:"Coach";
+  $("#c-line").textContent=co.sentence||"";
+  const mx=Math.max(1,...(co.types||[]).map(t=>t.med||0));
+  $("#c-bars").innerHTML=(co.types||[]).map(t=>`<div class="row ${t.med<mx*.1?"lo":""}"><span>${esc(t.t)} <small>(${esc(t.n)})</small></span><span class="bar"><i style="width:${Math.max(2,100*t.med/mx)}%"></i></span><b>${num(t.med)}</b></div>`).join("")+'<small>Median views setiap jenis content</small>';
+  $("#c-more").innerHTML=(co.more||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#c-less").innerHTML=(co.less||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#loading").hidden=true;route();
+}
+function rTop(){
+  const rows=P.top?.rows||[],star=new Set((P.bull?.buckets||[]).filter(x=>x.chosen).map(x=>x.name));
+  const bk=["semua","★ bucket kita",...[...new Set(rows.map(r=>r.bucket))]];
+  $("#t-filters").innerHTML=bk.map(x=>`<button type="button" data-f="${esc(x)}" aria-pressed="${x===filt}">${esc(x)}</button>`).join("");
+  const show=rows.filter(r=>filt==="semua"||(filt==="★ bucket kita"?star.has(r.bucket):r.bucket===filt));
+  $("#t-rows").innerHTML=show.map(r=>{const p=picks["r"+r.rank];return `<tr><td>${esc(r.rank)}${star.has(r.bucket)?" ★":""}</td><td><a href="${/^https:\/\//.test(r.url||"")?esc(r.url):"#"}">@${esc(r.handle)}</a><br><small>${num(r.views)} views</small></td><td>${esc(r.outlier)}x</td><td>${esc(r.bucket)}</td><td>${esc(r.hook)}<br><small>${esc(r.angle)}</small></td><td><small>${esc(r.format)}</small></td><td><div class="pick"><button type="button" class="ya" data-r="${esc(r.rank)}" data-v="ya" aria-pressed="${p==="ya"}">Ambil</button><button type="button" class="no" data-r="${esc(r.rank)}" data-v="langkau" aria-pressed="${p==="langkau"}">Langkau</button></div></td></tr>`}).join("");
+  const ya=Object.values(picks).filter(v=>v==="ya").length;$("#t-count").textContent=`${ya} diambil`;
+}
+function rFmt(){
+  const f=P.fmt||{},S=f.structures||[],V=f.visuals||[],C={};(f.cells||[]).forEach(c=>C[c.structure+"|"+c.visual]=c);
+  const el=$("#f-mx");el.style.gridTemplateColumns=`minmax(9em,1.2fr) repeat(${V.length},minmax(7em,1fr))`;
+  el.innerHTML='<div class="h"></div>'+V.map(v=>`<div class="h">${esc(v)}</div>`).join("")+S.map(s=>`<div class="h">${esc(s)}</div>`+V.map(v=>{const c=C[s+"|"+v];return c&&c.n?`<div style="background:oklch(${0.24+Math.min(0.3,(c.median_outlier||0)/40)} 0.06 160)">${esc(c.n)} / ${esc((c.median_outlier||0).toFixed(1))}x</div>`:'<div class="e">kosong</div>'}).join("")).join("");
+}
+function rHooks(){
+  const h=P.hooks||{};
+  $("#h-win").innerHTML=(h.power_text||[]).map(p=>`<span>${esc(p.phrase)} <small>${esc((+p.lift).toFixed(1))}x</small></span>`).join("");
+  $("#h-lose").innerHTML=(h.power_lose||[]).map(p=>`<span>${esc(p.phrase)} <small>${esc((+p.lift).toFixed(1))}x</small></span>`).join("");
+  $("#h-frames").innerHTML=(h.spoken_frames||[]).map(f=>`<div class="frame"><div><b>${esc(f.id)}</b> ${esc(f.frame)}<br><small>${esc(f.type)} · ${esc(f.source)}</small></div><button type="button" data-like="${esc(f.id)}" aria-pressed="${!!likes[f.id]}">Suka</button></div>`).join("");
+  $("#h-ok").innerHTML=(h.approved||[]).map(a=>`<p class="card">"${esc(a.hook)}"<br><small>${esc(a.by)} · ${esc(a.date)}${a.outlier?` · ${esc(a.outlier)}x`:""}</small></p>`).join("");
+}
+
+/* ---------- picks ---------- */
+document.addEventListener("click",async e=>{
+  const f=e.target.closest("[data-f]");if(f){filt=f.dataset.f;rTop();return}
+  const p=e.target.closest("[data-r]");
+  if(p){const k="r"+p.dataset.r,v=picks[k]===p.dataset.v?"":p.dataset.v;picks={...picks,[k]:v};rTop();
+    if(db)try{await db.doc("c/"+slug).set(picks)}catch(_){toast("Pilihan tak dapat disimpan")}return}
+  const l=e.target.closest("[data-like]");
+  if(l){const k=l.dataset.like;likes={...likes,[k]:!likes[k]};rHooks();
+    if(db)try{await db.doc("hk/"+slug).set(likes)}catch(_){toast("Tak dapat disimpan")}return}
+  const v=e.target.closest("[data-vid]");if(v){openSend(`Video · Hari ${v.dataset.vid}`,`Ubah script video Hari ${v.dataset.vid} untuk ${slug}. Baca Google Doc video tu dulu (aku mungkin dah edit).`);return}
+});
+$("#t-send").addEventListener("click",()=>{
+  const ya=Object.entries(picks).filter(([,v])=>v==="ya").map(([k])=>"#"+k.slice(1)),no=Object.entries(picks).filter(([,v])=>v==="langkau").map(([k])=>"#"+k.slice(1));
+  if(!ya.length){toast("Tanda sekurang-kurangnya satu Ambil dulu");return}
+  openSend("Top 50 · pilihan",`Ambil: ${ya.join(", ")}\nLangkau: ${no.join(", ")||"-"}\nSusun pelan 7 video ikut 3-2-1 dan jalankan growth-video untuk setiap satu (Google Doc setiap hari).`);
+});
+$("#c-run").addEventListener("click",()=>openSend("Coach",`Jalankan skill growth-coach untuk ${slug}: scrape TikTok sendiri, label, kira, tulis coach-<tarikh>.md, dan kemas kini bahagian coach dalam Growth Studio.`));
+$("#ask-btn").addEventListener("click",()=>openSend("Arahan",""));
+$("#niche").addEventListener("change",e=>load(e.target.value));
+
+/* ---------- send to Claude (comment + inbox receipt) ---------- */
+let cm=null,cmTried=false;
+function openSend(kind,body){pending={kind,body};$("#s-what").textContent=body||"Tulis arahan kau di bawah.";$("#s-note").textContent="";$("#send").hidden=false;$("#s-extra").focus();}
+$("#s-x").addEventListener("click",()=>{$("#send").hidden=true;pending=null});
+$("#s-go").addEventListener("click",async()=>{
+  if(!pending)return;const extra=$("#s-extra").value.trim(),n=$("#s-note"),b=$("#s-go");
+  if(!pending.body&&!extra){n.textContent="Tulis arahan dulu.";return}
+  if(!cmTried){cmTried=true;cm=window.claude?.use?await window.claude.use("comments").catch(()=>null):null}
+  if(!cm){n.textContent="Hantar ke Claude tak ada dalam paparan ni.";return}
+  let text=`[Growth Studio · ${pending.kind} · ${slug}]\n${pending.body}${extra?`\n\nArahan tambahan: ${extra}`:""}`;
+  let id=null;
+  if(db){id="g"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await db.doc("inbox/"+id).set({label:pending.kind,title:slug,at:Date.now(),status:"dihantar"});const L=text.split("\n");L.splice(1,0,`Ref: inbox/${id} (tulis status "diterima" dulu, kemudian "siap" + note)`);text=L.join("\n")}catch(_){id=null}}
+  while(new TextEncoder().encode(text).length>3780)text=text.slice(0,-50);
+  b.disabled=true;n.textContent="Menghantar…";
+  try{const anchor=await cm.anchorFor($("#nav"));
+    try{await cm.sendToClaude({anchor,text})}catch(e){if(e?.code!=="invalid")throw e;await cm.sendToClaude({anchor,text:text.replace(/\n+/g," · ")})}
+    $("#s-extra").value="";$("#send").hidden=true;pending=null;toast("Dihantar ke Claude. Dia balas dalam komen halaman ni.");}
+  catch(e){const why={claude_unavailable:"Takde sesi Claude yang memantau studio ni sekarang. Buka chat Claude Code projek VIDEOEDITOR dulu.",rate_limited:"Terlalu cepat. Tunggu sekejap.",consent_required:"Benarkan komen dulu, kemudian cuba lagi.",forbidden:"Hanya editor studio boleh hantar."};
+    n.textContent=why[e?.code]||"Tak berjaya hantar.";if(id&&db)db.doc("inbox/"+id).update({status:"gagal_hantar",note:n.textContent}).catch(()=>{});}
+  finally{b.disabled=false}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#send").hidden){$("#send").hidden=true;pending=null}});
+
+/* ---------- data ---------- */
+const PARTS=["watch","pos","bull","top","fmt","hooks","videos","coach"];
+async function load(s){
+  slug=s;$("#loading").hidden=false;$("#loading").textContent="Memuatkan "+s+"…";
+  try{const nd=await db.doc("n/"+s).get();N=nd.exists?nd.data():{};
+    const got=await Promise.all(PARTS.map(p=>db.doc(`n/${s}/p/${p}`).get().catch(()=>null)));
+    P={};PARTS.forEach((p,i)=>{if(got[i]?.exists)P[p]=got[i].data()});
+    const c=await db.doc("c/"+s).get().catch(()=>null);picks=c?.exists?{...c.data()}:{};
+    const h=await db.doc("hk/"+s).get().catch(()=>null);likes=h?.exists?{...h.data()}:{};
+    try{localStorage.setItem("gs-niche",s)}catch(_){}
+    render();
+  }catch(e){$("#loading").textContent="Tak dapat baca data. Cuba muat semula halaman."}
+}
+async function boot(){
+  const t=setTimeout(()=>{if(!db)$("#loading").textContent="Data tak dapat dimuatkan dalam paparan ni. Buka halaman ni di claude.ai sambil log masuk."},10000);
+  db=window.claude?.use?await window.claude.use("db").catch(()=>null):null;clearTimeout(t);
+  if(!db){$("#loading").textContent="Data tak dapat dimuatkan dalam paparan ni. Buka halaman ni di claude.ai sambil log masuk.";return}
+  let list=[];try{const q=await db.collection("n").get();list=q.docs.map(d=>({id:d.id,name:d.data().name||d.id}))}catch(_){}
+  if(!list.length){$("#loading").textContent="Belum ada niche. Minta Claude jalankan growth-system untuk satu brand, dan data akan muncul di sini.";$("#niche").innerHTML="<option>Tiada niche</option>";return}
+  let pref=null;try{pref=localStorage.getItem("gs-niche")}catch(_){}
+  const first=list.find(x=>x.id===pref)?.id||list[0].id;
+  $("#niche").innerHTML=list.map(x=>`<option value="${esc(x.id)}"${x.id===first?" selected":""}>${esc(x.name)}</option>`).join("");
+  load(first);
+}
+boot();
+addEventListener("claude:export",e=>e.detail.setRows("#t-table",(P.top?.rows||[]).map(r=>({"#":r.rank,"Akaun":r.handle,"Outlier":r.outlier,"Bucket":r.bucket,"Hook":r.hook,"Format":r.format,"Link":r.url,"Ambil?":picks["r"+r.rank]||""}))));
+}
+</script>
+</body>
+</html>

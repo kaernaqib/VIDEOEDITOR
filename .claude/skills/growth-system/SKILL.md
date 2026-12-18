@@ -38,6 +38,28 @@ growth/<slug>/                 # slug = brand-niche, cth. therollers-forex
 
 Fail strategi (md / json kecil) masuk git supaya chat baru boleh sambung. Data mentah pesaing kekal dalam `data/`.
 
+## Growth Studio (dashboard)
+
+Artifact https://claude.ai/artifact/99KJySKXFbEv8F8G2GXbN7 (slug `41f257e2-cc81-4bee-8fd2-8f9386efd510`, salinan `tools/growth-studio/index.html`). Halaman baca dari db; Claude tulis, halaman cuma tulis pilihan dia.
+
+| Dokumen db | Isi | Ditulis oleh |
+|---|---|---|
+| `n/<slug>` | `name`, `finding` (tajuk satu ayat), `figs` [{v,l}], `profile` {avatar, statement, platform, perWeek}, `next` | Claude, lepas setiap langkah |
+| `n/<slug>/p/watch` | `meta`, `accounts` [{handle, tier, followers, why}] | growth-watchlist |
+| `n/<slug>/p/pos` | `summary` {atribut: {sesak, kosong}}, `lanes`, `chosen` | growth-positioning |
+| `n/<slug>/p/bull` | `rings`, `buckets` [{name, kind, ring, chosen, evidence}], `batch1` [{day, bucket, idea, speaker}] | growth-bullseye |
+| `n/<slug>/p/top` | `rows` [{rank, handle, outlier, views, bucket, hook, angle, format, url}] | growth-top50 |
+| `n/<slug>/p/fmt` | output `growth.py matrix --json` | growth-top50 |
+| `n/<slug>/p/hooks` | `power_text`, `power_lose`, `spoken_frames`, `approved` | growth-hooks |
+| `n/<slug>/p/videos` | `items` [{day, bucket, who, title, hook, doc, status}] | growth-video |
+| `n/<slug>/p/coach` | `date`, `sentence`, `types` [{t, n, med}], `more`, `less` | growth-coach |
+| `c/<slug>` | pilihan Top 50 dia: {r<rank>: "ya" / "langkau"} | halaman |
+| `hk/<slug>` | bingkai hook yang dia "Suka": {S1: true} | halaman |
+| `inbox/<id>` | resit hantaran (sama macam Agent Studio: tulis "diterima", "jalan", "siap" + note) | halaman + Claude |
+
+Tulis dengan `db_write_files` dari fail dalam `growth/<slug>/data/gs/` (dalam working dir, bukan /tmp). Sebelum tulis langkah seterusnya, baca `c/<slug>` dan `hk/<slug>`: tu pilihan dia.
+Butang dalam halaman hantar komen `[Growth Studio · <jenis> · <slug>]` dengan `Ref: inbox/<id>`: tulis status "diterima" dulu, buat kerja, balas dalam thread komen, kemudian "siap".
+
 ## Skrip
 
 ```
