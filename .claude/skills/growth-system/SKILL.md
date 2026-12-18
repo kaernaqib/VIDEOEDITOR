@@ -67,6 +67,11 @@ Outlier = views ÷ purata views channel tu dalam 90 hari **sebelum** video (perl
 ## Peraturan
 
 - **Bahasa manusia, bukan bahasa AI.** Nama bucket, idea video dan hook ditulis dalam suara character brand tu (forex: `social-video-scripts/references/characters/` + `style/forex-house-style.md`: "abang kakak", "korang", kena SL, MC, floating, sauk, entry rasa-rasa). Laporan kepada dia pun BM santai macam bercakap: ayat pendek, kurang jadual dan istilah formal.
+- **Hook kena bunyi macam orang bercakap, bukan script.** Guna "kitorang", "takde", "bukak", "gatal tangan", "relax je", soalan jawab sendiri ("Sebab apa? Sebab takde confirmation."). Jangan ayat skema macam "Kami tak sentuh langsung". Contoh yang dia tulis sendiri (18 Dis):
+  - "Setup ni cantik gila. Tapi kitorang tak entry! Sebab apa? Sebab takde confirmation."
+  - "SL nak kena cium, terus gatal tangan nak ubah SL. Tarik jauh sikit. Abang kakak sebenarnya takut apa?"
+  - "Malam CPI semua orang FOMO nak entry. Kitorang relax je, bagi setup jalan dulu."
+
 
 - Data awam sahaja. Jangan scrape akaun peribadi orang biasa.
 - **Beritahu anggaran kos sebelum scrape.** Lebih USD 5: tanya dulu.

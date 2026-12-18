@@ -49,7 +49,7 @@ Bila data nipis (< 20 hook relevan): guna `viral-content/references/hook-archety
 Input: topik yang dia Ambil dari `top50.md` + **brain dump** dia (apa yang dia percaya / tahu yang orang lain tak; minta rakam suara atau taip bebas).
 
 1. Kenal pasti take non-obvious dari brain dump (Zon Goldilocks: tak obvious, tapi sebaik didengar terasa obvious).
-2. Tulis **3 spoken hook + 3 text hook**, setiap satu guna jenis / bingkai berbeza dari bank, dengan power words yang padan. Bahasa: suara character (BM santai, istilah English yang orang Malaysia guna).
+2. Tulis **3 spoken hook + 3 text hook** dalam **bahasa bercakap, bukan bahasa script** (lihat contoh dia dalam `growth-system/SKILL.md` bahagian Peraturan; baca kuat-kuat: kalau bunyi macam baca teks, tulis semula), setiap satu guna jenis / bingkai berbeza dari bank, dengan power words yang padan. Bahasa: suara character (BM santai, istilah English yang orang Malaysia guna).
 3. Untuk setiap hook: jenis, bingkai yang dipakai, power words, kenapa sesuai untuk gelang topik ni.
 4. Semak: faham dalam 2 saat tanpa bunyi? Satu ayat? Ada kontras / rasa ingin tahu? Tiada janji / angka rekaan (forex: compliance)?
 5. Serah ke `viral-content` (forex / Amway: `social-video-scripts`) untuk script penuh.
