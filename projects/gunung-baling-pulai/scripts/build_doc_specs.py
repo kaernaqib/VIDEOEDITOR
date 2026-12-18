@@ -144,7 +144,7 @@ part(4, "Part 4: Gunung Pulai (warm-up lagi, daki gelap, puncak 620 m, photobomb
      ["GUNUNG PULAI", "620 M", "17,000 TAHUN"], [
     ("intro", [
         V("Gunung kedua. Lebih tinggi, lebih curam. Dan dalam gua-gua gunung ni, ada jejak manusia berusia *{17,000|tujuh belas ribu}* tahun.",
-          [["4854", 0, None], ["4853", 6.0, None]]),
+          [["4872", 0, None], ["4853", 6.0, None]]),
         N(["4792", 2.0, 10.0, {"kw": [[2.3, "WARM-UP LAGI!"]], "sfx": [[2.3, "boing"]]}]),
     ]),
     ("climb", [
@@ -168,7 +168,7 @@ part(4, "Part 4: Gunung Pulai (warm-up lagi, daki gelap, puncak 620 m, photobomb
     ]),
     ("story", [
         V("Tapi rahsia sebenar Gunung Pulai ada dalam perut dia. Tahun 2020, Jabatan Warisan Negara jumpa lebih *100 artifak* zaman batu dalam gua-gua di sini. Alat batu, serpihan tembikar, cengkerang siput. Umur dia? Dianggar *{17,000|tujuh belas ribu}* tahun. Dan orang tempatan ada cerita sendiri: di Gua Kelambu, kononnya Sang Kelembai sumpah tetamu kenduri yang bising, jadi *batu*.",
-          [["4854", 8.0, "freeze"]],
+          [["4853", 5.0, "freeze"]],
           cards=[{"at": "Tahun", "end": "Umur", "y": 0.38, "rows": [["pill", "GUA GUNUNG PULAI"], ["big", "100+"],
                                                                ["text", "artifak Paleolitik: alat batu, tembikar, cengkerang siput (Gua Kelambu, Gua Tembus, Gua Akar)"]]},
                  {"at": "Umur", "end": "Dan", "y": 0.38, "rows": [["pill", "GUA GUNUNG PULAI"], ["big", "17,000"], ["text", "tahun: anggaran umur penempatan awal di sini"],
@@ -186,7 +186,7 @@ part(4, "Part 4: Gunung Pulai (warm-up lagi, daki gelap, puncak 620 m, photobomb
 part(5, "Part 5: Jambatan roboh, redah air, terjatuh, carbo loading #5, driver siapa + jambatan dihanyut & ancaman kuari, pesan jaga gunung",
      ["JAMBATAN", "DAH", "ROBOH"], [
     ("tense", [
-        V("Turun dari Gunung Pulai, diorang jumpa masalah besar. Jambatan nak balik... *dah hilang*.", [["4865", 5.0, None]]),
+        V("Turun dari Gunung Pulai, diorang jumpa masalah besar. Jambatan nak balik... *dah hilang*.", [["4865", 9.0, None]]),
         N(["4883", 0, 14.0]),
     ]),
     ("climb", [
@@ -201,7 +201,7 @@ part(5, "Part 5: Jambatan roboh, redah air, terjatuh, carbo loading #5, driver s
           cards=[{"at": "Laporan", "y": 0.38, "rows": [["pill", "LALUAN GUNUNG PULAI"], ["title", "JAMBATAN ASAL DIHANYUT ARUS"],
                                                       ["text", "Pendaki kini guna jalan kampung di sebelah utara"], ["src", SRC_GB]]}]),
         V("Tapi ancaman paling besar untuk gunung ni bukan banjir. Tapi *kuari*. Sejak 2018, penduduk Baling bantah projek kuari dekat Gunung Pulai. Bagi diorang, gunung ni *nyawa* Baling. Guide, homestay, pelancongan, semua bergantung pada dia.",
-          [["4853", 5.0, "freeze"]],
+          [["4878", 2.0, "freeze"]],
           cards=[{"at": "Sejak", "end": "Bagi", "y": 0.38, "rows": [["pill", "ANCAMAN KUARI"], ["big", "2018"],
                                                                     ["text", "Penduduk mula bantah projek kuari dekat Gunung Pulai; setakat 2024, 12 bantahan berjaya"]]},
                  {"at": "Bagi", "y": 0.38, "rows": [["pill", "ANCAMAN KUARI"], ["title", "\u201cGUNUNG BAGAI NYAWA ORANG BALING\u201d"],
