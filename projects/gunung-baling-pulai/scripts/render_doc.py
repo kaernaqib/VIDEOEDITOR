@@ -167,6 +167,37 @@ def render_seg(sg, src, work):
     return p
 
 
+def eleven_music(cfg, bstarts, dur, work):
+    """Lagu dijana ElevenLabs Music ikut bahagian; setiap bahagian tamat pada mula beat "to_beat" (null = hujung).
+    Lagu dinormalkan ke -14 LUFS supaya "gain" dalam spesifikasi konsisten."""
+    secs, t0 = [], 0.0
+    for i, sc in enumerate(cfg["sections"]):
+        t1 = bstarts[sc["to_beat"]] if sc.get("to_beat") is not None else dur + 2.0
+        secs.append({"section_name": sc["name"], "positive_local_styles": sc["styles"],
+                     "negative_local_styles": sc.get("avoid", []), "duration_ms": int(max(3.0, t1 - t0) * 1000), "lines": []})
+        t0 = t1
+    plan = {"positive_global_styles": cfg.get("global", ["cinematic", "instrumental"]),
+            "negative_global_styles": cfg.get("avoid", ["vocals", "singing", "lyrics"]), "sections": secs}
+    os.makedirs(os.path.join(work, "music"), exist_ok=True)
+    mp3 = os.path.join(work, "music", h(plan) + ".mp3")
+    if not os.path.exists(mp3):
+        req = urllib.request.Request("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192",
+            data=json.dumps({"model_id": "music_v1", "composition_plan": plan}).encode(),
+            headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"), "Content-Type": "application/json"})
+        open(mp3, "wb").write(urllib.request.urlopen(req, timeout=600).read())
+        print("  lagu baru:", " > ".join(f'{x["section_name"]} {x["duration_ms"] / 1000:.1f}s' for x in secs), flush=True)
+    wav = mp3[:-4] + "_n.wav"
+    if not os.path.exists(wav):
+        R.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2", wav])
+    m = decode(wav)
+    g = np.ones(len(m), np.float32); t0 = 0.0  # gain ikut bahagian, peralihan 1.5 s
+    for sc, x in zip(cfg["sections"], secs):
+        t1 = t0 + x["duration_ms"] / 1000
+        g[int(t0 * SR):int(t1 * SR)] = sc.get("gain", 1.0); t0 = t1
+    k = int(1.5 * SR); g = np.convolve(np.pad(g, (k // 2, k - k // 2 - 1), mode="edge"), np.ones(k) / k, mode="valid").astype(np.float32)
+    return m * g[:len(m), None]
+
+
 def main(spec_p, src, work, out):
     S = json.load(open(spec_p, encoding="utf-8"))
     work = os.path.abspath(work); os.makedirs(work, exist_ok=True)
@@ -176,6 +207,7 @@ def main(spec_p, src, work, out):
     voice, model = S.get("voice", "VbhRlZCHaUh9hxeUyRBD"), S.get("model", "eleven_v3")
 
     segs, vo_place, caps, cards, pops, flashes, sfx, duck = [], [], [], [], [], [], [], []
+    bstarts = []
     hook_lines = [(t, l) for t, l in zip([0.1, 0.5, 0.9], S["hook"])]
     sfx += [("thud", t) for t, _ in hook_lines]
     t = 0.0
@@ -219,7 +251,7 @@ def main(spec_p, src, work, out):
                     else:
                         last["out"] = min(last["out"] + extra, probe[idx[last["img"]]]["dur"] - 0.05)
                 bd = sum(c["out"] - c["in"] for c in clips)
-        bstart = t
+        bstart = t; bstarts.append(t)
         for c in clips:
             n = idx[c["img"]]; p = probe[n]
             sg = {"src": n, "in": round(c["in"], 2), "out": round(c["out"], 2), "vol": b.get("nat_vol", 0.22) if b.get("vo") else c["ex"].get("vol", 1.0)}
@@ -282,8 +314,15 @@ def main(spec_p, src, work, out):
         a0, a1 = int((s0 - 0.25) * SR), int((s1 + 0.35) * SR)
         env[max(0, a0):a1] = np.minimum(env[max(0, a0):a1], 0.42)
     k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
-    mus = os.path.join(work, "music.wav"); R.make_music(S["music"]["preset"], dur + 1, mus)
-    m = decode(mus)[:n]; mix[:len(m)] += m * S["music"]["gain"] * env[:len(m), None]
+    if S["music"].get("eleven"):
+        m = eleven_music(S["music"]["eleven"], bstarts, dur, work)
+    else:
+        mus = os.path.join(work, "music.wav"); R.make_music(S["music"]["preset"], dur + 1, mus); m = decode(mus)
+    m = m[:n]
+    if len(m) < n:  # pudar keluar di hujung kalau lagu pendek sikit
+        m = np.concatenate([m, np.zeros((n - len(m), 2), np.float32)])
+    fo = int(1.5 * SR); m[int(dur * SR) - fo:int(dur * SR)] *= np.linspace(1, 0, fo)[:, None]
+    mix += m * S["music"]["gain"] * env[:, None]
     for s0, a in vo_place:
         i0 = int(s0 * SR); a = a[: n - i0]; mix[i0:i0 + len(a)] += a * S.get("vo_gain", 1.0)
     sd = stylefx.make_sfx(os.path.join(work, "sfx")); R.make_extra_sfx(sd)

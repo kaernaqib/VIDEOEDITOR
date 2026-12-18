@@ -10,8 +10,89 @@
  ],
  "hook_end": 6.8,
  "music": {
-  "preset": "emotive",
-  "gain": 0.1
+  "gain": 0.3,
+  "eleven": {
+   "global": [
+    "cinematic adventure documentary score",
+    "instrumental",
+    "110 bpm",
+    "modern orchestral hybrid"
+   ],
+   "sections": [
+    {
+     "name": "Night intro",
+     "styles": [
+      "mysterious",
+      "low drone",
+      "ticking percussion",
+      "anticipation",
+      "building"
+     ],
+     "to_beat": 1,
+     "gain": 0.9
+    },
+    {
+     "name": "Adventure climb",
+     "styles": [
+      "adventurous",
+      "driving toms",
+      "pulsing staccato strings",
+      "determined",
+      "energetic"
+     ],
+     "to_beat": 7,
+     "gain": 0.75
+    },
+    {
+     "name": "Rising to dawn",
+     "styles": [
+      "crescendo",
+      "rising strings",
+      "tension building",
+      "drum roll"
+     ],
+     "to_beat": 8,
+     "gain": 0.95
+    },
+    {
+     "name": "Summit reveal",
+     "styles": [
+      "hopeful",
+      "soaring",
+      "inspiring",
+      "triumphant",
+      "full orchestra",
+      "uplifting piano",
+      "climax"
+     ],
+     "to_beat": 9,
+     "gain": 1.35
+    },
+    {
+     "name": "Story",
+     "styles": [
+      "reflective",
+      "soft piano",
+      "warm strings",
+      "gentle",
+      "calm"
+     ],
+     "to_beat": 10,
+     "gain": 1.0
+    },
+    {
+     "name": "Outro",
+     "styles": [
+      "inspiring",
+      "uplifting",
+      "hopeful resolve",
+      "warm"
+     ],
+     "to_beat": null,
+     "gain": 1.15
+    }
+   ]
+  }
  },
  "voice": "VbhRlZCHaUh9hxeUyRBD",
  "model": "eleven_multilingual_v2",

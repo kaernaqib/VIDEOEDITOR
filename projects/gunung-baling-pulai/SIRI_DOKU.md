@@ -10,7 +10,7 @@ Yang ada dalam setiap part:
 - VO dengan caption ikut perkataan (y 76%);
 - bunyi asal untuk momen lawak (subtitle ayat sebenar);
 - freeze frame + kad infografik untuk ilmu;
-- muzik `emotive` turun sendiri bila VO bercakap;
+- lagu dijana ElevenLabs Music ikut bahagian (`music.eleven.sections`, setiap bahagian tamat pada `to_beat`, `gain` sendiri): adventurous masa mendaki, hopeful dan melonjak masa sampai puncak, piano reflektif masa freeze ilmu. Lagu turun sendiri bila VO bercakap. Epidemic Sound tak boleh dimuat turun (akaun tiada hak muat turun, 18 Dis);
 - -14 LUFS.
 
 ## Pelan
