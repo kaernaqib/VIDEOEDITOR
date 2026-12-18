@@ -2,7 +2,7 @@
  "part": 1,
  "of": 5,
  "series": "2 GUNUNG 2 HARI",
- "title": "Part 1: Misi Gunung Baling (gelap ke puncak) + kenapa nama dia Baling",
+ "title": "Part 1: Misi Gunung Baling (v2 + komen audio: lagu travel, momen adventure, CTA Part 2)",
  "hook": [
   "2 GUNUNG",
   "2 HARI",
@@ -10,7 +10,9 @@
  ],
  "hook_end": 6.8,
  "music": {
-  "gain": 0.3,
+  "gain": 0.2,
+  "vo_duck": 0.42,
+  "speech_duck": 0.4,
   "eleven": {
    "global": [
     "modern cinematic travel vlog music",
@@ -133,7 +135,7 @@
    ]
   },
   {
-   "vo": "Jam *{1:33|satu tiga puluh tiga}* pagi. Misi bermula. Destinasi pertama, Gunung *Baling*, Kedah.",
+   "vo": "Ni Part satu. Jam *{1:33|satu tiga puluh tiga}* pagi. Kereta dah gerak ke Baling, Kedah. Sasaran pertama, Gunung *Baling*.",
    "clips": [
     [
      "4589",
@@ -166,7 +168,7 @@
    ]
   },
   {
-   "vo": "Gunung Baling. Bukit *batu kapur*, tinggi *{546 meter|lima ratus empat puluh enam meter}*. Tak tinggi mana? Tunggu. Trek dia curam, berbatu, dan gelap gelita.",
+   "vo": "Gunung Baling ni bukit *batu kapur*. Tinggi dia *{546 meter|lima ratus empat puluh enam meter}*. Nampak macam tak tinggi mana. Tapi trek dia curam, berbatu, dan masa ni, gelap gelita.",
    "clips": [
     [
      "4617",
@@ -273,7 +275,7 @@
    ]
   },
   {
-   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil.",
+   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil. Tapi langit, dah mula *terang*.",
    "clips": [
     [
      "4624",
@@ -328,7 +330,7 @@
    ]
   },
   {
-   "vo": "Tapi korang tahu tak, kenapa tempat ni dipanggil *Baling*? Hikayat Merong Mahawangsa kaitkan dengan *Raja Bersiong*. Tapi ahli sejarah lebih yakin nama ni datang dari bahasa Siam. *Ban Ling*. Ban, kampung. Ling, kera. Maksud dia... *Kampung Kera*.",
+   "vo": "Tapi korang tahu tak, kenapa tempat ni dipanggil *Baling*? Ada dua cerita. Hikayat Merong Mahawangsa kaitkan dengan *Raja Bersiong*, raja zalim yang lari ke pedalaman. Tapi ahli sejarah lebih yakin nama ni datang dari bahasa Siam. *Ban Ling*. Ban, kampung. Ling, kera. Maksud dia... *Kampung Kera*.",
    "clips": [
     [
      "4627",
@@ -338,7 +340,7 @@
    ],
    "cards": [
     {
-     "at": "Hikayat",
+     "at": "Ada",
      "end": "Ban",
      "y": 0.38,
      "rows": [
@@ -392,7 +394,7 @@
    ]
   },
   {
-   "vo": "Gunung pertama, *settle*. Tapi apa yang diorang jumpa atas puncak? Tengok *Part 2* lepas ni.",
+   "vo": "Dan pagi ni, kampung kera tu ada bawah kaki diorang. Gunung pertama, *settle*. Apa jadi atas puncak? Tengok *Part 2* lepas ni.",
    "clips": [
     [
      "4603",
@@ -433,6 +435,6 @@
   "similarity_boost": 0.8,
   "style": 0.5,
   "use_speaker_boost": true,
-  "speed": 1.08
+  "speed": 1.15
  }
 }

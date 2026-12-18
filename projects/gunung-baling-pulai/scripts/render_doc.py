@@ -276,10 +276,11 @@ def main(spec_p, src, work, out):
                     if sg["in"] - 0.05 <= sb[0] < sg["out"] - 0.3:
                         t1 = sb[2] if len(sb) > 2 else sg["out"]
                         caps.append((g(max(sb[0], sg["in"])), g(min(t1, sg["out"])) - 0.02, sb[1]))
+                        duck.append((g(max(sb[0], sg["in"])), g(min(t1, sg["out"])), S["music"].get("speech_duck", 0.4)))
             t += sg["out"] - sg["in"]
         if b.get("vo"):
             vo_place.append((bstart + lead, a))
-            duck.append((bstart + lead, bstart + lead + vo_d))
+            duck.append((bstart + lead, bstart + lead + vo_d, S["music"].get("vo_duck", 0.42)))
             for s0, s1, txt in chunks(units, words):
                 caps.append((bstart + lead + s0, bstart + lead + s1, txt))
             def wt(key):  # masa perkataan dalam beat
@@ -310,9 +311,9 @@ def main(spec_p, src, work, out):
     mix = np.zeros((n, 2), np.float32)
     ba = decode(body); mix[:len(ba)] += ba[:n]
     env = np.ones(n, np.float32)
-    for s0, s1 in duck:
+    for s0, s1, dep in duck:  # lagu turun bila narator ATAU orang dalam video bercakap
         a0, a1 = int((s0 - 0.25) * SR), int((s1 + 0.35) * SR)
-        env[max(0, a0):a1] = np.minimum(env[max(0, a0):a1], 0.42)
+        env[max(0, a0):a1] = np.minimum(env[max(0, a0):a1], dep)
     k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
     if S["music"].get("eleven"):
         m = eleven_music(S["music"]["eleven"], bstarts, dur, work)
