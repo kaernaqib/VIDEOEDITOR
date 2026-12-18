@@ -1,0 +1,316 @@
+{
+ "part": 1,
+ "of": 5,
+ "series": "2 GUNUNG 2 HARI",
+ "title": "Part 1: Misi Gunung Baling (gelap ke puncak) + kenapa nama dia Baling",
+ "hook": [
+  "2 GUNUNG",
+  "2 HARI",
+  "TIDUR 3 JAM"
+ ],
+ "hook_end": 6.8,
+ "music": {
+  "preset": "emotive",
+  "gain": 0.1
+ },
+ "voice": "VbhRlZCHaUh9hxeUyRBD",
+ "model": "eleven_v3",
+ "beats": [
+  {
+   "vo": "Dua gunung. Dua hari. Tidur cuma tiga jam. Dan pagi terakhir... jambatan untuk balik dah *hilang*, dibawa arus.",
+   "clips": [
+    [
+     "4627",
+     6.0,
+     null
+    ],
+    [
+     "4799",
+     5.1,
+     null
+    ],
+    [
+     "4883",
+     4.0,
+     null,
+     {
+      "punch": [
+       4.6
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Ni Part satu. Jam *{1:33|satu tiga puluh tiga}* pagi. Kereta dah gerak ke Baling, Kedah. Sasaran pertama, Gunung *Baling*.",
+   "clips": [
+    [
+     "4589",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4618",
+     0,
+     8,
+     {
+      "kw": [
+       [
+        0.5,
+        "WARM-UP JAM 5 PAGI"
+       ]
+      ],
+      "sfx": [
+       [
+        1.5,
+        "boing"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Gunung Baling ni bukit *batu kapur*. Tinggi dia *{546 meter|lima ratus empat puluh enam meter}*. Nampak macam tak tinggi mana. Tapi trek dia curam, berbatu, dan masa ni... gelap gelita.",
+   "clips": [
+    [
+     "4617",
+     0,
+     null
+    ],
+    [
+     "4590",
+     2.0,
+     null
+    ],
+    [
+     "4619",
+     4.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4620",
+     17.2,
+     24.4,
+     {
+      "punch": [
+       23.0
+      ],
+      "sfx": [
+       [
+        23.1,
+        "boing"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Kambing apa yang diorang cari tu? Rupanya checkpoint kedua trek ni memang ada gua... nama dia *Gua Kambing*.",
+   "clips": [
+    [
+     "4622",
+     0,
+     null
+    ],
+    [
+     "4622",
+     9.0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Rupanya",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "TREK GUNUNG BALING"
+      ],
+      [
+       "bars",
+       [
+        [
+         "CP2 · Gua Kambing",
+         224
+        ],
+        [
+         "CP3 · Surau",
+         376
+        ],
+        [
+         "Puncak",
+         546
+        ]
+       ],
+       "m"
+      ],
+      [
+       "src",
+       "Sumber: Gunung Bagging (2024)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4622",
+     16.3,
+     20.3,
+     {
+      "sfx": [
+       [
+        19.4,
+        "ding"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Checkpoint demi checkpoint. Lutut dah mula menggigil. Tapi langit... dah mula *terang*.",
+   "clips": [
+    [
+     "4624",
+     0,
+     null
+    ],
+    [
+     "4592",
+     0,
+     null
+    ],
+    [
+     "4626",
+     9.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "4627",
+     0,
+     11,
+     {
+      "kw": [
+       [
+        0.3,
+        "LAUT AWAN"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Tapi korang tahu tak, kenapa tempat ni dipanggil *Baling*? Ada dua cerita. Hikayat Merong Mahawangsa kaitkan dengan *Raja Bersiong*, raja zalim yang lari ke pedalaman. Tapi ahli sejarah lebih yakin nama ni datang dari bahasa Siam. *Ban Ling*. Ban, kampung. Ling, kera. Maksud dia... *Kampung Kera*.",
+   "clips": [
+    [
+     "4627",
+     10.2,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Ada",
+     "end": "Ban",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "ASAL NAMA BALING"
+      ],
+      [
+       "vs",
+       [
+        "MITOS",
+        "Raja Bersiong",
+        "Hikayat Merong Mahawangsa"
+       ],
+       [
+        "LEBIH DIYAKINI",
+        "Ban Ling",
+        "bahasa Siam, pengaruh Siam di utara Kedah"
+       ]
+      ]
+     ]
+    },
+    {
+     "at": "Ban",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "ASAL NAMA BALING"
+      ],
+      [
+       "eq",
+       [
+        [
+         "BAN",
+         "kampung"
+        ],
+        [
+         "LING",
+         "kera"
+        ]
+       ],
+       "KAMPUNG KERA"
+      ],
+      [
+       "src",
+       "Sumber: Nor Azlah Sham Rambely, Applied History Journal of Merong Mahawangsa, UUM (2026)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Dan pagi ni, kampung kera tu ada bawah kaki diorang. Gunung pertama, *settle*. Part dua: apa yang jadi atas puncak.",
+   "clips": [
+    [
+     "4603",
+     0,
+     1.87
+    ],
+    [
+     "4751",
+     0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Part",
+     "y": 0.4,
+     "rows": [
+      [
+       "pill",
+       "BERSAMBUNG"
+      ],
+      [
+       "title",
+       "PART 2: APA JADI ATAS PUNCAK?"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

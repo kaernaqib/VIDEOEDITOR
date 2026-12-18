@@ -1,0 +1,339 @@
+"""Render satu part siri dokumentari TikTok "Gunung Baling Pulai" (18 Dis).
+python render_doc.py data/doc/part1.json <folder footage> <folder kerja> <out.mp4>
+
+Spesifikasi part:
+  {"part": 1, "of": 5, "hook": [3 baris], "hook_end": 4.2, "music": {"preset": "emotive", "gain": 0.09},
+   "voice": "<voice_id ElevenLabs>", "model": "eleven_v3",
+   "beats": [ {"vo": "skrip", "clips": [...], "cards": [...]}, {"clips": [...]} (bunyi asal), ... ]}
+Skrip VO: *kata* = kata kunci kuning dalam caption; {546 M|lima ratus empat puluh enam meter} = papar | sebut.
+Klip: ["4589", in, out] (out null = ikut baki masa VO), ["4627", 9.2, "freeze"] = freeze frame,
+      elemen ke-4 pilihan: {"kw": [[t_sumber, "TEKS"]], "sfx": [[t, "boing"]], "punch": [t], "eq": "...", "flash": [[t, "KATA", "film"]]}
+Beat tanpa "vo" = bunyi asal penuh + subtitle ayat sebenar (dari spesifikasi reel/vlog).
+Kad: {"rows": [...doc_cards...], "at": "kata" atau saat dari mula beat, "end": "kata"/saat/null, "y": 0.40}
+VO dijana ElevenLabs (kunci disuntik proksi; tiada kunci dalam repo), cache ikut hash teks."""
+import base64, hashlib, json, os, re, subprocess, sys, urllib.request, wave
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import render_reel as R  # noqa: E402
+import doc_cards  # noqa: E402
+stylefx = R.stylefx
+W, H, FPS, SR = R.W, R.H, R.FPS, 48000
+D = os.path.join(HERE, "..")
+
+
+def load_subs():
+    S = {}
+    for f in sorted(os.listdir(os.path.join(D, "data"))):
+        if f.endswith(".json") and (f.startswith("reel") or f.startswith("vlog")):
+            for s in json.load(open(os.path.join(D, "data", f), encoding="utf-8"))["segments"]:
+                for sb in s.get("subs", []):
+                    S.setdefault(s["src"], {})[(round(sb[0], 2), sb[1])] = sb
+    return {k: sorted(v.values(), key=lambda z: z[0]) for k, v in S.items()}
+
+
+def h(*a):
+    return hashlib.sha1(json.dumps(a, sort_keys=True).encode()).hexdigest()[:12]
+
+
+# ---------- VO ----------
+def parse_units(script):
+    units = []
+    for m in re.finditer(r"(\*?)\{([^|}]+)\|([^}]+)\}(\*?)(\S*)|(\S+)", script):
+        if m.group(2):
+            disp = m.group(1) + m.group(2) + m.group(4) + m.group(5)
+            spoken = m.group(3) + m.group(5).replace("*", "")
+        else:
+            disp = spoken = m.group(6)
+        kw = "*" in disp
+        disp = disp.replace("*", ""); spoken = spoken.replace("*", "")
+        units.append({"disp": disp, "spoken": spoken, "n": len(spoken.split()), "kw": kw})
+    return units
+
+
+def tts(text, voice, model, work, prev="", nxt=""):
+    os.makedirs(os.path.join(work, "vo"), exist_ok=True)
+    key = h(text, voice, model)
+    mp3, js = os.path.join(work, "vo", key + ".mp3"), os.path.join(work, "vo", key + ".json")
+    if not os.path.exists(js):
+        body = {"text": text, "model_id": model}
+        if model == "eleven_v3":
+            body["voice_settings"] = {"stability": 0.5}
+        else:
+            body["voice_settings"] = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True}
+            if prev: body["previous_text"] = prev
+            if nxt: body["next_text"] = nxt
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
+            data=json.dumps(body).encode(),
+            headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"), "Content-Type": "application/json"})
+        d = json.load(urllib.request.urlopen(req, timeout=180))
+        open(mp3, "wb").write(base64.b64decode(d["audio_base64"]))
+        json.dump(d["alignment"], open(js, "w"))
+        print("  VO baru:", text[:60], flush=True)
+    al = json.load(open(js))
+    words, cur = [], None
+    for c, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if c.isspace():
+            if cur: words.append(cur); cur = None
+        else:
+            cur = [s, e] if cur is None else [cur[0], e]
+    if cur: words.append(cur)
+    return mp3, words
+
+
+def decode(p, ch=2):
+    b = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", str(ch), "-ar", str(SR), "-f", "f32le", "-"],
+                       capture_output=True, check=True).stdout
+    return np.frombuffer(b, np.float32).reshape(-1, ch).copy()
+
+
+def trim_silence(a, thr=0.004):
+    """Potong senyap hujung VO (masa ikut susunan perkataan kekal sebab permulaan tak diubah)."""
+    lv = np.abs(a).max(axis=1)
+    idx = np.where(lv > thr)[0]
+    return a[: idx[-1] + int(0.05 * SR)] if len(idx) else a
+
+
+def chunks(units, words):
+    i = 0
+    for u in units:
+        ws = words[i:i + u["n"]]
+        u["s"], u["e"] = (ws[0][0], ws[-1][1]) if ws else (words[-1][1], words[-1][1])
+        i += u["n"]
+    out, cur = [], []
+    for u in units:  # potong sebelum melebihi 18 aksara; selepas tanda baca
+        if cur and (len(" ".join(x["disp"] for x in cur + [u])) > 18 or len(cur) >= 4):
+            out.append(cur); cur = []
+        cur.append(u)
+        if re.search(r"[.,?!:;]$", u["disp"]):
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    for k in range(len(out) - 1, 0, -1):  # sambung serpihan satu perkataan pendek ke chunk sebelum
+        if len(out[k]) == 1 and len(out[k][0]["disp"]) <= 4 and not re.search(r"[.,?!:;]$", out[k - 1][-1]["disp"]) \
+                and len(" ".join(x["disp"] for x in out[k - 1] + out[k])) <= 22:
+            out[k - 1] += out.pop(k)
+    res = []
+    for c in out:
+        t = " ".join(("*" + re.sub(r"[.,;:]+$", "", x["disp"]) + "*") if x["kw"] else re.sub(r"[.,;:]+$", "", x["disp"]) for x in c)
+        res.append([c[0]["s"], c[-1]["e"], re.sub(r"\*\s\*", " ", t.upper())])
+    for k in range(len(res) - 1):
+        res[k][1] = min(max(res[k][1] + 0.25, res[k][1]), res[k + 1][0])
+    res[-1][1] += 0.3
+    return res
+
+
+# ---------- segmen ----------
+def freeze_vf(sg, d):
+    if sg.get("fit"):
+        base = (f"split[bg][fg];[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.08[bgb];"
+                f"[fg]scale={W}:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2")
+    else:
+        base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    z = f"1+0.06*t/{d:.2f}"
+    return ",".join([base, f"scale=w='trunc({W}*({z})/2)*2':h='trunc({H}*({z})/2)*2':eval=frame", f"crop={W}:{H}",
+                     "eq=brightness=-0.13:saturation=0.7:contrast=1.05",
+                     "drawbox=c=white@0.9:t=fill:enable='lt(t,0.08)'", "setsar=1", f"fps={FPS}", "format=yuv420p"])
+
+
+def render_seg(sg, src, work):
+    d = sg["out"] - sg["in"]
+    if sg.get("freeze") is not None:
+        vf = freeze_vf(sg, d)
+    else:
+        vf, _ = R.seg_filter(sg)
+    p = os.path.join(work, "seg", h(sg["src"], sg["in"], sg["out"], sg.get("freeze"), vf, sg.get("vol", 1)) + ".mp4")
+    if os.path.exists(p):
+        return p
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    inp = os.path.join(src, sg["src"])
+    if sg.get("freeze") is not None:
+        png = p[:-4] + ".png"
+        R.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, "-frames:v", "1", png])
+        cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", png,
+               "-f", "lavfi", "-t", f"{d:.3f}", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
+               "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
+    else:
+        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sg["in"]), "-to", str(sg["out"]), "-i", inp]
+        if not R.has_audio(inp):
+            cmd += ["-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
+        cmd += ["-vf", vf, "-af", f"aresample=48000,aformat=channel_layouts=stereo,volume={sg.get('vol', 1)},afade=t=in:d=0.08",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
+    R.run(cmd)
+    return p
+
+
+def main(spec_p, src, work, out):
+    S = json.load(open(spec_p, encoding="utf-8"))
+    work = os.path.abspath(work); os.makedirs(work, exist_ok=True)
+    probe = json.load(open(os.path.join(D, "probe.json")))
+    idx = {n.split("IMG_")[1][:4]: n for n in probe}
+    SUBS = load_subs()
+    voice, model = S.get("voice", "VbhRlZCHaUh9hxeUyRBD"), S.get("model", "eleven_v3")
+
+    segs, vo_place, caps, cards, pops, flashes, sfx, duck = [], [], [], [], [], [], [], []
+    hook_lines = [(t, l) for t, l in zip([0.1, 0.5, 0.9], S["hook"])]
+    sfx += [("thud", t) for t, _ in hook_lines]
+    t = 0.0
+    vos = [b.get("vo", "") for b in S["beats"]]
+    for bi, b in enumerate(S["beats"]):
+        units, words, vo_d, lead = None, None, 0.0, b.get("lead", 0.12)
+        if b.get("vo"):
+            units = parse_units(b["vo"])
+            spoken = " ".join(u["spoken"] for u in units)
+            mp3, words = tts(spoken, voice, model, work)
+            a = trim_silence(decode(mp3))
+            vo_d = len(a) / SR
+            if sum(u["n"] for u in units) != len(words):
+                print("  AMARAN: bilangan perkataan VO tak sepadan", bi, sum(u["n"] for u in units), len(words))
+        # peruntukan masa klip
+        clips = []
+        for c in b["clips"]:
+            c = list(c) + [None] * (4 - len(c))
+            clips.append({"img": c[0], "in": float(c[1]), "out": c[2], "ex": c[3] or {}})
+        fixed = sum(c["out"] - c["in"] for c in clips if isinstance(c["out"], (int, float)))
+        free = [c for c in clips if not isinstance(c["out"], (int, float))]
+        bd = max(fixed, lead + vo_d + b.get("pad", 0.35)) if b.get("vo") else fixed
+        if free:
+            share = max(0.8, (bd - fixed) / len(free))
+            for c in free:
+                n = idx[c["img"]]
+                if c["out"] == "freeze":
+                    c["freeze"] = c["in"]; c["out"] = c["in"] + share
+                else:
+                    c["out"] = min(c["in"] + share, probe[n]["dur"] - 0.05)
+            bd = sum(c["out"] - c["in"] for c in clips)
+            if b.get("vo"):
+                bd = max(bd, lead + vo_d + 0.2)
+                last = clips[-1]  # pastikan klip cukup panjang untuk VO
+                extra = (lead + vo_d + 0.2) - sum(c["out"] - c["in"] for c in clips)
+                if extra > 0:
+                    if last.get("freeze") is not None:
+                        last["out"] += extra
+                    else:
+                        last["out"] = min(last["out"] + extra, probe[idx[last["img"]]]["dur"] - 0.05)
+                bd = sum(c["out"] - c["in"] for c in clips)
+        bstart = t
+        for c in clips:
+            n = idx[c["img"]]; p = probe[n]
+            sg = {"src": n, "in": round(c["in"], 2), "out": round(c["out"], 2), "vol": b.get("nat_vol", 0.22) if b.get("vo") else c["ex"].get("vol", 1.0)}
+            if c.get("freeze") is not None:
+                sg["freeze"] = c["freeze"]; sg["in"], sg["out"] = 0.0, round(c["out"] - c["in"], 2)
+                sfx.append(("shutter", t + 0.02))
+            if p["w"] > p["h"]: sg["fit"] = True
+            for k in ("eq", "punch", "flash"):
+                if k in c["ex"]: sg[k] = c["ex"][k]
+            segs.append(sg)
+            g = (lambda tt, _t=t, _i=sg["in"]: _t + tt - _i) if sg.get("freeze") is None else (lambda tt, _t=t: _t + tt)
+            for tt, w in c["ex"].get("kw", []):
+                pops.append((g(tt), w)); sfx.append(("pop", g(tt)))
+            for tt in c["ex"].get("punch", []):
+                sfx.append(("thud", g(tt)))
+            for tt, nm in c["ex"].get("sfx", []):
+                sfx.append((nm, g(tt)))
+            for tt, w, kind in c["ex"].get("flash", []):
+                flashes.append({"t": g(tt), "word": w, "kind": kind}); sfx.append(("whoosh", max(0, g(tt) - 0.08)))
+            if not b.get("vo") and sg.get("freeze") is None and b.get("subs", True):
+                for sb in SUBS.get(n, []):
+                    if sg["in"] - 0.05 <= sb[0] < sg["out"] - 0.3:
+                        t1 = sb[2] if len(sb) > 2 else sg["out"]
+                        caps.append((g(max(sb[0], sg["in"])), g(min(t1, sg["out"])) - 0.02, sb[1]))
+            t += sg["out"] - sg["in"]
+        if b.get("vo"):
+            vo_place.append((bstart + lead, a))
+            duck.append((bstart + lead, bstart + lead + vo_d))
+            for s0, s1, txt in chunks(units, words):
+                caps.append((bstart + lead + s0, bstart + lead + s1, txt))
+            def wt(key):  # masa perkataan dalam beat
+                if isinstance(key, (int, float)): return bstart + key
+                for u in units:
+                    if u["disp"].lower().strip(".,?!").startswith(key.lower()): return bstart + lead + u["s"]
+                raise SystemExit(f"kata '{key}' tiada dalam VO beat {bi}")
+        else:
+            def wt(key):
+                return bstart + key
+        for cd in b.get("cards", []):
+            t0 = wt(cd.get("at", 0.0)); t1 = wt(cd["end"]) if cd.get("end") is not None else t
+            png = os.path.join(work, "cards", h(cd["rows"]) + ".png"); os.makedirs(os.path.dirname(png), exist_ok=True)
+            doc_cards.render(cd, png)
+            cards.append({"png": png, "t0": t0, "t1": t1, "y": cd.get("y", 0.40)})
+            sfx.append(("whoosh", max(0, t0 - 0.1)))
+    dur = t
+    print(f"panjang: {dur:.1f} s, {len(segs)} segmen, {len(vo_place)} VO, {len(cards)} kad", flush=True)
+
+    # video asas
+    files = [render_seg(sg, src, work) for sg in segs]
+    lst = os.path.join(work, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in files))
+    body = os.path.join(work, "body.mp4")
+    R.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", body])
+
+    # audio: campur dalam numpy
+    n = int(dur * SR) + SR
+    mix = np.zeros((n, 2), np.float32)
+    ba = decode(body); mix[:len(ba)] += ba[:n]
+    env = np.ones(n, np.float32)
+    for s0, s1 in duck:
+        a0, a1 = int((s0 - 0.25) * SR), int((s1 + 0.35) * SR)
+        env[max(0, a0):a1] = np.minimum(env[max(0, a0):a1], 0.42)
+    k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
+    mus = os.path.join(work, "music.wav"); R.make_music(S["music"]["preset"], dur + 1, mus)
+    m = decode(mus)[:n]; mix[:len(m)] += m * S["music"]["gain"] * env[:len(m), None]
+    for s0, a in vo_place:
+        i0 = int(s0 * SR); a = a[: n - i0]; mix[i0:i0 + len(a)] += a * S.get("vo_gain", 1.0)
+    sd = stylefx.make_sfx(os.path.join(work, "sfx")); R.make_extra_sfx(sd)
+    for nm, tt in sfx:
+        a = decode(os.path.join(str(sd), nm + ".wav")); i0 = int(max(0, tt) * SR); a = a[: n - i0]
+        mix[i0:i0 + len(a)] += a * 0.35
+    mix = mix[: int(dur * SR)]
+    mix /= max(1.0, float(np.abs(mix).max()) / 0.97)
+    raw = os.path.join(work, "mix.wav")
+    with wave.open(raw, "wb") as f:
+        f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())
+    J = subprocess.run(["ffmpeg", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    j = json.loads(J[J.rindex("{"):J.rindex("}") + 1])
+    norm = os.path.join(work, "mix_norm.wav")
+    R.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+           f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+           f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", "-ar", str(SR), norm])
+
+    # ASS: hook, kata kunci, caption, lencana part
+    st = {"accent": R.YEL, "stack": {"y_frac": 0.06, "scale_in": [1.35, 1.0]}, "kw": {"hold_s": 2.0, "scale_in": [2.2, 1.0]}}
+    fx = {"hook_lines": hook_lines, "hook_end": S.get("hook_end", 4.2), "pops": pops, "flashes": flashes}
+    ev = stylefx.ass_events(fx, st, W, H, dur)
+    caps.sort()
+    for i, (t0, t1, s) in enumerate(caps):
+        t1 = min(t1, caps[i + 1][0] - 0.01) if i + 1 < len(caps) else t1
+        ev.append(f"Dialogue: 2,{stylefx.ats(t0)},{stylefx.ats(t1)},Cap,,0,0,0,,"
+                  f"{{\\an5\\pos({W // 2},{int(H * 0.76)})\\fscx110\\fscy110\\t(0,90,\\fscx100\\fscy100)}}{R.cap_text(R.esc(s))}")
+    badge = f"PART {S['part']}/{S.get('of', 5)}  ·  {S.get('series', 'BALING & PULAI')}"
+    ev.append(f"Dialogue: 1,{stylefx.ats(S.get('hook_end', 4.2))},{stylefx.ats(dur)},Badge,,0,0,0,,{{\\an8\\pos({W // 2},{int(H * 0.035)})\\fad(300,0)}}{badge}")
+    ass = os.path.join(work, "fx.ass")
+    y = stylefx.ass_color(R.YEL)
+    with open(ass, "w", encoding="utf-8") as f:
+        f.write(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n\n[V4+ Styles]\n"
+                "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+                + stylefx.ass_styles(st)
+                + "Style: Cap,Anton,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,6,3,5,60,60,0,1\n"
+                + f"Style: Badge,Inter,36,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,3,10,0,8,40,40,0,1\n"
+                "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n")
+
+    # gabung: kad infografik (slide + fade) bawah caption
+    ins = ["-i", body, "-i", norm]
+    fc, last = [], "[0:v]"
+    for i, c in enumerate(cards):
+        ins += ["-loop", "1", "-t", f"{dur:.3f}", "-i", c["png"]]
+        j = i + 2; t0, t1 = c["t0"], c["t1"]
+        fc.append(f"[{j}:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.25:alpha=1,fade=t=out:st={max(t0, t1 - 0.25):.2f}:d=0.25:alpha=1[c{i}]")
+        fc.append(f"{last}[c{i}]overlay=x=(W-w)/2:y='{int(H * c['y'])}-h/2+50*max(0\\,1-(t-{t0:.2f})/0.3)':enable='between(t,{t0:.2f},{t1:.2f})'[v{i}]")
+        last = f"[v{i}]"
+    fc.append(f"{last}ass='{ass}'[v]")
+    R.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "1:a",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+           "-t", f"{dur:.3f}", "-movflags", "+faststart", out])
+    json.dump({"dur": dur, "caps": caps, "cards": [{k: c[k] for k in ("t0", "t1")} for c in cards]},
+              open(os.path.join(work, "timeline.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"siap: {out} ({dur:.1f} s)")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])

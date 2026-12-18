@@ -1,0 +1,46 @@
+# Siri dokumentari TikTok: 2 Gunung 2 Hari (Baling & Pulai)
+
+18 Dis 2026. Ganti 6 reel + vlog panjang (dia kata terlalu banyak) dengan **5 part**.
+Narator AI ElevenLabs: suara "Daud M – Deep & Confident Narrator" (Melayu), model `eleven_v3`.
+Kunci API disimpan sebagai network secret persekitaran (host api.elevenlabs.io), bukan dalam repo.
+
+Render: `python scripts/render_doc.py data/doc/partN.json <footage> <kerja> <out.mp4>`.
+Yang ada dalam setiap part:
+- hook di atas;
+- VO dengan caption ikut perkataan (y 76%);
+- bunyi asal untuk momen lawak (subtitle ayat sebenar);
+- freeze frame + kad infografik untuk ilmu;
+- muzik `emotive` turun sendiri bila VO bercakap;
+- -14 LUFS.
+
+## Pelan
+
+| Part | Tajuk | Footage | Ilmu (kad / freeze) |
+|---|---|---|---|
+| 1 | Misi Gunung Baling | 01:33 pagi, warm-up, daki gelap, "kambing bakar", Gua Kambing, laut awan, papan 546 m | Trek CP2 Gua Kambing 224 m → CP3 376 m → puncak 546 m; **asal nama Baling**: mitos Raja Bersiong vs Ban Ling (Siam) = Kampung Kera |
+| 2 | Atas Puncak Baling | Alhamdulillah, stop-motion, "sebelah sini Baling, sana Pulai", "macam mana nak live", tahniah, turun berhati-hati | Bukit batu kapur = gudang biodiversiti: ~14% flora Semenanjung ada di bukit batu kapur, ~21% daripadanya endemik; Baling & Pulai ~3 km |
+| 3 | Carbo Loading & Malam Hujan | Carbo loading #1–#4, mantap, hujan lebat malam, "jadi tak jadi?" | Peristiwa Baling (Dis 1955): Tunku Abdul Rahman jumpa Chin Peng di Baling, rundingan damai tak berjaya |
+| 4 | Gunung Pulai | Warm-up lagi, daki gelap licin + tali, "nak nampak muka", puncak 620 m, photoshoot → photobomb, kilas balik Baling | Gua Gunung Pulai: >100 artifak Paleolitik ~17,000 tahun; legenda Sang Kelembai di Gua Kelambu; Pulai perlukan guide + permit perhutanan |
+| 5 | Jambatan Dah Roboh | Jambatan dihanyut, redah air, "swimming pool, intelligent people", terjatuh, carbo loading #5, driver siapa | Jambatan asal ke trailhead Pulai memang pernah dihanyut arus; kuari ancam Gunung Pulai, penduduk bantah sejak 2018 ("gunung bagai nyawa orang Baling"); penutup: jaga gunung, bawa balik sampah |
+
+## Sumber fakta
+
+- Nor Azlah Sham Rambely (2026), "Sejarah Baling: Kritikan terhadap mitos dan evolusi penempatan masyarakat", Applied History Journal of Merong Mahawangsa 4:105–121, UUM. Kandungan:
+  - Ban Ling / Kampung Kera;
+  - Raja Bersiong;
+  - Peristiwa Baling 1955;
+  - Masjid Tok Bandar di Gunung Pulai.
+- Gunung Bagging, Pulai-Baling (2024). Kandungan:
+  - ketinggian 546 m & 620 m;
+  - batu kapur;
+  - Gua Kambing CP2 224 m, CP3 376 m;
+  - guide + permit;
+  - jambatan trailhead dihanyut;
+  - bunyi kuari;
+  - enggang & siamang.
+- Kosmo, "Gunung bagai nyawa orang Baling" (6 Mei 2024): bantahan kuari sejak 2018, 620 m.
+- Sinar Harian: artifak ~17,000 tahun di gua Gunung Pulai (Jabatan Warisan Negara).
+- Kosmo: legenda Sang Kelembai, Gua Kelambu.
+- Clements et al. (2006), "Limestone Karsts of Southeast Asia: Imperiled Arks of Biodiversity", BioScience. Kandungan: 1,216 spesies, 14% flora Malaya, 21% endemik.
+
+Tiada angka rekaan. Kalau sumber bercanggah, guna angka papan tanda dalam footage (546 M / 620 M).
