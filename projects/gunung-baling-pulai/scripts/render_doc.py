@@ -140,13 +140,35 @@ def freeze_vf(sg, d):
                      "drawbox=c=white@0.9:t=fill:enable='lt(t,0.08)'", "setsar=1", f"fps={FPS}", "format=yuv420p"])
 
 
+def seglen(sg):
+    return (sg["out"] - sg["in"]) / sg.get("speed", 1.0)
+
+
+def fx_vf(sg, d):
+    """Kesan meme: laju/slow-mo, undur, zoom tetap, gegar (masa ikut output segmen)."""
+    f = []
+    if sg.get("reverse"): f.append("reverse")
+    if sg.get("speed", 1.0) != 1.0: f.append(f"setpts=PTS/{sg['speed']}")
+    z = sg.get("zoom", 1.0)
+    if sg.get("shake"): z = max(z, 1.08)
+    if z != 1.0:
+        cy = sg.get("zoom_cy", 0.5)
+        f.append(f"scale={int(W * z) // 2 * 2}:{int(H * z) // 2 * 2}")
+        sh = "+".join(f"between(t\\,{a:.2f}\\,{b:.2f})" for a, b in sg.get("shake", [])) or "0"
+        f.append(f"crop={W}:{H}:x='(iw-ow)/2+({sh})*26*sin(t*71)':y='(ih-oh)*{cy}+({sh})*20*cos(t*53)'")
+    if f: f += ["setsar=1", f"fps={FPS}", "format=yuv420p"]
+    return f
+
+
 def render_seg(sg, src, work):
-    d = sg["out"] - sg["in"]
+    d = seglen(sg)
     if sg.get("freeze") is not None:
         vf = freeze_vf(sg, d)
     else:
         vf, _ = R.seg_filter(sg)
-    p = os.path.join(work, "seg", h(sg["src"], sg["in"], sg["out"], sg.get("freeze"), vf, sg.get("vol", 1)) + ".mp4")
+    extra = fx_vf(sg, d)
+    if extra: vf = vf + "," + ",".join(extra)
+    p = os.path.join(work, "seg", h(sg["src"], sg["in"], sg["out"], sg.get("freeze"), vf, sg.get("vol", 1), sg.get("mute")) + ".mp4")
     if os.path.exists(p):
         return p
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -161,10 +183,52 @@ def render_seg(sg, src, work):
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sg["in"]), "-to", str(sg["out"]), "-i", inp]
         if not R.has_audio(inp):
             cmd += ["-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
-        cmd += ["-vf", vf, "-af", f"aresample=48000,aformat=channel_layouts=stereo,volume={sg.get('vol', 1)},afade=t=in:d=0.08",
+        af = "aresample=48000,aformat=channel_layouts=stereo"
+        if sg.get("reverse"): af += ",areverse"
+        sp = sg.get("speed", 1.0)
+        while sp < 0.5: af += ",atempo=0.5"; sp /= 0.5
+        while sp > 2.0: af += ",atempo=2.0"; sp /= 2.0
+        if sp != 1.0: af += f",atempo={sp:.4f}"
+        af += f",volume={0 if sg.get('mute') else sg.get('vol', 1)},afade=t=in:d=0.08"
+        cmd += ["-vf", vf, "-af", af,
                 "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
     R.run(cmd)
     return p
+
+
+def make_meme_sfx(d):
+    """SFX meme dijana kod: vine_boom (dentum dalam), trombone (wah-wah gagal), rewind (pita diundur), splash."""
+    rng = np.random.default_rng(7)
+    def w(name, x):
+        p = os.path.join(str(d), name + ".wav")
+        if os.path.exists(p): return
+        x = np.clip(x / max(1e-6, np.abs(x).max()) * 0.9, -1, 1)
+        with wave.open(p, "wb") as f:
+            f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype(np.int16).tobytes())
+    t = np.arange(int(1.6 * SR)) / SR  # vine boom: sinus 55 Hz jatuh, sedikit herot
+    f = 58 * np.exp(-t * 0.6) + 32
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2) * np.minimum(1, t / 0.004)
+    x += 0.35 * np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * np.exp(-t * 4)
+    w("vine_boom", np.tanh(x * 2.5))
+    notes = [(311, 0.32), (294, 0.32), (277, 0.32), (262, 1.0)]  # trombone "wah wah wah waaah"
+    out = []
+    for i, (fr, du) in enumerate(notes):
+        tt = np.arange(int(du * SR)) / SR
+        vib = 1 + (0.02 * np.sin(2 * np.pi * 6 * tt) * (tt > 0.3) if i == 3 else 0)
+        ph = 2 * np.pi * np.cumsum(fr * vib * (1 - 0.04 * (tt / du) if i == 3 else 1)) / SR
+        saw = sum(np.sin(k * ph) / k for k in range(1, 9))
+        wah = 0.55 + 0.45 * np.sin(np.pi * np.minimum(1, tt / (0.25 if i < 3 else 0.6)))
+        env = np.minimum(1, tt / 0.03) * np.minimum(1, (du - tt) / 0.06)
+        out.append(saw * wah * env)
+    w("trombone", np.concatenate(out) * 0.6)
+    t = np.arange(int(0.75 * SR)) / SR  # rewind: siulan pita naik + kersik
+    f = 300 + 2600 * (t / t[-1]) ** 1.5
+    x = 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + rng.standard_normal(len(t)) * 0.25
+    w("rewind", x * np.minimum(1, t / 0.02) * np.minimum(1, (t[-1] - t) / 0.05))
+    t = np.arange(int(0.9 * SR)) / SR  # splash: hingar ditapis, cepat pudar
+    n = rng.standard_normal(len(t))
+    k = 40; n = np.convolve(n, np.ones(k) / k, mode="same") * 4 + rng.standard_normal(len(t)) * 0.3
+    w("splash", n * np.minimum(1, t / 0.008) * np.exp(-t * 5))
 
 
 def eleven_music(cfg, bstarts, dur, work):
@@ -228,8 +292,12 @@ def main(spec_p, src, work, out):
         clips = []
         for c in b["clips"]:
             c = list(c) + [None] * (4 - len(c))
-            clips.append({"img": c[0], "in": float(c[1]), "out": c[2], "ex": c[3] or {}})
-        fixed = sum(c["out"] - c["in"] for c in clips if isinstance(c["out"], (int, float)))
+            cc = {"img": c[0], "in": float(c[1]), "out": c[2], "ex": c[3] or {}}
+            if c[2] == "freeze" and "dur" in cc["ex"]:  # freeze tetap (meme) dalam beat bunyi asal
+                cc["freeze"] = cc["in"]; cc["out"] = cc["in"] + cc["ex"]["dur"]
+            clips.append(cc)
+        L = lambda c: (c["out"] - c["in"]) / c["ex"].get("speed", 1.0)
+        fixed = sum(L(c) for c in clips if isinstance(c["out"], (int, float)))
         free = [c for c in clips if not isinstance(c["out"], (int, float))]
         bd = max(fixed, lead + vo_d + b.get("pad", 0.35)) if b.get("vo") else fixed
         if free:
@@ -240,7 +308,7 @@ def main(spec_p, src, work, out):
                     c["freeze"] = c["in"]; c["out"] = c["in"] + share
                 else:
                     c["out"] = min(c["in"] + share, probe[n]["dur"] - 0.05)
-            bd = sum(c["out"] - c["in"] for c in clips)
+            bd = sum(L(c) for c in clips)
             if b.get("vo"):
                 bd = max(bd, lead + vo_d + 0.2)
                 last = clips[-1]  # pastikan klip cukup panjang untuk VO
@@ -257,12 +325,13 @@ def main(spec_p, src, work, out):
             sg = {"src": n, "in": round(c["in"], 2), "out": round(c["out"], 2), "vol": b.get("nat_vol", 0.22) if b.get("vo") else c["ex"].get("vol", 1.0)}
             if c.get("freeze") is not None:
                 sg["freeze"] = c["freeze"]; sg["in"], sg["out"] = 0.0, round(c["out"] - c["in"], 2)
-                sfx.append(("shutter", t + 0.02))
+                if not c["ex"].get("no_shutter"): sfx.append(("shutter", t + 0.02))
             if p["w"] > p["h"]: sg["fit"] = True
-            for k in ("eq", "punch", "flash"):
+            for k in ("eq", "punch", "flash", "speed", "reverse", "mute", "shake", "zoom", "zoom_cy"):
                 if k in c["ex"]: sg[k] = c["ex"][k]
             segs.append(sg)
-            g = (lambda tt, _t=t, _i=sg["in"]: _t + tt - _i) if sg.get("freeze") is None else (lambda tt, _t=t: _t + tt)
+            g = (lambda tt, _t=t, _i=sg["in"]: _t + tt - _i) if sg.get("freeze") is None and not c["ex"].get("rel") else (lambda tt, _t=t: _t + tt)
+            if c["ex"].get("music_cut"): duck.append((t + 0.2, t + seglen(sg) - 0.2, 0.05))
             for tt, w in c["ex"].get("kw", []):
                 pops.append((g(tt), w)); sfx.append(("pop", g(tt)))
             for tt in c["ex"].get("punch", []):
@@ -271,13 +340,13 @@ def main(spec_p, src, work, out):
                 sfx.append((nm, g(tt)))
             for tt, w, kind in c["ex"].get("flash", []):
                 flashes.append({"t": g(tt), "word": w, "kind": kind}); sfx.append(("whoosh", max(0, g(tt) - 0.08)))
-            if not b.get("vo") and sg.get("freeze") is None and b.get("subs", True):
+            if not b.get("vo") and sg.get("freeze") is None and b.get("subs", True) and not c["ex"].get("rel"):
                 for sb in SUBS.get(n, []):
                     if sg["in"] - 0.05 <= sb[0] < sg["out"] - 0.3:
                         t1 = sb[2] if len(sb) > 2 else sg["out"]
                         caps.append((g(max(sb[0], sg["in"])), g(min(t1, sg["out"])) - 0.02, sb[1]))
                         duck.append((g(max(sb[0], sg["in"])), g(min(t1, sg["out"])), S["music"].get("speech_duck", 0.4)))
-            t += sg["out"] - sg["in"]
+            t += seglen(sg)
         if b.get("vo"):
             vo_place.append((bstart + lead, a))
             duck.append((bstart + lead, bstart + lead + vo_d, S["music"].get("vo_duck", 0.42)))
@@ -293,7 +362,7 @@ def main(spec_p, src, work, out):
                 return bstart + key
         for cd in b.get("cards", []):
             t0 = wt(cd.get("at", 0.0)); t1 = wt(cd["end"]) if cd.get("end") is not None else t
-            png = os.path.join(work, "cards", h(cd["rows"]) + ".png"); os.makedirs(os.path.dirname(png), exist_ok=True)
+            png = os.path.join(work, "cards", h({k: v for k, v in cd.items() if k not in ("at", "end")}) + ".png"); os.makedirs(os.path.dirname(png), exist_ok=True)
             doc_cards.render(cd, png)
             cards.append({"png": png, "t0": t0, "t1": t1, "y": cd.get("y", 0.40)})
             sfx.append(("whoosh", max(0, t0 - 0.1)))
@@ -326,7 +395,7 @@ def main(spec_p, src, work, out):
     mix += m * S["music"]["gain"] * env[:, None]
     for s0, a in vo_place:
         i0 = int(s0 * SR); a = a[: n - i0]; mix[i0:i0 + len(a)] += a * S.get("vo_gain", 1.0)
-    sd = stylefx.make_sfx(os.path.join(work, "sfx")); R.make_extra_sfx(sd)
+    sd = stylefx.make_sfx(os.path.join(work, "sfx")); R.make_extra_sfx(sd); make_meme_sfx(sd)
     for nm, tt in sfx:
         a = decode(os.path.join(str(sd), nm + ".wav")); i0 = int(max(0, tt) * SR); a = a[: n - i0]
         mix[i0:i0 + len(a)] += a * 0.35

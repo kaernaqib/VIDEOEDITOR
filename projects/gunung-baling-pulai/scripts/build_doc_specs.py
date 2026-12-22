@@ -192,7 +192,21 @@ part(5, "Part 5: Jambatan roboh, redah air, terjatuh, carbo loading #5, driver s
     ("climb", [
         V("Ni Part lima, part terakhir. Hujan lebat malam tadi buat sungai melimpah. Jalan asal, tenggelam.", [["4860", 0, None], ["4880", 0, None]]),
         N(["4864", 1.1, 7.6, {"sfx": [[7.0, "boing"]]}], ["4864", 19.4, 23.0]),
-        N(["5175", 2.0, 7.2], ["4882", 0, 18.6, {"punch": [7.2, 15.7], "sfx": [[10.4, "ding"], [15.7, "scratch"], [16.0, "boing"]], "kw": [[15.9, "TERJATUH!"]]}]),
+        N(["5175", 2.0, 7.2]),
+        # momen terjatuh versi meme (22 Dis): freeze + vine boom + sticker 'INTELLIGENT PEOPLE' (callback ayat dia),
+        # jatuh + splash, REWIND, REPLAY slow-mo + trombone 'wah wah', 💀, 'selamat datang ke swimming pool' (callback)
+        N(["4882", 0, 15.55, {"punch": [7.2], "sfx": [[10.4, "ding"]]}],
+          ["4882", 15.55, "freeze", {"dur": 1.4, "no_shutter": True, "rel": True, "zoom": 1.12, "shake": [[0.0, 0.45]],
+                                      "sfx": [[0.0, "vine_boom"], [0.02, "scratch"]], "music_cut": True}],
+          ["4882", 15.55, 16.45, {"rel": True, "shake": [[0.1, 0.7]], "kw": [[0.15, "TERJATUH!"]], "sfx": [[0.15, "splash"], [0.3, "boing"]]}],
+          ["4882", 15.1, 16.45, {"rel": True, "reverse": True, "speed": 2.2, "mute": True, "sfx": [[0.0, "rewind"]], "music_cut": True}],
+          ["4882", 15.1, 16.6, {"rel": True, "speed": 0.35, "mute": True, "zoom": 1.25, "sfx": [[0.3, "trombone"], [1.71, "splash"]]}],
+          ["4882", 16.45, 18.6],
+          cards=[{"style": "sticker", "emoji": "\U0001F913", "text": "INTELLIGENT\nPEOPLE", "color": "#f6d34a", "at": 15.6, "end": 16.95, "y": 0.30},
+                 {"style": "sticker", "emoji": "\u23EA", "text": "REWIND", "size": 96, "emoji_size": 130, "rot": 0, "at": 17.85, "end": 18.46, "y": 0.17},
+                 {"style": "sticker", "emoji": "\U0001F3AC", "text": "SLOW-MO REPLAY", "size": 86, "emoji_size": 120, "rot": -3, "at": 18.46, "end": 20.4, "y": 0.17},
+                 {"style": "sticker", "emoji": "\U0001F480\U0001F480\U0001F480", "rot": 4, "at": 20.6, "end": 22.75, "y": 0.28},
+                 {"style": "sticker", "emoji": "\U0001F602", "text": "SELAMAT DATANG KE\nSWIMMING POOL", "size": 96, "at": 22.8, "end": 24.8, "y": 0.27}]),
         N(["5176", 0, 6]),
     ]),
     ("story", [

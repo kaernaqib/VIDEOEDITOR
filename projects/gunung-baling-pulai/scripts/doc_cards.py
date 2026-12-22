@@ -43,7 +43,46 @@ def hexrgb(h):
     h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
+EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+
+
+def emoji_img(ch, size):
+    f = ImageFont.truetype(EMOJI, 109)
+    im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((8, 8), ch, font=f, embedded_color=True)
+    bb = im.getbbox() or (0, 0, 160, 160)
+    im = im.crop(bb)
+    return im.resize((size, int(size * im.height / im.width)), Image.LANCZOS)
+
+
+def sticker(card, out):
+    """Sticker meme: emoji besar + teks Anton bergaris hitam, tanpa panel, condong sikit."""
+    W = 1000
+    ems = [emoji_img(c, card.get("emoji_size", 190)) for c in card.get("emoji", "")]
+    f = F(ANTON, card.get("size", 112)); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    lines = card.get("text", "").split("\n") if card.get("text") else []
+    th = sum(int(f.size * 1.12) for _ in lines)
+    eh = max([e.height for e in ems], default=0)
+    H = eh + (24 if ems and lines else 0) + th + 60
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if ems:
+        tw = sum(e.width for e in ems) + 16 * (len(ems) - 1); x = (W - tw) // 2
+        for e in ems:
+            im.alpha_composite(e, (x, 20)); x += e.width + 16
+    y = 20 + eh + (24 if ems and lines else 0)
+    col = hexrgb(card.get("color", "#ffffff"))
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        d.text(((W - tw) / 2, y), ln, font=f, fill=col, stroke_width=9, stroke_fill=(0, 0, 0))
+        y += int(f.size * 1.12)
+    im = im.rotate(card.get("rot", -5), resample=Image.BICUBIC, expand=True)
+    im.save(out)
+    return im.size
+
+
 def render(card, out):
+    if card.get("style") == "sticker":
+        return sticker(card, out)
     W = card.get("w", 940); pad = 48; inner = W - 2 * pad
     tmp = Image.new("RGBA", (W, 3000), (0, 0, 0, 0)); d = ImageDraw.Draw(tmp)
     y = pad

@@ -62,7 +62,7 @@
       "fun"
      ],
      "gain": 0.9,
-     "to_beat": 6
+     "to_beat": 7
     },
     {
      "name": "3 story",
@@ -73,7 +73,7 @@
       "reflective"
      ],
      "gain": 0.9,
-     "to_beat": 8
+     "to_beat": 9
     },
     {
      "name": "4 fun",
@@ -85,7 +85,7 @@
       "fun travel vlog"
      ],
      "gain": 0.9,
-     "to_beat": 9
+     "to_beat": 10
     },
     {
      "name": "5 finale",
@@ -166,38 +166,179 @@
      "5175",
      2.0,
      7.2
-    ],
+    ]
+   ]
+  },
+  {
+   "clips": [
     [
      "4882",
      0,
-     18.6,
+     15.55,
      {
       "punch": [
-       7.2,
-       15.7
+       7.2
       ],
       "sfx": [
        [
         10.4,
         "ding"
+       ]
+      ]
+     }
+    ],
+    [
+     "4882",
+     15.55,
+     "freeze",
+     {
+      "dur": 1.4,
+      "no_shutter": true,
+      "rel": true,
+      "zoom": 1.12,
+      "shake": [
+       [
+        0.0,
+        0.45
+       ]
+      ],
+      "sfx": [
+       [
+        0.0,
+        "vine_boom"
        ],
        [
-        15.7,
+        0.02,
         "scratch"
-       ],
+       ]
+      ],
+      "music_cut": true
+     }
+    ],
+    [
+     "4882",
+     15.55,
+     16.45,
+     {
+      "rel": true,
+      "shake": [
        [
-        16.0,
-        "boing"
+        0.1,
+        0.7
        ]
       ],
       "kw": [
        [
-        15.9,
+        0.15,
         "TERJATUH!"
+       ]
+      ],
+      "sfx": [
+       [
+        0.15,
+        "splash"
+       ],
+       [
+        0.3,
+        "boing"
        ]
       ]
      }
+    ],
+    [
+     "4882",
+     15.1,
+     16.45,
+     {
+      "rel": true,
+      "reverse": true,
+      "speed": 2.2,
+      "mute": true,
+      "sfx": [
+       [
+        0.0,
+        "rewind"
+       ]
+      ],
+      "music_cut": true
+     }
+    ],
+    [
+     "4882",
+     15.1,
+     16.6,
+     {
+      "rel": true,
+      "speed": 0.35,
+      "mute": true,
+      "zoom": 1.25,
+      "sfx": [
+       [
+        0.3,
+        "trombone"
+       ],
+       [
+        1.71,
+        "splash"
+       ]
+      ]
+     }
+    ],
+    [
+     "4882",
+     16.45,
+     18.6
     ]
+   ],
+   "cards": [
+    {
+     "style": "sticker",
+     "emoji": "🤓",
+     "text": "INTELLIGENT\nPEOPLE",
+     "color": "#f6d34a",
+     "at": 15.6,
+     "end": 16.95,
+     "y": 0.3
+    },
+    {
+     "style": "sticker",
+     "emoji": "⏪",
+     "text": "REWIND",
+     "size": 96,
+     "emoji_size": 130,
+     "rot": 0,
+     "at": 17.85,
+     "end": 18.46,
+     "y": 0.17
+    },
+    {
+     "style": "sticker",
+     "emoji": "🎬",
+     "text": "SLOW-MO REPLAY",
+     "size": 86,
+     "emoji_size": 120,
+     "rot": -3,
+     "at": 18.46,
+     "end": 20.4,
+     "y": 0.17
+    },
+    {
+     "style": "sticker",
+     "emoji": "💀💀💀",
+     "rot": 4,
+     "at": 20.6,
+     "end": 22.75,
+     "y": 0.28
+    },
+    {
+     "style": "sticker",
+     "emoji": "😂",
+     "text": "SELAMAT DATANG KE\nSWIMMING POOL",
+     "size": 96,
+     "at": 22.8,
+     "end": 24.8,
+     "y": 0.27
+    }
    ]
   },
   {
