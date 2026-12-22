@@ -72,9 +72,14 @@ Diluluskan 19 Nov 2026 pada reel 01 projek 1228. Ini gaya default untuk klip pen
 
 ## Simpan video
 
-- **`D:\Video\<nama projek>\` untuk video siap SAHAJA** (versi penuh, tiada `_phone`, tiada folder kerja). Orang tu tak nak nampak fail kerja dalam folder Video. Guna copy, bukan move, dan semak saiz fail sama selepas copy.
+- **Footage dari link Google Drive → video siap pun disimpan dalam Google Drive** (22 Dis 2026, dia minta). Cipta subfolder `FINAL · <nama siri>` dalam folder Drive sumber. Simpan versi penuh sahaja; fail kerja tetap tak masuk Drive. Connector Drive cuma boleh upload ≤ 7 MB, jadi fail penuh masuk melalui salah satu jalan ni:
+  - sesi di PC: salin ke folder tu melalui Google Drive desktop (`G:\`);
+  - kalau video dah diupload ke Zernio, letak link `media.zernio.com/media/...` dalam fail `LINK FAIL PENUH` dalam folder FINAL, dan minta sesi PC muat turun ke `G:\`.
+
+  Contoh: Gunung Baling Pulai, folder `FINAL · 2 Gunung 2 Hari (siri doku)`.
+- **Footage dari D: → `D:\Video\<nama projek>\` untuk video siap SAHAJA** (versi penuh, tiada `_phone`, tiada folder kerja). Orang tu tak nak nampak fail kerja dalam folder Video. Guna copy, bukan move, dan semak saiz fail sama selepas copy.
 - **Fail kerja** (venv, model AI, mask, klip potongan, preview, versi lama, SFX) dalam `D:\CLAUDE\kerja\<nama projek>\`. Pustaka SFX: `D:\CLAUDE\kerja\_sfx\`. Fail besar ni tak masuk GitHub (had 100 MB satu fail); yang masuk GitHub cuma skrip, skill dan config.
-- Jangan simpan video dalam Google Drive (storan terhad) atau dalam repo. Pengecualian (3 Dis 2026, dia minta): klip ClippersFarm dari sesi cloud disimpan dalam folder Drive "claude" (lihat `skills/clipper-agent`).
+- Jangan simpan video dalam repo. Dalam Google Drive, simpan video siap sahaja (storan terhad): untuk projek yang footage-nya dari Drive (atas), dan klip ClippersFarm dari sesi cloud dalam folder Drive "claude" (3 Dis 2026, lihat `skills/clipper-agent`).
 - Kalau drive D: tak ada, berhenti dan beritahu orang tu. Jangan simpan di tempat lain tanpa tanya.
 
 ## Cara sambung kerja (jimat token)

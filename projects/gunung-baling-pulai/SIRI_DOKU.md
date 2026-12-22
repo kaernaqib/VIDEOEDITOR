@@ -15,7 +15,7 @@ Yang ada dalam setiap part:
 
 ## Status (18 Dis)
 
-Part 1 v5 diluluskan sebagai gaya. Part 2-5 dirender dengan gaya sama dari `scripts/build_doc_specs.py`, dan menunggu semakan. Kad Agent Studio: `projects/aermlkblkw55kz2a097y-p1` hingga `-p5`. Fail penuh 1080x1920 untuk `D:\Video\gunung-baling-pulai\partN.mp4` belum ada: render di PC dari spesifikasi. VO dan lagu dicache dalam folder kerja; kalau folder kerja baru, ia dijana semula guna kredit ElevenLabs.
+Part 1 v5 diluluskan sebagai gaya. Part 2-5 dirender dengan gaya sama dari `scripts/build_doc_specs.py`, dan menunggu semakan. Kad Agent Studio: `projects/aermlkblkw55kz2a097y-p1` hingga `-p5`. Footage dari Google Drive, jadi video siap disimpan dalam Google Drive (CLAUDE.md, 22 Dis): folder `FINAL · 2 Gunung 2 Hari (siri doku)` (https://drive.google.com/drive/folders/1a0KHi_iyweLvv6NRPE33njoog5P2oeoR) dalam folder sumber. Fail penuh (>7 MB, had connector) ada di storan Zernio; link dalam `LINK FAIL PENUH · 2 Gunung 2 Hari.txt` dalam folder tu, untuk disalin ke Drive dari PC. VO dan lagu dicache dalam folder kerja; kalau folder kerja baru, ia dijana semula guna kredit ElevenLabs.
 
 ## Jadual post (22 Dis)
 
