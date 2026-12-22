@@ -17,6 +17,18 @@ Yang ada dalam setiap part:
 
 Part 1 v5 diluluskan sebagai gaya. Part 2-5 dirender dengan gaya sama dari `scripts/build_doc_specs.py`, dan menunggu semakan. Kad Agent Studio: `projects/aermlkblkw55kz2a097y-p1` hingga `-p5`. Fail penuh 1080x1920 untuk `D:\Video\gunung-baling-pulai\partN.mp4` belum ada: render di PC dari spesifikasi. VO dan lagu dicache dalam folder kerja; kalau folder kerja baru, ia dijana semula guna kredit ElevenLabs.
 
+## Jadual post (22 Dis)
+
+Akaun: Zernio 2 (API zernio.com): IG @kaernaqib + TikTok @ceocarbo. Caption A (hook) untuk semua part, teks dalam kad Agent Studio (`captions`, `caption`). Fail penuh 1080p dari sesi cloud diupload ke storan Zernio.
+
+| Part | Masa (MYT) | Zernio post |
+|---|---|---|
+| 1 | 24 Dis 10:00 | 6b2a009e488887291fa69914 |
+| 2 | 24 Dis 14:00 | 6b2a00a49b61259330a3be94 |
+| 3 | 25 Dis 10:00 | 6b2a00a9488887291fa69954 |
+| 4 | 25 Dis 14:00 | 6b2a00ae9b61259330a3beca |
+| 5 | 26 Dis 10:00 | 6b2a00b39b61259330a3bee1 |
+
 ## Pelan
 
 | Part | Tajuk | Footage | Ilmu (kad / freeze) |
