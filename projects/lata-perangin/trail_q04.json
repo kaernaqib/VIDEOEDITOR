@@ -1,0 +1,128 @@
+{
+ "out": "<kerja>/q04/q04.mp4",
+ "footage": "<kerja>/dl",
+ "mode": "phrases",
+ "shots": [
+  {
+   "file": "2024_05_01_11_09_IMG_7399.MOV",
+   "s": 0.5,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_08_11_IMG_7389.MOV",
+   "s": 1.0,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_08_20_IMG_7393.MOV",
+   "s": 0.5,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_08_43_IMG_7395.MOV",
+   "s": 3.0,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_11_09_IMG_7400.MOV",
+   "s": 0.2,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_10_53_IMG_7486.MOV",
+   "s": 15.5,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_10_54_IMG_7487.MOV",
+   "s": 0.3,
+   "d": 3.4,
+   "speed": 0.75,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.08
+  },
+  {
+   "file": "2024_05_01_10_47_IMG_7452.MOV",
+   "s": 0.3,
+   "d": 4.0,
+   "speed": 0.7,
+   "move": "pan_r",
+   "amount": 0.04,
+   "zoom": 1.08,
+   "pan": 0.7
+  }
+ ],
+ "phrases": [
+  {
+   "t0": 0,
+   "t1": 3.4,
+   "text": "ada perjalanan yang tak perlu jauh..."
+  },
+  {
+   "t0": 3.4,
+   "t1": 6.8,
+   "text": "cukup dengan orang yang betul..."
+  },
+  {
+   "t0": 6.8,
+   "t1": 10.2,
+   "text": "jalan sama-sama..."
+  },
+  {
+   "t0": 10.2,
+   "t1": 13.6,
+   "text": "tunggu yang tertinggal..."
+  },
+  {
+   "t0": 13.6,
+   "t1": 17.0,
+   "text": "sampai pun sama-sama..."
+  },
+  {
+   "t0": 17.0,
+   "t1": 20.4,
+   "text": "gelak sampai lupa penat..."
+  },
+  {
+   "t0": 20.4,
+   "t1": 23.8,
+   "text": "sebab yang kita ingat nanti bukan air terjunnya..."
+  },
+  {
+   "t0": 23.8,
+   "t1": 27.8,
+   "text": "tapi siapa yang ada di sebelah"
+  }
+ ],
+ "phrase_size": 40,
+ "grade": "cinematic",
+ "music": "strings",
+ "orig_vol": 0.1,
+ "audio_fade_out": 2.0,
+ "seed": 41
+}
