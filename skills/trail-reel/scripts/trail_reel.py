@@ -111,6 +111,22 @@ def font(kind, size, weight):
     sys.exit("Fon Playfair Display tak jumpa dalam " + " / ".join(FONT_DIRS))
 
 
+def sans_font(size, wght=600):
+    """Montserrat VF (gaya teks TikTok). Cari dalam FONT_DIRS dan fonts skill lain."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in FONT_DIRS + [os.path.join(here, "..", "..", "clipper-agent", "fonts")]:
+        for n in ("Montserrat-VF.ttf", "Montserrat[wght].ttf", "Montserrat-SemiBold.ttf"):
+            p = os.path.join(d, n)
+            if os.path.exists(p):
+                f = ImageFont.truetype(p, size)
+                try:
+                    f.set_variation_by_axes([wght])
+                except Exception:
+                    pass
+                return f
+    sys.exit("Fon Montserrat tak jumpa dalam " + " / ".join(FONT_DIRS))
+
+
 # ---------------------------------------------------------------- teks (Pillow -> PNG)
 def tokens(text):
     """'biasa *italic* biasa' -> [(perkataan, italic)], '\\n' = baris baru paksa."""
@@ -159,8 +175,14 @@ def render_quote(q, path, halo=0.0):
     maxw = int(W * q.get("width", 0.54))
     lh = int(size * q.get("leading", 1.28))
     weight = q.get("weight", "Bold")
-    fr, fi = font("roman", size, weight), font("italic", size, weight)
-    col = tuple(int(q.get("color", "F7F4EC")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    tiktok = q.get("style") == "tiktok"   # sans putih rata tengah + garis luar + bayang pekat (teks gaya TikTok, mudah dibaca)
+    if tiktok:
+        fr = fi = sans_font(size, int(q.get("wght", 600)))
+        x0 = 0
+        maxw = int(W * q.get("width", 0.80))
+    else:
+        fr, fi = font("roman", size, weight), font("italic", size, weight)
+    col = tuple(int(q.get("color", "F7F4EC" if not tiktok else "FFFFFF")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
     lines, cur, cw = [], [], 0
     sp = fr.getlength(" ")
     for w, it in tokens(q["text"]):
@@ -181,11 +203,19 @@ def render_quote(q, path, halo=0.0):
         y0 -= block_h // 2
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    sw = int(q.get("stroke", max(2, size // 16))) if tiktok else 0
     for i, ln in enumerate(lines):
-        x = x0
+        lw = sum(ww for _, _, ww in ln) + sp * max(0, len(ln) - 1)
+        x = (W - lw) / 2 if tiktok else x0
         for w, it, ww in ln:
-            d.text((x, y0 + i * lh), w, font=fi if it else fr, fill=col)
+            if sw:
+                d.text((x, y0 + i * lh), w, font=fr, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0, 150))
+            else:
+                d.text((x, y0 + i * lh), w, font=fi if it else fr, fill=col)
             x += ww + sp
+    if tiktok:
+        shadowed(img, strength=230, radius=9, dy=3, halo=max(halo, float(q.get("min_halo", 0.25)))).save(path)
+        return y0, block_h
     if q.get("handle"):
         hf = font("roman", int(size * 0.52), "Bold")
         d.text((x0, y0 + block_h + int(size * 0.12)), q["handle"], font=hf, fill=col[:3] + (235,))

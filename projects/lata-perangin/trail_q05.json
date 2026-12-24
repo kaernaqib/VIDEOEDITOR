@@ -1,0 +1,29 @@
+{
+ "out": "<kerja>/q05/q05.mp4",
+ "footage": "<kerja>/dl",
+ "mode": "quote",
+ "shots": [
+  {
+   "file": "2024_05_01_08_11_IMG_7389.MOV",
+   "s": 7.6,
+   "d": 15.0,
+   "speed": 0.8,
+   "move": "push",
+   "amount": 0.04,
+   "zoom": 1.05
+  }
+ ],
+ "quote": {
+  "style": "tiktok",
+  "text": "Kenapa aku suka air terjun :-\n\nsebab dia jatuh pun masih nampak tenang… bukan macam aku, jatuh hati terus hancur",
+  "size": 46,
+  "y": 0.36,
+  "width": 0.8,
+  "leading": 1.32,
+  "fade": 0.4
+ },
+ "grade": "cinematic",
+ "music": "emotive",
+ "orig_vol": 0.15,
+ "seed": 53
+}

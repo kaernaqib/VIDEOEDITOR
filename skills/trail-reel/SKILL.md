@@ -19,7 +19,7 @@ Bezanya dengan skill lain: **beat-montage** = laju ikut beat, banyak shot. **tra
 | Grade biasa | `cinematic` (cerah) / `overcast` (hujan) | `moody` |
 | Lagu biasa | `piano` | `emotive` |
 
-Teks tiada outline, cuma bayang kabur lembut. Atas latar terang (kabus, langit putih) skrip tambah **halo** gelap yang sangat lembut secara automatik (ukur kecerahan kawasan teks).
+Teks tiada outline, cuma bayang kabur lembut. Gaya `"style": "tiktok"` dalam `quote` (22 Dis): Montserrat 600 putih rata tengah, garis luar gelap nipis + bayang pekat + halo minimum 0.25, untuk quote gaya TikTok yang lebih jelas dibaca; `\n\n` untuk baris tajuk. Atas latar terang (kabus, langit putih) skrip tambah **halo** gelap yang sangat lembut secara automatik (ukur kecerahan kawasan teks).
 
 ## Cara guna
 
