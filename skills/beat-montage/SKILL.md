@@ -55,6 +55,12 @@ Lata Perangin (15 Dis): Feel Good Funk 124 BPM (versi 96 s, drop 17.12), Sky Hig
 
 Berekeh: Heroes Tonight 129 BPM (drop 22.3 / 67.4 / 156.7), Sky High 129 (46.3 / 191.0), Feel Good Funk 124 (17.6 / 46.2), Invincible 101 (70.3 / 145.2 / 204.0).
 
+## Animation peta laluan (24 Dis)
+
+`PY scripts/route_map.py map.json route.mp4` → klip 9:16 (6 s): terrain topo teal (hiasan), garisan laluan bercahaya yang terlukis sendiri (`segments`: dash = jalan, solid = denai), pin dengan gelang beralun, label, kamera pan + zoom ke destinasi. Koordinat dari Nominatim (OpenStreetMap), kredit "Lokasi: © OpenStreetMap contributors". Masukkan sebagai shot pertama: tambah path mp4 ke hujung `index`, shot `{c: N, s: 0, d: 6}`, anjak semua teks +6 s, muzik intro 6 s (bahagian break beat) + beat penuh. Contoh: `projects/lata-perangin/route_map.json`, `plan_r01_map.json`.
+
+Teks lower third: `"y": 1270` dalam setiap teks (kawasan 66-80% skrin).
+
 ## Nota
 - Epidemic Sound yang bersambung tiada lesen muat turun (FORBIDDEN). Jangan guna preview mp3 berkualiti rendah untuk post.
 - Saya tak boleh dengar audio: semak beat dengan `showwavespic` / `showspectrumpic` (riser jangan lebih kuat dari kick).
