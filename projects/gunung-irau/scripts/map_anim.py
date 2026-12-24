@@ -214,6 +214,10 @@ def render_map(spec, nf, out, frames=None):
             p = ease((t - ln["t0"]) / max(0.01, ln["t1"] - ln["t0"]))
             if p <= 0: continue
             P, zz = paths[ln["path"]], zs[ln["path"]]
+            if "range" in ln:        # sebahagian laluan [mula, akhir] 0..1; mula > akhir = arah balik
+                r0, r1 = ln["range"]; i0, i1 = sorted((round(r0 * len(P)), round(r1 * len(P))))
+                P, zz = P[i0:i1], zz[i0:i1]
+                if r0 > r1: P, zz = P[::-1], zz[::-1]
             n = max(2, int(len(P) * p)); x, y = xy(P[:n, 0], P[:n, 1])
             px, py, pd = C(x, y, (zz[:n] + 14) * EX)
             ix, iy = np.clip(px.astype(int), 0, W - 1), np.clip(py.astype(int), 0, H - 1)
@@ -272,10 +276,11 @@ def render_map(spec, nf, out, frames=None):
                 if a2 < 0.3: sub = ""
             else: sub = sub[:max(0, int((a2 - 0.35) * 26))]
             w = max(D.textlength(L["text"], f1), D.textlength(sub, f2)); side = L.get("side", "r"); hh = L.get("size", 46)
-            bx, by = {"r": (X_ + 34, Y_ - hh * 0.75), "l": (X_ - 34 - w, Y_ - hh * 0.75), "t": (X_ - w / 2, Y_ - 2.6 * hh - 14), "c": (X_ - w / 2, Y_)}[side]
-            if L.get("dot", True): bx = min(max(bx, 40), W - 40 - w)
+            bx, by = {"r": (X_ + 34, Y_ - hh * 0.75), "l": (X_ - 34 - w, Y_ - hh * 0.75), "t": (X_ - w / 2, Y_ - 2.6 * hh - 14), "c": (X_ - w / 2, Y_), "b": (X_ - w / 2, Y_ + 40)}[side]
+            by += L.get("off", 0)
+            if L.get("dot", True) or L.get("clamp"): bx = min(max(bx, 40), W - 40 - w)
             o = int(255 * fade * L.get("alpha", 1))
-            for s_, f_, y_, c_ in ((txt, f1, by, (255, 255, 255)), (sub, f2, by + hh * 1.32, GOLD)):
+            for s_, f_, y_, c_ in ((txt, f1, by, tuple(L.get("color", (255, 255, 255)))), (sub, f2, by + hh * 1.32, GOLD)):
                 if s_: D.text((bx, y_), s_, font=f_, fill=(*c_, o), stroke_width=3, stroke_fill=(4, 10, 28, int(o * 0.75)))
         A = np.asarray(lab).astype(np.float32); al = A[..., 3:] / 255
         img *= vig

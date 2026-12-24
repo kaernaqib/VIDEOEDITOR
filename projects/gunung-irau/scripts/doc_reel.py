@@ -446,6 +446,14 @@ def main():
     t = 0.0
     parts, caps, vo_place, events = [], [], [], []
     k = 0
+
+    def add_map(spec, nf, at):
+        nonlocal k
+        from map_anim import render_map
+        out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
+        job(render_map, spec, nf, out); parts.append(out)
+        events.append(("whoosh", max(0, at - 0.1), 0.35))
+
     for i, b in enumerate(part["beats"]):
         if "vo" in b:
             audio, words = vo[i]
@@ -459,21 +467,24 @@ def main():
                 cp = None
                 if b.get("card"):
                     cp = os.path.join(work, f"card{i}.png"); make_card(b["card"], cp)
+                nf_fr = round(float(b["map_from"]) * FPS) if "map" in b else nf_total
                 out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
-                job(render_freeze, a.src, b["freeze"][0], float(b["freeze"][1]), nf_total, cp, out, work, int((b.get("card") or {}).get("dy", 0)))
+                job(render_freeze, a.src, b["freeze"][0], float(b["freeze"][1]), nf_fr, cp, out, work, int((b.get("card") or {}).get("dy", 0)))
                 parts.append(out)
                 events += [("shutter", t, 0.5), ("whoosh", t + 0.25, 0.35)]
-            elif "map" in b and "map_from" not in b:
-                from map_anim import render_map
-                out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
-                job(render_map, b["map"], nf_total, out); parts.append(out)
-                events += [("whoosh", t, 0.35)] + [("whoosh", t + s, 0.2) for s in b.get("map_sfx", [])]
+                if "map" in b:
+                    add_map(b["map"], nf_total - nf_fr, t + nf_fr / FPS)
+            elif "map" in b and "clips" not in b:
+                add_map(b["map"], nf_total, t)
             else:
                 clips = b["clips"]
                 lens = [(c[2] - c[1]) / float((c[3] if len(c) > 3 else {}).get("speed", 1.0)) for c in clips]
                 L = sum(lens)
                 nf_all = nf_total
-                if "map" in b:      # klip dulu, kemudian peta mula pada saat map_from
+                first = round(float(b.get("map_first", 0)) * FPS)   # peta dulu, kemudian klip
+                if first:
+                    add_map(b["map"], first, t); nf_total -= first
+                elif "map" in b:    # klip dulu, kemudian peta mula pada saat map_from
                     nf_total = round(float(b["map_from"]) * FPS)
                 scale = min(1.0, nf_total / FPS / L)
                 nfs = [max(6, round(l * scale * FPS)) for l in lens]
@@ -486,11 +497,8 @@ def main():
                     job(render_clip, a.src, c[0], c[1], c[1] + nf / FPS * sp, nf, opt, out)
                     parts.append(out)
                 nf_total, nf_clips = nf_all, nf_total
-                if "map" in b:
-                    from map_anim import render_map
-                    out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
-                    job(render_map, b["map"], nf_total - nf_clips, out); parts.append(out)
-                    events.append(("whoosh", t + nf_clips / FPS - 0.1, 0.35))
+                if "map" in b and not first:
+                    add_map(b["map"], nf_total - nf_clips, t + nf_clips / FPS)
             t += nf_total / FPS
         else:
             name, t0, t1 = b["nat"][:3]

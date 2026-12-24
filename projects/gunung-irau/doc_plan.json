@@ -693,7 +693,53 @@
      "hl": [
       "papan",
       "Konon."
-     ]
+     ],
+     "map_first": 2.5,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5255,
+        101.38,
+        2600,
+        -50,
+        60
+       ],
+       [
+        2.6,
+        4.527,
+        101.3775,
+        4000,
+        -40,
+        58
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0,
+         0.4
+        ],
+        "t0": 0.3,
+        "t1": 2.4,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "1,980 m",
+        "t": 0.1,
+        "side": "b",
+        "size": 44
+       }
+      ]
+     }
     },
     {
      "nat": [
@@ -838,7 +884,7 @@
         "jangan pijak, jangan cabut"
        ]
       ],
-      "dy": 150
+      "dy": -20
      },
      "hl": [
       "lama",
@@ -846,7 +892,72 @@
       "denai,",
       "mana?"
      ],
-     "post": 0.9
+     "post": 0.9,
+     "map_from": 10.4,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.526,
+        101.379,
+        4200,
+        -65,
+        45
+       ],
+       [
+        2.8,
+        4.529,
+        101.3695,
+        4200,
+        -55,
+        40
+       ],
+       [
+        6.5,
+        4.529,
+        101.368,
+        5200,
+        -42,
+        42
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0,
+         0.647
+        ],
+        "t0": 0.3,
+        "t1": 2.6,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5296,
+         101.3715
+        ],
+        "text": "Mini Irau",
+        "sub": "puncak?",
+        "t": 2.4,
+        "side": "b",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "puncak?",
+        "t": 3.7,
+        "side": "t",
+        "size": 44
+       }
+      ]
+     }
     }
    ]
   },
@@ -939,37 +1050,126 @@
     },
     {
      "vo": "Puncak sebenar, {2,110|dua ribu seratus sepuluh} meter. Lagi {86|lapan puluh enam} meter ke atas. Ni yang orang gunung panggil, puncak palsu. Atau false summit.",
-     "freeze": [
-      "IMG_7522",
-      1.0
-     ],
-     "card": {
-      "type": "bars",
-      "kicker": "Puncak palsu",
-      "title": "Beza ketinggian",
-      "unit": " m",
-      "min": 1950,
-      "hl": 2,
-      "rows": [
-       [
-        "Mini Irau",
-        2024
-       ],
-       [
-        "CP10",
-        2089
-       ],
-       [
-        "Puncak Gunung Irau",
-        2110
-       ]
-      ]
-     },
      "hl": [
       "2,110",
       "86",
       "palsu."
-     ]
+     ],
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5296,
+        101.3715,
+        2200,
+        -62,
+        38
+       ],
+       [
+        1.9,
+        4.5295,
+        101.371,
+        2400,
+        -58,
+        38
+       ],
+       [
+        4.3,
+        4.529,
+        101.368,
+        3000,
+        -50,
+        40
+       ],
+       [
+        13,
+        4.529,
+        101.3682,
+        3700,
+        -28,
+        42
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0.647,
+         1
+        ],
+        "t0": 5,
+        "t1": 7,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5296,
+         101.3715
+        ],
+        "text": "Mini Irau",
+        "sub": "2,024 m",
+        "t": 0.2,
+        "side": "b",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "",
+        "t": 2.0,
+        "side": "t",
+        "size": 50,
+        "count": [
+         2024,
+         2110,
+         1.2
+        ]
+       },
+       {
+        "at": [
+         4.5268,
+         101.3676
+        ],
+        "text": "+86 m",
+        "sub": "",
+        "t": 5.3,
+        "side": "c",
+        "size": 54,
+        "dot": false,
+        "off": 0,
+        "color": [
+         255,
+         205,
+         90
+        ],
+        "until": 10
+       },
+       {
+        "at": [
+         4.5296,
+         101.3715
+        ],
+        "text": "PUNCAK PALSU",
+        "sub": "",
+        "t": 10.2,
+        "side": "b",
+        "size": 40,
+        "dot": false,
+        "clamp": true,
+        "off": 125,
+        "color": [
+         255,
+         110,
+         110
+        ]
+       }
+      ]
+     }
     },
     {
      "nat": [
@@ -1057,7 +1257,7 @@
        "Sampai atas, baru nampak ada lagi",
        "Rujuk peta / GPS, bukan mata"
       ],
-      "dy": 200
+      "dy": 125
      },
      "hl": [
       "dekat,",
@@ -1215,7 +1415,69 @@
      "hl": [
       "2,089",
       "21"
-     ]
+     ],
+     "map_from": 5.8,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5286,
+        101.3668,
+        1900,
+        -50,
+        36
+       ],
+       [
+        4.2,
+        4.5289,
+        101.3657,
+        2000,
+        -35,
+        36
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0.91,
+         1
+        ],
+        "t0": 1.9,
+        "t1": 3.1,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5286,
+         101.3669
+        ],
+        "text": "CP10",
+        "sub": "2,089 m",
+        "t": 0.1,
+        "side": "b",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "",
+        "t": 1.6,
+        "side": "t",
+        "size": 50,
+        "count": [
+         2089,
+         2110,
+         0.8
+        ]
+       }
+      ]
+     }
     },
     {
      "nat": [
@@ -1253,13 +1515,11 @@
      "clips": [
       [
        "IMG_7450",
-       9.0,
-       12.0
-      ],
-      [
-       "IMG_7450",
-       12.2,
-       14.0
+       7.9,
+       11.3,
+       {
+        "speed": 0.58
+       }
       ]
      ],
      "hl": [
@@ -1291,29 +1551,98 @@
       "IMG_7450",
       6.5
      ],
-     "card": {
-      "type": "stats",
-      "kicker": "Ilmu hari ni",
-      "title": "2110 a.s.l",
-      "rows": [
-       [
-        "ABOVE SEA LEVEL",
-        "tinggi dari aras laut"
-       ],
-       [
-        "4.7 KALI",
-        "tinggi Menara Berkembar Petronas (452 m)"
-       ]
-      ],
-      "dy": 330
-     },
      "hl": [
       "sea",
       "2,110",
       "Petronas.",
       "turun"
      ],
-     "post": 0.9
+     "post": 0.9,
+     "map_from": 7.2,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.529,
+        101.3652,
+        2500,
+        -60,
+        34
+       ],
+       [
+        5.7,
+        4.529,
+        101.3652,
+        3000,
+        -25,
+        36
+       ],
+       [
+        8.8,
+        4.5265,
+        101.3725,
+        7000,
+        -12,
+        50
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         1,
+         0
+        ],
+        "t0": 5.9,
+        "t1": 8.4,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "2,110 m",
+        "t": 0.2,
+        "side": "t",
+        "size": 54
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "4.7 x Menara Petronas",
+        "sub": "",
+        "t": 2.2,
+        "side": "b",
+        "size": 42,
+        "dot": false,
+        "clamp": true,
+        "off": 60,
+        "color": [
+         255,
+         205,
+         90
+        ],
+        "until": 5.8
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "",
+        "t": 8.0,
+        "side": "b",
+        "size": 44
+       }
+      ]
+     }
     }
    ]
   },
@@ -1421,13 +1750,70 @@
      "hl": [
       "Lutut",
       "tinggal."
-     ]
+     ],
+     "map_first": 2.9,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.529,
+        101.3665,
+        3200,
+        -40,
+        42
+       ],
+       [
+        2.9,
+        4.527,
+        101.3725,
+        7000,
+        -30,
+        50
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         1,
+         0
+        ],
+        "t0": 0.2,
+        "t1": 2.5,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "2,110 m",
+        "t": 0,
+        "side": "t",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "",
+        "t": 2.0,
+        "side": "b",
+        "size": 44
+       }
+      ]
+     }
     },
     {
      "vo": "Kenapa turun lagi penat untuk lutut? Masa turun, otot paha jadi brek. Setiap langkah, lutut tahan berat badan yang menolak ke bawah. Jadi, langkah pendek, lutut bengkok sikit, dan guna tongkat kalau ada.",
      "freeze": [
-      "IMG_7424",
-      1.5
+      "IMG_7440",
+      4.0
      ],
      "card": {
       "type": "note",
@@ -1438,7 +1824,7 @@
        "Lutut bengkok sikit",
        "Guna tongkat kalau ada"
       ],
-      "dy": 380
+      "dy": 60
      },
      "hl": [
       "lutut?",
@@ -1516,7 +1902,7 @@
        "2. Bawa turun semua sampah",
        "3. Ikut denai, jaga lumut"
       ],
-      "dy": 380
+      "dy": 60
      },
      "hl": [
       "permit",
@@ -1524,7 +1910,85 @@
       "lumut.",
       "Komen"
      ],
-     "post": 1.2
+     "post": 1.2,
+     "map_from": 10.75,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.514,
+        101.398,
+        7000,
+        -45,
+        50
+       ],
+       [
+        6.6,
+        4.5175,
+        101.3865,
+        14000,
+        -25,
+        58
+       ]
+      ],
+      "lines": [
+       {
+        "path": "road",
+        "range": [
+         0,
+         1
+        ],
+        "t0": 0.2,
+        "t1": 2.1,
+        "color": "cyan"
+       },
+       {
+        "path": "trail",
+        "range": [
+         0,
+         1
+        ],
+        "t0": 2.1,
+        "t1": 3.8,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5095,
+         101.4075
+        ],
+        "text": "Kea Farm",
+        "sub": "",
+        "t": 0.05,
+        "side": "t",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "",
+        "t": 1.9,
+        "side": "r",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "2,110 m",
+        "t": 3.6,
+        "side": "t",
+        "size": 44
+       }
+      ]
+     }
     }
    ]
   }
