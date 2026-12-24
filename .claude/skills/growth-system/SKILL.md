@@ -42,7 +42,7 @@ Fail strategi (md / json kecil) masuk git supaya chat baru boleh sambung. Data m
 
 Artifact https://claude.ai/artifact/99KJySKXFbEv8F8G2GXbN7 (slug `41f257e2-cc81-4bee-8fd2-8f9386efd510`, salinan `tools/growth-studio/index.html`). Halaman baca dari db; Claude tulis, halaman cuma tulis pilihan dia.
 
-**Niche dan bisnes berasingan (v3, 25 Dis).** Niche = data yang distudy. Bisnes = siapa yang guna content. Mana-mana niche boleh dibaca untuk mana-mana bisnes, jadi jangan tulis nama, suara, CTA atau peraturan satu brand dalam `n/*` atau dalam kod halaman.
+**Niche dan bisnes berasingan (v3, 24 Dis).** Niche = data yang distudy. Bisnes = siapa yang guna content. Mana-mana niche boleh dibaca untuk mana-mana bisnes, jadi jangan tulis nama, suara, CTA atau peraturan satu brand dalam `n/*` atau dalam kod halaman.
 
 | Dokumen db | Isi | Ditulis oleh |
 |---|---|---|
