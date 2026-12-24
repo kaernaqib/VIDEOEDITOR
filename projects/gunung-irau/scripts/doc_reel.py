@@ -1,0 +1,445 @@
+"""Reel dokumentari 9:16 (TikTok) Gunung Irau: VO ElevenLabs + footage + freeze frame + kad info.
+
+usage: python doc_reel.py doc_plan.json <part id> <src dir> <out.mp4> [--work DIR] [--tts-only]
+
+Plan (doc_plan.json):
+  voice, model, voice_settings          ElevenLabs (key masuk melalui proxy, header xi-api-key)
+  parts[]: id, headline[2], badge, music{style,drop,gain,seed}, beats[]
+  beat VO:  {"vo": "teks", "clips": [[IMG, in, out, {speed, zoom, vol, fit}] ...], "hl": [kata], "post": 0.35,
+             "freeze": [IMG, t] , "card": {...}}   (freeze -> gambar beku + kad, ganti clips)
+  beat NAT: {"nat": [IMG, in, out, {vol, speed}], "subs": [[in, out, teks, hl]]}  (bunyi asal, tiada VO)
+
+- Masa setiap beat VO = panjang suara + jeda; klip dibahagi ikut nisbah panjang, klip terakhir dibeku kalau tak cukup.
+- Caption VO ikut masa huruf dari ElevenLabs (/with-timestamps), 1-3 perkataan, di ~76% tinggi skrin.
+- Audio: ambien (rendah bawah VO), VO, muzik music_gen.py (di-duck ikut VO), SFX sfx.py, -14 LUFS.
+"""
+import argparse, base64, hashlib, json, math, os, re, subprocess, sys, tempfile, wave
+import urllib.request
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+FONTS = os.path.join(ROOT, "skills", "clipper-agent", "fonts")
+sys.path.insert(0, HERE)
+import sfx  # noqa: E402
+
+W, H, FPS, SR = 1080, 1920, 30, 48000
+SUB_Y = int(H * 0.76)
+
+
+def run(cmd, **kw):
+    subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL, **kw)
+
+
+def find(src, name):
+    num = name.split("_")[-1]
+    for f in sorted(os.listdir(src)):
+        if num in f:
+            return os.path.join(src, f)
+    raise FileNotFoundError(name)
+
+
+def src_dur(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout
+    return float(out.strip())
+
+
+def is_landscape(path, cache={}):
+    if path not in cache:
+        png = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"],
+                             capture_output=True, stdin=subprocess.DEVNULL).stdout
+        from io import BytesIO
+        w, h = Image.open(BytesIO(png)).size
+        cache[path] = w > h
+    return cache[path]
+
+
+# ------------------------------------------------------------------ TTS
+MARK = re.compile(r"\{([^|{}]+)\|([^{}]+)\}")
+
+
+def split_markup(text):
+    """'{2,110|dua ribu seratus sepuluh}' -> teks sebutan + senarai (mula, akhir, paparan) dalam teks sebutan."""
+    spoken, spans, pos = "", [], 0
+    for m in MARK.finditer(text):
+        spoken += text[pos:m.start()]
+        s = len(spoken); spoken += m.group(2)
+        spans.append((s, len(spoken), m.group(1)))
+        pos = m.end()
+    return spoken + text[pos:], spans
+
+
+def tts(text, plan, cache_dir):
+    text, spans = split_markup(text)
+    os.makedirs(cache_dir, exist_ok=True)
+    vs = plan.get("voice_settings", {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True})
+    key = hashlib.sha1(json.dumps([text, plan["voice"], plan["model"], vs], sort_keys=True).encode()).hexdigest()[:16]
+    mp3, js = os.path.join(cache_dir, key + ".mp3"), os.path.join(cache_dir, key + ".json")
+    if not os.path.exists(js):
+        body = json.dumps({"text": text, "model_id": plan["model"], "voice_settings": vs}).encode()
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{plan['voice']}/with-timestamps?output_format=mp3_44100_128",
+            data=body, headers={"xi-api-key": "proxy", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            d = json.load(r)
+        open(mp3, "wb").write(base64.b64decode(d["audio_base64"]))
+        json.dump(d.get("normalized_alignment") or d["alignment"], open(js, "w"))
+    al = json.load(open(js))
+    wav = os.path.join(cache_dir, key + ".wav")
+    if not os.path.exists(wav):
+        run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", wav])
+    with wave.open(wav) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32767
+    # buang senyap hujung
+    amp = np.abs(a).max(1)
+    nz = np.nonzero(amp > 0.01)[0]
+    end = (nz[-1] + int(0.08 * SR)) if len(nz) else len(a)
+    a = a[:end]
+    return a, merge_spans(words_from_alignment(al), spans)
+
+
+def words_from_alignment(al):
+    ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    words, cur, t0, ci = [], "", None, 0
+    for i, (c, s, e) in enumerate(zip(ch, st, en)):
+        if c.isspace():
+            if cur:
+                words.append([cur, t0, last, ci])
+            cur, t0 = "", None
+            continue
+        if t0 is None:
+            t0, ci = s, i
+        cur += c
+        last = e
+    if cur:
+        words.append([cur, t0, last, ci])
+    return words
+
+
+def merge_spans(words, spans):
+    out, i = [], 0
+    while i < len(words):
+        w = words[i]
+        sp = next((x for x in spans if x[0] <= w[3] < x[1]), None)
+        if sp is None:
+            out.append(w[:3]); i += 1; continue
+        j = i
+        while j + 1 < len(words) and sp[0] <= words[j + 1][3] < sp[1]:
+            j += 1
+        tail = words[j][0][len(words[j][0].rstrip(".,!?…:;")):]
+        out.append([sp[2] + tail, w[1], words[j][2]]); i = j + 1
+    return out
+
+
+def chunk_words(words, maxw=3):
+    """kumpul 1-3 perkataan; pecah pada tanda baca."""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= maxw or w[0][-1] in ".,!?…:;" or len(" ".join(x[0] for x in cur)) > 16:
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ------------------------------------------------------------------ kad info (PNG)
+def font(name, size):
+    return ImageFont.truetype(os.path.join(FONTS, name), size)
+
+
+def make_card(card, path):
+    """kad kaca gelap. jenis:
+       stats: title, rows [[nilai besar, label]]
+       bars:  title, unit, rows [[label, nilai]] (bar mendatar ikut nilai, highlight index 'hl')
+       note:  title, lines [ayat]"""
+    pad, cw = 60, 920
+    kind = card.get("type", "stats")
+    f_title, f_big, f_lab, f_txt = font("Anton-Regular.ttf", 84), font("Anton-Regular.ttf", 96), \
+        font("Montserrat-ExtraBold.ttf", 40), font("Montserrat-ExtraBold.ttf", 46)
+    rows = card.get("rows", [])
+    if kind == "stats":
+        body_h = len(rows) * 170
+    elif kind == "bars":
+        body_h = len(rows) * 130
+    else:
+        body_h = len(card.get("lines", [])) * 66
+    kicker_h = 60 if card.get("kicker") else 0
+    ch = pad + kicker_h + 110 + body_h + pad
+    img = Image.new("RGBA", (cw + 40, ch + 40), (0, 0, 0, 0))
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([20, 26, cw + 20, ch + 26], 44, fill=(0, 0, 0, 150))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([20, 20, cw + 20, ch + 20], 44, fill=(14, 12, 22, 215), outline=(202, 0, 255, 255), width=4)
+    d.rounded_rectangle([20 + pad, 20 + pad - 8, 20 + pad + 90, 20 + pad], 4, fill=(202, 0, 255, 255))
+    x, y = 20 + pad, 20 + pad + 14
+    if card.get("kicker"):
+        d.text((x, y + 40), card["kicker"].upper(), font=f_lab, fill=(167, 115, 248, 255), anchor="ls")
+        y += kicker_h
+    d.text((x, y + 80), card["title"].upper(), font=f_title, fill=(255, 255, 255, 255), anchor="ls")
+    y += 120
+    if kind == "stats":
+        for val, lab in rows:
+            d.text((x, y + 92), val, font=f_big, fill=(255, 214, 0, 255), anchor="ls")
+            d.text((x, y + 140), lab, font=f_lab, fill=(225, 225, 235, 255), anchor="ls")
+            y += 170
+    elif kind == "bars":
+        vmax = max(r[1] for r in rows)
+        vmin = card.get("min", 0)
+        hl = card.get("hl", len(rows) - 1)
+        for i, (lab, val) in enumerate(rows):
+            col = (255, 214, 0, 255) if i == hl else (167, 115, 248, 255)
+            d.text((x, y + 40), lab, font=f_lab, fill=(235, 235, 240, 255), anchor="ls")
+            bw = int((cw - 2 * pad - 230) * (val - vmin) / (vmax - vmin + 1e-9)) + 30
+            d.rounded_rectangle([x, y + 54, x + bw, y + 104], 12, fill=col)
+            d.text((x + bw + 20, y + 104), f"{val:,}{card.get('unit', '')}", font=font("Anton-Regular.ttf", 62), fill=col, anchor="ls")
+            y += 130
+    else:
+        for ln in card.get("lines", []):
+            d.text((x, y + 50), ln, font=f_txt, fill=(240, 240, 245, 255), anchor="ls")
+            y += 66
+    img.save(path)
+    return img.size
+
+
+# ------------------------------------------------------------------ ASS
+def ass_time(t):
+    h, t = divmod(max(t, 0), 3600); m, s = divmod(t, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def build_ass(path, part, caps, total, hsecs=3.2):
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: H1,Anton,150,&H00FF00CA,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,4,8,40,40,0,1
+Style: H2,Anton,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,4,8,40,40,0,1
+Style: Badge,Montserrat ExtraBold,52,&H00FFFFFF,&H00FFFFFF,&H00CA00FF,&H00CA00FF,0,0,0,0,100,100,3,0,3,14,0,8,40,40,0,1
+Style: Sub,Montserrat ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00F873A7,&H00000000,0,0,0,0,100,100,0,0,1,3,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    pop = "\\fscx60\\fscy60\\t(0,180,\\fscx108\\fscy108)\\t(180,300,\\fscx100\\fscy100)\\fad(120,350)"
+    h0 = part.get("headline_at", 0.0)
+    e = ass_time(h0 + hsecs)
+    ev.append(f"Dialogue: 3,{ass_time(h0)},{e},Badge,,0,0,0,,{{\\pos({W//2},95)\\fad(150,300)}}{part['badge']}")
+    ev.append(f"Dialogue: 2,{ass_time(h0)},{e},H1,,0,0,0,,{{\\pos({W//2},200){pop}}}{part['headline'][0]}")
+    ev.append(f"Dialogue: 2,{ass_time(h0 + 0.12)},{e},H2,,0,0,0,,{{\\pos({W//2},350){pop}}}{part['headline'][1]}")
+    for t0, t1, text, hl in caps:
+        words = text.split()
+        hls = {h.lower().strip(".,!?") for h in (hl or [])}
+        if not hls & {w.lower().strip(".,!?…") for w in words}:
+            nums = [w for w in words if any(c.isdigit() for c in w)]
+            cand = nums or [max(words, key=len)] if words else []
+            hls = {c.lower().strip(".,!?…") for c in cand[:1]}
+        sharp, glow = [], []
+        for w in words:
+            if w.lower().strip(".,!?…") in hls:
+                sharp.append(f"{{\\c&HF873A7&}}{w}{{\\c&HFFFFFF&}}")
+            else:
+                sharp.append(w)
+            glow.append(w)
+        st, en = ass_time(t0), ass_time(t1)
+        pos = f"\\pos({W//2},{SUB_Y})"
+        anim = "\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)"
+        ev.append(f"Dialogue: 0,{st},{en},Sub,,0,0,0,,{{{pos}{anim}\\bord14\\blur12\\3c&HF873A7&\\1a&HFF&\\3a&H70&}}{' '.join(glow)}")
+        ev.append(f"Dialogue: 1,{st},{en},Sub,,0,0,0,,{{{pos}{anim}\\bord3\\3c&H000000&}}{' '.join(sharp)}")
+    open(path, "w").write(head + "\n".join(ev) + "\n")
+
+
+# ------------------------------------------------------------------ video parts
+def vf_for(path, zoom=1.0, fit=None):
+    zw, zh = int(W * zoom) // 2 * 2, int(H * zoom) // 2 * 2
+    if fit is None:
+        fit = is_landscape(path)
+    if fit:
+        return (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=40,"
+                f"eq=brightness=-0.12[bg];[b]scale={int(W * zoom)//2*2}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-40")
+    return f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H}"
+
+
+def render_clip(src, name, t0, t1, nf, opt, out):
+    path = find(src, name)
+    sp = float(opt.get("speed", 1.0))
+    vol = float(opt.get("vol", 0.3))
+    ns = round(nf / FPS * SR)
+    base = vf_for(path, float(opt.get("zoom", 1.0)), opt.get("fit"))
+    vf = (f"{base},setpts=PTS/{sp},fps={FPS},setsar=1,format=yuv420p")
+    if opt.get("flash"):
+        vf += ",fade=t=in:st=0:d=0.15:color=white"
+    vf += ",tpad=stop_mode=clone:stop_duration=30"
+    at, r = [], sp
+    while r > 2.0:
+        at.append("atempo=2.0"); r /= 2.0
+    at.append(f"atempo={r:.4f}")
+    af = ("aresample=48000:async=1:first_pts=0,aformat=sample_fmts=s16:channel_layouts=stereo," + ",".join(at)
+          + f",volume={vol},apad,atrim=end_sample={ns},asetpts=N/SR/TB")
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}", "-t", f"{(t1 - t0) + 0.5:.3f}", "-i", path,
+         "-filter_complex", f"[0:v]{vf}[v];[0:a]{af}[a]", "-map", "[v]", "-map", "[a]",
+         "-frames:v", str(nf), "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "pcm_s16le", out])
+
+
+def render_freeze(src, name, t, nf, card_png, out, work, dy=0):
+    path = find(src, name)
+    fr = os.path.join(work, f"fr_{name}_{t}.png")
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", fr])
+    ns = round(nf / FPS * SR)
+    fit = is_landscape(path)
+    if fit:
+        base = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=40,"
+                f"eq=brightness=-0.12[bg];[b]scale={W}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-40")
+    else:
+        base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    z = f"zoompan=z='1+0.06*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
+    fc = (f"[0:v]{base},{z},eq=saturation=0.55:brightness=-0.10,format=yuv420p,"
+          f"fade=t=in:st=0:d=0.18:color=white[bgv]")
+    inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{nf / FPS + 0.5:.3f}", "-i", fr]
+    if card_png:
+        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{nf / FPS + 0.5:.3f}", "-i", card_png]
+        fc += (";[1:v]format=rgba,fade=t=in:st=0.35:d=0.35:alpha=1[cd];"
+               f"[bgv][cd]overlay=x=(W-w)/2:y='(H-h)/2-170+{dy}+max(0,(0.7-t))*160':format=auto,format=yuv420p[v]")
+    else:
+        fc += ";[bgv]null[v]"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo",
+         "-filter_complex", fc + f";[{2 if card_png else 1}:a]atrim=end_sample={ns}[a]",
+         "-map", "[v]", "-map", "[a]", "-frames:v", str(nf), "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+         "-c:a", "pcm_s16le", out])
+
+
+# ------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan"); ap.add_argument("part"); ap.add_argument("src"); ap.add_argument("out")
+    ap.add_argument("--work"); ap.add_argument("--tts-only", action="store_true")
+    a = ap.parse_args()
+    plan = json.load(open(a.plan))
+    part = next(p for p in plan["parts"] if str(p["id"]) == str(a.part))
+    work = os.path.abspath(a.work or tempfile.mkdtemp(prefix=f"irau_doc{a.part}_"))
+    os.makedirs(work, exist_ok=True)
+    cache = os.path.join(os.path.dirname(os.path.abspath(a.plan)), ".tts_cache") if False else os.path.join(work, "..", "tts_cache")
+    cache = os.path.abspath(cache)
+
+    # 1) suara
+    vo = {}
+    for i, b in enumerate(part["beats"]):
+        if "vo" in b:
+            vo[i] = tts(b["vo"], plan, cache)
+            print(f"beat {i}: VO {len(vo[i][0]) / SR:.2f}s  {b['vo'][:50]}")
+    if a.tts_only:
+        return
+
+    # 2) beat -> parts
+    t = 0.0
+    parts, caps, vo_place, events = [], [], [], []
+    k = 0
+    for i, b in enumerate(part["beats"]):
+        if "vo" in b:
+            audio, words = vo[i]
+            pre = float(b.get("pre", 0.15)); post = float(b.get("post", 0.35))
+            D = pre + len(audio) / SR + post
+            nf_total = round(D * FPS)
+            vo_place.append((t + pre, audio))
+            for grp in chunk_words(words):
+                caps.append((t + pre + grp[0][1], t + pre + grp[-1][2] + 0.05, " ".join(w[0] for w in grp), b.get("hl")))
+            if "freeze" in b:
+                cp = None
+                if b.get("card"):
+                    cp = os.path.join(work, f"card{i}.png"); make_card(b["card"], cp)
+                out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
+                render_freeze(a.src, b["freeze"][0], float(b["freeze"][1]), nf_total, cp, out, work, int((b.get("card") or {}).get("dy", 0)))
+                parts.append(out)
+                events += [("shutter", t, 0.5), ("whoosh", t + 0.25, 0.35)]
+            else:
+                clips = b["clips"]
+                lens = [(c[2] - c[1]) / float((c[3] if len(c) > 3 else {}).get("speed", 1.0)) for c in clips]
+                L = sum(lens)
+                scale = min(1.0, D / L)
+                nfs = [max(6, round(l * scale * FPS)) for l in lens]
+                nfs[-1] = max(6, nf_total - sum(nfs[:-1]))  # klip terakhir isi baki (dibeku kalau perlu)
+                for c, nf in zip(clips, nfs):
+                    opt = dict(c[3]) if len(c) > 3 else {}
+                    opt.setdefault("vol", 0.18)
+                    sp = float(opt.get("speed", 1.0))
+                    out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
+                    render_clip(a.src, c[0], c[1], c[1] + nf / FPS * sp, nf, opt, out)
+                    parts.append(out)
+            t += nf_total / FPS
+        else:
+            name, t0, t1 = b["nat"][:3]
+            opt = dict(b["nat"][3]) if len(b["nat"]) > 3 else {}
+            opt.setdefault("vol", 1.4)
+            sp = float(opt.get("speed", 1.0))
+            nf = round((t1 - t0) / sp * FPS)
+            out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
+            render_clip(a.src, name, t0, t1, nf, opt, out)
+            parts.append(out)
+            for s in b.get("subs", []):
+                caps.append((t + (s[0] - t0) / sp, t + (s[1] - t0) / sp, s[2], [s[3]] if len(s) > 3 else None))
+            for s in b.get("sfx", []):
+                events.append((s[0], t + (s[1] - t0) / sp, s[2]))
+            t += nf / FPS
+        if b.get("whoosh"):
+            events.append(("whoosh", max(0, t - 0.2), 0.3))
+    total = round(t, 3)
+    print(f"jumlah {total:.2f}s, {len(parts)} bahagian")
+
+    lst = os.path.join(work, "list.txt")
+    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    base = os.path.join(work, "base.mkv")
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+
+    # 3) audio: VO, muzik, sfx
+    n = round(total * SR)
+    vot = np.zeros((n, 2), np.float32)
+    for at, au in vo_place:
+        i = round(at * SR); j = min(n, i + len(au)); vot[i:j] += au[: j - i]
+    vow = os.path.join(work, "vo.wav")
+    with wave.open(vow, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(vot, -1, 1) * 32767).astype(np.int16).tobytes())
+    mu = part.get("music", {})
+    mus = os.path.join(work, "music.wav")
+    run([sys.executable, os.path.join(HERE, "music_gen.py"), mu.get("style", "epic"), f"{total:.3f}", mus,
+         "--drop", str(mu.get("drop", 9.0)), "--seed", str(mu.get("seed", 3))])
+    fxw = os.path.join(work, "sfx.wav")
+    sfx.track(events, total, fxw)
+    mix = os.path.join(work, "mix.wav")
+    g = float(mu.get("gain", 0.22))
+    run(["ffmpeg", "-y", "-v", "error", "-i", base, "-i", vow, "-i", mus, "-i", fxw, "-filter_complex",
+         f"[1:a]aformat=channel_layouts=stereo,asplit=2[vo][key];"
+         f"[2:a]aresample=48000,volume={g}[m];"
+         f"[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
+         f"[0:a]volume=0.9[amb];[3:a]volume=0.5[fx];[vo]volume=1.0[v1];"
+         f"[amb][v1][md][fx]amix=inputs=4:duration=first:normalize=0,"
+         f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,atrim=end_sample={n}",
+         "-c:a", "pcm_s16le", mix])
+
+    # 4) video + teks
+    ass = os.path.join(work, "text.ass")
+    build_ass(ass, part, caps, total)
+    vid = os.path.join(work, "video.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS}", "-an",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", vid])
+    run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out])
+    pk = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "a", "-show_entries",
+                         "stream=nb_read_packets", "-of", "csv=p=0", a.out], capture_output=True, text=True).stdout
+    if abs(int(pk.strip()) * 1024 / SR - total) > 0.15:
+        raise SystemExit(f"audio pendek: {pk} paket vs {total}s")
+    json.dump({"total": total, "caps": caps}, open(os.path.join(work, "info.json"), "w"), indent=1)
+    print("siap", a.out, total)
+
+
+if __name__ == "__main__":
+    main()
