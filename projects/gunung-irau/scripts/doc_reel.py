@@ -105,6 +105,7 @@ def tts(text, plan, cache_dir):
 def words_from_alignment(al):
     ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
     words, cur, t0, ci = [], "", None, 0
+    lead = next((i for i, c in enumerate(ch) if not c.isspace()), 0)   # normalized_alignment ada ruang di depan
     for i, (c, s, e) in enumerate(zip(ch, st, en)):
         if c.isspace():
             if cur:
@@ -112,7 +113,7 @@ def words_from_alignment(al):
             cur, t0 = "", None
             continue
         if t0 is None:
-            t0, ci = s, i
+            t0, ci = s, i - lead
         cur += c
         last = e
     if cur:
@@ -553,6 +554,7 @@ def main():
 
     # 4) video + teks
     ass = os.path.join(work, "text.ass")
+    caps = [(c[0], min(c[1], caps[n + 1][0]) if n + 1 < len(caps) else c[1], *c[2:]) for n, c in enumerate(caps)]  # tak bertindih
     build_ass(ass, part, caps, total)
     vid = os.path.join(work, "video.mp4")
     run(["ffmpeg", "-y", "-v", "error", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS}", "-an",
