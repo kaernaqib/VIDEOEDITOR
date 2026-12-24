@@ -8,7 +8,8 @@ Guna:
 Lepas tu tulis setiap fail ke db studio dengan db_write_files:
   v0..vN.json -> n/<slug>/p/v0..vN   feed.json -> n/<slug>/p/feed   tx.json -> p/tx   an.json -> p/an
   hk.json -> p/hk   chan.json -> p/chan   disc.json -> p/disc   covers-<slug>.jpg -> fail artifact di sebelah index.html
-Ringkasan strategi (n, watch, pos, bull, top, fmt, hooks, videos, coach, voice) ditulis oleh skill masing-masing.
+Niche dan bisnes berasingan: ni semua data NICHE. Dokumen n/<slug> (name, market, platform, count, updated, rel) dan
+profil bisnes (biz/<id>) + strategi (st/<bizId>/p/*) ditulis berasingan, lihat growth-system/SKILL.md.
 Had satu dokumen db ialah 256 KiB, jadi feed dipecah.
 """
 import argparse
@@ -37,6 +38,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("root")
     ap.add_argument("--covers", help="output Apify yang masih segar (link gambar TikTok luput dalam beberapa hari)")
+    ap.add_argument("--lang", default="ms", help="kod bahasa calon channel dari carian umum: ms, id, en, atau 'any'")
     a = ap.parse_args()
     root = a.root.rstrip("/")
     slug = os.path.basename(root)
@@ -87,6 +89,8 @@ def main():
         x = {"i": i, "h": r["handle"], "d": r["posted_at"][:16], "v": int(r["views"] or 0), "k": int(r.get("likes") or 0),
              "c": int(r.get("comments") or 0), "s": int(r.get("shares") or 0), "l": int(r.get("duration") or 0),
              "t": (r.get("caption") or "").strip()[:300], "o": r.get("outlier"), "b": r.get("baseline")}
+        if r.get("platform") != "tiktok":
+            x["u"] = r.get("url")
         if i in cov:
             x["p"] = cov[i]
         feed.append({k: v for k, v in x.items() if v is not None})
@@ -153,8 +157,8 @@ def main():
     dropped = {x["handle"]: x["why"] for x in wl.get("dropped", [])}
     dl = []
     for q in disc.values():
-        if not (q["ht"] or "ms" in q["l"]):
-            continue                    # carian umum banyak akaun luar; simpan yang BM / hashtag Malaysia sahaja
+        if not (q["ht"] or a.lang == "any" or a.lang in q["l"]):
+            continue                    # carian umum banyak akaun luar; simpan yang ikut bahasa pasaran / hashtag niche sahaja
         q["l"] = ",".join(sorted(x for x in q["l"] if x))
         q.pop("ht")
         if q["h"] in dropped:

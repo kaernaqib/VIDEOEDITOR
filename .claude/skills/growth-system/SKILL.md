@@ -42,31 +42,29 @@ Fail strategi (md / json kecil) masuk git supaya chat baru boleh sambung. Data m
 
 Artifact https://claude.ai/artifact/99KJySKXFbEv8F8G2GXbN7 (slug `41f257e2-cc81-4bee-8fd2-8f9386efd510`, salinan `tools/growth-studio/index.html`). Halaman baca dari db; Claude tulis, halaman cuma tulis pilihan dia.
 
+**Niche dan bisnes berasingan (v3, 25 Dis).** Niche = data yang distudy. Bisnes = siapa yang guna content. Mana-mana niche boleh dibaca untuk mana-mana bisnes, jadi jangan tulis nama, suara, CTA atau peraturan satu brand dalam `n/*` atau dalam kod halaman.
+
 | Dokumen db | Isi | Ditulis oleh |
 |---|---|---|
-| `n/<slug>` | `name`, `finding` (tajuk satu ayat), `figs` [{v,l}], `profile` {avatar, statement, platform, perWeek}, `next` | Claude, lepas setiap langkah |
-| `n/<slug>/p/watch` | `meta`, `accounts` [{handle, tier, followers, why}] | growth-watchlist |
-| `n/<slug>/p/pos` | `summary` {atribut: {sesak, kosong}}, `lanes`, `chosen` | growth-positioning |
-| `n/<slug>/p/bull` | `rings`, `buckets` [{name, kind, ring, chosen, evidence}], `batch1` [{day, bucket, idea, speaker}] | growth-bullseye |
-| `n/<slug>/p/top` | `rows` [{rank, handle, outlier, views, bucket, hook, angle, format, url}] | growth-top50 |
-| `n/<slug>/p/fmt` | output `growth.py matrix --json` | growth-top50 |
-| `n/<slug>/p/hooks` | `power_text`, `power_lose`, `spoken_frames`, `approved` | growth-hooks |
-| `n/<slug>/p/videos` | `items` [{day, bucket, who, title, hook, doc, status}] | growth-video |
-| `n/<slug>/p/coach` | `date`, `sentence`, `types` [{t, n, med}], `more`, `less` | growth-coach |
+| `n/<slug>` | `name` (nama niche, bukan brand), `market`, `platform`, `count`, `updated`, `rel` (regex kata kunci untuk penapis "Relevan sahaja") | Claude |
 | `n/<slug>/p/feed`, `v0..vN` | semua video (420 satu dokumen) + info thumbnail | `studio.py` |
 | `n/<slug>/p/tx`, `an`, `hk`, `chan`, `disc` | transkrip, breakdown, library hook, statistik channel, calon channel | `studio.py` |
-| `n/<slug>/p/voice` | `brand`, `avatar`, `lane`, `style`, `examples`, `rules`, `speakers` [{id, name, how, facts}], `disclaimer`: bahan prompt untuk hook / script / audit dalam studio | Claude, dari profile + fail character |
-| `c/<slug>` | video yang dia Ambil: {v<videoId>: true} | halaman |
-| `sv/<id>`, `co/<id>` | simpanan dia (video, hook, script) dan koleksi | halaman |
-| `bd/<videoId>`, `rp/<slug>__<handle>` | breakdown dan audit yang dijana dalam studio | halaman |
-| `q/<slug>`, `long/<id>` | giliran permintaan (`pantau @x`, `breakdown <url>`, `transkrip <url>`), arahan panjang | halaman |
-| `hk/<slug>` | bingkai hook yang dia "Suka": {S1: true} | halaman |
-| `inbox/<id>` | resit hantaran (sama macam Agent Studio: tulis "diterima", "jalan", "siap" + note) | halaman + Claude |
+| `n/<slug>/p/hooks` | `power_text`, `power_lose`, `spoken_frames` | growth-hooks |
+| `biz/<id>` | `name`, `own` (handle), `brand`, `avatar`, `lane`, `style`, `examples`, `cta`, `rules`, `disclaimer`, `together`, `speakers` [{id, name, how, facts}] | dia (borang dalam tab Niche & bisnes) + Claude |
+| `st/<bizId>/p/profile` | {avatar, statement} | growth-interviewer |
+| `st/<bizId>/p/pos`, `bull` | positioning; `rings`, `buckets`, `batch1` | growth-positioning, growth-bullseye |
+| `st/<bizId>/p/videos` | `items` [{day, bucket, who, title, hook, doc, status}] | growth-video |
+| `st/<bizId>/p/coach` | `finding`, `sentence`, `types` [{t, n, med}], `more`, `less` | growth-coach |
+| `c/<bizId>`, `hk/<bizId>` | video yang dia Ambil {v<videoId>: true}; bingkai hook yang dia Suka {"<slug>:S1": true} | halaman |
+| `sv/<id>`, `co/<id>` | simpanan (script ikut `biz`; video dan hook dikongsi) dan koleksi | halaman |
+| `bd/<bizId>__<videoId>`, `rp/<bizId>__<handle>` | breakdown dan audit yang dijana dalam studio | halaman |
+| `q/main`, `long/<id>` | giliran permintaan (`pantau @x (niche <slug>)`, `breakdown <url>`, `transkrip <url>`), arahan panjang | halaman |
+| `inbox/<id>` | resit hantaran: tulis "diterima", "jalan", "siap" + note | halaman + Claude |
 
-Tulis dengan `db_write_files` dari fail dalam `growth/<slug>/data/gs/` (dalam working dir, bukan /tmp). Sebelum tulis langkah seterusnya, baca `c/<slug>` dan `hk/<slug>`: tu pilihan dia.
-Butang dalam halaman hantar komen `[Growth Studio · <jenis> · <slug>]` dengan `Ref: inbox/<id>`: tulis status "diterima" dulu, buat kerja, balas dalam thread komen, kemudian "siap".
+**Komen "Tambah niche baru: X"**: tulis resit, bagi anggaran kos Apify dan tunggu dia setuju, buat `growth/<slug>/watchlist.json` (guna hashtag dan carian niche tu, medan `own` kosong), tarik, `normalize`, `score`, analisis 40-60 teratas, `studio.py growth/<slug> --lang <kod>`, tulis `n/<slug>` + `p/*`, terbitkan `covers-<slug>.jpg`. Platform selain TikTok: baris feed bawa medan `u` (link penuh).
+**Komen "Buat strategi untuk bisnes X"**: baca `biz/<id>`, `c/<id>`, `hk/<id>`, jalankan langkah positioning dan bullseye atas niche yang disebut, tulis ke `st/<bizId>/p/*`.
 
-**Kemas kini data studio (v2, 24 Dis):** `python scripts/studio.py growth/<slug> --covers raw/tiktok-covers.json` buat semua fail feed. Thumbnail perlu link gambar yang segar: jalankan `apify clockworks/tiktok-scraper` dengan `postURLs` (200 video lebih kurang $0.60) dahulu, kemudian terbitkan `covers-<slug>.jpg` di sebelah `index.html`. `p/watch` dan `p/top` tak lagi dibaca halaman.
+**Kemas kini data studio (v2, 24 Dis):** `python scripts/studio.py growth/<slug> --covers raw/tiktok-covers.json` buat semua fail feed. Thumbnail perlu link gambar yang segar: jalankan `apify clockworks/tiktok-scraper` dengan `postURLs` (200 video lebih kurang $0.60) dahulu, kemudian terbitkan `covers-<slug>.jpg` di sebelah `index.html`.
 Permintaan `pantau`: tambah ke `watchlist.json`, tarik data, `score`, `studio.py`, tulis db. Beritahu kos sebelum tarik kalau besar.
 Hook, script, breakdown, audit dan Tanya jalan terus dalam halaman (capability `sample`, guna akaun Claude dia).
 
