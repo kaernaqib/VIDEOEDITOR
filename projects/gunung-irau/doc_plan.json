@@ -1317,7 +1317,7 @@
        "Lutut bengkok sikit",
        "Guna tongkat kalau ada"
       ],
-      "dy": 120
+      "dy": 380
      },
      "hl": [
       "lutut?",
@@ -1384,7 +1384,7 @@
      "vo": "Nak naik Irau? Ingat tiga benda. Satu, kena ada permit dan malim gunung. Dua, bawa turun semua sampah. Tiga, ikut denai, jaga lumut. Tu lah siri Gunung Irau. Gunung mana kitorang patut naik lepas ni? Komen kat bawah.",
      "freeze": [
       "IMG_7453",
-      14.0
+      0.5
      ],
      "card": {
       "type": "note",
@@ -1395,7 +1395,7 @@
        "2. Bawa turun semua sampah",
        "3. Ikut denai, jaga lumut"
       ],
-      "dy": 120
+      "dy": 380
      },
      "hl": [
       "permit",
