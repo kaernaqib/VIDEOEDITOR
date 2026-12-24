@@ -190,12 +190,14 @@ def covers(path, out, cw=108, ch=144, cols=20):
 
     def grab(r):
         u = (r.get("videoMeta") or {}).get("coverUrl") or ((r.get("slideshowImageLinks") or [{}])[0].get("tiktokLink"))
-        if not u or not r.get("id"):
+        rid = r.get("shortCode") or r.get("id")     # IG: shortCode + displayUrl
+        u = u or r.get("displayUrl")
+        if not u or not rid:
             return None
         try:
             q = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
             b = urllib.request.urlopen(q, timeout=30, context=ctx).read()
-            return str(r["id"]), ImageOps.fit(Image.open(io.BytesIO(b)).convert("RGB"), (cw, ch))
+            return str(rid), ImageOps.fit(Image.open(io.BytesIO(b)).convert("RGB"), (cw, ch))
         except Exception:
             return None
     with ThreadPoolExecutor(12) as ex:
