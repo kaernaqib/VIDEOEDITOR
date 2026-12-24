@@ -159,14 +159,25 @@ def make_card(card, path):
     pad, cw = 60, 920
     kind = card.get("type", "stats")
     f_title, f_big, f_lab, f_txt = font("Anton-Regular.ttf", 84), font("Anton-Regular.ttf", 96), \
-        font("Montserrat-ExtraBold.ttf", 40), font("Montserrat-ExtraBold.ttf", 46)
+        font("Montserrat-ExtraBold.ttf", 40), font("Montserrat-ExtraBold.ttf", 44)
     rows = card.get("rows", [])
     if kind == "stats":
         body_h = len(rows) * 170
     elif kind == "bars":
         body_h = len(rows) * 130
     else:
-        body_h = len(card.get("lines", [])) * 66
+        lines = []
+        for ln in card.get("lines", []):
+            cur, first = "", True
+            for w in ln.split():
+                t = (cur + " " + w).strip()
+                if f_txt.getlength(t) > cw - 2 * pad - 30 and cur:
+                    lines.append((cur, first)); cur, first = w, False
+                else:
+                    cur = t
+            lines.append((cur, first))
+        card = dict(card, lines=lines)
+        body_h = len(lines) * 66
     kicker_h = 60 if card.get("kicker") else 0
     ch = pad + kicker_h + 110 + body_h + pad
     img = Image.new("RGBA", (cw + 40, ch + 40), (0, 0, 0, 0))
@@ -180,12 +191,18 @@ def make_card(card, path):
     if card.get("kicker"):
         d.text((x, y + 40), card["kicker"].upper(), font=f_lab, fill=(167, 115, 248, 255), anchor="ls")
         y += kicker_h
-    d.text((x, y + 80), card["title"].upper(), font=f_title, fill=(255, 255, 255, 255), anchor="ls")
+    ft = f_title
+    while ft.getlength(card["title"].upper()) > cw - 2 * pad and ft.size > 50:
+        ft = font("Anton-Regular.ttf", ft.size - 4)
+    d.text((x, y + 80), card["title"].upper(), font=ft, fill=(255, 255, 255, 255), anchor="ls")
     y += 120
     if kind == "stats":
         for val, lab in rows:
             d.text((x, y + 92), val, font=f_big, fill=(255, 214, 0, 255), anchor="ls")
-            d.text((x, y + 140), lab, font=f_lab, fill=(225, 225, 235, 255), anchor="ls")
+            fl = f_lab
+            while fl.getlength(lab) > cw - 2 * pad and fl.size > 26:
+                fl = font("Montserrat-ExtraBold.ttf", fl.size - 2)
+            d.text((x, y + 140), lab, font=fl, fill=(225, 225, 235, 255), anchor="ls")
             y += 170
     elif kind == "bars":
         vmax = max(r[1] for r in rows)
@@ -199,8 +216,10 @@ def make_card(card, path):
             d.text((x + bw + 20, y + 104), f"{val:,}{card.get('unit', '')}", font=font("Anton-Regular.ttf", 62), fill=col, anchor="ls")
             y += 130
     else:
-        for ln in card.get("lines", []):
-            d.text((x, y + 50), ln, font=f_txt, fill=(240, 240, 245, 255), anchor="ls")
+        for ln, first in card.get("lines", []):
+            d.text((x + 30, y + 50), ln, font=f_txt, fill=(240, 240, 245, 255), anchor="ls")
+            if first:
+                d.ellipse([x, y + 22, x + 14, y + 36], fill=(255, 214, 0, 255))
             y += 66
     img.save(path)
     return img.size
