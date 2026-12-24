@@ -274,7 +274,7 @@ def reverb(x, secs=2.6, wet=0.32, seed=3):
 
 
 def piano_note(f, dur, vel=1.0, bright=1.0):
-    t = np.arange(int(dur * SR)) / SR
+    t = np.arange(int(round(dur * SR))) / SR
     v = np.zeros_like(t)
     for k in range(1, 9):
         fk = f * k * np.sqrt(1 + 0.0004 * k * k)
@@ -287,7 +287,7 @@ def piano_note(f, dur, vel=1.0, bright=1.0):
 
 
 def pluck_note(f, dur, vel=1.0):
-    t = np.arange(int(dur * SR)) / SR
+    t = np.arange(int(round(dur * SR))) / SR
     v = np.zeros_like(t)
     for k in range(1, 12):
         fk = f * k
@@ -298,7 +298,7 @@ def pluck_note(f, dur, vel=1.0):
 
 
 def pad(chords, seg, dur, amp=0.18):
-    t = np.arange(int(dur * SR)) / SR
+    t = np.arange(int(round(dur * SR))) / SR
     out = np.zeros_like(t)
     for i in range(int(np.ceil(dur / seg)) + 1):
         a, b = i * seg - 0.6, (i + 1) * seg + 0.6
@@ -391,7 +391,7 @@ def make_music(preset, dur, path, seed=11):
     st = reverb(mono / (np.abs(mono).max() + 1e-9))
     t = np.arange(len(st)) / SR
     st *= (np.clip(t / 0.8, 0, 1) * np.clip((dur - t) / 1.2, 0, 1))[:, None]
-    st = st[: int(dur * SR)]
+    st = st[: int(round(dur * SR))]
     st /= np.abs(st).max() + 1e-9
     st *= 0.6
     with wave.open(path, "wb") as w:
