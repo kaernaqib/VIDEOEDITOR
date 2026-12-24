@@ -747,9 +747,9 @@
      "vo": "Dua jam mendaki. Nampak papan tanda. Semua dah menjerit, sampai! Tapi sebenarnya...",
      "clips": [
       [
-       "IMG_7699",
+       "IMG_7694",
        0,
-       2.8,
+       3,
        {
         "vol": 0.1
        }
@@ -763,9 +763,9 @@
        }
       ],
       [
-       "IMG_7694",
+       "IMG_7695",
        0,
-       3,
+       2.9,
        {
         "vol": 0.1
        }
@@ -924,7 +924,7 @@
     {
      "vo": "Kenapa ada puncak palsu? Dari bawah, mata kita nampak bonggol yang paling dekat, bukan yang paling tinggi. Bila sampai atas, baru nampak ada lagi. Jadi masa mendaki, jangan ukur dengan mata. Tengok peta. Part empat, puncak yang betul.",
      "freeze": [
-      "IMG_7695",
+      "IMG_7570",
       1.2
      ],
      "card": {
