@@ -53,12 +53,22 @@ Artifact https://claude.ai/artifact/99KJySKXFbEv8F8G2GXbN7 (slug `41f257e2-cc81-
 | `n/<slug>/p/hooks` | `power_text`, `power_lose`, `spoken_frames`, `approved` | growth-hooks |
 | `n/<slug>/p/videos` | `items` [{day, bucket, who, title, hook, doc, status}] | growth-video |
 | `n/<slug>/p/coach` | `date`, `sentence`, `types` [{t, n, med}], `more`, `less` | growth-coach |
-| `c/<slug>` | pilihan Top 50 dia: {r<rank>: "ya" / "langkau"} | halaman |
+| `n/<slug>/p/feed`, `v0..vN` | semua video (420 satu dokumen) + info thumbnail | `studio.py` |
+| `n/<slug>/p/tx`, `an`, `hk`, `chan`, `disc` | transkrip, breakdown, library hook, statistik channel, calon channel | `studio.py` |
+| `n/<slug>/p/voice` | `brand`, `avatar`, `lane`, `style`, `examples`, `rules`, `speakers` [{id, name, how, facts}], `disclaimer`: bahan prompt untuk hook / script / audit dalam studio | Claude, dari profile + fail character |
+| `c/<slug>` | video yang dia Ambil: {v<videoId>: true} | halaman |
+| `sv/<id>`, `co/<id>` | simpanan dia (video, hook, script) dan koleksi | halaman |
+| `bd/<videoId>`, `rp/<slug>__<handle>` | breakdown dan audit yang dijana dalam studio | halaman |
+| `q/<slug>`, `long/<id>` | giliran permintaan (`pantau @x`, `breakdown <url>`, `transkrip <url>`), arahan panjang | halaman |
 | `hk/<slug>` | bingkai hook yang dia "Suka": {S1: true} | halaman |
 | `inbox/<id>` | resit hantaran (sama macam Agent Studio: tulis "diterima", "jalan", "siap" + note) | halaman + Claude |
 
 Tulis dengan `db_write_files` dari fail dalam `growth/<slug>/data/gs/` (dalam working dir, bukan /tmp). Sebelum tulis langkah seterusnya, baca `c/<slug>` dan `hk/<slug>`: tu pilihan dia.
 Butang dalam halaman hantar komen `[Growth Studio · <jenis> · <slug>]` dengan `Ref: inbox/<id>`: tulis status "diterima" dulu, buat kerja, balas dalam thread komen, kemudian "siap".
+
+**Kemas kini data studio (v2, 24 Dis):** `python scripts/studio.py growth/<slug> --covers raw/tiktok-covers.json` buat semua fail feed. Thumbnail perlu link gambar yang segar: jalankan `apify clockworks/tiktok-scraper` dengan `postURLs` (200 video lebih kurang $0.60) dahulu, kemudian terbitkan `covers-<slug>.jpg` di sebelah `index.html`. `p/watch` dan `p/top` tak lagi dibaca halaman.
+Permintaan `pantau`: tambah ke `watchlist.json`, tarik data, `score`, `studio.py`, tulis db. Beritahu kos sebelum tarik kalau besar.
+Hook, script, breakdown, audit dan Tanya jalan terus dalam halaman (capability `sample`, guna akaun Claude dia).
 
 ## Skrip
 
