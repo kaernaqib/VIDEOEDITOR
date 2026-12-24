@@ -13,6 +13,7 @@ Plan (doc_plan.json):
 - Caption VO ikut masa huruf dari ElevenLabs (/with-timestamps), 1-3 perkataan, di ~76% tinggi skrin.
 - Audio: ambien (rendah bawah VO), VO, muzik music_gen.py (di-duck ikut VO), SFX sfx.py, -14 LUFS.
 """
+import inspect
 import argparse, base64, hashlib, json, math, os, re, subprocess, sys, tempfile, wave
 import urllib.request
 
@@ -26,7 +27,7 @@ sys.path.insert(0, HERE)
 import sfx  # noqa: E402
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
-SUB_Y = int(H * 0.76)
+SUB_Y = int(H * 0.69)   # atas sikit dalam lower third: tak kena butang/caption TikTok
 
 
 def run(cmd, **kw):
@@ -288,13 +289,61 @@ def vf_for(path, zoom=1.0, fit=None):
     return f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H}"
 
 
+HDR = {}
+
+
+def is_hdr(path):
+    if path not in HDR:
+        HDR[path] = "b67" in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                             "stream=color_transfer", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
+    return HDR[path]
+
+
+def make_lut(path, n=33):
+    """Grade sinematik: lengkung filem (hitam lembut, highlight digulung), bayang teal, highlight hangat, hijau diredam ke olive."""
+    v = np.linspace(0, 1, n)
+    b, g, r = np.meshgrid(v, v, v, indexing="ij")
+    c = np.stack([r, g, b], -1).reshape(-1, 3)
+    lw = np.array([0.2126, 0.7152, 0.0722])
+    Y = c @ lw
+    # hijau/kuning-hijau: kurang neon, condong ke olive
+    gm = np.clip(c[:, 1] - np.maximum(c[:, 0], c[:, 2]), 0, 1)[:, None]
+    c = c + gm * np.array([0.10, -0.26, 0.02])
+    # langit/biru condong ke teal
+    bm = np.clip(c[:, 2] - np.maximum(c[:, 0], c[:, 1]), 0, 1)[:, None]
+    c = c + bm * np.array([-0.05, 0.10, -0.14])
+    Y = (c @ lw)[:, None]
+    c = Y + (c - Y) * 0.90
+    x = np.clip(c, 0, 1)
+    s = x * x * (3 - 2 * x)
+    x = x * 0.52 + s * 0.48                       # kontras
+    Y = np.clip((x @ lw)[:, None], 0, 1)
+    sh, hl = (1 - Y) ** 2.2, Y ** 1.6
+    x = x + sh * np.array([-0.022, 0.006, 0.026]) + hl * np.array([0.034, 0.008, -0.048])
+    x = 0.018 + x * 0.955                         # hitam lembut, putih tak pecah
+    with open(path, "w") as f:
+        f.write(f"LUT_3D_SIZE {n}\n" + "".join("%.5f %.5f %.5f\n" % tuple(p) for p in np.clip(x, 0, 1)))
+    return path
+
+
+LUT = None
+
+
+def grade(path, out_fmt="yuv420p"):
+    # HLG iPhone dah serasi SDR; tone-map penuh buat hijau jadi neon. Tukar matriks + tag saja.
+    pre = ("scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=yuv420p,"
+           "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,") if is_hdr(path) else ""
+    return pre, f",lut3d={LUT}:interp=tetrahedral,vignette=angle=PI/6.2,unsharp=5:5:0.35,noise=alls=5:allf=t,format={out_fmt}"
+
+
 def render_clip(src, name, t0, t1, nf, opt, out):
     path = find(src, name)
     sp = float(opt.get("speed", 1.0))
     vol = float(opt.get("vol", 0.3))
     ns = round(nf / FPS * SR)
     base = vf_for(path, float(opt.get("zoom", 1.0)), opt.get("fit"))
-    vf = (f"{base},setpts=PTS/{sp},fps={FPS},setsar=1,format=yuv420p")
+    g0, g1 = grade(path)
+    vf = (f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1{g1}")
     if opt.get("flash"):
         vf += ",fade=t=in:st=0:d=0.15:color=white"
     vf += ",tpad=stop_mode=clone:stop_duration=30"
@@ -312,7 +361,8 @@ def render_clip(src, name, t0, t1, nf, opt, out):
 def render_freeze(src, name, t, nf, card_png, out, work, dy=0):
     path = find(src, name)
     fr = os.path.join(work, f"fr_{name}_{t}.png")
-    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", fr])
+    g0, g1 = grade(path, "rgb24")
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", (g0 + g1).replace(",,", ",").strip(","), fr])
     ns = round(nf / FPS * SR)
     fit = is_landscape(path)
     if fit:
@@ -321,7 +371,7 @@ def render_freeze(src, name, t, nf, card_png, out, work, dy=0):
     else:
         base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
     z = f"zoompan=z='1+0.06*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
-    fc = (f"[0:v]{base},{z},eq=saturation=0.55:brightness=-0.10,format=yuv420p,"
+    fc = (f"[0:v]{base},{z},eq=saturation=0.6:brightness=-0.07,format=yuv420p,"
           f"fade=t=in:st=0:d=0.18:color=white[bgv]")
     inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{nf / FPS + 0.5:.3f}", "-i", fr]
     if card_png:
@@ -336,6 +386,34 @@ def render_freeze(src, name, t, nf, card_png, out, work, dy=0):
          "-c:a", "pcm_s16le", out])
 
 
+def run_jobs(jobs):
+    """Klip/freeze: 3 serentak. Peta: satu-satu (dia dah guna semua core). Langkau yang input dia tak berubah."""
+    from concurrent.futures import ThreadPoolExecutor
+    src = {}
+
+    def one(j):
+        fn, args = j
+        out = next(x for x in args if isinstance(x, str) and x.endswith(".mkv"))
+        f = sys.modules[fn.__module__].__file__
+        src.setdefault(f, open(f).read())
+        body = src[f] if fn.__name__ == "render_map" else "".join(inspect.getsource(x) for x in (fn, vf_for, grade, make_lut))
+        extra = "".join(hashlib.md5(open(x, "rb").read()).hexdigest() for x in args if isinstance(x, str) and x.endswith(".png"))
+        key = hashlib.md5((body + json.dumps(args, default=str) + extra).encode()).hexdigest()
+        kf = out + ".key"
+        if os.path.exists(out) and os.path.exists(kf) and open(kf).read() == key:
+            return
+        if os.path.exists(kf):
+            os.remove(kf)
+        fn(*args)
+        open(kf, "w").write(key)
+
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(one, [j for j in jobs if j[0].__name__ != "render_map"]))
+    for j in jobs:
+        if j[0].__name__ == "render_map":
+            one(j)
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser()
@@ -346,6 +424,8 @@ def main():
     part = next(p for p in plan["parts"] if str(p["id"]) == str(a.part))
     work = os.path.abspath(a.work or tempfile.mkdtemp(prefix=f"irau_doc{a.part}_"))
     os.makedirs(work, exist_ok=True)
+    global LUT
+    LUT = make_lut(os.path.join(work, "cine.cube"))
     cache = os.path.join(os.path.dirname(os.path.abspath(a.plan)), ".tts_cache") if False else os.path.join(work, "..", "tts_cache")
     cache = os.path.abspath(cache)
 
@@ -358,7 +438,11 @@ def main():
     if a.tts_only:
         return
 
-    # 2) beat -> parts
+    # 2) beat -> parts (kerja dikumpul, dirender selari, dan dicache ikut hash)
+    jobs = []
+
+    def job(fn, *args):
+        jobs.append((fn, args))
     t = 0.0
     parts, caps, vo_place, events = [], [], [], []
     k = 0
@@ -376,14 +460,22 @@ def main():
                 if b.get("card"):
                     cp = os.path.join(work, f"card{i}.png"); make_card(b["card"], cp)
                 out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
-                render_freeze(a.src, b["freeze"][0], float(b["freeze"][1]), nf_total, cp, out, work, int((b.get("card") or {}).get("dy", 0)))
+                job(render_freeze, a.src, b["freeze"][0], float(b["freeze"][1]), nf_total, cp, out, work, int((b.get("card") or {}).get("dy", 0)))
                 parts.append(out)
                 events += [("shutter", t, 0.5), ("whoosh", t + 0.25, 0.35)]
+            elif "map" in b and "map_from" not in b:
+                from map_anim import render_map
+                out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
+                job(render_map, b["map"], nf_total, out); parts.append(out)
+                events += [("whoosh", t, 0.35)] + [("whoosh", t + s, 0.2) for s in b.get("map_sfx", [])]
             else:
                 clips = b["clips"]
                 lens = [(c[2] - c[1]) / float((c[3] if len(c) > 3 else {}).get("speed", 1.0)) for c in clips]
                 L = sum(lens)
-                scale = min(1.0, D / L)
+                nf_all = nf_total
+                if "map" in b:      # klip dulu, kemudian peta mula pada saat map_from
+                    nf_total = round(float(b["map_from"]) * FPS)
+                scale = min(1.0, nf_total / FPS / L)
                 nfs = [max(6, round(l * scale * FPS)) for l in lens]
                 nfs[-1] = max(6, nf_total - sum(nfs[:-1]))  # klip terakhir isi baki (dibeku kalau perlu)
                 for c, nf in zip(clips, nfs):
@@ -391,8 +483,14 @@ def main():
                     opt.setdefault("vol", 0.18)
                     sp = float(opt.get("speed", 1.0))
                     out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
-                    render_clip(a.src, c[0], c[1], c[1] + nf / FPS * sp, nf, opt, out)
+                    job(render_clip, a.src, c[0], c[1], c[1] + nf / FPS * sp, nf, opt, out)
                     parts.append(out)
+                nf_total, nf_clips = nf_all, nf_total
+                if "map" in b:
+                    from map_anim import render_map
+                    out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
+                    job(render_map, b["map"], nf_total - nf_clips, out); parts.append(out)
+                    events.append(("whoosh", t + nf_clips / FPS - 0.1, 0.35))
             t += nf_total / FPS
         else:
             name, t0, t1 = b["nat"][:3]
@@ -401,7 +499,7 @@ def main():
             sp = float(opt.get("speed", 1.0))
             nf = round((t1 - t0) / sp * FPS)
             out = os.path.join(work, f"p{k:03d}.mkv"); k += 1
-            render_clip(a.src, name, t0, t1, nf, opt, out)
+            job(render_clip, a.src, name, t0, t1, nf, opt, out)
             parts.append(out)
             for s in b.get("subs", []):
                 caps.append((t + (s[0] - t0) / sp, t + (s[1] - t0) / sp, s[2], [s[3]] if len(s) > 3 else None))
@@ -410,6 +508,7 @@ def main():
             t += nf / FPS
         if b.get("whoosh"):
             events.append(("whoosh", max(0, t - 0.2), 0.3))
+    run_jobs(jobs)
     total = round(t, 3)
     print(f"jumlah {total:.2f}s, {len(parts)} bahagian")
 
@@ -449,7 +548,7 @@ def main():
     build_ass(ass, part, caps, total)
     vid = os.path.join(work, "video.mp4")
     run(["ffmpeg", "-y", "-v", "error", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS}", "-an",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", vid])
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", vid])
     run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out])
     pk = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "a", "-show_entries",
