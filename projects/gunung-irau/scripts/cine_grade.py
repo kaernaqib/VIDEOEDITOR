@@ -11,6 +11,10 @@ M2 = np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.42859
 LW = np.array([.2126, .7152, .0722])
 
 
+# laras ikut klip: cool = kekuatan tint sejuk pada kelabu/bayang (makanan: 0), ev = darab pendedahan
+PER = {"7453": {"cool": 0.0, "ev": 1.0}, "7451": {"cool": 0.8, "ev": 0.74}}
+
+
 def lin(x): return np.where(x <= .04045, x / 12.92, ((np.maximum(x, 0) + .055) / 1.055) ** 2.4)
 def gam(x): x = np.maximum(x, 0); return np.where(x <= .0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - .055)
 def to_lab(l): return np.cbrt(np.maximum(l @ M1.T, 0)) @ M2.T
@@ -40,7 +44,7 @@ def analyse(frames):
     return wb * ev
 
 
-def look(rgb, gain=(1, 1, 1), s=1.0):
+def look(rgb, gain=(1, 1, 1), s=1.0, cool=1.0):
     l = lin(rgb) * np.asarray(gain)
     l = np.where(l > .75, .75 + .25 * (1 - np.exp(-(l - .75) / .25)), l)       # bahu lembut
     o = to_lab(l); L, a, b = o.T
@@ -64,14 +68,14 @@ def look(rgb, gain=(1, 1, 1), s=1.0):
     r = np.radians(h2)
     neu = np.exp(-(C / .040) ** 2) * np.clip(L3 / .30, 0, 1) * np.clip((1.0 - L3) / .16, 0, 1)   # kabus, langit, jalan
     warm = bump(h, 62, 50) * np.clip(C / .05, 0, 1)                                             # kulit, kayu, tanah
-    a2 = C2 * np.cos(r) + s * (sh * -.030 * pro - .012 * neu + .006 * warm)
-    b2 = C2 * np.sin(r) + s * (sh * -.024 * pro - .019 * neu + .012 * warm)
+    a2 = C2 * np.cos(r) + s * (cool * (sh * -.030 * pro - .012 * neu) + .006 * warm)
+    b2 = C2 * np.sin(r) + s * (cool * (sh * -.024 * pro - .019 * neu) + (1 - cool) * .008 * neu + .012 * warm)
     return np.clip(gam(from_lab(np.stack([L3, a2, b2], 1))), 0, 1)
 
 
-def cube(path, gain, n=33):
+def cube(path, gain, n=33, cool=1.0):
     v = np.linspace(0, 1, n); b, g, r = np.meshgrid(v, v, v, indexing="ij")
-    out = look(np.stack([r, g, b], -1).reshape(-1, 3), gain)
+    out = look(np.stack([r, g, b], -1).reshape(-1, 3), gain, cool=cool)
     with open(path + ".tmp", "w") as f:
         f.write(f"LUT_3D_SIZE {n}\n" + "".join("%.5f %.5f %.5f\n" % tuple(p) for p in out))
     os.replace(path + ".tmp", path)
@@ -97,7 +101,8 @@ def clip_lut(path, t0, dur, cache):
                               (PRE_HDR if is_hdr(path) else "") + f"fps={5 / max(dur, .3):.4f},scale=96:170", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                              capture_output=True).stdout
         fr = np.frombuffer(raw, np.uint8).reshape(-1, 3) / 255.
-        cube(out, analyse(fr) if len(fr) else (1, 1, 1))
+        o = next((v for k, v in PER.items() if k in os.path.basename(path)), {})
+        cube(out, (analyse(fr) if len(fr) else np.ones(3)) * o.get("ev", 1), cool=o.get("cool", 1))
     return out
 
 
