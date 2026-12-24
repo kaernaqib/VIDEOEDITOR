@@ -1,5 +1,10 @@
 # Pecah jadi reel (Agent Studio → Susun Klip)
 
+> **Aliran baru (24 Dis 2026), menang atas langkah di bawah bila bercanggah:**
+> 1. `[Agent Studio · Cadang video]`: sediakan footage kalau belum, tengok semua klip, tulis `projects/<id>.suggest = [{id, title, style, length, why, on}]`. Berhenti di situ.
+> 2. `[Agent Studio · Buat video]`: dia dah tanda. Edit penuh + render SATU sampel dalam format editor ([EDITOR.md](EDITOR.md)), tulis `library/<key>-rNN` alias, `timelines/<key>-rNN` (`edit: 1`, `draft`) dan kad `projects/<id>-rNN` (stage "semak"). Yang lain selepas sampel lulus.
+> 3. Dia pinda dalam editor → `[Susun Klip · Pindaan]` → EDITOR.md.
+
 Satu kolam footage, banyak reel. Setiap reel ada projek Susun Klip sendiri (timeline dah disusun Claude) dan kad Agent Studio sendiri.
 
 Bila: komen `[Agent Studio · Pecah jadi reel]`, atau brief "analyze dan bagi suggestion berapa banyak video" untuk projek yang footage-nya dah ada dalam Susun Klip (`projects/<id>.susun = <key>`). Kalau footage belum disediakan, buat langkah "Sediakan Susun Klip" dulu.

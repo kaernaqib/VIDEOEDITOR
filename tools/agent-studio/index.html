@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agent Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -729,6 +730,12 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
 .board.compact .chip { font-size: 10px; padding: 2px 7px; flex: none; }
 .board.compact .progress { height: 3px; }
 .board.compact .card-meta { font-size: 11px; }
+
+/* drawer folded after an edit request: result + edit box only (details hidden, not removed) */
+.dh-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.drawer-grid.folded { grid-template-columns: minmax(0, 1fr); }
+.drawer-grid.folded > .stack { width: 100%; max-width: 820px; margin: 0 auto; }
+.drawer-grid.folded .prompt-box { max-height: 4.6em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 
 </style>
 
@@ -1913,6 +1920,10 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
   const taskPrompt = (t) => { const a = AGENTS[t.agent]; let s = a.prompt(t); if (t.notes) s += `\nNota: ${t.notes}`; return s; };
   const promptFor = (d) => (d.kind === "video" ? videoPrompt(d) : taskPrompt(d));
 
+  // A video that has been sent to Claude for editing (or already has a result) opens folded: result + edit box only.
+  // The detail fields stay in the page (hidden), and "Tunjuk butiran" brings them back. Choice is per video, this visit.
+  const showDet = new Set();
+  const canFold = (d) => d && d.kind === "video" && !d.isNew && !!(d.sentAt || d.preview || ["render", "semak", "final", "posted"].includes(d.stage));
   function renderDrawer() {
     const el = $("#drawer"); if (!el) return;
     if (!draft) { el.hidden = true; el.innerHTML = ""; return; }
@@ -1965,8 +1976,10 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
         ${a.live ? "" : `<div class="warn-box">Skill <b>${esc(a.skill)}</b> belum dibina, jadi arahan ni belum boleh dijalankan lagi.</div>`}</div>
       ${checks.length ? `<div class="field"><span class="lbl">Checklist · ${esc(stages.find((s) => s.id === d.stage)?.name)}</span><div class="checks">${checks.map(([k, t, sub]) => { const on = !!c[ckey(k)]; return `<label class="check ${on ? "done" : ""}"><input type="checkbox" data-check="${ckey(k)}" ${on ? "checked" : ""} ${dis}><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`; }).join("")}</div></div>`
         : `<div class="note">${d.stage === "render" || d.stage === "jalan" ? "Agent sedang jalan. Bila hasil sampai, pindah ke Semak." : d.stage === "posted" ? "Isi prestasi supaya kau nampak hook dan format mana yang menang." : "Checklist muncul bila tugas sampai peringkat semak."}</div>`}`;
-    el.innerHTML = `<div class="sec-head"><div><div class="eyebrow">${d.isNew ? "Baru" : "Butiran"} · ${esc(a.name)}</div><h2 style="margin-top:4px">${esc(d.title || "Tanpa tajuk")}</h2></div><button class="btn ghost small" type="button" data-act="close">Tutup</button></div>
-      <div class="drawer-grid"><div class="stack">${left}</div><div class="stack">${right}</div></div>
+    const fold = canFold(d) && !showDet.has(d.id);
+    el.innerHTML = `<div class="sec-head"><div><div class="eyebrow">${d.isNew ? "Baru" : "Butiran"} · ${esc(a.name)}</div><h2 style="margin-top:4px">${esc(d.title || "Tanpa tajuk")}</h2></div>
+        <div class="dh-actions">${canFold(d) ? `<button class="btn small" type="button" data-act="toggle-det" aria-expanded="${!fold}">${svg(fold ? "eye" : "plus", 14).replace("<svg", fold ? "<svg" : '<svg style="transform:rotate(45deg)"')} ${fold ? "Tunjuk butiran" : "Sembunyi butiran"}</button>` : ""}<button class="btn ghost small" type="button" data-act="close">Tutup</button></div></div>
+      <div class="drawer-grid ${fold ? "folded" : ""}"><div class="stack" ${fold ? "hidden" : ""}>${left}</div><div class="stack">${right}</div></div>
       <div class="drawer-foot"><div>${!d.isNew && !readOnly ? `<button class="btn ghost small danger" type="button" data-act="delete">Padam</button>` : ""}</div>
         <div>${!readOnly && nextStage ? `<button class="btn small" type="button" data-act="advance">Pindah ke ${esc(nextStage.name)} →</button>` : ""}${!readOnly ? `<button class="btn primary small" type="button" data-act="save">${d.isNew ? "Save draft" : "Simpan"}</button>` : `<span class="note">Paparan baca sahaja</span>`}</div></div>`;
     refreshSend();
@@ -2004,19 +2017,28 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     const ss = d.susunStatus ? `<span class="note">${esc(d.susunStatus)}</span>` : "";
     const hasSrc = st === "url" ? /^https:\/\//.test(d.srcUrl || "") : st === "gd" ? /^https:\/\/drive\.google\.com\//.test(d.srcUrl || "") : !!(d.source || "").trim();
     const susun = key
-      ? `<div class="copy-line"><a class="btn primary small" href="${LINKS.susun}#${key}" target="_blank" rel="noopener">${svg("video", 14)} Susun footage →</a><button class="btn small" type="button" data-send="susun" ${dis}>Sediakan semula</button>${ss}</div>`
+      ? `<div class="copy-line"><a class="btn primary small" href="${LINKS.susun}#${key}" target="_blank" rel="noopener">${svg("video", 14)} ${d.parent ? "Buka editor" : "Susun footage"} →</a><button class="btn small" type="button" data-send="susun" ${dis}>Sediakan semula</button>${ss}</div>`
       : `<div class="copy-line"><button class="btn small" type="button" data-send="susun" ${dis || (hasSrc ? "" : "disabled")}>${svg("spark", 14)} Sediakan footage untuk Susun Klip</button><span class="note">${hasSrc ? "Claude buat preview setiap video, semak fail rosak, kemudian butang Susun footage muncul." : "Pilih sumber footage dulu."}</span></div>`;
-    // Pecah jadi reel: Claude studies the pool, makes one Susun Klip project per reel (library/<key>-rNN = {alias: key},
-    // timeline already arranged) and one card per reel (projects/<id>-rNN, parent = this card).
-    const kids = (Array.isArray(projects) ? projects : []).filter((p) => p.parent === d.id).sort((a, b) => String(a.reel || a.id).localeCompare(String(b.reel || b.id)));
-    const kidSusun = kids.filter((p) => p.susun && /^[a-z0-9-]{1,60}$/.test(p.susun));
-    const pecah = key && !d.parent ? `<div class="copy-line"><button class="btn small" type="button" data-send="pecah" ${dis}>${svg("spark", 14)} ${kidSusun.length ? "Cadang reel lagi" : "Pecah jadi reel"}</button><span class="note">${kidSusun.length
-        ? `${kidSusun.length} reel dah disusun. Buka setiap satu, betulkan susunan, tekan Claude edit.`
-        : "Claude tengok semua footage, cadang berapa reel boleh jadi, dan susun timeline setiap reel dalam Susun Klip. Satu reel = satu kad."}</span></div>
-      ${kidSusun.length ? `<div class="list">${kidSusun.map((p) => `<div class="li" style="--lc:var(--c-video)"><span class="li-ic">${svg("video", 16)}</span><div><b>${esc(p.title || p.id)}</b><small>${esc(stageName({ ...p, kind: "video" }))}${p.length ? " · " + esc(p.length) : ""}${p.susunStatus ? " · " + esc(p.susunStatus) : ""}</small></div>
-        <div class="links"><button class="btn small ghost" type="button" data-open="video:${esc(p.id)}">Kad</button><a class="btn small primary" href="${LINKS.susun}#${esc(p.susun)}" target="_blank" rel="noopener">Susun ↗</a></div></div>`).join("")}</div>` : ""}` : "";
     return `<div class="field"><span class="lbl">Sumber footage</span><div class="seg">${Object.entries(SRC).map(([k, v]) => `<button type="button" data-seg="srcType" data-val="${k}" aria-pressed="${st === k}" ${dis}>${esc(v)}</button>`).join("")}</div>
-      ${body}${susun}${pecah}</div>`;
+      ${body}${susun}</div>`;
+  }
+  // Cadangan video: Claude studies the footage and writes projects/<id>.suggest = [{id "01", title, style, length, why, on}].
+  // The owner ticks the ones he wants; Claude makes them (one card projects/<id>-rNN + one Susun Klip editor project each).
+  const sgList = (d) => (Array.isArray(d.suggest) ? d.suggest : []).filter((x) => x && x.id);
+  const kidsOf = (d) => (Array.isArray(projects) ? projects : []).filter((p) => p.parent === d.id).sort((a, b) => String(a.reel || a.id).localeCompare(String(b.reel || b.id)));
+  const okKey = (k) => /^[a-z0-9-]{1,60}$/.test(k || "");
+  function suggestPanel(d, dis) {
+    if (d.parent || d.isNew) return "";
+    const kids = kidsOf(d).filter((p) => okKey(p.susun)), made = new Set(kids.map((p) => String(p.reel))), L = sgList(d);
+    const hasSrc = okKey(d.susun) || !!((d.srcType === "gd" || d.srcType === "url" ? d.srcUrl : d.source) || "").trim();
+    const n = L.filter((x) => x.on && !made.has(String(x.id))).length;
+    return `<div class="field"><span class="lbl">Video dari footage ni</span>
+      ${L.length ? `<div class="checks">${L.map((x, i) => { const m = made.has(String(x.id)); return `<label class="check"><input type="checkbox" data-sg="${i}" ${x.on || m ? "checked" : ""} ${m ? "disabled" : dis}><span><b>${esc(x.id)} · ${esc(x.title || "")}</b><small>${esc([STYLES[x.style]?.name || x.style, x.length, m ? "dah dibuat" : ""].filter(Boolean).join(" · "))}</small>${x.why ? `<small>${esc(x.why)}</small>` : ""}</span></label>`; }).join("")}</div>
+        <div class="copy-line"><button class="btn primary small" type="button" data-send="buat" ${dis || (n ? "" : "disabled")}>${svg("spark", 14)} Buat ${n || ""} video yang ditanda</button><button class="btn small" type="button" data-send="pecah" ${dis}>Cadang lagi</button></div>
+        <span class="note">Claude siapkan satu dulu sebagai sampel. Lepas kau lulus, baru yang lain dibuat.</span>`
+        : `<div class="copy-line"><button class="btn small" type="button" data-send="pecah" ${dis || (hasSrc ? "" : "disabled")}>${svg("spark", 14)} Cadang video</button><span class="note">${hasSrc ? "Claude tengok semua footage dan senaraikan video yang boleh dibuat. Kau tanda mana yang nak." : "Pilih sumber footage dulu."}</span></div>`}
+      ${kids.length ? `<div class="list">${kids.map((p) => `<div class="li" style="--lc:var(--c-video)"><span class="li-ic">${svg("video", 16)}</span><div><b>${esc(p.title || p.id)}</b><small>${esc(stageName({ ...p, kind: "video" }))}${p.length ? " · " + esc(p.length) : ""}${p.susunStatus ? " · " + esc(p.susunStatus) : ""}</small></div>
+        <div class="links"><button class="btn small ghost" type="button" data-open="video:${esc(p.id)}">Kad</button><a class="btn small primary" href="${LINKS.susun}#${esc(p.susun)}" target="_blank" rel="noopener">Editor ↗</a></div></div>`).join("")}</div>` : ""}</div>`;
   }
   function videoPanel(d, dis) {
     const acc = Array.isArray(settings.zernio) ? settings.zernio : [];
@@ -2026,8 +2048,9 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     let h = `<div class="field"><span class="lbl">Hasil</span>${d.preview
       ? `<video src="${esc(d.preview)}" controls playsinline preload="metadata" style="width:100%;max-height:480px;border-radius:12px;background:#000;border:1px solid var(--stroke)"></video>`
       : `<div class="empty">Belum ada preview. Lepas render, Claude muat naik versi telefon ke sini.</div>`}
-      ${d.review && /^https:\/\/claude\.ai\//.test(d.review) ? `<a class="btn small" href="${esc(d.review)}" target="_blank" rel="noopener" style="justify-self:start">${svg("eye", 14)} Buka semakan (komen ikut saat)</a>` : ""}</div>`;
-    h += teksPanel(d, dis);
+      ${d.review && /^https:\/\/claude\.ai\//.test(d.review) ? `<a class="btn small" href="${esc(d.review)}" target="_blank" rel="noopener" style="justify-self:start">${svg("eye", 14)} Buka semakan (komen ikut saat)</a>` : ""}
+      ${d.parent && okKey(d.susun) ? `<div class="copy-line"><a class="btn primary small" href="${LINKS.susun}#${esc(d.susun)}" target="_blank" rel="noopener">${svg("video", 14)} Buka editor →</a><span class="note">${esc(d.susunStatus || "Tukar klip, teks, subtitle dan lagu, kemudian hantar pindaan.")}</span></div>` : ""}</div>`;
+    h += suggestPanel(d, dis) + teksPanel(d, dis);
     if (["semak", "final", "posted"].includes(d.stage) || d.approved) {
       h += `<div class="field"><span class="lbl">Workflow post</span><div class="checks">
         <div class="check ${d.approved ? "done" : ""}" style="cursor:default"><span>${svg("check", 14)}</span><span>1. Lulus video${d.approved ? ` <small>Diluluskan ${esc(fmtDate(ymd(new Date(d.approvedAt || Date.now()))))}</small>` : `<small>Tonton hasil di atas dulu</small>`}</span></div></div>
@@ -2069,11 +2092,21 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
       return `[Agent Studio · Teks reel]\n${base}\nReel ${r.id || ri + 1} "${r.title || ""}": teks dah diubah dalam db projects/${d.id}.teks.reels[${ri}].rows (medan small / big). Guna teks tu sebiji (jangan tulis semula ayat), kekalkan masa, render semula reel ni, buat 720p, muat naik dan tulis url ke teks.reels[${ri}].preview, set status "siap". Balas ringkas di sini.`;
     }
     if (kind === "pecah") {
-      const n = (Array.isArray(projects) ? projects : []).filter((p) => p.parent === d.id && p.susun).length;
-      return `[Agent Studio · Pecah jadi reel]
+      const have = [...new Set([...sgList(d).map((x) => x.id), ...kidsOf(d).map((p) => p.reel)].filter(Boolean))];
+      const src = okKey(d.susun) ? `Kolam footage Susun Klip: library/${d.susun}.` : `Footage belum disediakan dalam Susun Klip. Sumber: ${d.srcType === "gd" || d.srcType === "url" ? d.srcUrl : d.source || "-"}. Sediakan dulu (tools/susun-klip/PECAH.md) dan tulis projects/${d.id}.susun.`;
+      return `[Agent Studio · Cadang video]
 ${base}
-Kolam footage Susun Klip: library/${d.susun} (${LINKS.susun}#${d.susun}).${n ? ` Dah ada ${n} reel: cadang reel BARU sahaja, elak klip yang dah dipakai.` : ""}${d.notes ? `\nNota aku: ${d.notes}` : ""}
-Langkah (ikut CLAUDE.md, tools/susun-klip/PECAH.md): tengok semua klip (sprite + frame), cadang berapa reel boleh jadi, setiap reel satu cerita penuh dengan gaya yang sesuai (beat-montage, cinematic-quote, utama ...). Untuk setiap reel NN: tulis library/${d.susun}-rNN = {alias: "${d.susun}", title, reel, parent} dan timelines/${d.susun}-rNN (items {clip,in,out} dah disusun, style, opts, claudeNote kenapa reel ni, status null) dalam db Susun Klip; kemudian kad projects/${d.id}-rNN dalam Agent Studio (parent, reel, susun, title, hook, length, note, stage "render", susunStatus "Disusun Claude, tunggu semakan"). Jangan render lagi: aku semak susunan dulu dalam Susun Klip dan tekan Claude edit. Balas ringkas di sini dengan senarai reel.`;
+${src}${have.length ? `\nDah ada: ${have.join(", ")}. Tambah cadangan BARU sahaja, elak klip yang dah dipakai.` : ""}${d.notes ? `\nNota aku: ${d.notes}` : ""}
+Langkah (ikut tools/susun-klip/PECAH.md): tengok semua klip, putuskan berapa video boleh dibuat dan jenis apa. Tulis projects/${d.id}.suggest = [{id "01", title, style, length, why, on true}] (kekalkan yang sedia ada). Jangan buat video lagi: aku tanda mana yang nak, kemudian tekan Buat video yang ditanda. Balas ringkas di sini.`;
+    }
+    if (kind === "buat") {
+      const made = new Set(kidsOf(d).filter((p) => okKey(p.susun)).map((p) => String(p.reel)));
+      return `[Agent Studio · Buat video]
+${base}
+Kolam footage Susun Klip: library/${d.susun || "(belum disediakan)"}.
+Video yang aku pilih:
+${sgList(d).filter((x) => x.on && !made.has(String(x.id))).map((x) => `- ${x.id} "${x.title}" (${x.style || "-"}, ${x.length || "-"})`).join("\n")}
+Langkah (ikut tools/susun-klip/PECAH.md dan EDITOR.md): edit penuh yang PERTAMA dulu sebagai sampel (susunan, teks, subtitle, lagu), render, simpan dalam format editor (timelines/${d.susun || "<key>"}-rNN, edit 1) dan buat kad projects/${d.id}-rNN (parent, reel, susun, preview, stage "semak"). Lepas aku lulus sampel, baru buat yang lain. Balas ringkas di sini.`;
     }
     if (kind === "susun") {
       const st = SRC[d.srcType] ? d.srcType : "d";
@@ -2170,6 +2203,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
       n.textContent = "Dihantar. Status di kad bawah kanan dan ikon ✈ atas.";
       toast(kind === "caption" ? "Diminta: caption" : kind === "post" ? "Diminta: post. Claude akan sahkan dulu." : "Dihantar ke Claude");
       if (kind && !readOnly) saveItem(draft).catch(() => {});
+      if (!kind && draft.kind === "video" && !draft.isNew && !readOnly) { draft.sentAt = Date.now(); showDet.delete(draft.id); saveItem(draft).catch(() => {}); renderDrawer(); }
     } catch (e) {
       const why = { claude_unavailable: "Claude tak dapat terima sekarang. Pastikan chat Claude Code projek ni terbuka.", rate_limited: "Terlalu cepat. Tunggu sekejap.", consent_required: "Benarkan komen dulu, kemudian cuba lagi.", forbidden: SEND_WHY.writers_only };
       n.textContent = why[e?.code] || "Tak berjaya hantar. Guna Salin sebagai ganti.";
@@ -2564,6 +2598,8 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
 
   // ------------------------------------------------------------------ data ops
   const strip = (x) => { const o = { ...x }; for (const k of ["id", "isNew", "kind", "done", "inReview", "doneAt"]) delete o[k]; return o; };
+  // ticking a suggestion writes only that field, so it cannot overwrite what Claude is writing on the card
+  const saveSuggest = (d) => { if (db && !readOnly && d.id) db.doc(`projects/${d.id}`).update({ suggest: d.suggest }).catch(() => toast("Pilihan tak dapat disimpan")); };
   async function saveItem(d) {
     if (d.kind === "video") teksDirty = false;
     const body = strip(d); body.updated = Date.now();
@@ -2637,7 +2673,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
   }
 
   function go(v) { if (!VIEWS.includes(v)) v = "overview"; if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); view = v; closeSide(); mount(); window.scrollTo(0, 0); }
-  window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== view) { view = VIEWS.includes(v) ? v : "overview"; closeSide(); mount(); window.scrollTo(0, 0); } });
+  window.addEventListener("hashchange", () => { const v = readHash(); if (v !== view) { view = v; closeSide(); mount(); window.scrollTo(0, 0); } if (deepCard && projects.length) { const k = deepCard; deepCard = null; openItem(k); } });
   // Desktop: the sidebar is a slim icon rail by default; the menu button widens it (remembered per browser).
   const toggleRail = () => { const r = $(".app").classList.toggle("rail"); try { localStorage.setItem("as-rail", r ? "rail" : "wide"); } catch (_) {} };
   try { if (localStorage.getItem("as-rail") !== "wide") $(".app").classList.add("rail"); } catch (_) { $(".app").classList.add("rail"); }
@@ -2689,6 +2725,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     if (t.dataset.capPick !== undefined) { const i = +t.dataset.capPick; draft.capPick = i; draft.caption = (draft.captions || [])[i] || ""; return renderDrawer(); }
     if (t.dataset.seg) { draft[t.dataset.seg] = t.dataset.val; return renderDrawer(); }
     if (t.dataset.multi) { const s = new Set(draft[t.dataset.multi] || []); s.has(t.dataset.val) ? s.delete(t.dataset.val) : s.add(t.dataset.val); draft[t.dataset.multi] = [...s]; return renderDrawer(); }
+    if (act === "toggle-det" && draft) { showDet.has(draft.id) ? showDet.delete(draft.id) : showDet.add(draft.id); renderDrawer(); return; }
     if (act === "close") { draft = null; selectedKey = null; update(); renderDrawer(); }
     else if (act === "save") commit();
     else if (act === "advance") { const st = draft.kind === "video" ? VSTAGES : TSTAGES; const i = st.findIndex((s) => s.id === draft.stage); draft.stage = st[Math.min(st.length - 1, i + 1)].id; await commit(); }
@@ -2705,6 +2742,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     if (el.id === "q") return renderSearch(el.value);
     if (apDraft && el.dataset.apk) { apDraft[el.dataset.apk] = el.value; refreshApGate(); return; }
     if (!draft) return;
+    if (el.dataset.sg) { const L = draft.suggest || [], x = sgList(draft)[+el.dataset.sg]; if (x) { x.on = el.checked; draft.suggest = L; saveSuggest(draft); renderDrawer(); } return; }
     if (el.dataset.tk) { const [ri, i, f] = el.dataset.tk.split("."); const row = draft.teks?.reels?.[+ri]?.rows?.[+i]; if (row && (f === "small" || f === "big")) { row[f] = el.value; teksDirty = true; } return; }
     if (el.dataset.k) {
       draft[el.dataset.k] = el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
@@ -2851,7 +2889,10 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
   document.addEventListener("dragend", () => { dragKey = null; document.querySelectorAll(".col.drop").forEach((x) => x.classList.remove("drop")); });
 
   // ------------------------------------------------------------------ boot
-  { const h = location.hash.slice(1); view = VIEWS.includes(h) ? h : "overview"; }
+  // #video:<id> (from Susun Klip) opens that card once the projects have loaded
+  let deepCard = null;
+  const readHash = () => { const h = location.hash.slice(1), m = /^(video:[\w-]{1,80})$/.exec(h); if (m) deepCard = m[1]; return m ? "video" : VIEWS.includes(h) ? h : "overview"; };
+  view = readHash();
   mount();
 
   (async () => {
@@ -2866,13 +2907,13 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
       if (!draft || draft.kind !== "video" || draft.isNew) return;
       const x = projects.find((p) => p.id === draft.id); if (!x) return;
       let changed = false;
-      for (const k of ["preview", "posts", "stage"]) if (JSON.stringify(x[k]) !== JSON.stringify(draft[k]) && x[k] !== undefined) { draft[k] = x[k]; changed = true; }
+      for (const k of ["preview", "posts", "stage", "suggest", "susun", "susunStatus"]) if (JSON.stringify(x[k]) !== JSON.stringify(draft[k]) && x[k] !== undefined) { draft[k] = x[k]; changed = true; }
       if (Array.isArray(x.captions) && JSON.stringify(x.captions) !== JSON.stringify(draft.captions)) { draft.captions = x.captions; draft.capPick = x.capPick ?? null; changed = true; }
       if (x.caption && x.caption !== draft.caption && document.activeElement?.id !== "f-caption") { draft.caption = x.caption; changed = true; }
       if (x.teks && !teksDirty && !document.activeElement?.dataset?.tk && JSON.stringify(x.teks) !== JSON.stringify(draft.teks)) { draft.teks = x.teks; changed = true; }
       if (changed) renderDrawer();
     };
-    db.collection("projects").onSnapshot((s) => { projects = s.docs.map((d) => { const x = { id: d.id, ...d.data() }; x.stage = normStage(x.stage); return x; }); keepDraft(); syncDraft(); update(); ready(s.metadata.fromCache); }, err);
+    db.collection("projects").onSnapshot((s) => { projects = s.docs.map((d) => { const x = { id: d.id, ...d.data() }; x.stage = normStage(x.stage); return x; }); keepDraft(); syncDraft(); update(); if (deepCard && findItem(deepCard)) { const k = deepCard; deepCard = null; openItem(k); } ready(s.metadata.fromCache); }, err);
     db.collection("tasks").onSnapshot((s) => { tasks = s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => AGENTS[t.agent] && t.agent !== "video"); keepDraft(); update(); ready(s.metadata.fromCache); }, err);
     db.collection("inbox").onSnapshot((s) => { sends = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.at || 0) - (a.at || 0)); renderSends(); }, () => {});
     db.collection("audio").onSnapshot((s) => { audios = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderNav(); renderStrip(); if (view === "audio") renderAudio(); }, err);
@@ -2897,3 +2938,5 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
 })();
 </script>
 
+
+</body></html>
