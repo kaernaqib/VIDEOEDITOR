@@ -1,0 +1,52 @@
+{
+ "voice_id": "VbhRlZCHaUh9hxeUyRBD",
+ "voice_name": "Daud M Narrator",
+ "model_id": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.1
+ },
+ "lines": [
+  {
+   "file": "00_hook.mp3",
+   "text": "Jam dua pagi. Orang lain tengah lena... kitorang dah atas jalan, kejar satu benda je.",
+   "dur": 6.4
+  },
+  {
+   "file": "01.mp3",
+   "text": "Destinasi kitorang, Bukit Berekeh. Orang Sungai Siput panggil dia... Bukit Botak.",
+   "dur": 6.504
+  },
+  {
+   "file": "02.mp3",
+   "text": "Kenapa kena gerak awal sangat? Sebab kat puncak tu, ada satu pemandangan yang cuma muncul beberapa minit setiap pagi. Itu pun kalau nasib baik.",
+   "dur": 10.815
+  },
+  {
+   "file": "03.mp3",
+   "text": "Pukul empat, headlamp on. Hutan gelap gelita. Yang kedengaran cuma tapak kaki... dan nafas sendiri.",
+   "dur": 9.691
+  },
+  {
+   "file": "04_freeze.mp3",
+   "text": "Ada dua jalan nak naik: tepi ladang sawit, atau dari masjid Kampung Bawong. Orang biasa ambil lebih kurang sejam dua puluh minit.",
+   "dur": 9.874
+  },
+  {
+   "file": "05.mp3",
+   "text": "Dan lima belas minit pertama... dah mula rasa. Tapi ini baru permulaan.",
+   "dur": 5.851
+  },
+  {
+   "file": "06_outro.mp3",
+   "text": "Tip kalau korang nak cuba: mula awal bukan sebab nak kejar sunrise je. Udara masih sejuk, badan kurang hilang air, dan korang turun sebelum panas terik. Headlamp, satu liter air, kasut bergrip. Itu wajib.",
+   "dur": 16.144
+  },
+  {
+   "file": "07_next.mp3",
+   "text": "Part dua: trail yang buat lutut menggigil.",
+   "dur": 3.239
+  }
+ ]
+}
