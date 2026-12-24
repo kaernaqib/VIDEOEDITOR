@@ -37,7 +37,7 @@ Semak setiap item sebelum serah. **Larang** = jangan sekali-kali. **Elak** = bol
 Tutup mata, buka hero 5 saat:
 - Tahu ini untuk siapa dan apa? 
 - Ada satu benda visual yang hanya brand ni ada (gambar sebenar, fon, warna, signature move)?
-- Kalau tukar logo ke brand lain, masih sesuai? Kalau YA, terlalu generik: ulang langkah 3.
+- Kalau tukar logo ke brand lain, masih sesuai? Kalau YA, terlalu generik: ulang langkah 4 (arah gaya).
 
 ## Skor /24 (wajib, sebelum dan selepas)
 Enam paksi, 0-4 setiap satu. Tulis skor dalam mesej serah (contoh "14 → 21 / 24") dan sebut paksi paling lemah. Jangan serah di bawah 18.
