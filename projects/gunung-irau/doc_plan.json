@@ -1132,8 +1132,13 @@
      "clips": [
       [
        "IMG_7450",
+       9.0,
+       12.0
+      ],
+      [
+       "IMG_7450",
        12.2,
-       15.8
+       14.0
       ]
      ],
      "hl": [
@@ -1163,7 +1168,7 @@
      "vo": "Ilmu part ni. {A.S.L|A S L} kat papan tu maksudnya above sea level. Tinggi dari aras laut. {2,110|Dua ribu seratus sepuluh} meter tu, hampir lima kali tinggi Menara Berkembar Petronas. Part lima, kitorang turun balik.",
      "freeze": [
       "IMG_7450",
-      6.0
+      6.5
      ],
      "card": {
       "type": "stats",
@@ -1179,7 +1184,7 @@
         "tinggi Menara Berkembar Petronas (452 m)"
        ]
       ],
-      "dy": 260
+      "dy": 330
      },
      "hl": [
       "sea",
