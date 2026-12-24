@@ -21,6 +21,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "skills" / "clipper-agent" / "scripts"))
 sys.path.insert(0, str(REPO / "skills" / "cinematic-quote" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import stylefx  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -107,6 +108,8 @@ def segment(sh, src, out, idx):
         v += ",hue=s='if(lt(t,0.12),0,1)'"
     elif fl in ("film", "shutter"):  # kilat putih: imbas kembali / shutter kamera
         v += f",fade=t=in:st=0:d={0.25 if fl == 'film' else 0.18}:color=white"
+    if sh.get("dim"):   # latar kad infografik: gelap + kabur sikit supaya teks jelas
+        v += ",eq=brightness=-0.22:saturation=0.7,gblur=sigma=5"
     v += ",format=yuv420p"
     vol = sh.get("vol", 1.0)
     if sh.get("img"):
@@ -137,7 +140,56 @@ def chunks(words, t0, t1):
     return out
 
 
-def build_ass(E, segs, words, total, path):
+def group_vo(ws):
+    """Perkataan VO -> kumpulan 1-3 perkataan (pecah pada tanda baca / jeda)."""
+    out, cur = [], []
+    for w in ws:
+        cur.append(w)
+        if len(cur) == 3 or w["w"][-1] in ".,!?;:" or w["w"].endswith("..."):
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def info_events(card, a, b):
+    """Kad infografik (freeze frame): tajuk kuning, nombor besar, unit, baris fakta / bar banding."""
+    ev, fad = [], "\\fad(250,250)"
+    y = 560
+    if card.get("title"):
+        ev.append(f"Dialogue: 8,{ts(a)},{ts(b)},InfoTitle,,0,0,0,,{{\\pos(540,{y}){fad}}}{esc(card['title'])}")
+        y += 70
+    if card.get("big"):
+        y += 140
+        pop = "\\fscx140\\fscy140\\t(0,250,\\fscx100\\fscy100)"
+        fs = min(250, int(1000 / (0.47 * max(1, len(card["big"])))))    # muat dalam 1080 px
+        ev.append(f"Dialogue: 8,{ts(a + 0.3)},{ts(b)},InfoBig,,0,0,0,,{{\\pos(540,{y})\\fs{fs}{fad}{pop}}}{esc(card['big'])}")
+        y += 150
+    if card.get("unit"):
+        ev.append(f"Dialogue: 8,{ts(a + 0.5)},{ts(b)},InfoUnit,,0,0,0,,{{\\pos(540,{y}){fad}}}{esc(card['unit'])}")
+        y += 110
+    bars = card.get("bars", [])
+    if bars:
+        y += 30
+        mx = max(x["val"] for x in bars)
+        for k, x in enumerate(bars):
+            t = a + 0.6 + k * 0.9
+            wpx = int(800 * x["val"] / mx)
+            col = ass_col(x.get("color", YELLOW))
+            ev.append(f"Dialogue: 8,{ts(t)},{ts(b)},InfoLine,,0,0,0,,{{\\an4\\pos(140,{y}){fad}}}{esc(x['label'])}")
+            ev.append(f"Dialogue: 7,{ts(t)},{ts(b)},InfoLine,,0,0,0,,{{\\an7\\pos(140,{y + 40})\\bord0\\shad0\\1c{col}\\fscx0\\t(0,700,\\fscx100)\\p1}}m 0 0 l {wpx} 0 {wpx} 70 0 70{{\\p0}}")
+            ev.append(f"Dialogue: 8,{ts(t + 0.7)},{ts(b)},InfoVal,,0,0,0,,{{\\an4\\pos({min(140 + wpx + 24, 700)},{y + 75}){fad}}}{esc(x['text'])}")
+            y += 190
+    for k, line in enumerate(card.get("lines", [])):
+        t = a + 0.8 + k * 0.6 + 0.9 * len(bars)
+        for ln in wrap(line, 26).split("\n"):
+            ev.append(f"Dialogue: 8,{ts(t)},{ts(b)},InfoLine,,0,0,0,,{{\\pos(540,{y}){fad}}}{esc(ln)}")
+            y += 72
+        y += 20
+    return ev
+
+
+def build_ass(E, segs, words, total, path, vo=()):
     st = [
         "Style: Head,Anton,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,7,0,5,40,40,0,1",
         "Style: Sub,Montserrat Black,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,6,0,5,60,60,0,1",
@@ -146,6 +198,12 @@ def build_ass(E, segs, words, total, path):
         f"Style: NarSmall,Montserrat Black,56,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,4,2,5,70,70,0,1",
         f"Style: Kw,Anton,170,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,8,0,5,40,40,0,1",
         f"Style: KwGlow,Anton,170,{ass_col(YELLOW, 0x70)},&H00FFFFFF,{ass_col(YELLOW, 0x70)},&H00000000,0,0,0,0,100,100,1,0,1,18,0,5,40,40,0,1",
+        f"Style: InfoTitle,Montserrat Black,58,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,3,0,1,4,2,5,60,60,0,1",
+        "Style: InfoBig,Anton,250,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,8,3,5,40,40,0,1",
+        f"Style: InfoUnit,Anton,96,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,6,2,5,40,40,0,1",
+        "Style: InfoLine,Montserrat Black,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,4,2,5,70,70,0,1",
+        f"Style: InfoVal,Anton,72,{ass_col(YELLOW)},&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,5,2,5,40,40,0,1",
+        f"Style: Tag,Montserrat Black,46,&H00000000,&H00FFFFFF,{ass_col(YELLOW)},&H00000000,0,0,0,0,100,100,3,0,3,14,0,5,40,40,0,1",
     ]
     ev = []
     h1, h2 = ((E.get("headline") or []) + ["", ""])[:2]
@@ -153,8 +211,24 @@ def build_ass(E, segs, words, total, path):
     tail_end = total - 0.05
     if h1: ev.append(f"Dialogue: 5,{ts(0)},{ts(end)},Head,,0,0,0,,{{\\pos(540,375)\\fad(120,250)\\fscx130\\fscy130\\t(0,220,\\fscx100\\fscy100)}}{esc(h1)}")
     if h2: ev.append(f"Dialogue: 5,{ts(0.4)},{ts(end)},Head,,0,0,0,,{{\\pos(540,482)\\c{ass_col(PURPLE_HOOK)}\\fad(120,250)\\fscx130\\fscy130\\t(0,220,\\fscx100\\fscy100)}}{esc(h2)}")
+    if E.get("tag"):   # label PART n/5 dalam kotak kuning di atas hook
+        ev.append(f"Dialogue: 5,{ts(0)},{ts(end)},Tag,,0,0,0,,{{\\pos(540,270)\\fad(120,250)}}{esc(E['tag'])}")
     sfx = [("thud", 0.0)] * bool(h1) + [("thud", 0.4)] * bool(h2)
     speech = []
+    for v in vo:              # subtitle VO ikut masa perkataan ElevenLabs
+        speech.append((v["t"], v["t"] + v["dur"]))
+        if not v.get("subs", True):
+            continue
+        for grp in group_vo(v["words"]):
+            a = v["t"] + grp[0]["s"]
+            b = min(v["t"] + grp[-1]["e"] + 0.12, tail_end)
+            toks = [w["w"].strip(".,!?;:").upper() for w in grp]
+            hi = max(range(len(toks)), key=lambda i: len(toks[i]))
+            plain = " ".join(toks)
+            rich = " ".join(f"{{\\c{ass_col(PURPLE_SUB)}}}{t}{{\\c&H00FFFFFF&}}" if i == hi else t for i, t in enumerate(toks))
+            anim = "\\fscx115\\fscy115\\t(0,120,\\fscx100\\fscy100)"
+            ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Glow,,0,0,0,,{{\\pos(540,{SUB_Y})\\blur10{anim}}}{esc(plain)}")
+            ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\pos(540,{SUB_Y}){anim}}}{rich}")
     for sh, (t0, dur) in zip(E["shots"], segs):
         kws = [(t0 + k["at"], t0 + k["at"] + k["dur"]) for k in sh.get("kw", [])]
         for k in sh.get("kw", []):
@@ -164,6 +238,8 @@ def build_ass(E, segs, words, total, path):
             ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},KwGlow,,0,0,0,,{{\\pos(540,{KW_Y})\\blur12{pop}\\fad(0,150)}}{esc(k['text'])}")
             ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Kw,,0,0,0,,{{\\pos(540,{KW_Y}){pop}\\fad(0,150)}}{esc(k['text'])}")
             sfx.append(("pop", a))
+        if sh.get("info"):
+            ev += info_events(sh["info"], t0 + sh["info"].get("at", 0), min(t0 + dur, tail_end))
         for p in sh.get("punch", []):
             sfx.append(("thud", t0 + p))
         if sh.get("flash") == "shutter":
@@ -234,7 +310,12 @@ def main():
             d = round(d * FPS) / FPS
         else:
             srcf = find_img([A.img or A.src, A.src], sh["c"]) if sh.get("img") else find_src(A.src, sh["c"])
-            d = segment(sh, srcf, str(p), i)
+            if sh.get("freeze"):   # freeze frame: ambil satu frame pada 'in', tahan (out - in) saat
+                fz = work / f"fz{i:02d}.png"
+                run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", srcf, "-frames:v", "1", str(fz)])
+                d = segment({**sh, "img": True, "kb": True}, str(fz), str(p), i)
+            else:
+                d = segment(sh, srcf, str(p), i)
             kf.write_text(key)
         segs.append((t, d)); t += d
         lst.append(f"file '{p.name}'")
@@ -243,13 +324,30 @@ def main():
     (work / "list.txt").write_text("\n".join(lst) + "\n")
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt"), "-c", "copy", str(work / "joined.mov")])
 
-    sfx, speech = build_ass(E, segs, words, total, work / "text.ass")
+    vo = []
+    if any(sh.get("vo") for sh in E["shots"]):
+        from tts_eleven import tts
+        for sh, (t0, _) in zip(E["shots"], segs):
+            for x in sh.get("vo", []):
+                mp3, dv, ws = tts(x["text"], Path(A.work) / "vo")
+                vo.append({"t": t0 + x.get("at", 0), "dur": dv, "mp3": mp3, "words": ws,
+                           "subs": x.get("subs", not sh.get("info"))})
+        for a, b in zip(vo, vo[1:]):
+            if a["t"] + a["dur"] > b["t"] + 0.05:
+                print(f"  AMARAN: VO bertindih pada {b['t']:.1f}s", flush=True)
+        print(f"  VO {len(vo)} baris, {sum(v['dur'] for v in vo):.1f}s", flush=True)
+    sfx, speech = build_ass(E, segs, words, total, work / "text.ass", vo)
     gradient_png(work / "grad.png")
 
     # muzik dijana + ducking bila ada cakap
     inputs = ["-i", str(work / "joined.mov"), "-i", str(work / "grad.png")]
     filt = [f"[0:v][1:v]overlay=0:0,ass={work / 'text.ass'}:fontsdir={fonts}[v]"]
-    mix = ["[0:a]"]
+    if vo:   # bunyi asal klip direndahkan bila narrator bercakap
+        vd = "+".join(f"between(t,{v['t'] - 0.25:.2f},{v['t'] + v['dur'] + 0.2:.2f})" for v in vo)
+        filt.append(f"[0:a]volume='if({vd},0.28,1)':eval=frame[ca]")
+        mix = ["[ca]"]
+    else:
+        mix = ["[0:a]"]
     n = 2
     if E.get("music", "emotive") != "none":
         from cinematic_quote import make_music
@@ -258,9 +356,14 @@ def main():
             make_music(E.get("music", "emotive"), total, str(mpath))
         duck = "+".join(f"between(t,{a - 0.3:.2f},{b + 0.3:.2f})" for a, b in speech) or "0"
         inputs += ["-i", str(mpath)]
-        filt.append(f"[{n}:a]atrim=0:{total:.3f},volume='if({duck},0.10,0.32)':eval=frame,"
+        filt.append(f"[{n}:a]atrim=0:{total:.3f},volume='if({duck},{E.get('music_duck', 0.10)},{E.get('music_vol', 0.32)})':eval=frame,"
                     f"afade=t=in:d=1.5,afade=t=out:st={total - 2:.2f}:d=2[m]")
         mix.append("[m]"); n += 1
+    for k, v in enumerate(vo):
+        inputs += ["-i", v["mp3"]]
+        ms = int(v["t"] * 1000)
+        filt.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={E.get('vo_gain', 1.6)},adelay={ms}|{ms}[v{k}]")
+        mix.append(f"[v{k}]"); n += 1
     sd = stylefx.make_sfx(work / "sfx")
     gain = {"thud": 0.45, "pop": 0.35, "whoosh": 0.4, "click": 0.6}
     for k, (name, at) in enumerate(sfx):

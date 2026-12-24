@@ -1,0 +1,177 @@
+{
+ "id": "p2",
+ "out": "renders/bukit_wawasan_part2.mp4",
+ "headline": [
+  "SIAPA BERANI",
+  "TERJUN DULU?"
+ ],
+ "tag": "PART 2/5",
+ "hook_s": 3.0,
+ "music": "piano",
+ "music_duck": 0.09,
+ "shots": [
+  {
+   "c": "3631",
+   "in": 8.3,
+   "out": 12.5,
+   "vol": 0.9,
+   "punch": [
+    2.2
+   ],
+   "vo": [
+    {
+     "at": 0.1,
+     "text": "Air sejuk, dalam... siapa berani terjun dulu?",
+     "dur": 3.06
+    }
+   ]
+  },
+  {
+   "c": "3627",
+   "in": 3,
+   "out": 18.3,
+   "vol": 0.8,
+   "subs": true,
+   "punch": [
+    9.6
+   ],
+   "kw": [
+    {
+     "at": 9.6,
+     "dur": 1.6,
+     "text": "BOOM!"
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Orang pertama naik atas batu.",
+     "dur": 1.99
+    }
+   ]
+  },
+  {
+   "c": "3629",
+   "in": 13,
+   "out": 26,
+   "vol": 0.8,
+   "punch": [
+    8.3
+   ],
+   "kw": [
+    {
+     "at": 8.3,
+     "dur": 1.6,
+     "text": "SPLASH!"
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Yang ni pulak... lama sangat fikir.",
+     "dur": 2.87
+    }
+   ]
+  },
+  {
+   "c": "3619",
+   "in": 4,
+   "out": 15,
+   "vol": 0.8,
+   "punch": [
+    7
+   ],
+   "kw": [
+    {
+     "at": 7,
+     "dur": 1.6,
+     "text": "GAYA BEBAS!"
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Ada yang jalan atas kayu dulu, baru lompat.",
+     "dur": 2.77
+    }
+   ]
+  },
+  {
+   "c": "3617",
+   "in": 0.5,
+   "out": 5.7,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Lepas terjun, cabaran kedua. Siapa paling lama boleh terapung?",
+     "dur": 4.55
+    }
+   ]
+  },
+  {
+   "c": "3618",
+   "in": 0,
+   "out": 10.9,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    9.6
+   ],
+   "kw": [
+    {
+     "at": 9.6,
+     "dur": 1.3,
+     "text": "10!"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3617",
+   "in": 6,
+   "out": 23.05,
+   "vol": 0,
+   "freeze": true,
+   "dim": true,
+   "info": {
+    "title": "TAHU TAK?",
+    "big": "DIPTEROKARPA",
+    "unit": "HUTAN PAMAH",
+    "lines": [
+     "Keluarga pokok meranti & keruing",
+     "Pernah dibalak dulu",
+     "Kini makmal hidup pelajar perhutanan UPM"
+    ]
+   },
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Sambil diorang terapung, cuba tengok pokok sekeliling. Ni hutan pamah dipterokarpa. Keluarga pokok macam meranti dan keruing. Hutan ni pernah dibalak dulu. Sekarang, dia jadi makmal hidup untuk pelajar perhutanan UPM.",
+     "dur": 16.2
+    }
+   ]
+  },
+  {
+   "c": "3639",
+   "in": 0,
+   "out": 5.3,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.2,
+     "text": "Lepas ni... geng ni salah jalan.",
+     "dur": 2.59
+    }
+   ],
+   "text": [
+    {
+     "at": 3.14,
+     "dur": 3.0,
+     "small": "",
+     "big": "PART 3: SALAH JALAN"
+    }
+   ]
+  }
+ ]
+}

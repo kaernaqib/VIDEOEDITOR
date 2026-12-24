@@ -1,0 +1,145 @@
+{
+ "id": "p5",
+ "out": "renders/bukit_wawasan_part5.mp4",
+ "headline": [
+  "KELUAR HUTAN",
+  "TERUS MASUK BANDAR?!"
+ ],
+ "tag": "PART 5/5",
+ "hook_s": 3.0,
+ "music": "piano",
+ "music_duck": 0.09,
+ "shots": [
+  {
+   "c": "3664",
+   "in": 20,
+   "out": 24.5,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    3.1
+   ],
+   "kw": [
+    {
+     "at": 3.1,
+     "dur": 1.4,
+     "text": "JALAN RAYA?!"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3662",
+   "in": 0,
+   "out": 6,
+   "vol": 0.35,
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "12:38",
+     "big": ""
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Perjalanan pulang. Dah hampir lima jam dalam hutan.",
+     "dur": 3.71
+    }
+   ]
+  },
+  {
+   "c": "3663",
+   "in": 0,
+   "out": 5,
+   "vol": 0.35,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Hutan makin terang. Hujung trail dah dekat.",
+     "dur": 2.64
+    }
+   ]
+  },
+  {
+   "c": "3664",
+   "in": 9,
+   "out": 19.8,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4,
+     "small": "13:11",
+     "big": "Garisan penamat"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3664",
+   "in": 24.5,
+   "out": 35,
+   "vol": 1.0,
+   "subs": true,
+   "vo": []
+  },
+  {
+   "c": "3664",
+   "in": 32,
+   "out": 52.52,
+   "vol": 0,
+   "freeze": true,
+   "dim": true,
+   "info": {
+    "title": "HUTAN SIMPAN AYER HITAM",
+    "bars": [
+     {
+      "label": "SEBELUM 1996",
+      "val": 3500,
+      "text": "±3,500 ha",
+      "color": "#7FD36B"
+     },
+     {
+      "label": "SEKARANG",
+      "val": 1248,
+      "text": "1,248 ha"
+     }
+    ],
+    "lines": [
+     "Hampir 2/3 dah hilang"
+    ]
+   },
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Dan sebab tu la hutan ni penting. Sebelum tahun sembilan puluh enam, Hutan Simpan Ayer Hitam luasnya lebih kurang tiga ribu lima ratus hektar. Sekarang? Tinggal seribu dua ratus empat puluh lapan je. Hampir dua pertiga dah hilang. Dan bandar... terus membesar kat sekeliling dia.",
+     "dur": 19.67
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 15,
+   "out": 25.57,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Jadi kalau korang datang sini, ikut trail, bawak balik sampah. Jaga hutan ni. Sebab bila dah hilang... dia takkan datang balik.",
+     "dur": 9.01
+    }
+   ],
+   "text": [
+    {
+     "at": 9.66,
+     "dur": 3.0,
+     "small": "",
+     "big": "FOLLOW UNTUK TRIP SETERUSNYA"
+    }
+   ]
+  }
+ ]
+}

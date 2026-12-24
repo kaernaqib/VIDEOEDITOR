@@ -1,0 +1,180 @@
+{
+ "id": "p1",
+ "out": "renders/bukit_wawasan_part1.mp4",
+ "headline": [
+  "HUTAN RAHSIA",
+  "TENGAH PUCHONG"
+ ],
+ "tag": "PART 1/5",
+ "hook_s": 3.0,
+ "music": "piano",
+ "music_duck": 0.09,
+ "shots": [
+  {
+   "c": "3626",
+   "in": 0,
+   "out": 4.94,
+   "vol": 0.3,
+   "flash": "bw",
+   "vo": [
+    {
+     "at": 0.2,
+     "text": "Tengah-tengah Puchong... ada hutan yang ramai orang tak tahu pun wujud.",
+     "dur": 4.68
+    }
+   ]
+  },
+  {
+   "c": "3610",
+   "in": 0,
+   "out": 6,
+   "vol": 0.4,
+   "look": "film",
+   "flash": "film",
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "06:55 · PAGI",
+     "big": ""
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.6,
+     "text": "Pagi tu, belum pukul tujuh lagi. Geng ni isi perut dulu.",
+     "dur": 4.68
+    }
+   ]
+  },
+  {
+   "c": "3611",
+   "in": 0,
+   "out": 11.6,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    10.4
+   ],
+   "kw": [
+    {
+     "at": 10.4,
+     "dur": 1.2,
+     "text": "3 JAM LAGI?!"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3622",
+   "in": 0.5,
+   "out": 7,
+   "vol": 0.3,
+   "vo": [
+    {
+     "at": 0.2,
+     "text": "Destinasi hari ni: Bukit Wawasan. Sebahagian dari Hutan Simpan Ayer Hitam.",
+     "dur": 5.09
+    }
+   ]
+  },
+  {
+   "c": "3624",
+   "in": 2,
+   "out": 11.56,
+   "vol": 0.3,
+   "vo": [
+    {
+     "at": 0.2,
+     "text": "Tapi ni bukan hutan rekreasi biasa. Ni hutan penyelidikan, diurus Universiti Putra Malaysia sejak tahun sembilan puluh enam.",
+     "dur": 9.01
+    }
+   ]
+  },
+  {
+   "c": "3625",
+   "in": 0,
+   "out": 5,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Lima belas minit masuk hutan... bunyi air mula kedengaran.",
+     "dur": 3.6
+    }
+   ]
+  },
+  {
+   "c": "3638",
+   "in": 0,
+   "out": 4,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.6,
+     "text": "Dan ni dia. Air terjun pertama.",
+     "dur": 2.69
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 2,
+   "out": 6,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Air dia jernih, sampai nampak dasar.",
+     "dur": 2.95
+    }
+   ]
+  },
+  {
+   "c": "3641",
+   "in": 9.5,
+   "out": 22.47,
+   "vol": 0,
+   "freeze": true,
+   "dim": true,
+   "info": {
+    "title": "HUTAN SIMPAN AYER HITAM",
+    "big": "1,248",
+    "unit": "HEKTAR",
+    "lines": [
+     "Diurus UPM sejak 1996",
+     "Hutan penyelidikan & pembelajaran",
+     "Antara hutan terakhir di Lembah Klang"
+    ]
+   },
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Hutan simpan ni luasnya seribu dua ratus empat puluh lapan hektar. Antara hutan terakhir yang masih tinggal kat Lembah Klang. Jadi setiap langkah dalam ni... memang rare.",
+     "dur": 12.12
+    }
+   ]
+  },
+  {
+   "c": "3640",
+   "in": 0.3,
+   "out": 7.37,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Tapi geng ni datang bukan nak belajar. Diorang datang nak terjun.",
+     "dur": 4.62
+    }
+   ],
+   "text": [
+    {
+     "at": 5.27,
+     "dur": 3.0,
+     "small": "",
+     "big": "PART 2: SIAPA BERANI TERJUN?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "p4",
+ "out": "renders/bukit_wawasan_part4.mp4",
+ "headline": [
+  "BUKIT PACAK",
+  "BATU LICIN"
+ ],
+ "tag": "PART 4/5",
+ "hook_s": 3.0,
+ "music": "piano",
+ "music_duck": 0.09,
+ "shots": [
+  {
+   "c": "3649",
+   "in": 8,
+   "out": 14,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    0.9
+   ],
+   "kw": [
+    {
+     "at": 0.9,
+     "dur": 1.6,
+     "text": "LAJU GILA!"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3649",
+   "in": 0,
+   "out": 7.5,
+   "vol": 1.0,
+   "subs": true,
+   "vo": []
+  },
+  {
+   "c": "3649",
+   "in": 24,
+   "out": 30.5,
+   "vol": 0.35,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Tanah merah, akar kayu, batu licin. Satu langkah salah... memang jatuh.",
+     "dur": 5.85
+    }
+   ]
+  },
+  {
+   "c": "3649",
+   "in": 44,
+   "out": 52,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    2.4
+   ],
+   "kw": [
+    {
+     "at": 2.4,
+     "dur": 1.2,
+     "text": "PENAT!"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3649",
+   "in": 60,
+   "out": 63.0,
+   "vol": 0.35,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Tapi penat tu... berbaloi.",
+     "dur": 2.35
+    }
+   ]
+  },
+  {
+   "c": "3658",
+   "in": 0,
+   "out": 6,
+   "vol": 0.4,
+   "text": [
+    {
+     "at": 0.1,
+     "dur": 2.5,
+     "small": "11:26",
+     "big": ""
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.6,
+     "text": "Hadiah paling sedap: nasi lemak bungkus, tepi air terjun.",
+     "dur": 3.89
+    }
+   ]
+  },
+  {
+   "c": "3659",
+   "in": 0,
+   "out": 6,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Makan atas kayu, kaki rendam dalam air. Ni la nikmat hiking.",
+     "dur": 3.89
+    }
+   ]
+  },
+  {
+   "c": "3659",
+   "in": 8,
+   "out": 20.03,
+   "vol": 0,
+   "freeze": true,
+   "dim": true,
+   "info": {
+    "title": "ADAB DALAM HUTAN",
+    "big": "BAWAK BALIK",
+    "unit": "SAMPAH KORANG",
+    "lines": [
+     "Bungkus & plastik bawak keluar",
+     "Jangan buang sisa dalam sungai",
+     "Jangan bagi makan monyet"
+    ]
+   },
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Tapi ingat. Dalam hutan takde tong sampah. Bungkus nasi lemak, botol, plastik... semua bawak balik. Dan jangan bagi monyet makan. Biar diorang cari makan sendiri.",
+     "dur": 11.18
+    }
+   ]
+  },
+  {
+   "c": "3665",
+   "in": 0,
+   "out": 9,
+   "vol": 0.8,
+   "punch": [
+    4.6
+   ],
+   "kw": [
+    {
+     "at": 4.6,
+     "dur": 1.6,
+     "text": "TAKE OFF!"
+    }
+   ],
+   "vo": [
+    {
+     "at": 0.2,
+     "text": "Satu terjun terakhir... sebelum balik.",
+     "dur": 2.87
+    }
+   ],
+   "text": [
+    {
+     "at": 3.42,
+     "dur": 3.0,
+     "small": "",
+     "big": "PART 5: KELUAR HUTAN"
+    }
+   ]
+  }
+ ]
+}
