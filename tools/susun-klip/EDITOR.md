@@ -20,5 +20,7 @@ Aliran: Agent Studio "Cadang video" → dia tanda → "Buat video yang ditanda" 
 Halaman dah bawa dia ke tab Video siap dan tunggu final. Render penuh ikut doc semasa (termasuk perubahan yang belum dihantar) → `D:\Video\<projek>\` → salinan 540p ke `upload_asset` → merge `draft {url, label: "Final", at, v, final: true, file: "<path penuh>"}` + `base`; kekalkan `status: "lulus"`. Kad Agent Studio: `finalFile`, `finalDir`, `preview`, `stage: "final"`.
 Medan `card` = id kad Agent Studio (`projects/<card>`), isi masa buat doc: ia jadi butang "Kad dalam Agent Studio" (`#video:<card>`).
 
+Sesi cloud (footage dari Drive, tiada D:): arahan ambil data, lagu dan render ada dalam [CLOUD.md](CLOUD.md) bahagian 2.
+
 Reel montaj lama → format ni: `render_edit.py from-montage plan.json lib.json songs.json SONG_ID START out.json --key <key>`.
 Teks `utama` lain (split screen, dll.) belum disokong. Contoh pertama: `lata-perangin-r02`, kerja di `D:\CLAUDE\kerja\lata-perangin\editor\`.

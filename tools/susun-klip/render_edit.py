@@ -3,7 +3,8 @@
 usage:
   PY render_edit.py from-montage plan.json library.json songs.json SONG_ID SONG_START out_doc.json [--key KEY] [--note TEKS]
   PY render_edit.py check  doc.json library.json
-  PY render_edit.py render doc.json library.json songs.json out.mp4 [--folder DIR] [--draft]
+  PY render_edit.py render doc.json library.json songs.json out.mp4 [--folder DIR] [--song FAIL] [--draft]
+  (semua JSON boleh terus dari db_get / db_list as_file; --song = fail lagu, cth asset yang diambil dengan read_asset)
 
 doc (satu format untuk semua gaya; dia ubah dalam editor, renderer baca terus):
   items [{id, clip, in, out, fx: ["zin"|"zout"|"punch"|"flash"], vol 0-1}]   klip ikut urutan; vol = bunyi asal
@@ -30,8 +31,16 @@ GRADES = {
 }
 
 
-def load(p):
-    d = json.load(open(p, encoding="utf-8"))
+def load(p, many=False):
+    """JSON biasa, atau fail db_get / db_list (as_file): satu dokumen {id, data} setiap baris. many = pulangkan {id: data}."""
+    txt = open(p, encoding="utf-8").read()
+    try:
+        rows = [json.loads(txt)]
+    except json.JSONDecodeError:
+        rows = [json.loads(x) for x in txt.splitlines() if x.strip()]
+    if many and all("id" in x and isinstance(x.get("data"), dict) for x in rows):
+        return {x["id"]: x["data"] for x in rows}
+    d = rows[0]
     return d["data"] if isinstance(d.get("data"), dict) else d
 
 
@@ -47,7 +56,7 @@ def seg(it):
 
 
 def from_montage(a):
-    P, lib, songs = load(a.plan), load(a.lib), load(a.songs)
+    P, lib, songs = load(a.plan), load(a.lib), load(a.songs, many=True)
     # pelan lama guna nombor klip 1.. ikut nama fail MOV; library susun ikut nama fail juga
     vids = [c for c in lib["clips"] if c.get("kind") != "photo"]
     items = []
@@ -276,15 +285,17 @@ if __name__ == "__main__":
     p = sp.add_parser("render")
     for x in ("doc", "lib", "songs", "out"):
         p.add_argument(x)
-    p.add_argument("--folder"); p.add_argument("--draft", action="store_true")
+    p.add_argument("--folder"); p.add_argument("--song"); p.add_argument("--draft", action="store_true")
     a = ap.parse_args()
     if a.cmd == "from-montage":
         from_montage(a)
     elif a.cmd == "check":
-        w = check(load(a.doc), load(a.lib), load(a.songs) if a.songs else None)
+        w = check(load(a.doc), load(a.lib), load(a.songs, many=True) if a.songs else None)
         print("\n".join(w) or "bersih")
     else:
-        d, l, s = load(a.doc), load(a.lib), load(a.songs)
+        d, l, s = load(a.doc), load(a.lib), load(a.songs, many=True)
+        if a.song and d.get("music"):
+            s[d["music"]["id"]]["file"] = a.song
         for w in check(d, l, s):
             print("AMARAN", w)
         render(d, l, s, a.out, a.folder, a.draft)
