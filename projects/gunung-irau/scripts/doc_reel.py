@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FONTS = os.path.join(ROOT, "skills", "clipper-agent", "fonts")
 sys.path.insert(0, HERE)
+import cine_grade  # noqa: E402
 import sfx  # noqa: E402
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -290,51 +291,13 @@ def vf_for(path, zoom=1.0, fit=None):
     return f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H}"
 
 
-HDR = {}
+LUTS = None        # folder cache LUT per klip
 
 
-def is_hdr(path):
-    if path not in HDR:
-        HDR[path] = "b67" in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                                             "stream=color_transfer", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
-    return HDR[path]
-
-
-def make_lut(path, n=33):
-    """Grade sinematik: lengkung filem (hitam lembut, highlight digulung), bayang teal, highlight hangat, hijau diredam ke olive."""
-    v = np.linspace(0, 1, n)
-    b, g, r = np.meshgrid(v, v, v, indexing="ij")
-    c = np.stack([r, g, b], -1).reshape(-1, 3)
-    lw = np.array([0.2126, 0.7152, 0.0722])
-    Y = c @ lw
-    # hijau/kuning-hijau: kurang neon, condong ke olive
-    gm = np.clip(c[:, 1] - np.maximum(c[:, 0], c[:, 2]), 0, 1)[:, None]
-    c = c + gm * np.array([0.10, -0.26, 0.02])
-    # langit/biru condong ke teal
-    bm = np.clip(c[:, 2] - np.maximum(c[:, 0], c[:, 1]), 0, 1)[:, None]
-    c = c + bm * np.array([-0.05, 0.10, -0.14])
-    Y = (c @ lw)[:, None]
-    c = Y + (c - Y) * 0.90
-    x = np.clip(c, 0, 1)
-    s = x * x * (3 - 2 * x)
-    x = x * 0.52 + s * 0.48                       # kontras
-    Y = np.clip((x @ lw)[:, None], 0, 1)
-    sh, hl = (1 - Y) ** 2.2, Y ** 1.6
-    x = x + sh * np.array([-0.022, 0.006, 0.026]) + hl * np.array([0.034, 0.008, -0.048])
-    x = 0.018 + x * 0.955                         # hitam lembut, putih tak pecah
-    with open(path, "w") as f:
-        f.write(f"LUT_3D_SIZE {n}\n" + "".join("%.5f %.5f %.5f\n" % tuple(p) for p in np.clip(x, 0, 1)))
-    return path
-
-
-LUT = None
-
-
-def grade(path, out_fmt="yuv420p"):
+def grade(path, t0, dur, out_fmt="yuv420p"):
     # HLG iPhone dah serasi SDR; tone-map penuh buat hijau jadi neon. Tukar matriks + tag saja.
-    pre = ("scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=yuv420p,"
-           "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,") if is_hdr(path) else ""
-    return pre, f",lut3d={LUT}:interp=tetrahedral,vignette=angle=PI/6.2,unsharp=5:5:0.35,noise=alls=5:allf=t,format={out_fmt}"
+    lut = cine_grade.clip_lut(path, t0, dur, LUTS)
+    return cine_grade.PRE_HDR if cine_grade.is_hdr(path) else "", f",{cine_grade.chain(lut, W, H)},format={out_fmt}"
 
 
 def render_clip(src, name, t0, t1, nf, opt, out):
@@ -343,7 +306,7 @@ def render_clip(src, name, t0, t1, nf, opt, out):
     vol = float(opt.get("vol", 0.3))
     ns = round(nf / FPS * SR)
     base = vf_for(path, float(opt.get("zoom", 1.0)), opt.get("fit"))
-    g0, g1 = grade(path)
+    g0, g1 = grade(path, t0, t1 - t0)
     vf = (f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1{g1}")
     if opt.get("flash"):
         vf += ",fade=t=in:st=0:d=0.15:color=white"
@@ -362,17 +325,12 @@ def render_clip(src, name, t0, t1, nf, opt, out):
 def render_freeze(src, name, t, nf, card_png, out, work, dy=0):
     path = find(src, name)
     fr = os.path.join(work, f"fr_{name}_{t}.png")
-    g0, g1 = grade(path, "rgb24")
-    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", (g0 + g1).replace(",,", ",").strip(","), fr])
-    ns = round(nf / FPS * SR)
     fit = is_landscape(path)
-    if fit:
-        base = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=40,"
-                f"eq=brightness=-0.12[bg];[b]scale={W}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-40")
-    else:
-        base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    g0, g1 = grade(path, max(0, t - 0.75), 1.5, "rgb24")
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", g0 + vf_for(path, 1.0, fit) + g1, fr])
+    ns = round(nf / FPS * SR)
     z = f"zoompan=z='1+0.06*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
-    fc = (f"[0:v]{base},{z},eq=saturation=0.6:brightness=-0.07,format=yuv420p,"
+    fc = (f"[0:v]{z},eq=saturation=0.85:brightness=-0.05,format=yuv420p,"
           f"fade=t=in:st=0:d=0.18:color=white[bgv]")
     inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{nf / FPS + 0.5:.3f}", "-i", fr]
     if card_png:
@@ -397,7 +355,7 @@ def run_jobs(jobs):
         out = next(x for x in args if isinstance(x, str) and x.endswith(".mkv"))
         f = sys.modules[fn.__module__].__file__
         src.setdefault(f, open(f).read())
-        body = src[f] if fn.__name__ == "render_map" else "".join(inspect.getsource(x) for x in (fn, vf_for, grade, make_lut))
+        body = src[f] if fn.__name__ == "render_map" else "".join(inspect.getsource(x) for x in (fn, vf_for, grade)) + open(cine_grade.__file__).read()
         extra = "".join(hashlib.md5(open(x, "rb").read()).hexdigest() for x in args if isinstance(x, str) and x.endswith(".png"))
         key = hashlib.md5((body + json.dumps(args, default=str) + extra).encode()).hexdigest()
         kf = out + ".key"
@@ -425,8 +383,8 @@ def main():
     part = next(p for p in plan["parts"] if str(p["id"]) == str(a.part))
     work = os.path.abspath(a.work or tempfile.mkdtemp(prefix=f"irau_doc{a.part}_"))
     os.makedirs(work, exist_ok=True)
-    global LUT
-    LUT = make_lut(os.path.join(work, "cine.cube"))
+    global LUTS
+    LUTS = os.path.join(work, "lut")
     cache = os.path.join(os.path.dirname(os.path.abspath(a.plan)), ".tts_cache") if False else os.path.join(work, "..", "tts_cache")
     cache = os.path.abspath(cache)
 
