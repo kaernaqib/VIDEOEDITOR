@@ -497,6 +497,8 @@ button { cursor: pointer; }
   let remote = { draft: null, status: null, sentAt: null, feedback: [], claudeNote: "" };
 
   const segLen = (it) => it.out - it.in;
+  // fx "fast": out - in is still the length on the timeline; the footage plays 1.6x, so it uses 1.6 times that much source from "in".
+  const spd = (it) => ((it.fx || []).includes("fast") ? 1.6 : 1);
   // Photos come as an 8 s still proxy (kind "photo"): added at 3 s, trimmable up to 8 s.
   const addLen = (c) => (c.kind === "photo" ? Math.min(3, c.dur) : ed ? Math.min(2, c.dur) : c.dur);
   const total = () => items.reduce((a, it) => a + segLen(it), 0);
@@ -596,7 +598,7 @@ button { cursor: pointer; }
     $("src-ctl").style.display = m === "src" ? "contents" : "none";
     screen.classList.toggle("reel", m === "drf" || (ed && m === "prg"));
     $("stage").classList.remove("fill"); $("stage").classList.toggle("g-cinematic", ed && m === "prg" && grade === "cinematic"); $("stage").classList.toggle("g-default", ed && m === "prg" && grade === "default");
-    if (m === "src") va.volume = 1;
+    if (m === "src") { va.volume = 1; va.defaultPlaybackRate = va.playbackRate = 1; }
     $("range").hidden = m !== "src" || !srcClip;
     vd.hidden = m !== "drf";
     if (m === "src") {
@@ -635,7 +637,8 @@ button { cursor: pointer; }
     const c = clips.get(it.clip);
     if (v.dataset.clip !== c.id) { v.src = srcOf(c); v.dataset.clip = c.id; }
     v.volume = ed ? clamp(it.vol || 0, 0, 1) : 1;
-    const go = () => { try { v.currentTime = it.in + off; } catch (_) {} };
+    v.defaultPlaybackRate = v.playbackRate = ed ? spd(it) : 1;
+    const go = () => { try { v.currentTime = it.in + off * spd(it); } catch (_) {} };
     if (v.readyState >= 1) go(); else v.addEventListener("loadedmetadata", go, { once: true });
   }
   function seekProgram(t, keepPlaying) {
@@ -790,7 +793,7 @@ button { cursor: pointer; }
     if (!canSplit()) { toast("Letak playhead di tengah klip dulu"); return; }
     pause();
     const h = segAt(tlTime), it = items[h.i], cut = snap(it.in + (tlTime - h.s));
-    commit(() => { const b = { ...it, id: uid(), in: cut }; it.out = cut; items.splice(h.i + 1, 0, b); selId = b.id; });
+    commit(() => { const b = { ...it, id: uid(), in: cut }, x = +((cut - it.in) * (spd(it) - 1)).toFixed(4); b.in += x; b.out += x; it.out = cut; items.splice(h.i + 1, 0, b); selId = b.id; });
   }
   function delSel() {
     if (selX) { pause(); edit(() => { const L = listOf(selX.k); L.splice(L.findIndex((q) => q.id === selX.id), 1); selX = null; }); return; }
@@ -825,7 +828,7 @@ button { cursor: pointer; }
       moved = true;
       const dt = dx / pxs;
       if (h === "l") { it.in = snap(clamp(orig.in + dt, 0, orig.out - MIN)); if (onBeat()) it.in = +(orig.out - beatDur(orig.out - it.in, orig.out)).toFixed(4); renderTimeline(); previewFrame(c, it.in); }
-      else if (h === "r") { it.out = snap(clamp(orig.out + dt, orig.in + MIN, c.dur)); if (onBeat()) it.out = +(orig.in + beatDur(it.out - orig.in, c.dur - orig.in)).toFixed(4); renderTimeline(); previewFrame(c, it.out - 1 / FPS); }
+      else if (h === "r") { const mx = (c.dur - orig.in) / spd(it); it.out = snap(clamp(orig.out + dt, orig.in + MIN, orig.in + mx)); if (onBeat()) it.out = +(orig.in + beatDur(it.out - orig.in, mx)).toFixed(4); renderTimeline(); previewFrame(c, it.out - 1 / FPS); }
       else { el.classList.add("ghost"); el.style.transform = `translateX(${dx}px)`; insIdx = insertIndexAt(laneT(ev.clientX)); showIns(insIdx); }
     };
     const onUp = () => {
@@ -1007,7 +1010,7 @@ button { cursor: pointer; }
       const src = sp.it.in + (x.t - sp.s);
       let i = items.findIndex((it) => it.id === sp.it.id);
       if (i < 0) { x.t = Math.min(x.t, Math.max(0, total() - 0.3)); return; }
-      if (src >= items[i].out && items[i + 1] && items[i + 1].clip === sp.it.clip && Math.abs(items[i + 1].in - items[i].out) < 1e-3) i++;   // clip was split
+      if (src >= items[i].out && items[i + 1] && items[i + 1].clip === sp.it.clip && Math.abs(items[i + 1].in - items[i].in - segLen(items[i]) * spd(items[i])) < 2e-3) i++;   // clip was split
       x.t = +(now[i] + clamp(src - items[i].in, 0, Math.max(0, segLen(items[i]) - 0.05))).toFixed(3);
     });
   }
@@ -1073,7 +1076,7 @@ button { cursor: pointer; }
     tlTime = Math.max(0, t);
     const h = segAt(tlTime);
     if (h.i !== segIdx) { if (h.i === segIdx + 1) swapTo(h.i); else { segIdx = h.i; act.hidden = false; nxt.hidden = true; loadInto(act, items[h.i], tlTime - h.s); act.play().catch(() => {}); preIdx = -1; preload(); } }
-    const want = items[h.i].in + tlTime - h.s;
+    const want = items[h.i].in + (tlTime - h.s) * spd(items[h.i]);
     if (act.readyState >= 2 && !act.seeking && Math.abs(act.currentTime - want) > 0.22) act.currentTime = want + 0.04;
     if (act.paused && act.readyState >= 2) act.play().catch(() => {});
     renderPlayhead();
@@ -1206,14 +1209,16 @@ button { cursor: pointer; }
     const i = items.findIndex((x) => x.id === selId), it = items[i], c = it && clips.get(it.clip);
     $("clipbar").innerHTML = !it ? `<span>Pilih satu klip untuk ubah bunyi, gerakan atau tukar footage.</span>` : `<span><b>Klip ${i + 1}</b> · ${esc(shortName(c.name))} · ${segLen(it).toFixed(2)} s</span>
       <label class="rng">Bunyi asal <input type="range" id="c-vol" min="0" max="1" step="0.05" value="${it.vol || 0}"><output>${it.vol ? pct(it.vol) : "senyap"}</output></label>
-      <label class="rng">Gerakan <select class="select" id="c-fx">${FXS.map(([k, l]) => `<option value="${k}" ${((it.fx || [])[0] || "") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label class="rng">Gerakan <select class="select" id="c-fx">${FXS.map(([k, l]) => `<option value="${k}" ${((it.fx || []).find((f) => f !== "fast") || "") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label class="chk"><input type="checkbox" id="c-fast" ${spd(it) > 1 ? "checked" : ""}> Laju 1.6×</label>
       <button class="btn" type="button" id="c-swap" ${srcClip && srcClip.id !== it.clip ? "" : "disabled"} title="Pilih klip lain dalam Footage dulu">Ganti dengan ${srcClip && srcClip.id !== it.clip ? esc(shortName(srcClip.name)) : "klip lain"}</button>`;
     if (!it) return;
     $("c-vol").addEventListener("input", (e) => (e.target.nextElementSibling.textContent = +e.target.value ? pct(+e.target.value) : "senyap"));
     $("c-vol").addEventListener("change", (e) => edit(() => (it.vol = +e.target.value)));
-    $("c-fx").addEventListener("change", (e) => edit(() => (it.fx = e.target.value ? [e.target.value] : [])));
+    $("c-fx").addEventListener("change", (e) => edit(() => (it.fx = [...(e.target.value ? [e.target.value] : []), ...(spd(it) > 1 ? ["fast"] : [])])));
+    $("c-fast").addEventListener("change", (e) => { edit(() => { it.fx = [...(it.fx || []).filter((f) => f !== "fast"), ...(e.target.checked ? ["fast"] : [])]; const mx = (c.dur - it.in) / spd(it); if (segLen(it) > mx) it.out = +(it.in + mx).toFixed(4); }); seekTo(starts()[i]); });
     $("c-swap").onclick = () => {
-      const n = srcClip, len = Math.min(segLen(it), n.dur), a = clamp(srcIn, 0, n.dur - len);
+      const n = srcClip, len = Math.min(segLen(it), n.dur / spd(it)), a = clamp(srcIn, 0, n.dur - len * spd(it));
       edit(() => { it.clip = n.id; it.in = +a.toFixed(4); it.out = +(a + len).toFixed(4); }); warm(); seekTo(starts()[i]); toast(`Klip ${i + 1} diganti`);
     };
   }
@@ -1232,7 +1237,7 @@ button { cursor: pointer; }
       if (o.x.clip !== x.clip) out.push(`${at} menggantikan ${nm(o.x.clip)}`);
       else if (!near(o.x.in, x.in) || !near(o.x.out, x.out)) out.push(`${at} ditrim: ${o.x.in.toFixed(2)}–${o.x.out.toFixed(2)} jadi ${x.in.toFixed(2)}–${x.out.toFixed(2)} s`);
       if (!near(o.x.vol, x.vol)) out.push(`${at} bunyi asal ${pct(x.vol || 0)}`);
-      if (((o.x.fx || []).join() || "") !== ((x.fx || []).join() || "")) out.push(`${at} gerakan: ${(FXS.find((f) => f[0] === ((x.fx || [])[0] || "")) || FXS[0])[1]}`);
+      if (((o.x.fx || []).join() || "") !== ((x.fx || []).join() || "")) out.push(`${at} gerakan: ${(x.fx || []).map((k) => (k === "fast" ? "Laju 1.6×" : (FXS.find((f) => f[0] === k) || FXS[0])[1])).join(" + ") || "Tiada"}`);
     });
     const k1 = B.filter((x) => ni.has(x.id)).map((x) => x.id).join(), k2 = items.filter((x) => bi.has(x.id)).map((x) => x.id).join();
     if (k1 !== k2) out.push(`Urutan klip ditukar: ${items.map((x) => (bi.has(x.id) ? bi.get(x.id).i + 1 : "baru")).join(", ")}`);

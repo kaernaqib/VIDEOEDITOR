@@ -7,7 +7,7 @@ usage:
   (semua JSON boleh terus dari db_get / db_list as_file; --song = fail lagu, cth asset yang diambil dengan read_asset)
 
 doc (satu format untuk semua gaya; dia ubah dalam editor, renderer baca terus):
-  items [{id, clip, in, out, fx: ["zin"|"zout"|"punch"|"flash"], vol 0-1}]   klip ikut urutan; vol = bunyi asal
+  items [{id, clip, in, out, fx: ["zin"|"zout"|"punch"|"flash"|"fast"], vol 0-1}]   klip ikut urutan; vol = bunyi asal
   texts [{id, t, d, small, big, y 0-1 (atas blok teks), size 0.5-1.6}]       teks besar kuning + baris kecil putih
   subs  [{id, t, d, text}], subY 0-1                                         subtitle putih di bawah muka
   music {id, start, vol} atau null                                           lagu dari koleksi db music/<id>
@@ -55,6 +55,16 @@ def seg(it):
     return it["out"] - it["in"]
 
 
+def speed(it):
+    """fast: out - in kekal panjang atas timeline; footage dimainkan 1.6x (guna 1.6x sumber dari "in")."""
+    return 1.6 if "fast" in (it.get("fx") or []) else 1.0
+
+
+def full_range(src):
+    r = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_range", "-of", "csv=p=0", src])
+    return r.stdout.strip().strip(",").startswith("pc")
+
+
 def from_montage(a):
     P, lib, songs = load(a.plan), load(a.lib), load(a.songs, many=True)
     # pelan lama guna nombor klip 1.. ikut nama fail MOV; library susun ikut nama fail juga
@@ -62,9 +72,7 @@ def from_montage(a):
     items = []
     for i, s in enumerate(P["shots"]):
         c = vids[s["c"] - 1]
-        if "fast" in s.get("fx", []):
-            sys.exit("fx fast belum disokong dalam editor")
-        if s["s"] + s["d"] > c["dur"] + 0.05:
+        if s["s"] + s["d"] * speed(s) > c["dur"] + 0.05:
             sys.exit(f"klip {i + 1} melebihi panjang {c['name']} ({c['dur']} s): nombor klip tak padan?")
         items.append({"id": f"k{i + 1:02d}", "clip": c["id"], "in": s["s"], "out": round(s["s"] + s["d"], 4), "fx": s.get("fx", []), "vol": s.get("vol", 0)})
     texts = [{"id": f"t{i + 1:02d}", "t": t["t0"], "d": round(t["t1"] - t["t0"], 3), "small": t.get("small", ""), "big": t.get("big", ""),
@@ -92,7 +100,7 @@ def check(doc, lib, songs=None):
         c = clips.get(it["clip"])
         if not c:
             out.append(f"klip {i}: {it['clip']} tiada dalam library"); continue
-        if it["in"] < 0 or it["out"] > c["dur"] + 0.05 or seg(it) < 0.1:
+        if it["in"] < 0 or it["in"] + seg(it) * speed(it) > c["dur"] + 0.05 or seg(it) < 0.1:
             out.append(f"klip {i}: julat {it['in']:.2f}-{it['out']:.2f} di luar {c['name']} ({c['dur']} s)")
         for j, a, b in used.get(it["clip"], []):
             if it["in"] < b - 0.05 and it["out"] > a + 0.05:
@@ -145,7 +153,9 @@ def render(doc, lib, songs, out, folder=None, draft=False):
         fill = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
         base = fill if c["h"] >= c["w"] else (f"split[a][b];[a]{fill},boxblur={20 * s}:4,eq=brightness=-0.12[bg];[b]scale={w}:-2[fg];[bg][fg]overlay=0:(H-h)/2")
         z = {"zin": f"1+0.10*on/{nf}", "zout": f"1.10-0.10*on/{nf}", "punch": "if(lt(on,4),1.18-0.045*on,1.0)"}.get(zoom)
-        vf = f"setpts=PTS-STARTPTS,fps={FPS},{base}"
+        # klip julat warna penuh (WhatsApp, gambar): tukar ke julat video, kalau tak ia jadi lebih kontras
+        full = "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p," if photo or full_range(src) else ""
+        vf = f"setpts=(PTS-STARTPTS)/{speed(it)},fps={FPS},{full}{base}"
         if z:
             vf += f",zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
         # tag warna mesti sama pada semua potongan, kalau tak ffmpeg mula semula graf cantuman dan teks hilang
@@ -159,9 +169,9 @@ def render(doc, lib, songs, out, folder=None, draft=False):
             im = open_photo(src); im.thumbnail((3840, 3840)); im.save(jpg, quality=92)
             vin = ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.3:.3f}", "-i", jpg]
         else:
-            vin = ["-ss", f"{it['in']:.4f}", "-t", f"{d + 0.3:.3f}", "-i", src]
+            vin = ["-ss", f"{it['in']:.4f}", "-t", f"{d * speed(it) + 0.3:.3f}", "-i", src]
         vol = float(it.get("vol") or 0)
-        au = f"[0:a]volume={vol},aresample=48000,aformat=channel_layouts=stereo[a0];[a0][1:a]amix=inputs=2:duration=longest:normalize=0[a]" if vol and c.get("audio") and not photo else "[1:a]anull[a]"
+        au = f"[0:a]atempo={speed(it)},volume={vol},aresample=48000,aformat=channel_layouts=stereo[a0];[a0][1:a]amix=inputs=2:duration=longest:normalize=0[a]" if vol and c.get("audio") and not photo else "[1:a]anull[a]"
         p = f"{work}/p{i:03d}.mov"                # PCM: tiada sela priming AAC pada setiap potongan
         run(["ffmpeg", "-v", "error", "-y", "-threads", "4"] + vin + ["-f", "lavfi", "-t", f"{d + 0.3:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
              "-filter_complex", f"[0:v]{vf}[v];{au}", "-map", "[v]", "-map", "[a]", "-frames:v", str(nf), "-t", f"{d:.5f}",

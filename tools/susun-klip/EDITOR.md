@@ -3,7 +3,7 @@
 Aliran: Agent Studio "Cadang video" → dia tanda → "Buat video yang ditanda" → Claude buat SATU sampel dalam format ni → dia pinda dalam editor (klip, teks, subtitle, lagu) → komen `[Susun Klip · Pindaan]` → Claude render versi baru.
 
 ## Dokumen `timelines/<key>`
-- `items[{id,clip,in,out,fx[],vol}]`, `texts[{id,t,d,small,big,y,size}]` (y 0-1 dari atas), `subs[{id,t,d,text}]`, `subY`, `music{id,start,vol}|null`, `grade`.
+- `items[{id,clip,in,out,fx[],vol}]` (fx "fast" = laju 1.6x: `out-in` kekal panjang atas timeline), `texts[{id,t,d,small,big,y,size}]` (y 0-1 dari atas), `subs[{id,t,d,text}]`, `subY`, `music{id,start,vol}|null`, `grade`.
 - `base` = salinan medan di atas bagi versi yang terakhir dirender. `rev` = naikkan setiap kali Claude tulis items/base baru (halaman terbuka muat semula).
 - `status` "pindaan" / "lulus" / null, `draft{url,label,at,v}`, `changes[]`, `claudeNote`, `feedback`.
 - Lagu: `music/<id>`. Fail asal lagu: `D:\CLAUDE\kerja\_songs_mp4\songs.json`.
