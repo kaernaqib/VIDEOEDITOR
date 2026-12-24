@@ -59,7 +59,7 @@ Berekeh: Heroes Tonight 129 BPM (drop 22.3 / 67.4 / 156.7), Sky High 129 (46.3 /
 
 `PY scripts/route_map.py map.json route.mp4` → klip 9:16 (6 s): terrain topo teal (hiasan), garisan laluan bercahaya yang terlukis sendiri (`segments`: dash = jalan, solid = denai), pin dengan gelang beralun, label, kamera pan + zoom ke destinasi. Koordinat dari Nominatim (OpenStreetMap), kredit "Lokasi: © OpenStreetMap contributors". Masukkan sebagai shot pertama: tambah path mp4 ke hujung `index`, shot `{c: N, s: 0, d: 6}`, anjak semua teks +6 s, muzik intro 6 s (bahagian break beat) + beat penuh. Contoh: `projects/lata-perangin/route_map.json`, `plan_r01_map.json`.
 
-Teks lower third: `"y": 1270` dalam setiap teks (kawasan 66-80% skrin).
+Caption (teks besar) kekal di atas (`"y": 260`). Lower third (`y` ~1270, 66-80% skrin) hanya untuk subtitle percakapan (pilihan dia, 24 Dis).
 
 ## Nota
 - Epidemic Sound yang bersambung tiada lesen muat turun (FORBIDDEN). Jangan guna preview mp3 berkualiti rendah untuk post.

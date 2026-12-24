@@ -419,28 +419,28 @@
    "t1": 9.9,
    "small": "1 jam redah hutan",
    "big": "BERBALOI\nKE TAK?",
-   "y": 1270
+   "y": 260
   },
   {
    "t0": 22.0,
    "t1": 24.8,
    "small": "sampai juga..",
    "big": "LATA PERANGIN",
-   "y": 1270
+   "y": 260
   },
   {
    "t0": 46.0,
    "t1": 48.0,
    "small": "Dah jom balik ",
    "big": "KITA CARBO LOADING DULU",
-   "y": 1270
+   "y": 260
   },
   {
    "t0": 62.2,
    "t1": 66.0,
    "small": "korang rasa?",
    "big": "BERBALOI  TAK TRIP KALINI",
-   "y": 1270
+   "y": 260
   }
  ],
  "grade": "cinematic"
