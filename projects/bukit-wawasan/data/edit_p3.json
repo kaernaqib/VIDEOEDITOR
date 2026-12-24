@@ -2,189 +2,161 @@
  "id": "p3",
  "out": "renders/bukit_wawasan_part3.mp4",
  "headline": [
-  "SALAH JALAN",
-  "TENGAH HUTAN"
+  "BUKIT PACAK",
+  "BATU LICIN"
  ],
- "tag": "PART 3/5",
+ "tag": "PART 3/4",
  "hook_s": 3.0,
  "music": "piano",
  "music_duck": 0.09,
  "shots": [
   {
-   "c": "3643",
-   "in": 24,
-   "out": 30,
+   "c": "3649",
+   "in": 8,
+   "out": 14,
    "vol": 1.0,
    "subs": true,
    "punch": [
-    2.3
+    0.9
    ],
    "kw": [
     {
-     "at": 2.3,
+     "at": 0.9,
      "dur": 1.6,
-     "text": "TERLAJAK!"
+     "text": "LAJU GILA!"
     }
    ],
    "vo": []
   },
   {
-   "c": "3642",
+   "c": "3649",
    "in": 0,
-   "out": 6,
+   "out": 7.5,
+   "vol": 1.0,
+   "subs": true,
+   "vo": []
+  },
+  {
+   "c": "3649",
+   "in": 24,
+   "out": 30.32,
+   "vol": 0.35,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Tanah merah, akar kayu, batu licin. Silap pijak... selamat tinggal.",
+     "dur": 5.67
+    }
+   ]
+  },
+  {
+   "c": "3649",
+   "in": 44,
+   "out": 52,
+   "vol": 1.0,
+   "subs": true,
+   "punch": [
+    2.4
+   ],
+   "kw": [
+    {
+     "at": 2.4,
+     "dur": 1.2,
+     "text": "PENAT!"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3649",
+   "in": 60,
+   "out": 63.05,
+   "vol": 0.35,
+   "vo": [
+    {
+     "at": 0.3,
+     "text": "Penat? Memang. Tapi berbaloi.",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "c": "3658",
+   "in": 0,
+   "out": 6.47,
    "vol": 0.4,
    "text": [
     {
      "at": 0.1,
      "dur": 2.5,
-     "small": "10:03",
+     "small": "11:26",
      "big": ""
     }
    ],
    "vo": [
     {
-     "at": 0.3,
-     "text": "Pukul sepuluh pagi. Trail makin sesak, ramai yang berhenti rehat.",
-     "dur": 4.62
+     "at": 0.5,
+     "text": "Sebab hadiah dia... nasi lemak bungkus tepi air terjun. Lima bintang.",
+     "dur": 5.62
     }
    ]
   },
   {
-   "c": "3643",
+   "c": "3659",
    "in": 0,
-   "out": 15.2,
-   "vol": 1.0,
-   "subs": true,
-   "vo": []
+   "out": 6,
+   "vol": 0.4,
+   "vo": [
+    {
+     "at": 0.5,
+     "text": "Makan atas kayu, kaki rendam dalam air. Ni la nikmat hiking, bro.",
+     "dur": 4.31
+    }
+   ]
   },
   {
-   "c": "3643",
-   "in": 19.4,
-   "out": 24.2,
-   "vol": 1.0,
-   "subs": true,
-   "vo": []
-  },
-  {
-   "c": "3643",
-   "in": 30,
-   "out": 36.5,
-   "vol": 1.0,
-   "subs": true,
-   "vo": []
-  },
-  {
-   "c": "3643",
-   "in": 33,
-   "out": 52.32,
+   "c": "3659",
+   "in": 8,
+   "out": 22.22,
    "vol": 0,
    "freeze": true,
    "dim": true,
    "info": {
-    "title": "PENGAJARAN",
-    "big": "1 TRAIL",
-    "unit": "YANG SAH",
+    "title": "ADAB DALAM HUTAN",
+    "big": "BAWAK BALIK",
+    "unit": "SAMPAH KORANG",
     "lines": [
-     "Pintu A & B, puncak yang sama",
-     "Ditanda nombor & penanda warna",
-     "Laluan lain: amaran, kompaun, mahkamah"
+     "Bungkus & plastik bawak keluar",
+     "Jangan buang sisa dalam sungai",
+     "Jangan bagi monyet makan"
     ]
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Ni pengajaran penting. Kat Bukit Wawasan, cuma ada satu trail yang sah. Masuk ikut pintu A atau pintu B, dua-dua sampai puncak yang sama. Trail ni ditanda dengan nombor dan penanda warna. Laluan lain? Jabatan Perhutanan boleh bagi amaran, kompaun, sampai ke mahkamah.",
-     "dur": 18.47
+     "text": "Tapi satu je pesan. Dalam hutan takde tong sampah. Bungkus nasi lemak, botol, plastik... bawak balik semua. Monyet pun jangan bagi makan. Diorang pandai cari sendiri.",
+     "dur": 13.37
     }
    ]
   },
   {
-   "c": "3644",
-   "in": 0,
-   "out": 13.5,
-   "vol": 1.0,
-   "subs": true,
-   "kw": [
-    {
-     "at": 6.6,
-     "dur": 1.6,
-     "text": "AIR TERJUN KEDUA!"
-    }
-   ],
-   "vo": []
-  },
-  {
-   "c": "3648",
-   "in": 2,
-   "out": 7,
+   "c": "3659",
+   "in": 14,
+   "out": 20.54,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.3,
-     "text": "Air terjun kedua. Lagi tinggi, lagi deras.",
-     "dur": 2.59
-    }
-   ]
-  },
-  {
-   "c": "3645",
-   "in": 12,
-   "out": 18,
-   "vol": 0.4,
-   "vo": [
-    {
-     "at": 0.5,
-     "text": "Masuk bawah dia... rasa macam kena urut.",
-     "dur": 3.24
-    }
-   ]
-  },
-  {
-   "c": "3654",
-   "in": 0,
-   "out": 2.8,
-   "vol": 1.0,
-   "subs": true,
-   "vo": []
-  },
-  {
-   "c": "3654",
-   "in": 0,
-   "out": 2.0,
-   "vol": 0,
-   "img": true,
-   "kb": true,
-   "flash": "shutter",
-   "vo": []
-  },
-  {
-   "c": "3656",
-   "in": 0,
-   "out": 2.0,
-   "vol": 0,
-   "img": true,
-   "kb": true,
-   "flash": "shutter",
-   "vo": []
-  },
-  {
-   "c": "3647",
-   "in": 6,
-   "out": 14.34,
-   "vol": 0.4,
-   "vo": [
-    {
-     "at": 0.3,
-     "text": "Tapi nak keluar dari sini... kena lalu bukit yang pacak gila.",
-     "dur": 4.49
+     "text": "Perut kenyang, kaki dah sejuk. Jom balik.",
+     "dur": 2.69
     }
    ],
    "text": [
     {
-     "at": 5.14,
+     "at": 3.34,
      "dur": 3.0,
      "small": "",
-     "big": "PART 4: BUKIT PACAK"
+     "big": "PART 4: KELUAR HUTAN"
     }
    ]
   }

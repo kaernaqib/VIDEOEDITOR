@@ -5,7 +5,7 @@
   "HUTAN RAHSIA",
   "TENGAH PUCHONG"
  ],
- "tag": "PART 1/5",
+ "tag": "PART 1/4",
  "hook_s": 3.0,
  "music": "piano",
  "music_duck": 0.09,
@@ -19,15 +19,15 @@
    "vo": [
     {
      "at": 0.2,
-     "text": "Tengah-tengah Puchong... ada hutan yang ramai orang tak tahu pun wujud.",
-     "dur": 4.68
+     "text": "Korang tahu tak... tengah-tengah Puchong ada hutan yang ramai orang tak tahu pun wujud?",
+     "dur": 5.56
     }
    ]
   },
   {
    "c": "3610",
    "in": 0,
-   "out": 6,
+   "out": 6.55,
    "vol": 0.4,
    "look": "film",
    "flash": "film",
@@ -41,9 +41,9 @@
    ],
    "vo": [
     {
-     "at": 0.6,
-     "text": "Pagi tu, belum pukul tujuh lagi. Geng ni isi perut dulu.",
-     "dur": 4.68
+     "at": 1.0,
+     "text": "Pagi buta, belum pukul tujuh. Misi pertama? Isi perut dulu, bro.",
+     "dur": 5.2
     }
    ]
   },
@@ -73,21 +73,21 @@
    "vo": [
     {
      "at": 0.2,
-     "text": "Destinasi hari ni: Bukit Wawasan. Sebahagian dari Hutan Simpan Ayer Hitam.",
-     "dur": 5.09
+     "text": "Okay, gerak! Destinasi hari ni: Bukit Wawasan, dalam Hutan Simpan Ayer Hitam.",
+     "dur": 5.2
     }
    ]
   },
   {
    "c": "3624",
    "in": 2,
-   "out": 11.56,
+   "out": 10.1,
    "vol": 0.3,
    "vo": [
     {
      "at": 0.2,
-     "text": "Tapi ni bukan hutan rekreasi biasa. Ni hutan penyelidikan, diurus Universiti Putra Malaysia sejak tahun sembilan puluh enam.",
-     "dur": 9.01
+     "text": "Fun fact sikit: hutan ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.",
+     "dur": 7.55
     }
    ]
   },
@@ -99,21 +99,21 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Lima belas minit masuk hutan... bunyi air mula kedengaran.",
-     "dur": 3.6
+     "text": "Baru lima belas minit jalan... dah dengar bunyi air. Fuhh.",
+     "dur": 4.0
     }
    ]
   },
   {
    "c": "3638",
    "in": 0,
-   "out": 4,
+   "out": 4.14,
    "vol": 0.4,
    "vo": [
     {
-     "at": 0.6,
-     "text": "Dan ni dia. Air terjun pertama.",
-     "dur": 2.69
+     "at": 0.5,
+     "text": "Haa, ni dia! Air terjun pertama.",
+     "dur": 3.29
     }
    ]
   },
@@ -125,15 +125,15 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Air dia jernih, sampai nampak dasar.",
-     "dur": 2.95
+     "text": "Jernih gila, sampai nampak dasar.",
+     "dur": 2.53
     }
    ]
   },
   {
    "c": "3641",
    "in": 9.5,
-   "out": 22.47,
+   "out": 19.73,
    "vol": 0,
    "freeze": true,
    "dim": true,
@@ -142,37 +142,36 @@
     "big": "1,248",
     "unit": "HEKTAR",
     "lines": [
-     "Diurus UPM sejak 1996",
-     "Hutan penyelidikan & pembelajaran",
+     "Hutan research UPM sejak 1996",
      "Antara hutan terakhir di Lembah Klang"
     ]
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Hutan simpan ni luasnya seribu dua ratus empat puluh lapan hektar. Antara hutan terakhir yang masih tinggal kat Lembah Klang. Jadi setiap langkah dalam ni... memang rare.",
-     "dur": 12.12
+     "text": "Hutan ni tinggal seribu dua ratus empat puluh lapan hektar je. Antara hutan last yang masih ada kat Lembah Klang. Rare gila weh.",
+     "dur": 9.38
     }
    ]
   },
   {
    "c": "3640",
    "in": 0.3,
-   "out": 7.37,
+   "out": 7.21,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.3,
-     "text": "Tapi geng ni datang bukan nak belajar. Diorang datang nak terjun.",
-     "dur": 4.62
+     "text": "Tapi cerita sebenar... baru nak start.",
+     "dur": 3.06
     }
    ],
    "text": [
     {
-     "at": 5.27,
+     "at": 3.71,
      "dur": 3.0,
      "small": "",
-     "big": "PART 2: SIAPA BERANI TERJUN?"
+     "big": "PART 2: SALAH JALAN"
     }
    ]
   }

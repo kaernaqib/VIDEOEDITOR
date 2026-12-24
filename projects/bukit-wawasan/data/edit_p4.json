@@ -2,171 +2,142 @@
  "id": "p4",
  "out": "renders/bukit_wawasan_part4.mp4",
  "headline": [
-  "BUKIT PACAK",
-  "BATU LICIN"
+  "KELUAR HUTAN",
+  "TERUS MASUK BANDAR?!"
  ],
- "tag": "PART 4/5",
+ "tag": "PART 4/4",
  "hook_s": 3.0,
  "music": "piano",
  "music_duck": 0.09,
  "shots": [
   {
-   "c": "3649",
-   "in": 8,
-   "out": 14,
+   "c": "3664",
+   "in": 20,
+   "out": 24.5,
    "vol": 1.0,
    "subs": true,
    "punch": [
-    0.9
+    3.1
    ],
    "kw": [
     {
-     "at": 0.9,
-     "dur": 1.6,
-     "text": "LAJU GILA!"
+     "at": 3.1,
+     "dur": 1.4,
+     "text": "JALAN RAYA?!"
     }
    ],
    "vo": []
   },
   {
-   "c": "3649",
-   "in": 0,
-   "out": 7.5,
-   "vol": 1.0,
-   "subs": true,
-   "vo": []
-  },
-  {
-   "c": "3649",
-   "in": 24,
-   "out": 30.5,
-   "vol": 0.35,
-   "vo": [
-    {
-     "at": 0.3,
-     "text": "Tanah merah, akar kayu, batu licin. Satu langkah salah... memang jatuh.",
-     "dur": 5.85
-    }
-   ]
-  },
-  {
-   "c": "3649",
-   "in": 44,
-   "out": 52,
-   "vol": 1.0,
-   "subs": true,
-   "punch": [
-    2.4
-   ],
-   "kw": [
-    {
-     "at": 2.4,
-     "dur": 1.2,
-     "text": "PENAT!"
-    }
-   ],
-   "vo": []
-  },
-  {
-   "c": "3649",
-   "in": 60,
-   "out": 63.0,
-   "vol": 0.35,
-   "vo": [
-    {
-     "at": 0.3,
-     "text": "Tapi penat tu... berbaloi.",
-     "dur": 2.35
-    }
-   ]
-  },
-  {
-   "c": "3658",
+   "c": "3662",
    "in": 0,
    "out": 6,
-   "vol": 0.4,
+   "vol": 0.35,
    "text": [
     {
      "at": 0.1,
      "dur": 2.5,
-     "small": "11:26",
+     "small": "12:38",
      "big": ""
     }
    ],
    "vo": [
     {
-     "at": 0.6,
-     "text": "Hadiah paling sedap: nasi lemak bungkus, tepi air terjun.",
-     "dur": 3.89
+     "at": 0.5,
+     "text": "Perjalanan balik. Dah dekat lima jam dalam hutan.",
+     "dur": 3.29
     }
    ]
   },
   {
-   "c": "3659",
+   "c": "3663",
    "in": 0,
-   "out": 6,
-   "vol": 0.4,
+   "out": 5,
+   "vol": 0.35,
    "vo": [
     {
-     "at": 0.5,
-     "text": "Makan atas kayu, kaki rendam dalam air. Ni la nikmat hiking.",
-     "dur": 3.89
+     "at": 0.3,
+     "text": "Hutan makin terang... macam dah nak sampai je.",
+     "dur": 3.34
     }
    ]
   },
   {
-   "c": "3659",
-   "in": 8,
-   "out": 20.03,
+   "c": "3664",
+   "in": 9,
+   "out": 19.8,
+   "vol": 1.0,
+   "subs": true,
+   "text": [
+    {
+     "at": 0.3,
+     "dur": 4,
+     "small": "13:11",
+     "big": "Garisan penamat"
+    }
+   ],
+   "vo": []
+  },
+  {
+   "c": "3664",
+   "in": 24.5,
+   "out": 35,
+   "vol": 1.0,
+   "subs": true,
+   "vo": []
+  },
+  {
+   "c": "3664",
+   "in": 32,
+   "out": 48.08,
    "vol": 0,
    "freeze": true,
    "dim": true,
    "info": {
-    "title": "ADAB DALAM HUTAN",
-    "big": "BAWAK BALIK",
-    "unit": "SAMPAH KORANG",
+    "title": "HUTAN SIMPAN AYER HITAM",
+    "bars": [
+     {
+      "label": "SEBELUM 1996",
+      "val": 3500,
+      "text": "±3,500 ha",
+      "color": "#7FD36B"
+     },
+     {
+      "label": "SEKARANG",
+      "val": 1248,
+      "text": "1,248 ha"
+     }
+    ],
     "lines": [
-     "Bungkus & plastik bawak keluar",
-     "Jangan buang sisa dalam sungai",
-     "Jangan bagi makan monyet"
+     "Hampir 2/3 dah lesap"
     ]
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Tapi ingat. Dalam hutan takde tong sampah. Bungkus nasi lemak, botol, plastik... semua bawak balik. Dan jangan bagi monyet makan. Biar diorang cari makan sendiri.",
-     "dur": 11.18
+     "text": "Tapi ni yang buat kita terdiam. Sebelum tahun sembilan puluh enam, hutan ni besar lebih kurang tiga ribu lima ratus hektar. Sekarang? Seribu dua ratus empat puluh lapan je. Hampir dua pertiga dah lesap. Bandar makin lama makin dekat.",
+     "dur": 15.23
     }
    ]
   },
   {
-   "c": "3665",
-   "in": 0,
-   "out": 9,
-   "vol": 0.8,
-   "punch": [
-    4.6
-   ],
-   "kw": [
-    {
-     "at": 4.6,
-     "dur": 1.6,
-     "text": "TAKE OFF!"
-    }
-   ],
+   "c": "3641",
+   "in": 15,
+   "out": 25.57,
+   "vol": 0.4,
    "vo": [
     {
-     "at": 0.2,
-     "text": "Satu terjun terakhir... sebelum balik.",
-     "dur": 2.87
+     "at": 0.3,
+     "text": "Jadi kalau korang datang sini, ikut trail, bawak balik sampah, jaga elok-elok. Sebab hutan ni, kalau dah hilang... takde restock.",
+     "dur": 9.27
     }
    ],
    "text": [
     {
-     "at": 3.42,
+     "at": 9.92,
      "dur": 3.0,
      "small": "",
-     "big": "PART 5: KELUAR HUTAN"
+     "big": "FOLLOW UNTUK TRIP SETERUSNYA"
     }
    ]
   }

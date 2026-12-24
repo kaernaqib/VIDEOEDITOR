@@ -11,7 +11,7 @@ from pathlib import Path
 
 VOICE = "VbhRlZCHaUh9hxeUyRBD"          # Daud M Narrator (Melayu, dalam, gaya narrator), dipilih 24 Dis
 MODEL = "eleven_multilingual_v2"
-SETTINGS = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}
+SETTINGS = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.6, "use_speaker_boost": True}   # 24 Dis: lebih ekspresif, santai
 
 
 def _words(al):
