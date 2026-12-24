@@ -27,6 +27,11 @@ import stylefx  # noqa: E402
 W, H, FPS = 1080, 1920, 30
 PURPLE_HOOK, PURPLE_SUB, YELLOW = "#CA00FF", "#A773F8", "#F6D34A"
 SUB_Y, KW_Y, NAR_Y = 1466, 1560, 1440
+GRADE = None
+# 24 Dis: grade cinematic (bayang kebiruan, highlight panas, saturasi turun, vignette lembut, grain halus)
+CINEMATIC = ("colorbalance=rs=-0.06:gs=-0.01:bs=0.07:rm=0.02:gm=0:bm=-0.02:rh=0.07:gh=0.02:bh=-0.07,"
+             "curves=all='0/0.03 0.25/0.21 0.5/0.5 0.75/0.79 1/0.96',eq=saturation=0.86:gamma=0.98,hue=h=-4,"
+             "vignette=angle=PI/5.5,noise=alls=4:allf=t")
 
 
 def run(cmd):
@@ -108,6 +113,8 @@ def segment(sh, src, out, idx):
         v += ",hue=s='if(lt(t,0.12),0,1)'"
     elif fl in ("film", "shutter"):  # kilat putih: imbas kembali / shutter kamera
         v += f",fade=t=in:st=0:d={0.25 if fl == 'film' else 0.18}:color=white"
+    if GRADE == "cinematic" and not look and not sh.get("anim"):
+        v += "," + CINEMATIC
     if sh.get("dim"):   # latar kad infografik: gelap + kabur sikit supaya teks jelas
         v += ",eq=brightness=-0.22:saturation=0.7,gblur=sigma=5"
     v += ",format=yuv420p"
@@ -281,7 +288,7 @@ def build_ass(E, segs, words, total, path, vo=()):
 def gradient_png(path):
     a = np.zeros((H, W, 4), np.uint8)
     y = np.arange(H)[:, None]
-    bot = np.clip((y - 1300) / 300, 0, 1) * 0.45            # gelap lembut di zon subtitle sahaja
+    bot = np.clip((y - (SUB_Y - 200)) / 300, 0, 1) * 0.45   # gelap lembut di zon subtitle sahaja
     a[..., 3] = (bot * 255).astype(np.uint8)                # 7 Dis: dia minta buang gelap di atas
     Image.fromarray(a, "RGBA").save(path)
 
@@ -293,6 +300,10 @@ def main():
     ap.add_argument("--words", default=str(Path(__file__).resolve().parents[1] / "data" / "words.json"))
     A = ap.parse_args()
     E = json.load(open(A.edit, encoding="utf-8"))
+    global SUB_Y, KW_Y, NAR_Y, GRADE
+    if E.get("sub_y"):          # 24 Dis: subtitle naik ke lower third (dia kata 1466 terlalu rendah)
+        SUB_Y = E["sub_y"]; KW_Y = E["sub_y"] + 10; NAR_Y = E["sub_y"] - 20
+    GRADE = E.get("grade")
     words = json.load(open(A.words, encoding="utf-8"))
     work = Path(A.work) / f"r{E['id']}"
     work.mkdir(parents=True, exist_ok=True)
@@ -303,13 +314,16 @@ def main():
     segs, t, lst = [], 0.0, []
     for i, sh in enumerate(E["shots"]):
         p = work / f"s{i:02d}.mov"
-        key = json.dumps(sh, sort_keys=True)
+        key = json.dumps({**sh, "_grade": GRADE}, sort_keys=True)
         kf = work / f"s{i:02d}.json"
         if p.exists() and kf.exists() and kf.read_text() == key:   # shot sama: guna semula
             d = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
             d = round(d * FPS) / FPS
         else:
-            srcf = find_img([A.img or A.src, A.src], sh["c"]) if sh.get("img") else find_src(A.src, sh["c"])
+            if sh.get("anim"):     # klip animasi siap (cth. peta), relatif kepada --work
+                srcf = str(Path(A.work) / sh["anim"])
+            else:
+                srcf = find_img([A.img or A.src, A.src], sh["c"]) if sh.get("img") else find_src(A.src, sh["c"])
             if sh.get("freeze"):   # freeze frame: ambil satu frame pada 'in', tahan (out - in) saat
                 fz = work / f"fz{i:02d}.png"
                 run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", srcf, "-frames:v", "1", str(fz)])

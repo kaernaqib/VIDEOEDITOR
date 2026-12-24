@@ -9,6 +9,8 @@
  "hook_s": 3.0,
  "music": "piano",
  "music_duck": 0.09,
+ "sub_y": 1320,
+ "grade": "cinematic",
  "shots": [
   {
    "c": "3626",
@@ -66,28 +68,29 @@
    "vo": []
   },
   {
-   "c": "3622",
-   "in": 0.5,
-   "out": 7,
-   "vol": 0.3,
+   "c": "map",
+   "anim": "anim/map_bw.mp4",
+   "in": 0,
+   "out": 7.5,
+   "vol": 0,
    "vo": [
     {
-     "at": 0.2,
-     "text": "Okay, gerak! Destinasi hari ni: Bukit Wawasan, dalam Hutan Simpan Ayer Hitam.",
-     "dur": 5.2
+     "at": 0.5,
+     "text": "Okay, gerak! Tujuh belas kilometer je dari KL... Bukit Wawasan.",
+     "dur": 4.49
     }
    ]
   },
   {
    "c": "3624",
    "in": 2,
-   "out": 10.1,
+   "out": 11.04,
    "vol": 0.3,
    "vo": [
     {
      "at": 0.2,
-     "text": "Fun fact sikit: hutan ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.",
-     "dur": 7.55
+     "text": "Fun fact: Hutan Simpan Ayer Hitam ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.",
+     "dur": 8.49
     }
    ]
   },

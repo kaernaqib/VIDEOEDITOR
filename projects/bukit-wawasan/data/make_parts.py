@@ -27,8 +27,9 @@ P = {
     S("3610", 0, 6, 0.4, look="film", flash="film", text=[T(0.1, 2.5, "", "06:55 · PAGI")],
       vo=[V(1.0, "Pagi buta, belum pukul tujuh. Misi pertama? Isi perut dulu, bro.")]),
     S("3611", 0, 11.6, 1.0, subs=True, punch=[10.4], kw=[K(10.4, "3 JAM LAGI?!", 1.2)]),
-    S("3622", 0.5, 7, 0.3, vo=[V(0.2, "Okay, gerak! Destinasi hari ni: Bukit Wawasan, dalam Hutan Simpan Ayer Hitam.")]),
-    S("3624", 2, 9, 0.3, vo=[V(0.2, "Fun fact sikit: hutan ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.")]),
+    {"c": "map", "anim": "anim/map_bw.mp4", "in": 0, "out": 7.5, "vol": 0,      # animasi peta (scripts/map_anim.py)
+     "vo": [V(0.5, "Okay, gerak! Tujuh belas kilometer je dari KL... Bukit Wawasan.")]},
+    S("3624", 2, 9, 0.3, vo=[V(0.2, "Fun fact: Hutan Simpan Ayer Hitam ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.")]),
     S("3625", 0, 5, 0.4, vo=[V(0.3, "Baru lima belas minit jalan... dah dengar bunyi air. Fuhh.")]),
     S("3638", 0, 4, 0.4, vo=[V(0.5, "Haa, ni dia! Air terjun pertama.")]),
     S("3641", 2, 6, 0.4, vo=[V(0.3, "Jernih gila, sampai nampak dasar.")]),
@@ -107,6 +108,8 @@ def fit(sh, src, vocache):
         end += 3.2
     if not end:
         return sh
+    if sh.get("anim"):
+        return sh
     if sh.get("freeze") or sh.get("img"):
         sh["out"] = round(sh["in"] + max(end, sh["out"] - sh["in"]), 2)
     else:
@@ -140,7 +143,8 @@ def main():
                     print(f"  AMARAN {k}: VO {a:.1f}-{b:.1f}s bertindih {c:.1f}-{d:.1f}s")
                     break
         E = {"id": k, "out": f"renders/bukit_wawasan_part{n}.mp4", "headline": head, "tag": f"PART {n}/4",
-             "hook_s": 3.0, "music": "piano", "music_duck": 0.09, "shots": shots}
+             "hook_s": 3.0, "music": "piano", "music_duck": 0.09,
+             "sub_y": 1320, "grade": "cinematic", "shots": shots}   # 24 Dis: subtitle lower third, grade cinematic
         json.dump(E, open(Path(__file__).resolve().parent / f"edit_{k}.json", "w"), ensure_ascii=False, indent=1)
         print(f"{k}: {len(shots)} shot, {t:.1f} s, VO {sum(b - a for a, b in vo):.0f} s")
     print(f"aksara VO: {chars}")

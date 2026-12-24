@@ -9,6 +9,8 @@
  "hook_s": 3.0,
  "music": "piano",
  "music_duck": 0.09,
+ "sub_y": 1320,
+ "grade": "cinematic",
  "shots": [
   {
    "c": "3664",
