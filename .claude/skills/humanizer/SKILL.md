@@ -7,7 +7,16 @@ description: Buang bunyi AI / kaku dari script, hook dan caption Bahasa Melayu s
 
 Dijalankan **selepas** script ditulis, sebelum serah. Compliance dan fakta tak berubah; yang berubah cara cakap dan cara cerita.
 
-Suara ikut character dulu (`social-video-scripts/references/characters/`, atau profil bisnes dalam Growth Studio). Skill ni tak ganti suara character.
+**Langkah pertama, wajib: baca fail character** (`social-video-scripts/references/characters/`) dan satu script yang dah lulus dalam `scripts/` SEBELUM tulis. Jangan guna gaya sendiri. 25 Dis 2026: dia tolak versi yang penuh ayat patah-patah dan lawak ("Tu sauna"), dan luluskan **gaya Fira** dan **gaya Abang G** untuk Amway juga (pinjam cara bercakap, jangan sebut nama).
+
+| Gaya | Diri / penonton | Cara | Sesuai |
+|---|---|---|---|
+| Fira | I / you, korang | Tegur terus tabiat, "masalah dia bukan X, masalah dia Y", selit English biasa (so, first, try), satu benda senang untuk dibuat | Masalah harian, tips, demo |
+| Abang G | saya / abang kakak | Perlahan, tanya soalan dulu, cakap "kita" bila pasal silap, tutup dengan satu ayat pengajaran | Kepercayaan, tabiat, jujur pasal produk |
+
+## Susunan cerita (Jun Yuh, `viral-content/references/story-selling.md`)
+
+Masalah (penonton rasa "tu aku") → sebab sebenar (tanya kenapa dua tiga kali: SELAMAT → BENAR → MENTAH) → usaha (satu benda; dalam video tawaran, usaha = produk) → hasil (rutin atau cara fikir, bukan kesan badan) → satu ayat pengajaran atau satu soalan. Cerita peribadi mesti sebenar, kalau takda guna situasi penonton.
 
 ## Kenapa script bunyi AI
 
@@ -16,19 +25,19 @@ Selalunya bukan sebab perkataan, tapi sebab **tak ada apa-apa berlaku**. Betulka
 1. **Hook dijanji, tak ditunaikan.** "Jom kira" mesti ada kiraan dan jawapan. Kalau nombor sebenar tak ada, kira benda yang penonton nampak (berapa pinggan ada sayur), bukan gram.
 2. **Tak ada orang, masa, tempat.** Mula dengan satu detik: pukul berapa, kat mana, apa ada kat tangan.
 3. **Peraturan jadi dialog.** Arahan untuk penulis tak boleh keluar dari mulut jurucakap.
-4. **Semua ayat sama panjang.** Campur: ayat dua patah, ayat panjang satu nafas, suara hati dalam petikan.
-5. **Tak ada ayat yang orang nak ulang.** Setiap script perlu satu baris yang orang boleh hantar kat kawan.
+4. **Ayat patah-patah berderet atau lawak dibuat-buat.** Guna ayat penuh yang bersambung (so, tapi, sebab tu, lepas tu), dengan suara hati dalam petikan.
+5. **Berhenti kat sebab yang pertama.** Setiap script perlu satu baris yang sebut sebab sebenar kenapa orang buat benda tu.
 
 ## Corak kaku dan gantinya
 
 | Kaku | Kenapa | Ganti |
 |---|---|---|
 | "Aku tak nak bagi angka rekaan." | Peraturan bocor | Buang. Jangan sentuh nombor langsung |
-| "Dia membantu melengkapkan keperluan nutrisi harian je." | Ayat label | "Dia tampal lubang je. Pinggan tetap kena betul." |
+| "Dia membantu melengkapkan keperluan nutrisi harian je." | Ayat label | Buang. Cakap pasal tabiat, bukan kesan produk |
 | "Supplement ni bukan ubat" dalam setiap video | Disclaimer dah ada dalam caption | Sebut hanya bila topik video memang pasal tu |
 | "Fiber tu apa? Senang je. Benda dalam sayur, buah…" | Buku teks | Terangkan guna benda depan mata, satu nafas |
 | "Langkah mudah. Satu je." / "Aku faham." / "Bukan salah korang." | Pengisi | Buang, terus buat |
-| "Jadi telur sebelah tadi? Tambah sebiji lagi." | Tutup templat, ulang hook | Tutup dengan akibat, twist atau punchline baru |
+| "Jadi telur sebelah tadi? Tambah sebiji lagi." | Tutup templat, ulang hook | Tutup dengan satu ayat pengajaran atau satu soalan senang |
 | "Bukan nasi. Bukan timun. Sebab dia kecil je." | Negasi berlapis tanpa sebab | Satu tekaan salah je, yang orang memang selalu buat |
 | "[TEKS: [SAHKAN DENGAN LABEL]]" | Tanda kerja jadi teks skrin | Tanda duduk di tempat nombor sahaja, paling banyak satu |
 | oleh itu, merupakan, selain itu, justeru, adalah penting | Karangan | tapi, sebab tu, lepas tu, dah la, pulak |
@@ -47,21 +56,27 @@ Selalunya bukan sebab perkataan, tapi sebab **tak ada apa-apa berlaku**. Betulka
 **Sebelum**
 > Satu hari makan kat mamak. Jom kira, fiber korang dapat berapa? Fiber tu apa? Senang je. Benda dalam sayur, buah, dan bijirin yang badan kita tak hadam habis. (…) Aku tak nak bagi angka rekaan. Angka tu ada kat label makanan dan label produk. (…) Bukan salah korang. Kat mamak memang macam tu.
 
-**Selepas**
-> Satu hari penuh makan kat mamak. Sayur dapat berapa markah? Jom kira.
-> Pagi, roti canai dua, kuah banjir. Sayur? Kosong.
-> Tengah hari, nasi ayam goreng. Ada timun dua keping. Eh, kira la. Setengah markah.
-> Petang teh tarik. Teh tu daun, tapi jangan nak menipu.
-> Malam, maggi goreng. Ada sawi… tiga helai. Korang tolak tepi pulak.
-> Satu hari makan. Markah penuh empat. Kita dapat setengah.
+**Ditolak juga** (terlalu patah-patah, nak melawak)
+> Pagi, roti canai dua, kuah banjir. Sayur? Kosong. Tengah hari, nasi ayam. Ada timun dua keping. Eh, kira la. Setengah markah.
 
-Fakta tak bertambah, tapi ada kiraan, ada watak, ada markah untuk ditunggu.
+**Lulus, gaya Fira**
+> You yang hari-hari makan mamak, cuba ingat balik. Last you makan sayur bila?
+> Pagi roti canai. Tengah hari nasi kandar. Malam lepak dengan member, maggi goreng pulak. Perut kenyang, so kita rasa macam okay je.
+> Masalah dia bukan you makan kat mamak. Masalah dia, satu hari tu sayur langsung takda.
+> So takyah pening kepala nak start diet. Kedai sama, order sama. Cuma tambah satu ayat, "Bos, sayur lebih."
+
+**Lulus, gaya Abang G**
+> Abang kakak, saya nak tanya satu benda. Harini dah makan sayur? Kalau kena fikir dulu, selalunya jawapan dia belum.
+> Bukan sebab kita tak tahu sayur tu bagus. Tapi bila lapar, kita order benda yang biasa. "Esok la aku makan elok-elok." Esok, order benda sama jugak.
+> Jadi jangan tunggu semangat. Lepas ni duduk je, order sayur dulu.
+> Makan sayur tu tak susah. Yang susah, nak ubah benda yang kita dah biasa.
 
 ## Semakan akhir (jawab sendiri, jangan tulis dalam output)
 
 1. Baca kuat. Ada baris yang kau takkan cakap kat kawan? Tulis semula.
 2. Apa yang hook janji? Jawapan dia keluar kat baris mana?
 3. Kalau buang separuh ayat, mana yang tak dirindui? Buang.
-4. Baris mana yang orang akan ulang? Kalau tak ada, tulis satu.
+4. Ada baris "bukan X, masalah dia Y" yang kena dengan sebab sebenar? Kalau tak ada, gali lagi.
+   Ada baris yang cuma nak nampak lawak? Buang.
 5. Ada peraturan, disclaimer atau tanda kerja dalam dialog? Buang.
 6. Fakta, angka, testimoni: tak ada yang baru direka masa memperelok ayat?
