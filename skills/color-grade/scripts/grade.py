@@ -7,17 +7,24 @@ usage:
   PY grade.py lut   CLIP --look NAMA --out DIR            .cube sahaja (CapCut / DaVinci / Premiere / ffmpeg lut3d)
 
 pilihan:
-  --look      natural | clean | teal-orange | warm-film | moody | golden | forest | bw | none  (asal: natural)
+  --look      natural | clean | teal-orange | warm-film | moody | golden | forest | dense-film | bw | none  (asal: natural)
   --strength  0-1, kekuatan look (asal 0.4; julat elok 0.25-0.5)
   --input     auto | rec709 | hlg | pq | slog3 | applelog | vlog     (auto kenal HLG / PQ sahaja, LOG mesti diberitahu)
   --input-lut FAIL.cube    LUT rasmi kamera -> Rec.709 (cth. D-Log M), dipakai sebelum semua langkah lain
+  --look-lut  FAIL.cube    LUT kreatif Rec.709 sendiri / beli, ganti --look (ikut --strength juga)
   --shots     video dah siap potong: kesan setiap shot dan betulkan satu-satu
   --match REF klip / gambar rujukan: samakan putih, cerah dan tepu shot ni dengan REF
   --skin x,y,w,h   kotak muka (0-1): betulkan HUE kulit ke garisan kulit vectorscope (tak ubah cerah kulit)
   --wb 0-1    kekuatan white balance auto (asal 0.7; 0 = kekalkan, cth. senja / lilin)
-  --temp / --tint / --exposure / --contrast / --sat   pelarasan tangan (-1..1, asal 0)
+  --temp / --tint / --contrast   pelarasan tangan (-1..1, asal 0; contrast berpaksi middle gray)
+  --exposure  dalam STOP cahaya (cth. -0.3), hitam dan putih kekal
+  --highlights / --shadows   -1..1; highlights -0.4 + shadows 0.3 = lembut "milky"
+  --sat       pekatkan warna cara filem (makin tepu makin gelap); --vibrance = utamakan warna pudar
+  --slice "kuning:hue=-20,sat=-0.3,luma=0.05"   ubah satu warna sahaja (boleh ulang)
+              warna: merah oren kuning hijau cyan biru ungu
+  --pop WARNA      pudarkan semua kecuali satu warna (kulit dijaga)
   --no-correct     langkau pembetulan auto
-  --glow / --grain / --vignette   tindih nilai look (0 = tutup)
+  --glow / --grain / --vignette   tindih nilai look (0 = tutup); --grain-size 1-4 (asal 1.5)
   --ss S --t T     render sebahagian (sampel)      --keep-name   nama fail sama macam asal (folder lain)
 """
 import argparse, json, math, os, subprocess, sys, tempfile
@@ -55,8 +62,15 @@ LOOKS = {
     "forest":      dict(curve=[(0, .03), (.25, .19), (.5, .48), (.75, .77), (1, .95)], sat=.95, ls=(.7, .8),
                         sh=(-.09, .02, .07), hi=(.11, .05, -.11),
                         bands={215: (40, -30, .3, -.10)}, finish=(.12, 3, .3)),
+    # highlight ditekan, midtone diangkat, hitam kekal pekat, warna redup tapi padat
+    "dense-film":  dict(curve=[(0, .01), (.25, .22), (.5, .50), (.75, .68), (1, .84)], sat=.72, ls=(.8, .6),
+                        sh=(-.02, 0, .03), hi=(.05, .02, -.06), dens=1.35,
+                        bands={230: (35, -20, .7, -.05), 355: (40, -12, .8, -.03)}, finish=(.10, 6, .25)),
     "bw":          dict(curve=[(0, .02), (.25, .16), (.5, .5), (.75, .84), (1, .98)], sat=0, finish=(.08, 6, .3)),
 }
+
+
+HUES = {"merah": (103, 14), "oren": (123, 14), "kuning": (172, 24), "hijau": (228, 32), "cyan": (283, 26), "biru": (350, 32), "ungu": (50, 28)}
 
 
 # ---------- log / HDR -> Rec.709 ----------
@@ -73,7 +87,8 @@ GAMUT = {"hlg": BT2020, "pq": BT2020, "applelog": BT2020,
          "vlog": ((.730, .280), (.165, .840), (.100, -.030))}
 
 
-def to_709(x, kind):
+def decode(x, kind):
+    """log / HDR -> cahaya linear Rec.709; warna luar gamut dimampatkan, bukan dipotong"""
     if kind == "slog3":
         v = x * 1023
         lin = np.where(v >= 171.2102946929, 10 ** ((v - 420) / 261.5) * .19 - .01, (v - 95) * .01125 / (171.2102946929 - 95))
@@ -88,13 +103,24 @@ def to_709(x, kind):
     elif kind == "pq":
         p = np.maximum(x, 0) ** (1 / 78.84375)
         lin = 10000 / 203 * (np.maximum(p - .8359375, 0) / (18.8515625 - 18.6875 * p)) ** (1 / .1593017578125)
-    lin = np.maximum(lin @ _mat(GAMUT[kind]).T, 0)
+    lin = lin @ _mat(GAMUT[kind]).T
+    top = np.maximum(lin.max(1, keepdims=True), 1e-6)                  # cara ACES: jarak dari saluran paling terang
+    d = (top - lin) / top
+    d = np.where(d > .8, .8 + .2 * (1 - np.exp(-(d - .8) / .2)), d)
+    return np.maximum(top * (1 - d), 0)
+
+
+def tone(lin, kind):
     pk = lin.max(1, keepdims=True)                                     # gulung highlight, kekalkan hue
     roll = np.where(pk > .6, .6 + .4 * (1 - np.exp(-(pk - .6) / .4)), pk)
     lin = lin * roll / np.maximum(pk, 1e-6)
     if kind in ("hlg", "pq"):                                          # cahaya skrin -> songsang gamma skrin 2.4
         return lin ** (1 / 2.4)
     return np.where(lin < .018, 4.5 * lin, 1.099 * lin ** .45 - .099)
+
+
+def to_709(x, kind):
+    return tone(decode(x, kind), kind)
 
 
 def read_cube(p):
@@ -167,6 +193,42 @@ def relum(rgb, y0, y1):
     return y1[:, None] + (rgb - y0[:, None]) * s ** .8
 
 
+def dense(rgb, gain=1., vib=0.):
+    """tepu dalam HSV (V tetap): warna makin pekat makin gelap, macam filem.
+    gain utamakan warna yang dah tepu, vib utamakan warna pudar. Kulit dan bayang bising kena separuh."""
+    if gain == 1 and not vib:
+        return rgb
+    mx = rgb.max(1); S = (mx - rgb.min(1)) / np.maximum(mx, 1e-4)
+    f = gain / (1 + (gain - 1) * S * S) if gain > 1 else np.full(len(S), float(gain))
+    f = f * (1 + vib * (1 - S) ** 2)
+    _, cb, cr = split(rgb)
+    w = smooth(.02, .12, mx) * (1 - .5 * near(hue(cb, cr), SKIN, 18) * smooth(.02, .06, np.hypot(cb, cr)))
+    f = np.minimum(1 + (f - 1) * w, 1 / np.maximum(S, 1e-4))
+    out = mx[:, None] - (mx[:, None] - rgb) * f[:, None]
+    lo = np.minimum(f, 1) < 1                                          # kurangkan tepu: kekalkan cerah asal
+    if lo.any():
+        out[lo] += ((rgb[lo] - out[lo]) @ LUMA)[:, None]
+    return out
+
+
+def slices(rgb, o):
+    """ubah satu warna / serlahkan satu warna (macam Color Slice dan Hue vs Sat)"""
+    if not o.slice and not o.pop:
+        return rgb
+    y, cb, cr = split(rgb)
+    h, s = hue(cb, cr), np.hypot(cb, cr)
+    chroma, rot, mul, dy = smooth(.015, .07, s), 0, 1, 0
+    if o.pop:
+        c, w = HUES[o.pop]
+        keep = np.maximum(near(h, c, w * 1.2), .75 * near(h, SKIN, 18))
+        mul = .55 + .6 * keep
+    for n, v in o.slice:
+        g = near(h, *HUES[n]) * chroma
+        rot, mul, dy = rot + v["hue"] * g, mul * (1 + v["sat"] * g), dy + v["luma"] * g
+    a = np.radians(h + rot)
+    return np.clip(join(y + dy, s * mul * np.cos(a), s * mul * np.sin(a)), 0, 1)
+
+
 def correct(rgb, c):
     if not c:
         return rgb
@@ -175,15 +237,22 @@ def correct(rgb, c):
     y = x @ LUMA
     y1 = np.clip((y - c["black"]) / (c["white"] - c["black"]), 0, None)
     y1 = np.where(y1 < 1, np.minimum(y1, 1) ** c["gamma"], y1)
-    if c["contrast"]:
-        y1 = y1 + c["contrast"] * .5 * np.sin(2 * np.pi * (np.clip(y1, 0, 1) - .5)) / math.pi
+    y1 = np.clip(y1, 0, 1)
+    if c["ev"]:                                                        # stop dalam cahaya linear; 0 dan 1 kekal
+        k, l = 2 ** c["ev"], y1 ** 2.2
+        y1 = (k * l / (1 + (k - 1) * l)) ** (1 / 2.2)
+    if c["contrast"]:                                                  # paksi middle gray (18% = 0.41)
+        e, p = 1 + c["contrast"], .41
+        y1 = np.where(y1 < p, p * (y1 / p) ** e, 1 - (1 - p) * ((1 - y1) / (1 - p)) ** e)
+    if c["highlights"] or c["shadows"]:
+        y1 = y1 + .2 * c["highlights"] * smooth(.35, 1, y1) + .12 * c["shadows"] * (1 - y1) ** 4
     x = relum(x, y, y1)
     y, cb, cr = split(x)
     if c.get("skin_rot"):
         h, s = hue(cb, cr), np.hypot(cb, cr)
         a = np.radians(h + c["skin_rot"] * near(h, c["skin_hue"], 22))
         cb, cr = s * np.cos(a), s * np.sin(a)
-    x = join(y, cb * c["sat"], cr * c["sat"])
+    x = dense(join(y, cb * c["sat"], cr * c["sat"]), c["dens"], c["vib"])
     over = x.max(1) > 1                                                # hampir putih: kurangkan tepu, bukan potong saluran
     if over.any():
         yy = np.minimum(x[over] @ LUMA, 1)[:, None]
@@ -196,13 +265,15 @@ def look(rgb, name, k):
     L = LOOKS[name]
     if name == "none" or k <= 0:
         return rgb
+    if L.get("cube") is not None:
+        return np.clip(rgb + k * (sample_cube(L["cube"], rgb) - rgb), 0, 1)
     y0 = rgb @ LUMA
     y1 = curve(y0, L.get("curve", [(0, 0), (1, 1)]))
     x = relum(rgb, y0, y1)
     w_sh, w_hi = (1 - y0) ** 2 * smooth(0, .12, y0), smooth(.35, 1, y0) * (1 - .7 * smooth(.9, 1, y0))
     w_mid = np.clip(1 - np.abs(y0 - .5) * 2, 0, 1)
     tint = sum(w[:, None] * np.array(L.get(n, (0, 0, 0))) for n, w in (("sh", w_sh), ("mid", w_mid), ("hi", w_hi)))
-    x = x + tint - (tint @ LUMA)[:, None]
+    x = dense(np.clip(x + tint - (tint @ LUMA)[:, None], 0, 1), max(L.get("sat", 1), L.get("dens", 1)))
     y, cb, cr = split(x)
     h0, s0 = hue(*split(rgb)[1:]), np.hypot(*split(rgb)[1:])
     h, s = hue(cb, cr), np.hypot(cb, cr)
@@ -212,7 +283,7 @@ def look(rgb, name, k):
         g = near(h0, c, w) * chroma
         rot, mul, dy = rot + r * g, mul * (1 + (m - 1) * g), dy + l * g
     lo, hi = L.get("ls", (1, 1))
-    s = s * mul * L.get("sat", 1) * (lo + (1 - lo) * smooth(0, .3, y)) * (hi + (1 - hi) * (1 - smooth(.7, 1, y)))
+    s = s * mul * min(L.get("sat", 1), 1) * (lo + (1 - lo) * smooth(0, .3, y)) * (hi + (1 - hi) * (1 - smooth(.7, 1, y)))
     a = np.radians(h + rot)
     cb, cr = s * np.cos(a), s * np.sin(a)
     if L.get("sat", 1) > 0:                                            # lindung kulit: warna kulit ikut look 40% sahaja
@@ -345,14 +416,31 @@ def crop(f, box):
     return c.reshape(-1, 3)
 
 
+def skin_wb(box, d):
+    """anjakan temp / tint terkecil yang bawa hue kulit ke garisan kulit"""
+    best = (1e9, np.zeros(2))
+    for t in np.linspace(-.3, .3, 13):
+        for m in np.linspace(-.12, .12, 7):
+            e = np.array([t + m, -t + m])
+            x = (np.maximum(box, 0) ** 2.2 * np.exp([d[0] + e[0], 0, d[1] + e[1]])) ** (1 / 2.2)
+            _, cb, cr = split(x)
+            cost = (np.median(hue(cb, cr)) - SKIN) ** 2 / 100 + np.sum(e * e) * 12
+            if cost < best[0]:
+                best = (cost, e)
+    return best[1]
+
+
 def solve(px, o, ref=None, box=None):
     """nilai pembetulan. Had kecil disengajakan: grading bukan penyelamat footage"""
     s = stats(px)
-    c = dict(gain=[1, 1, 1], black=0., white=1., gamma=1., sat=1., contrast=o.contrast * .3)
+    c = dict(gain=[1, 1, 1], black=0., white=1., gamma=1., sat=1., contrast=o.contrast * .6,
+             ev=o.exposure, highlights=o.highlights, shadows=o.shadows, dens=1 + o.sat, vib=o.vibrance)
     if not o.no_correct:
         tgt = np.array([ref["rg"], ref["bg"]]) if ref else np.zeros(2)
         k = s["conf"] * (1. if ref and ref["conf"] > .2 else o.wb)
         d = np.clip((tgt - [s["rg"], s["bg"]]) * k, -.42, .42)
+        if box is not None and s["conf"] < .3 and not ref and o.wb:    # tiada benda kelabu: guna kulit untuk white balance
+            d = d + skin_wb(box, d) * o.wb
         if not ref:                                                    # daun hutan bukan cast lampu: buang hijau separuh sahaja
             d = d - .5 * max(0, d.mean())
         c["gain"] = [math.exp(d[0]), 1., math.exp(d[1])]
@@ -368,8 +456,6 @@ def solve(px, o, ref=None, box=None):
             c["sat"] = float(np.clip(ref["sat"] / max(s["sat"], .005), .75, 1.3))
     g = np.array(c["gain"]) * np.exp([.35 * o.temp + .12 * o.tint, -.12 * o.tint, -.35 * o.temp + .12 * o.tint])
     c["gain"] = [float(v) for v in g / (g @ LUMA)]                     # cerah kekal, cuma warna berubah
-    c["gamma"] *= math.exp(-.5 * o.exposure)
-    c["sat"] *= 1 + o.sat
     if box is not None:
         h = stats(correct(box, c), correct(box, c))["skin_hue"]
         if h is not None and abs(h - SKIN) < 45:
@@ -377,6 +463,26 @@ def solve(px, o, ref=None, box=None):
         else:
             print("amaran: kotak --skin tak nampak macam kulit, hue kulit tak diubah")
     return c
+
+
+def solve_light(lin, kind, o, ref=None, box=None):
+    """LOG / HDR: white balance dan exposure dalam cahaya linear SEBELUM tone map, jadi highlight masih boleh dikejar"""
+    px, g, ev = tone(lin, kind), np.ones(3), o.exposure
+    if not o.no_correct:
+        first = argparse.Namespace(**{**vars(o), "exposure": 0.})
+        g = np.array(solve(px, first, ref, None if box is None else tone(box, kind))["gain"])
+        hdr = kind in ("hlg", "pq")                                     # HDR telefon dah terdedah betul; LOG selalu sengaja terlebih dedah
+        m = float(np.median(lin @ LUMA))
+        t = ref["mid"] if ref else float(np.clip(tone(np.full((1, 3), m), kind)[0, 0], *((.33, .5) if hdr else (.37, .43))))
+        e = np.linspace(-2, 1.5, 141) if not hdr else np.linspace(-.5, .5, 41)
+        got = tone(np.repeat(m * 2 ** e[:, None], 3, 1), kind)[:, 0]
+        ev += float(e[np.abs(got - t).argmin()])
+    else:
+        g = np.array(solve(px, o)["gain"])
+    pre = g * 2 ** ev
+    rest = argparse.Namespace(**{**vars(o), "exposure": 0., "wb": 0., "temp": 0., "tint": 0.})
+    c = solve(tone(lin * pre, kind), rest, None, None if box is None else tone(box * pre, kind))
+    return dict(c, pre=[float(v) for v in pre], light_ev=ev)
 
 
 # ---------- satu klip ----------
@@ -397,18 +503,28 @@ class Clip:
             s.spans, small = [(0, s.i["dur"])], [frames(p, s.i)]
         s.parts = []
         for f in small:
-            f = s.base(f)
-            px, bx = pixels(f), crop(f, o.skin)
-            s.parts.append(dict(px=px, box=bx, c=solve(px, o, ref, bx)))
+            raw, box = pixels(f), crop(f, o.skin)
+            if s.light:
+                c = solve_light(decode(raw, s.kind), s.kind, o, ref, None if box is None else decode(box, s.kind))
+            else:
+                c = solve(s.base(raw), o, ref, None if box is None else s.base(box))
+            s.parts.append(dict(raw=raw, box=box, c=c))
 
-    def base(s, f):
+    @property
+    def light(s):
+        return s.kind != "rec709" and s.cube is None
+
+    def base(s, f, pre=None):
         x = f.reshape(-1, 3)
-        x = sample_cube(s.cube, x) if s.cube is not None else x
-        return np.clip(to_709(x, s.kind) if s.kind != "rec709" else x, 0, 1).reshape(f.shape)
+        if s.cube is not None:
+            x = sample_cube(s.cube, x)
+        elif s.light:
+            x = tone(decode(x, s.kind) * (1 if pre is None else np.array(pre)), s.kind)
+        return np.clip(x, 0, 1).reshape(f.shape)
 
     def full(s, f, c, name=None, k=None):
-        x = correct(s.base(f).reshape(-1, 3), c)
-        return look(x, name or s.o.look, s.o.strength if k is None else k).reshape(f.shape)
+        x = look(correct(s.base(f.reshape(-1, 3), c.get("pre")), c), name or s.o.look, s.o.strength if k is None else k)
+        return (x if name == "none" else slices(x, s.o)).reshape(f.shape)
 
     def lut(s, path, c):
         n = 65 if s.kind != "rec709" or s.cube is not None else 33
@@ -421,10 +537,13 @@ class Clip:
 
     def report(s, k=0):
         P = s.parts[k]
-        a, b = stats(P["px"], P["box"]), None
-        out = look(correct(P["px"], P["c"]), s.o.look, s.o.strength)
-        bx = None if P["box"] is None else look(correct(P["box"], P["c"]), s.o.look, s.o.strength)
-        b, w = stats(out, bx), []
+        bx = P["box"]
+        a = stats(s.base(P["raw"]), None if bx is None else s.base(bx))
+        out = s.full(P["raw"], P["c"])
+        b, w = stats(out, None if bx is None else s.full(bx, P["c"])), []
+        neon = float(((out.max(1) > .97) & (out.min(1) < .03)).mean() * 100)
+        if neon > 1:
+            w.append(f"{neon:.1f}% pixel dah tepu habis (neon): turunkan --sat atau --strength")
         if s.kind == "rec709" and s.cube is None and a["white"] - a["black"] < .6 and a["sat"] < .05 and "10" in s.i["pix"]:
             w.append("kelabu dan 10-bit: mungkin LOG. Semak kamera, guna --input atau --input-lut")
         if a["clip_hi"] > 3:
@@ -492,9 +611,9 @@ def looks_sheet(cl, path, at=None):
     f = frame(cl.p, cl.i, t, 480 if cl.i["w"] > cl.i["h"] else 330)
     c, H, W = cl.parts[k]["c"], *f.shape[:2]
     cells = [("asal", cl.base(f)), ("dibetulkan", cl.full(f, c, "none"))] + [(n, cl.full(f, c, n)) for n in LOOKS if n != "none"]
-    sh = Image.new("RGB", (5 * (W + 8) + 8, 2 * (H + 42) + 8), (18, 18, 18)); d = ImageDraw.Draw(sh)
+    sh = Image.new("RGB", (6 * (W + 8) + 8, -(-len(cells) // 6) * (H + 42) + 8), (18, 18, 18)); d = ImageDraw.Draw(sh)
     for n, (t, x) in enumerate(cells):
-        X, Y = 8 + n % 5 * (W + 8), n // 5 * (H + 42)
+        X, Y = 8 + n % 6 * (W + 8), n // 6 * (H + 42)
         d.text((X, Y + 8), t, font=font(22), fill="white"); sh.paste(pic(x), (X, Y + 40))
     sh.save(path, quality=90)
 
@@ -521,8 +640,13 @@ def render(cl, out, tmp):
     fc += ",scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
     if vig > 0:
         fc += f",vignette=angle={vig:.3f}"
-    if grain > 0:
-        fc += f",noise=c0s={max(1, round(grain))}:c0f=t"
+    if grain > 0:                                                      # penuh di bayang dan highlight, 30% di midtone (kulit kekal bersih)
+        gs = max(1., o.grain_size * min(i["w"], i["h"]) / 1080)
+        gw, gh = max(2, round(i["w"] / gs / 2) * 2), max(2, round(i["h"] / gs / 2) * 2)
+        fc += (f",split=3[c][n][m];[n]scale={gw}:{gh}:flags=fast_bilinear,lutyuv=y=128:u=128:v=128,"
+               f"noise=c0s={max(1, round(grain * 1.6))}:c0f=t,scale={i['w']}:{i['h']}:flags=bicubic[n1];[c]split[c1][c2];"
+               "[c1][n1]blend=c0_mode=grainmerge:c1_mode=normal:c1_opacity=1:c2_mode=normal:c2_opacity=1[gr];"
+               "[m]lutyuv=y='255*(0.3+0.7*min(1,pow(abs(val-120)/85,2)))':u=0:v=0[mk];[c2][gr][mk]maskedmerge")
     fc += ",setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]"
     seek = (["-ss", str(o.ss)] if o.ss else []) + (["-t", str(o.t)] if o.t else [])
     au = ["-c:a", "copy"] if i["audio"] in ("aac", "mp3", "ac3") and not seek else ["-c:a", "aac", "-b:a", "256k"]
@@ -533,6 +657,18 @@ def render(cl, out, tmp):
     os.replace(part, out)
 
 
+def parse_slice(t):
+    n, _, rest = t.partition(":")
+    v = dict(hue=0., sat=0., luma=0.)
+    try:
+        v.update({k.strip(): float(x) for k, x in (q.split("=") for q in rest.split(","))})
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{t}: tulis macam kuning:hue=-20,sat=-0.3,luma=0.05")
+    if n not in HUES or len(v) != 3:
+        raise argparse.ArgumentTypeError(f"{t}: warna mesti satu dari {', '.join(HUES)}; nilai hue, sat, luma")
+    return n, v
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["check", "looks", "run", "lut"]); ap.add_argument("clips", nargs="+")
@@ -540,7 +676,9 @@ def main():
     ap.add_argument("--strength", type=float, default=.4); ap.add_argument("--wb", type=float, default=.7)
     ap.add_argument("--input", default="auto", choices=["auto", "rec709", *GAMUT]); ap.add_argument("--input-lut")
     ap.add_argument("--match"); ap.add_argument("--skin", type=lambda s: [float(v) for v in s.split(",")])
-    for n in ("temp", "tint", "exposure", "contrast", "sat"):
+    ap.add_argument("--look-lut"); ap.add_argument("--slice", action="append", type=parse_slice, default=[])
+    ap.add_argument("--pop", choices=list(HUES)); ap.add_argument("--grain-size", type=float, default=1.5)
+    for n in ("temp", "tint", "exposure", "contrast", "sat", "highlights", "shadows", "vibrance"):
         ap.add_argument("--" + n, type=float, default=0.)
     for n in ("glow", "grain", "vignette", "at", "ss", "t"):
         ap.add_argument("--" + n, type=float)
@@ -552,6 +690,12 @@ def main():
         sys.exit("--strength mesti 0 hingga 1")
     if o.skin and len(o.skin) != 4:
         sys.exit("--skin perlu x,y,w,h")
+    if o.look_lut:
+        o.look = "lut-" + os.path.splitext(os.path.basename(o.look_lut))[0]
+        LOOKS[o.look] = dict(cube=read_cube(o.look_lut), finish=(0, 0, 0))
+    for n in ("contrast", "sat", "highlights", "shadows", "vibrance", "temp", "tint"):
+        if abs(getattr(o, n)) > 1:
+            sys.exit(f"--{n} mesti -1 hingga 1")
     if o.shots and o.cmd == "lut":
         sys.exit("lut: satu .cube untuk satu shot, jangan guna --shots")
     os.makedirs(o.out, exist_ok=True)

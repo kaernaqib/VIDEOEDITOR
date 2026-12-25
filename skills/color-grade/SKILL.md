@@ -1,6 +1,6 @@
 ---
 name: color-grade
-description: Colour grading video ikut aliran kerja colorist (video Film Riot "Color Grading 101") - betulkan warna dahulu (white balance, exposure, hitam / putih, samakan shot), kemudian beri look (natural, clean, teal-orange, warm-film, moody, golden, forest, bw) pada kekuatan 25-50%, jaga warna kulit, tambah glow / grain / vignette, dan semak dengan scope (RGB parade + vectorscope). Terima Rec.709, HDR iPhone (HLG) dan LOG (S-Log3, Apple Log, V-Log, atau LUT rasmi kamera). Keluar MP4 dan fail .cube untuk CapCut / DaVinci / Premiere. Guna bila orang tu kata "colour grading", "color grade", "grade video", "betulkan warna", "warna pucat / kuning / biru", "bagi nampak cinematic", "teal and orange", "samakan warna klip", "LUT", "S-Log", "D-Log", "/color-grade", atau bila footage dari beberapa kamera nampak tak sama.
+description: Colour grading video ikut aliran kerja colorist (5 video YouTube, senarai dalam references/teori.md) - betulkan warna dahulu (white balance, exposure, hitam / putih, samakan shot), kemudian beri look (natural, clean, teal-orange, warm-film, moody, golden, forest, dense-film, bw, atau LUT sendiri) pada kekuatan 25-50%, jaga warna kulit, tambah glow / grain / vignette, dan semak dengan scope (RGB parade + vectorscope). Terima Rec.709, HDR iPhone (HLG) dan LOG (S-Log3, Apple Log, V-Log, atau LUT rasmi kamera). Keluar MP4 dan fail .cube untuk CapCut / DaVinci / Premiere. Guna bila orang tu kata "colour grading", "color grade", "grade video", "betulkan warna", "warna pucat / kuning / biru", "bagi nampak cinematic", "teal and orange", "samakan warna klip", "tukar warna baju", "satu warna je menyerlah", "film look", "LUT", "S-Log", "D-Log", "/color-grade", atau bila footage dari beberapa kamera nampak tak sama.
 ---
 
 # color-grade
@@ -34,6 +34,7 @@ Output pergi ke folder kerja (`D:\CLAUDE\kerja\<projek>\`). Skrip enggan tindih 
 | Hutan, air terjun | `forest` | hijau neon jadi olive, tanah dan kulit kekal |
 | Bandar, malam, aksi | `teal-orange` | bayang teal, highlight hangat |
 | Nostalgia, cerita | `warm-film` | hitam diangkat, highlight krim |
+| "Film look", pekat dan redup | `dense-film` | highlight ditekan, warna padat; sedap dengan `--pop` |
 | Hujan, sedih, serius | `moody` | tepu rendah, gelap |
 | Senja, pagi | `golden` + `--wb 0.2` | jangan buang kuning semula jadi |
 | Ayat reflektif | `bw` | sentiasa hitam putih penuh, kekuatan cuma ubah kontras |
@@ -45,19 +46,27 @@ Kekuatan asal 0.4. **Kekal 0.25-0.5**: silap biasa ialah look terlalu kuat.
 - Muka penting: beri kotak muka `--skin x,y,w,h` (0-1, pipi / dahi, bukan topi atau baju). Hue kulit ditarik ke garisan kulit (123°), dan langit cerah tak menggelapkan muka. **Jangan cerahkan atau putihkan kulit orang**; hue sahaja.
 - Dua kamera / dua angle: grade satu klip rujukan, kemudian `--match RUJUKAN` pada yang lain. Hanya untuk babak yang sama; babak lain cahaya memang berbeza. Rujukan yang ada warna look akan memindahkan warna tu juga, jadi guna rujukan dengan `--look none`.
 - Lampu tungsten, lilin, neon, senja: `--wb 0.2` atau `0`.
-- Tangan: `--temp` (+ hangat), `--tint` (+ magenta), `--exposure`, `--contrast`, `--sat` (-1..1; mula dengan 0.1-0.3).
-- `--glow`, `--grain`, `--vignette` ikut look; `0` untuk tutup.
+- Tangan: `--temp` (+ hangat), `--tint` (+ magenta), `--contrast` (paksi middle gray, cerah keseluruhan tak lari). Mula dengan 0.1-0.3.
+- `--exposure` dalam stop. Nampak nipis / murah? Cuba `-0.2` hingga `-0.4`, gambar gelap sikit nampak lebih kaya. Jangan kalau muka dah gelap.
+- `--sat 0.2` = tepu cara filem (makin pekat makin gelap, tak jadi neon). `--vibrance 0.2` = angkat warna pudar sahaja.
+- Bayang lembut "milky": `--highlights -0.4 --shadows 0.3 --contrast 0.2`.
+- Satu warna mengganggu (baju, papan tanda, rumput): `--slice "hijau:hue=-15,sat=-0.3"`. Boleh ulang. Ia kena semua benda warna tu dalam frame, bukan satu objek.
+- Satu warna menyerlah, lain redup: `--pop merah`. Sesuai kalau subjek pakai warna tu; kulit dijaga.
+- LUT yang dia beli / muat turun: `--look-lut fail.cube`. Mesti LUT kreatif **Rec.709**. LUT "S-Log3 ke 709" masuk `--input-lut`.
+- `--glow`, `--grain`, `--vignette` ikut look; `0` untuk tutup. Grain automatik kurang di midtone (muka kekal bersih), lebih di bayang dan highlight. Close-up boleh lebih (`--grain 6`), wide kurang (`--grain 2`), sebab detail kecil cepat rosak bila TikTok / IG mampatkan.
 
 ## LOG dan HDR
 
 HLG / PQ dikenal sendiri. **LOG tak boleh dikenal dengan pasti**, tanya dia atau semak metadata kamera:
 `--input slog3` (S-Gamut3.Cine), `applelog`, `vlog`. DJI D-Log M tiada formula awam: muat turun LUT rasmi DJI dan guna `--input-lut fail.cube`. Klip kelabu + 10-bit akan keluar amaran.
-Rakam baru: LOG perlu 10-bit dan exposure betul. Kalau tak nak susah, Rec.709 dengan white balance terkunci dah cukup untuk Reels.
+Dengan `--input`, white balance dan exposure auto dibuat dalam cahaya linear **sebelum** convert, jadi LOG yang terlebih dedah 1-2 stop boleh ditarik balik. Dengan `--input-lut`, pembetulan dibuat selepas LUT, jadi highlight kurang boleh dikejar.
+Rakam baru: LOG boleh terlebih dedah +1.4 hingga +1.7 stop (bayang lebih bersih). **Rec.709 jangan**, highlight terus terbakar. LOG perlu 10-bit dan exposure betul. Kalau tak nak susah, Rec.709 dengan white balance terkunci dah cukup untuk Reels.
 
 ## Baca scope
 
 - **Parade**: atas = putih, bawah = hitam. Merah, hijau, biru patut lebih kurang sama tinggi pada benda putih / kelabu. Rata di atas = terbakar, tak boleh diselamatkan.
 - **Vectorscope**: jauh dari tengah = tepu. Kulit patut duduk pada garisan oren, semua tona kulit.
+- Tiada benda kelabu dalam frame (hutan, dinding warna)? Beri `--skin`: white balance ikut garisan kulit.
 - `amaran` dalam JSON: baca semuanya. Clipping bertambah = turunkan strength / contrast.
 
 ## Semak sebelum hantar
