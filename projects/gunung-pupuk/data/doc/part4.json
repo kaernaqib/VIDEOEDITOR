@@ -160,13 +160,23 @@
    "vo": "Lumut ni, tumbuhan yang cukup *ringkas*. Dia tak ada akar macam pokok. Jadi dia serap air, terus melalui *daun*. Kajian jumpa, sesetengah lumut boleh pegang air, *tiga sampai tujuh* kali ganda berat kering dia. Bila hujan, dia simpan. Bila kering, dia lepaskan balik, perlahan-lahan. Macam *span*... untuk hutan.",
    "clips": [
     [
-     "P065",
-     0,
+     "P070",
+     4.0,
+     null
+    ],
+    [
+     "P069",
+     6.0,
+     null
+    ],
+    [
+     "P071",
+     7.4,
      null
     ],
     [
      "P070",
-     10.0,
+     12.0,
      "freeze"
     ]
    ],
@@ -225,8 +235,8 @@
      null
     ],
     [
-     "P077",
-     0,
+     "P087",
+     15.5,
      null
     ]
    ]
@@ -264,6 +274,11 @@
    "clips": [
     [
      "P085",
+     0,
+     null
+    ],
+    [
+     "P083",
      0,
      null
     ],

@@ -213,8 +213,18 @@
    "vo": "Korang perasan tak, makin tinggi kita naik, hutan dia *berubah*? Di Semenanjung, bawah *{300 meter|tiga ratus meter}*, ni hutan *pamah*. Naik lagi, sampai *{750|tujuh ratus lima puluh}*, dah jadi hutan *bukit*. Pupuk dan Bubu, duduk kat sini. Lepas *{1,200 meter|seribu dua ratus meter}*, masuk hutan *gunung*. Udara lebih sejuk, pokok lebih rendah, lumut makin banyak. Ulu Semangkok? Dah masuk *zon* tu.",
    "clips": [
     [
-     "G063",
+     "G030",
+     0,
+     null
+    ],
+    [
+     "G034",
      0.5,
+     null
+    ],
+    [
+     "G090",
+     2.0,
      null
     ],
     [

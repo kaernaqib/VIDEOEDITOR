@@ -8,7 +8,7 @@ P1 = json.load(open(os.path.join(D, "part1.json")))
 CL = {c["id"]: c for c in json.load(open(os.path.join(D, "..", "clips.json")))}
 SUB = json.load(open(os.path.join(D, "subs.json")))
 N = "brightness=0.03:gamma=1.3:saturation=1.05"
-DARK = "brightness=0.05:gamma=1.7:saturation=1.05"
+DARK = "contrast=1.15:gamma=1.4:brightness=-0.01:saturation=1.05"
 NWS = "Sumber: National Weather Service (Amerika Syarikat)"
 
 
@@ -34,7 +34,7 @@ SUB.update({
  "P045": [[0.0, "KITA DAH SAMPAI\\NKE STARTING POINT", 2.6], [2.64, "UNTUK GUNUNG BUBU", 3.44], [3.46, "SO KITA NAIK *4X4* TADI", 6.7],
           [6.78, "TAPI CUACA SEKARANG", 8.4], [8.4, "NAMPAK MACAM *NAK HUJAN*", 11.7], [11.8, "MACAM *DAH HUJAN* DAH PUN", 14.0], [14.06, "SO KITA TENGOK LAH", 15.7]],
  "P046": [[9.38, "HAI GUYS", 10.5], [10.56, "HARI NI KITA\\NKE *GUNUNG BUBU*", 12.3], [12.34, "GUNUNG YANG KEDUA", 15.2], [15.24, "PERJALANAN TAK SAMPAI 2 JAM", 18.8],
-          [27.98, "SEORANG LAGI *TIDUR*", 29.6], [30.78, "TIDUR, ADUH", 33.1], [33.18, "DIA KATA *TIDUR LEBIH PENTING*", 35.5], [35.6, "TIDUR LEBIH PENTING\\NDARIPADA HIKING", 37.8]],
+          [18.94, "SO HARI NI KITA *19 ORANG*", 21.3], [27.98, "SEORANG LAGI *TIDUR*", 29.6], [30.78, "TIDUR, ADUH", 33.1], [33.18, "DIA KATA *TIDUR LEBIH PENTING*", 35.5], [35.6, "TIDUR LEBIH PENTING\\NDARIPADA HIKING", 37.8]],
  "P048": [[0.0, "DIA *LARANG PIJAK*", 1.05], [1.05, "KALAU PIJAK,\\NAKU PIJAK KORANG", 2.6]],
  "P049": [[0.7, "4:50", 1.6], [1.66, "SAMPAI *PUNCAK*", 3.34]],
  "P051": [[1.4, "*CARBO LOADING* DULU GUYS", 3.2], [7.96, "TU LAH DIA PUNYA *AWAN KARPET*,\\NTU NAK DATANG", 10.3], [10.34, "TAPI *TAK SAMPAI LAGI*", 11.7], [12.92, "TAK APALAH", 14.1], [14.16, "LAYAN DULU", 15.5]],
@@ -58,7 +58,7 @@ PARTS = {
  V("Dah puas, baru *turun*. Ikut hutan, balik ke tepi air, dan naik *bot* semula.", ["P027", 1.0, None], ["P028", 0, None], ["P029", 0.5, None]),
  T(["P030", 0.0, 4.2, M()]),
  V("Dekat kawasan ni, ada satu cerita lama. Dulu, *Raja Reman* datang memburu gajah. Baginda dengar bunyi pelik, dari perdu *buluh*. Bila digali, rupanya berpuluh ekor *dekan*, sejenis tikus buluh, tengah gigit akar. Bunyi dia... gerit, gerit, gerit. Jadi tempat ni dipanggil, *Kampung Gerit*. Lama-lama, jadi Grik. Dan sekarang... *Gerik*.",
-   ["P030", 10.0, None], ["P029", 4.0, "freeze"],
+   ["P030", 10.0, None], ["P027", 5.0, None], ["P028", 0, None], ["P029", 4.0, "freeze"],
    cards=[C("Dulu", ["pill", "ASAL NAMA GERIK"], ["title", "BUNYI PELIK DARI PERDU BULUH"], ["text", "Raja Reman datang memburu gajah dekat Kuala Kenderong."], ["src", "Sumber: Pejabat Daerah dan Tanah Hulu Perak"], end="Bunyi"),
           C("Bunyi", ["pill", "ASAL NAMA GERIK"], ["title", "GERIT → GRIK → GERIK"], ["text", "Dekan (tikus buluh) gigit akar buluh, bunyi dia: gerit, gerit."], ["src", "Sumber: Pejabat Daerah dan Tanah Hulu Perak · Wikipedia Bahasa Melayu"])], pad=1.0),
  T(["P031", 6.6, 15.2, {"sfx": [[8.9, "boing"]]}]),
@@ -69,7 +69,7 @@ PARTS = {
  V("Petang, sesi *BBQ*. Dan masa ni, muncul seorang cikgu masakan yang sangat *tegas*.", ["P037", 0, None], ["P039", 1.0, None]),
  T(["P036", 5.7, 12.8, {"punch": [11.5]}], ["P036", 15.5, 18.05], ["P036", 20.0, 23.3, {"sfx": [[22.2, "ding"]]}]),
  V("Lawak ke tak, ada *ilmu* dia. Masa mendaki, otot bakar simpanan tenaga, nama dia *glikogen*. Nasi, mi, kentang, semua tu karbohidrat, dan dia isi balik simpanan tu. *Protein* macam ayam, tolong baiki otot. Dan jangan lupa... *air*.",
-   ["P038", 1.0, None], ["P040", 0.5, "freeze"],
+   ["P038", 1.0, None], ["P032", 9.0, None], ["P034", 0, None], ["P040", 0.5, "freeze"],
    cards=[C("Masa", ["pill", "SIMPAN VIDEO NI"], ["title", "LEPAS HIKING, MAKAN APA?"], ["check", ["Karbohidrat: isi balik tenaga", "Protein: baiki otot", "Air: ganti peluh"]], ["src", "Rujukan: International Society of Sports Nutrition (2017)"])], pad=0.8),
  V("Kenyang. Tapi jangan tidur lama sangat. Pukul *dua pagi* nanti, gunung kedua dah tunggu. Tengok *{Part 3|part three}*.", ["P039", 6.0, None], ["P049", 5.0, None, {"eq": N}],
    cards=[C("Tengok", ["pill", "BERSAMBUNG"], ["title", "TENGOK PART 3 LEPAS NI →"])], pad=1.8)]),
@@ -78,16 +78,16 @@ PARTS = {
  T(["P042", 6.4, 8.3, {"kw": [[6.5, "2:22 PAGI"]]}], ["P042", 11.6, 19.5, {"punch": [18.0]}]),
  V("*Easy climbing*, dia kata. Tapi nak sampai kaki gunung pun, kena naik *{4x4|pacuan empat roda}* dulu.", ["P044", 0, None, {"eq": N}], ["P043", 0, None, {"eq": N}]),
  T(["P045", 0, 15.8, {"eq": N, "sfx": [[11.9, "boing"]]}]),
- T(["P046", 9.3, 18.9, {"eq": DARK}], ["P046", 27.95, 38.0, {"eq": DARK, "sfx": [[33.2, "boing"]]}]),
+ T(["P046", 18.9, 21.4, {"eq": DARK}], ["P046", 27.95, 38.0, {"eq": DARK, "sfx": [[33.2, "boing"]]}]),
  T(["P049", 0.5, 3.6, {"eq": DARK, "kw": [[0.6, "PUNCAK 4:50 PAGI"]]}]),
  V("Sampai awal sangat. Gelap lagi. Jadi tunggu, macam semalam. Bezanya, kali ni ada *maggi*.", ["P049", 5.0, None, {"eq": DARK}], ["P050", 8.0, None]),
  T(["P051", 1.2, 3.4], ["P051", 7.8, 15.6]),
  V("Semalam penuh. Hari ni, *separuh* je. Kenapa? Lautan awan perlukan langit malam yang *cerah*, supaya tanah boleh lepaskan haba. Bila mendung, awan kat atas tu jadi macam *selimut*. Haba terperangkap, lembah tak cukup sejuk, kabus pun kurang. Kalau berangin pula, kabus tu *pecah*.",
-   ["P052", 1.0, None], ["P054", 8.0, "freeze"],
+   ["P052", 1.0, None], ["P054", 8.0, None], ["P052", 8.0, None], ["P054", 20.0, "freeze"],
    cards=[C("Lautan", ["pill", "KENAPA AWAN TAK JADI?"], ["vs", ["MENDUNG / BERANGIN", "Kabus kurang", "awan jadi selimut, angin pecahkan kabus"], ["CERAH + TENANG", "Kabus tebal", "haba lepas, udara sejuk turun ke lembah"]], ["src", NWS])], pad=0.9),
  T(["P054", 0.5, 5.5, M(kw=[[0.7, "TAPI TETAP CANTIK"]])], ["P059", 8.0, 14.0, M()]),
- V("Gunung *Bubu*. *{619 meter|Enam ratus sembilan belas meter}*. Awan tak penuh pun, pagi tu tetap *berbaloi*.", ["P055", 2.0, None], ["P057", 8.0, None]),
- V("Jadi sebelum naik gunung, buat *tiga* benda ni. Semak ramalan hujan. Semak angin. Dan bawa baju hujan dengan lampu kepala. Kalau awan tak jadi, tak apa. Gunung tu, tak lari ke mana.", ["P053", 1.0, None], ["P052", 12.0, "freeze"],
+ V("Gunung *Bubu*. *{619 meter|Enam ratus sembilan belas meter}*. Awan tak penuh pun, pagi tu tetap *berbaloi*.", ["P055", 3.9, 5.78], ["P057", 8.0, None]),
+ V("Jadi sebelum naik gunung, buat *tiga* benda ni. Semak ramalan hujan. Semak angin. Dan bawa baju hujan dengan lampu kepala. Kalau awan tak jadi, tak apa. Gunung tu, tak lari ke mana.", ["P053", 1.0, None], ["P045", 9.0, None, {"eq": N}], ["P052", 14.0, "freeze"],
    cards=[C("buat", ["pill", "SIMPAN VIDEO NI"], ["title", "SEBELUM NAIK, BUAT 3 BENDA"], ["check", ["Semak ramalan hujan", "Semak angin", "Baju hujan + lampu kepala"]])], pad=0.8),
  V("Masa turun, baru kitorang nampak, apa yang kitorang lalu dalam gelap tadi. Satu hutan... penuh *lumut*. Tengok *{Part 4|part four}*.", ["P060", 0, None], ["P070", 5.0, None],
    cards=[C("Tengok", ["pill", "BERSAMBUNG"], ["title", "TENGOK PART 4 LEPAS NI →"])], pad=1.8)]),
@@ -99,12 +99,12 @@ PARTS = {
  T(["P048", 0, 2.8, {"eq": N, "punch": [1.1]}]),
  T(["P069", 0.5, 5.0, M(kw=[[0.7, "HUTAN LUMUT"]])], ["P071", 3.0, 7.5, M()], ["P084", 4.0, 8.4, M()]),
  V("Lumut ni, tumbuhan yang cukup *ringkas*. Dia tak ada akar macam pokok. Jadi dia serap air, terus melalui *daun*. Kajian jumpa, sesetengah lumut boleh pegang air, *tiga sampai tujuh* kali ganda berat kering dia. Bila hujan, dia simpan. Bila kering, dia lepaskan balik, perlahan-lahan. Macam *span*... untuk hutan.",
-   ["P065", 0, None], ["P070", 10.0, "freeze"],
+   ["P070", 4.0, None], ["P069", 6.0, None], ["P071", 7.4, None], ["P070", 12.0, "freeze"],
    cards=[C("Dia", ["pill", "TAHU TAK?"], ["title", "LUMUT TAK ADA AKAR SEBENAR"], ["text", "Dia serap air terus melalui daun."], end="Kajian"),
           C("Kajian", ["pill", "SPAN HUTAN"], ["big", "3-7X", "#f6d34a"], ["text", "berat air yang sesetengah lumut boleh pegang, banding berat kering dia"], ["src", "Sumber: Water-Holding Capacity, Ion Release, and Saturation Dynamics of Mosses (2025), PMC12430300"])], pad=0.8),
- V("Sebab tu, kawasan ni *dijaga*. Dan sebab tu juga... sesi bergambar pun, kena ada disiplin.", ["P082", 0.5, None], ["P077", 0, None]),
+ V("Sebab tu, kawasan ni *dijaga*. Dan sebab tu juga... sesi bergambar pun, kena ada disiplin.", ["P082", 0.5, None], ["P087", 15.5, None]),
  T(["P086", 3.7, 9.0], ["P087", 4.0, 5.8], ["P087", 9.2, 11.2]),
- V("Kalau korang datang, ingat *tiga* benda. Kekal atas denai. Jangan pijak, jangan cabut. Dan ambil gambar, dari *tepi* je. Sebab lumut yang rosak, bukan sehari dua nak tumbuh balik.", ["P085", 0, None], ["P065", 1.0, "freeze"],
+ V("Kalau korang datang, ingat *tiga* benda. Kekal atas denai. Jangan pijak, jangan cabut. Dan ambil gambar, dari *tepi* je. Sebab lumut yang rosak, bukan sehari dua nak tumbuh balik.", ["P085", 0, None], ["P083", 0, None], ["P065", 1.0, "freeze"],
    cards=[C("ingat", ["pill", "SIMPAN VIDEO NI"], ["title", "MASUK HUTAN LUMUT?"], ["check", ["Kekal atas denai", "Jangan pijak, jangan cabut", "Bergambar dari tepi"]])], pad=0.9),
  V("Sampai bawah. Dua hari, dua gunung... *selesai*.", ["P089", 9.0, None], ["P092", 0, None]),
  V("Tapi geng ni, bukan baru semalam mendaki. Dua tahun *sebelum* ni, ada satu trip, yang buat semua kasut tukar *warna*. Tengok *{Part 5|part five}*.", ["G105", 0, None], ["G102", 0.5, None],
@@ -120,7 +120,7 @@ PARTS = {
  T(["G061", 0, 5.0, {"sfx": [[4.0, "boing"]]}]),
  T(["G079", 0, 7.3, {"kw": [[0.2, "1,394 METER"]]}], ["G094", 1.0, 5.5, M()]),
  V("Korang perasan tak, makin tinggi kita naik, hutan dia *berubah*? Di Semenanjung, bawah *{300 meter|tiga ratus meter}*, ni hutan *pamah*. Naik lagi, sampai *{750|tujuh ratus lima puluh}*, dah jadi hutan *bukit*. Pupuk dan Bubu, duduk kat sini. Lepas *{1,200 meter|seribu dua ratus meter}*, masuk hutan *gunung*. Udara lebih sejuk, pokok lebih rendah, lumut makin banyak. Ulu Semangkok? Dah masuk *zon* tu.",
-   ["G063", 0.5, None], ["G094", 3.0, "freeze"],
+   ["G030", 0, None], ["G034", 0.5, None], ["G090", 2.0, None], ["G094", 3.0, "freeze"],
    cards=[C("Di", ["pill", "HUTAN IKUT KETINGGIAN"], ["zones", 0], ["src", "Sumber: FAO (sempadan zon anggaran, berbeza ikut banjaran)"], end="Naik"),
           C("Naik", ["pill", "HUTAN IKUT KETINGGIAN"], ["zones", 1], ["src", "Sumber: FAO (sempadan zon anggaran, berbeza ikut banjaran)"], end="Lepas"),
           C("Lepas", ["pill", "HUTAN IKUT KETINGGIAN"], ["zones", 2], ["src", "Sumber: FAO (sempadan zon anggaran, berbeza ikut banjaran)"])], pad=1.0),
@@ -155,7 +155,7 @@ for n, (title, hook, drops, beats) in PARTS.items():
             c[3]["vol"] = round(float(10 ** (np.clip(-21 - loud(c[0], q), -8, 11) / 20)), 2)
     S = {k: P1[k] for k in ("of", "series", "voice", "model", "voice_settings")}
     S.update(part=n, title=f"Part {n}: {title}", hook=hook, hook_end=5.5,
-             music={"gain": 0.22, "vo_duck": 0.18, "speech_duck": 0.14, "file": "$PUPUK_MUSIC", "cues": "auto", "drop_at": 61.78, "drops": drops}, beats=beats)
+             music={"gain": 0.22, "vo_duck": 0.18, "speech_duck": 0.14, "file": "$PUPUK_MUSIC", "cues": "auto", "drop_at": 61.78, "drops": drops, **({"full": 12.0} if n == 3 else {})}, beats=beats)
     json.dump(S, open(os.path.join(D, f"part{n}.json"), "w"), ensure_ascii=False, indent=1)
     print(n, "aksara VO", sum(len(b.get("vo", "")) for b in beats))
 json.dump(SUB, open(os.path.join(D, "subs.json"), "w"), ensure_ascii=False, indent=1)

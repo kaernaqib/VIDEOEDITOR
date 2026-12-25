@@ -30,3 +30,11 @@ Lagu: `music.cues` + `music.drop` (drop lagu jatuh tepat pada beat yang dipilih)
 
 Lagu mesti ~15 dB bawah suara bila narator ATAU orang dalam video bercakap: `vo_duck` 0.18, `speech_duck` 0.14. Suara asal yang perlahan dinaikkan dengan `vol` per klip.
 `REMIX=ukur` cetak beza suara lawan lagu; `REMIX=<video siap>` tukar audio sahaja tanpa encode semula video.
+
+## Status (25 Dis 2026)
+
+- Part 1 LULUS, final 1080p di Zernio (`projects/gunung-pupuk-p1.mediaUrl`).
+- Part 2-5 siap dirender, tunggu semakan. Skrip semua part dalam `scripts/build_parts.py` (ubah di situ, bukan terus dalam JSON; `subs.json` pun dibina dari situ).
+- Lagu Part 2-5: `"cues": "auto"` + `drops` (beat yang kena drop). Ukur dulu guna `REMIX=ukur`; lagu mesti sekurang-kurangnya ~15 dB bawah suara.
+- Elak: klip orang bersandar atas lumut (bercanggah dengan mesej Part 4), P046 9-19 s (skrin hampir gelap), freeze lebih ~6 s.
+- Sumber tambahan: makan lepas hiking = ISSN nutrient timing 2017 (PMC5596471).

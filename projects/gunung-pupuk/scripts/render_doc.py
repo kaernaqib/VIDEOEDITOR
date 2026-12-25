@@ -266,7 +266,7 @@ def eleven_music(cfg, bstarts, dur, work):
 def auto_cues(cfg, bstarts, dur):
     """cfg["drops"] = beat yang kena drop. Selepas setiap drop (paling lama 44 s) lagu balik ke bahagian tenang
     yang dikira supaya drop seterusnya jatuh tepat; selepas drop akhir, balik ke bahagian tenang kalau perlu."""
-    at = cfg["drop_at"]; full = 44.0; out = []
+    at = cfg["drop_at"]; full = cfg.get("full", 44.0); out = []
     dr = cfg["drops"]
     for i, b in enumerate(dr):
         out.append([b, at, 1.0]); T = bstarts[b]
