@@ -51,7 +51,7 @@ Kosongkan `needs` dan `note` yang dah selesai.
  "sfx": [{"beat": "buat", "file": "audio/impact.mp3", "word": "dulu", "n": 1, "offset": 0.1, "db": -13}]}
 ```
 - `under` = berapa LU lagu bawah suara, `duck` = turun lagi berapa dB masa dia bercakap. `db` = puncak SFX (-13 kuat, -21 halus). SFX jatuh ikut puncak bunyi; `"align": "start"` untuk bunyi panjang macam pen. Tanpa `word` = mula beat.
-- SFX sedia ada: `../media-use/audio/assets/sfx/` (lesen Pixabay). Lagu: fail dia sendiri, atau jana dengan kod dalam repo. Jangan guna fail preview Epidemic Sound (tak berlesen).
+- SFX: jana dengan ElevenLabs `POST /v1/sound-generation` (pilihan pertama; dia kata SFX pustaka "tak cun", 25 Dis). Hentaman yang dijana hampir semuanya bass, tak bunyi di speaker phone: gabung dengan lapisan "clap" / "slam" yang di-highpass 300 Hz, dan ukur tahap SFX lawan suara selepas highpass 250 Hz. Transkrip semula hasil akhir untuk pastikan SFX tak makan perkataan. Sandaran: `../media-use/audio/assets/sfx/` (lesen Pixabay). Lagu: fail dia sendiri, atau jana dengan kod dalam repo. Jangan guna fail preview Epidemic Sound (tak berlesen).
 
 ## Cara tunjuk halaman (`cut`, `board`, `edit`)
 - **PC:** `E serve <projek>` di latar belakang, beri `http://localhost:5188/cut` (`/board`, `/edit`). Simpan terus ke fail. Hentikan server bila habis.
