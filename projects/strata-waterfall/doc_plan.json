@@ -1,6 +1,6 @@
 {
  "project": "strata-waterfall",
- "format": "Siri dokumentari TikTok 5 part, VO ElevenLabs DakStone, freeze frame + kad info, lagu On & On (NCS)",
+ "format": "Siri dokumentari TikTok 3 part, VO ElevenLabs DakStone, kad info atas footage bergerak, lagu On & On (NCS)",
  "voice": "A25nd4FfvMM8RUpuDPmV",
  "voice_name": "DakStone - Warm Malaysian Storyteller",
  "model": "eleven_multilingual_v2",
@@ -18,7 +18,7 @@
  "notes": "Jam ikut metadata footage 21 Jul 2024. Gambar geng posing beramai-ramai tak dipakai (dia minta). Gambar = klip P<kunci>.mp4 dari photo2clip.py.",
  "parts": [
   {
-   "id": "A",
+   "id": "1",
    "badge": "SIRI STRATA",
    "headline": [
     "AIR TERJUN STRATA",
@@ -336,379 +336,17 @@
    "look": "natural"
   },
   {
-   "id": "1",
-   "badge": "SIRI 5 PART",
-   "headline": [
-    "AIR TERJUN STRATA",
-    "PART 1: MASUK HUTAN"
-   ],
-   "music": {
-    "file": "on-and-on.mp3",
-    "start": 0.0,
-    "gain": 0.3
-   },
-   "beats": [
-    {
-     "vo": "Ramai orang Perak sendiri tak tahu air terjun ni wujud. Tersorok dalam hutan Gunung Behrang. Ni... Air Terjun Strata.",
-     "hl": [
-      "tak",
-      "Behrang",
-      "Strata."
-     ],
-     "clips": [
-      [
-       "IMG_9585",
-       12.0,
-       14.5
-      ],
-      [
-       "IMG_6522",
-       2.0,
-       4.5
-      ],
-      [
-       "IMG_9586",
-       0.0,
-       2.5
-      ],
-      [
-       "IMG_9584",
-       6.0,
-       8.5
-      ]
-     ],
-     "whoosh": true
-    },
-    {
-     "vo": "{08:24|Lapan dua puluh empat} pagi. Geng dah mula jalan.",
-     "hl": [
-      "08:24"
-     ],
-     "clips": [
-      [
-       "IMG_9581",
-       0.0,
-       5.4
-      ]
-     ]
-    },
-    {
-     "vo": "Strata ni terletak kat Sungai Sekiah, utara Tanjung Malim. Air dia turun terus dari cerun Gunung Behrang. Dan nak masuk... kena minta kebenaran dulu.",
-     "hl": [
-      "Sekiah,",
-      "Behrang.",
-      "kebenaran"
-     ],
-     "freeze": [
-      "IMG_9582",
-      4.0
-     ],
-     "card": {
-      "type": "stats",
-      "kicker": "Info lokasi",
-      "title": "Air Terjun Strata",
-      "rows": [
-       [
-        "SG. SEKIAH",
-        "sungai dari cerun Gunung Behrang"
-       ],
-       [
-        "PERAK",
-        "utara Tanjung Malim"
-       ],
-       [
-        "PERMIT",
-        "minta kebenaran sebelum masuk"
-       ]
-      ]
-     }
-    },
-    {
-     "vo": "Lepas sejam jalan, baru jumpa sungai pertama. Apa lagi... posing dulu.",
-     "hl": [
-      "sejam",
-      "posing"
-     ],
-     "clips": [
-      [
-       "IMG_9582",
-       0.0,
-       3.5
-      ],
-      [
-       "P6492",
-       0.0,
-       1.6,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P6494",
-       0.0,
-       1.6,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P309b82c1",
-       0.0,
-       1.8,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P5d9f806c",
-       0.0,
-       2.0,
-       {
-        "flash": true
-       }
-      ]
-     ]
-    },
-    {
-     "nat": [
-      "IMG_9583",
-      1.0,
-      9.0,
-      {
-       "vol": 1.3
-      }
-     ],
-     "subs": [
-      [
-       3.2,
-       5.2,
-       "Winda! Winda!",
-       "Winda!"
-      ]
-     ]
-    },
-    {
-     "vo": "Tapi ni baru permulaan. Air terjun dia, belum nampak lagi. Follow, part dua lagi best.",
-     "hl": [
-      "permulaan.",
-      "belum",
-      "Follow,"
-     ],
-     "clips": [
-      [
-       "IMG_9583",
-       9.0,
-       14.9
-      ],
-      [
-       "IMG_9443",
-       0.5,
-       3.5
-      ]
-     ]
-    }
-   ],
-   "look": "natural"
-  },
-  {
    "id": "2",
-   "badge": "SIRI 5 PART",
+   "badge": "SIRI STRATA",
    "headline": [
     "AIR TERJUN STRATA",
-    "PART 2: SAMPAI JUGA"
+    "PART 2: TERUS TERJUN"
    ],
    "music": {
-    "file": "on-and-on.mp3",
-    "start": 40.0,
-    "gain": 0.3
-   },
-   "beats": [
-    {
-     "vo": "Dua jam jalan. Kasut dah basah, betis dah keras. Tapi bunyi air... makin kuat.",
-     "hl": [
-      "Dua",
-      "basah,",
-      "kuat."
-     ],
-     "clips": [
-      [
-       "IMG_9443",
-       0.5,
-       8.0,
-       {
-        "speed": 1.5
-       }
-      ],
-      [
-       "IMG_9584",
-       8.5,
-       11.5
-      ]
-     ],
-     "whoosh": true
-    },
-    {
-     "vo": "Laluan dia ikut sungai. Kejap atas batu, kejap masuk hutan.",
-     "hl": [
-      "sungai.",
-      "hutan."
-     ],
-     "clips": [
-      [
-       "IMG_9443",
-       8.0,
-       18.0,
-       {
-        "speed": 1.5
-       }
-      ]
-     ]
-    },
-    {
-     "vo": "Tips jalan sungai. Pakai kasut yang cengkam batu basah. Ikut tebing, jangan main redah arus. Phone? Masuk beg kalis air.",
-     "hl": [
-      "Tips",
-      "cengkam",
-      "tebing,",
-      "kalis"
-     ],
-     "freeze": [
-      "IMG_9443",
-      15.0
-     ],
-     "card": {
-      "type": "note",
-      "kicker": "Tips trek sungai",
-      "title": "Sebelum redah",
-      "lines": [
-       "Kasut yang cengkam batu basah",
-       "Ikut tebing, jangan redah arus",
-       "Phone masuk beg kalis air"
-      ]
-     }
-    },
-    {
-     "vo": "{10:34|Sepuluh tiga puluh empat} pagi. Akhirnya...",
-     "hl": [
-      "10:34"
-     ],
-     "clips": [
-      [
-       "IMG_9443",
-       18.0,
-       25.8,
-       {
-        "speed": 1.5
-       }
-      ],
-      [
-       "IMG_9584",
-       0.0,
-       3.0
-      ]
-     ]
-    },
-    {
-     "nat": [
-      "IMG_9585",
-      6.0,
-      10.0,
-      {
-       "vol": 1.2,
-       "flash": true
-      }
-     ]
-    },
-    {
-     "vo": "Air Terjun Strata. Dua tingkat. Kolam dia hijau jernih.",
-     "hl": [
-      "Strata.",
-      "Dua",
-      "jernih."
-     ],
-     "clips": [
-      [
-       "IMG_9585",
-       0.0,
-       5.0
-      ],
-      [
-       "IMG_9586",
-       0.0,
-       4.0
-      ]
-     ]
-    },
-    {
-     "vo": "Strata tu maksudnya lapisan batu. Tengok dinding dia, berlapis-lapis. Sungai ni hakis sikit-sikit, sejak zaman-berzaman.",
-     "hl": [
-      "lapisan",
-      "berlapis-lapis.",
-      "hakis"
-     ],
-     "freeze": [
-      "IMG_9586",
-      2.0
-     ],
-     "card": {
-      "type": "note",
-      "kicker": "Tahu tak?",
-      "title": "Strata = lapisan",
-      "lines": [
-       "Strata maksudnya lapisan batuan",
-       "Tengok dinding batu: berlapis-lapis",
-       "Sungai hakis sikit-sikit sejak zaman-berzaman"
-      ]
-     }
-    },
-    {
-     "vo": "Berbaloi tak dua jam? Komen bawah. Part tiga, kitorang terus terjun.",
-     "hl": [
-      "Berbaloi",
-      "Komen",
-      "terjun."
-     ],
-     "clips": [
-      [
-       "P9587",
-       0.0,
-       2.0,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P9590",
-       0.0,
-       2.0,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P9600",
-       0.0,
-       3.0,
-       {
-        "flash": true
-       }
-      ]
-     ]
-    }
-   ],
-   "look": "natural"
-  },
-  {
-   "id": "3",
-   "badge": "SIRI 5 PART",
-   "headline": [
-    "AIR TERJUN STRATA",
-    "PART 3: TERUS TERJUN"
-   ],
-   "music": {
-    "file": "on-and-on.mp3",
-    "start": 52.0,
-    "gain": 0.3
+    "file": "on-and-on-inst.wav",
+    "start": 49.63,
+    "under": 17,
+    "gap": 8
    },
    "beats": [
     {
@@ -717,127 +355,25 @@
       "jangan",
       "Terus"
      ],
+     "whoosh": true,
      "clips": [
       [
        "IMG_6522",
        0.0,
-       4.0
+       2.6
+      ],
+      [
+       "P6573",
+       0.0,
+       1.3,
+       {
+        "flash": true
+       }
       ],
       [
        "P6519",
        0.0,
-       1.5,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P6521",
-       0.0,
-       1.5,
-       {
-        "flash": true
-       }
-      ]
-     ],
-     "whoosh": true
-    },
-    {
-     "nat": [
-      "IMG_6522",
-      4.0,
-      11.0,
-      {
-       "vol": 1.2
-      }
-     ]
-    },
-    {
-     "vo": "Tapi ingat. Air yang jatuh boleh bawa batu dengan kayu. Bawah dia pulak ada arus pusar. Kalau tak yakin, mandi kat tepi je.",
-     "hl": [
-      "ingat.",
-      "batu",
-      "pusar.",
-      "tepi"
-     ],
-     "freeze": [
-      "IMG_6522",
-      12.0
-     ],
-     "card": {
-      "type": "note",
-      "kicker": "Keselamatan",
-      "title": "Bawah air terjun",
-      "lines": [
-       "Air jatuh boleh bawa batu & kayu",
-       "Bawah dia ada arus pusar",
-       "Tak yakin? Mandi kat tepi kolam"
-      ]
-     }
-    },
-    {
-     "vo": "Lepas tu, lepak atas batu. Tengok air turun. Ni la terapi sebenar.",
-     "hl": [
-      "lepak",
-      "terapi"
-     ],
-     "clips": [
-      [
-       "P6549",
-       0.0,
-       2.0
-      ],
-      [
-       "P6554",
-       0.0,
-       2.0
-      ],
-      [
-       "P76f95c04",
-       0.0,
-       2.0,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P9be9ac71",
-       0.0,
-       2.0
-      ],
-      [
-       "Pa988874f",
-       0.0,
-       2.5
-      ]
-     ]
-    },
-    {
-     "vo": "Geng lain pun dah tak tahan. Semua masuk.",
-     "hl": [
-      "Semua"
-     ],
-     "clips": [
-      [
-       "P6568",
-       0.0,
-       1.5,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P6569",
-       0.0,
-       1.5,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "P6571",
-       0.0,
-       1.5,
+       1.3,
        {
         "flash": true
        }
@@ -845,7 +381,7 @@
       [
        "P6574",
        0.0,
-       2.0,
+       1.3,
        {
         "flash": true
        }
@@ -853,59 +389,81 @@
      ]
     },
     {
-     "vo": "Part empat, makin ramai yang terjun. Follow supaya tak terlepas.",
+     "nat": [
+      "IMG_6522",
+      3.0,
+      8.0,
+      {
+       "vol": 1.2,
+       "speed": 1.25
+      }
+     ]
+    },
+    {
+     "vo": "Tapi ingat. Air yang jatuh boleh bawa batu dengan kayu. Bawah dia pulak ada arus. Tak yakin? Mandi kat tepi je.",
      "hl": [
-      "empat,",
-      "Follow"
+      "ingat.",
+      "batu",
+      "arus.",
+      "tepi"
      ],
+     "card_at": 1.2,
      "clips": [
       [
-       "Ped67ba4a",
+       "IMG_6522",
+       11.5,
+       14.5
+      ],
+      [
+       "P6570",
        0.0,
        2.0
       ],
       [
-       "P6559",
+       "P9477",
        0.0,
-       2.5
+       2.6
       ]
-     ]
-    }
-   ],
-   "look": "natural"
-  },
-  {
-   "id": "4",
-   "badge": "SIRI 5 PART",
-   "headline": [
-    "AIR TERJUN STRATA",
-    "PART 4: TAK NAK NAIK"
-   ],
-   "music": {
-    "file": "on-and-on.mp3",
-    "start": 77.6,
-    "gain": 0.3
-   },
-   "beats": [
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Keselamatan",
+      "title": "Bawah air terjun",
+      "lines": [
+       "Air boleh bawa batu & kayu",
+       "Ada arus kat bawah",
+       "Tak yakin? Mandi kat tepi"
+      ]
+     }
+    },
     {
-     "vo": "Datang air terjun, jangan setakat ambil gambar. Main sampai puas.",
+     "vo": "Dah puas, lepak atas batu. Tengok air turun. Ni la terapi sebenar.",
      "hl": [
-      "jangan",
-      "puas."
+      "lepak",
+      "terapi"
      ],
      "clips": [
       [
-       "IMG_6644",
-       8.0,
-       10.6
+       "P76f95c04",
+       0.0,
+       1.4
       ],
       [
-       "IMG_6522",
-       14.0,
-       17.0
+       "P6552",
+       0.0,
+       1.4
+      ],
+      [
+       "P6554",
+       0.0,
+       1.4
+      ],
+      [
+       "Pa988874f",
+       0.0,
+       1.6
       ]
-     ],
-     "whoosh": true
+     ]
     },
     {
      "vo": "Lapar? Nasi lemak ayam goreng, tepi air terjun. Ni yang tak boleh lawan.",
@@ -917,13 +475,23 @@
       [
        "7bb6e72f",
        0.0,
-       3.0
+       3.4
       ],
       [
-       "7bb6e72f",
-       9.0,
-       14.0
+       "7e6597f9",
+       6.5,
+       9.6
       ]
+     ]
+    },
+    {
+     "nat": [
+      "7bb6e72f",
+      11.0,
+      16.0,
+      {
+       "vol": 1.3
+      }
      ]
     },
     {
@@ -936,37 +504,51 @@
      "clips": [
       [
        "IMG_6643",
-       0.0,
-       3.0
+       2.0,
+       4.5
       ],
       [
-       "IMG_6645",
-       4.0,
-       10.0
+       "IMG_6644",
+       0.0,
+       3.5
       ]
      ]
     },
     {
      "nat": [
-      "IMG_6649",
-      2.0,
-      7.0,
+      "IMG_6644",
+      9.0,
+      13.4,
       {
-       "vol": 1.2
+       "vol": 1.3
       }
      ]
     },
     {
-     "vo": "Tapi tempat macam ni senang kena kepala air. Kalau air tiba-tiba keruh, banyak ranting hanyut, atau dengar bunyi gemuruh dari hulu... naik terus.",
+     "vo": "Tapi sungai macam ni boleh kena kepala air. Air tiba-tiba keruh, banyak ranting hanyut, atau bunyi gemuruh dari hulu? Naik terus.",
      "hl": [
       "kepala",
       "keruh,",
       "gemuruh",
-      "terus."
+      "Naik"
      ],
-     "freeze": [
-      "7e6597f9",
-      3.5
+     "card_at": 2.2,
+     "clips": [
+      [
+       "IMG_6643",
+       10.0,
+       13.6
+      ],
+      [
+       "7e6597f9",
+       2.6,
+       4.6
+      ],
+      [
+       "IMG_9945",
+       4.6,
+       8.4
+      ]
      ],
      "card": {
       "type": "note",
@@ -974,30 +556,30 @@
       "title": "Naik terus kalau",
       "lines": [
        "Air tiba-tiba keruh",
-       "Banyak ranting & daun hanyut",
+       "Banyak ranting hanyut",
        "Bunyi gemuruh dari hulu"
       ]
      }
     },
     {
-     "vo": "Part lima, perjalanan balik. Jangan skip.",
+     "vo": "Part tiga, balik naik belakang pickup. Follow dulu.",
      "hl": [
-      "lima,",
-      "skip."
+      "pickup.",
+      "Follow"
      ],
      "clips": [
       [
-       "P6572",
+       "P6622",
        0.0,
-       2.5,
+       1.4,
        {
         "flash": true
        }
       ],
       [
-       "IMG_6648",
-       0.0,
-       3.0
+       "IMG_9601",
+       8.0,
+       10.2
       ]
      ]
     }
@@ -1005,84 +587,84 @@
    "look": "natural"
   },
   {
-   "id": "5",
-   "badge": "SIRI 5 PART",
+   "id": "3",
+   "badge": "SIRI STRATA",
    "headline": [
     "AIR TERJUN STRATA",
-    "PART 5: BALIK"
+    "PART 3: BALIK"
    ],
    "music": {
-    "file": "on-and-on.mp3",
-    "start": 120.0,
-    "gain": 0.3
+    "file": "on-and-on-inst.wav",
+    "start": 50.48,
+    "under": 17,
+    "gap": 8
    },
    "beats": [
     {
-     "vo": "Semua benda best, kena berakhir. Masa untuk balik.",
+     "vo": "Masuk tadi, jalan kaki dua jam. Sampai luar? Naik belakang pickup pulak.",
      "hl": [
-      "berakhir.",
-      "balik."
+      "dua",
+      "pickup"
      ],
+     "whoosh": true,
      "clips": [
       [
-       "P1803",
-       0.0,
-       1.8,
-       {
-        "flash": true
-       }
+       "IMG_9443",
+       14.0,
+       16.0
       ],
       [
-       "P1806",
+       "IMG_9601",
        0.0,
-       1.8,
-       {
-        "flash": true
-       }
+       1.6
       ],
       [
-       "P6622",
-       0.0,
-       2.0,
-       {
-        "flash": true
-       }
-      ],
-      [
-       "IMG_9945",
-       0.0,
-       4.0
+       "IMG_9601",
+       4.0,
+       6.0
       ]
-     ],
-     "whoosh": true
+     ]
     },
     {
      "nat": [
       "IMG_9601",
-      3.0,
-      13.0,
+      6.0,
+      10.6,
       {
        "vol": 1.3
       }
      ]
     },
     {
-     "vo": "Pukul empat petang. Perut lapar, badan penat. Makan dulu.",
+     "vo": "Badan penat. Tapi tengok muka ni. Sengih tak habis-habis.",
      "hl": [
-      "empat",
-      "lapar,",
-      "Makan"
+      "penat.",
+      "Sengih"
      ],
      "clips": [
       [
        "IMG_9601",
-       13.0,
-       17.0
+       11.0,
+       13.4
       ],
+      [
+       "IMG_9601",
+       16.0,
+       18.6
+      ]
+     ]
+    },
+    {
+     "vo": "Pukul empat petang. Perut dah berbunyi. Makan dulu.",
+     "hl": [
+      "empat",
+      "Makan"
+     ],
+     "clips": [
       [
        "IMG_9693",
        6.0,
-       13.9
+       10.0
       ]
      ]
     },
@@ -1105,59 +687,86 @@
      ]
     },
     {
-     "vo": "Ringkasnya. Dua jam jalan masuk. Air terjun dua tingkat. Dan kena minta kebenaran dulu sebelum masuk.",
+     "vo": "Kalau kau nak pergi, ingat tiga benda. Minta kebenaran dulu. Pakai kasut yang cengkam. Dan tengok cuaca, sebab sungai ni air dia boleh naik tiba-tiba.",
      "hl": [
-      "Dua",
-      "dua",
-      "kebenaran"
+      "tiga",
+      "kebenaran",
+      "cengkam.",
+      "cuaca,"
      ],
-     "freeze": [
-      "IMG_9585",
-      8.0
+     "card_at": 1.8,
+     "clips": [
+      [
+       "IMG_9583",
+       11.0,
+       14.6
+      ],
+      [
+       "IMG_9584",
+       5.0,
+       7.6
+      ],
+      [
+       "IMG_9586",
+       6.2,
+       9.6
+      ]
      ],
      "card": {
-      "type": "stats",
-      "kicker": "Ringkasan trip",
-      "title": "3 benda pasal Strata",
-      "rows": [
-       [
-        "~2 JAM",
-        "jalan masuk (08:24 ke 10:34)"
-       ],
-       [
-        "2 TINGKAT",
-        "air terjun utama"
-       ],
-       [
-        "PERMIT",
-        "minta kebenaran dulu"
-       ]
+      "type": "note",
+      "kicker": "Sebelum pergi",
+      "title": "Ingat 3 benda",
+      "lines": [
+       "Minta kebenaran dulu",
+       "Kasut yang cengkam",
+       "Tengok cuaca, awas kepala air"
       ]
      }
     },
     {
-     "vo": "Sampah? Bawa balik. Biar tempat ni kekal cantik. Nak aku pergi air terjun mana lepas ni? Komen bawah, dan follow untuk ekspedisi seterusnya.",
+     "vo": "Sampah? Bawa balik. Biar tempat ni kekal cantik.",
      "hl": [
       "Sampah?",
-      "cantik.",
-      "Komen",
-      "follow"
+      "cantik."
      ],
      "clips": [
       [
-       "Pd3d4e2c7",
+       "Pa4f72f05",
        0.0,
-       2.5
+       1.6
       ],
       [
-       "Pa988874f",
+       "P1804",
        0.0,
-       3.0
+       1.8
+      ]
+     ]
+    },
+    {
+     "vo": "Nak kitorang pergi air terjun mana lepas ni? Komen bawah. Follow untuk ekspedisi seterusnya.",
+     "hl": [
+      "mana",
+      "Komen",
+      "Follow"
+     ],
+     "clips": [
+      [
+       "P41e3b90e",
+       0.0,
+       1.8
+      ],
+      [
+       "P1806",
+       0.0,
+       1.5,
+       {
+        "flash": true
+       }
       ],
       [
        "IMG_9586",
-       4.0,
-       7.0
+       0.0,
+       3.0
       ]
      ]
     }
