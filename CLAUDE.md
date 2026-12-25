@@ -1,106 +1,69 @@
 # VIDEOEDITOR: nota untuk Claude
 
-Baca fail ni dulu setiap kali chat baru dibuka. Ia ganti "ingatan" chat lama, supaya tak perlu sambung chat yang dah sejuk dan reread ratusan ribu token.
+Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. Fail ni dimuat dalam setiap chat, jadi ia ringkas: peraturan di sini, butiran dalam `docs/claude/`.
 
-## Projek ni apa
+## Baca dulu bila perlu
 
-Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu.
+**Sebelum mula kerja dalam baris bawah, WAJIB baca fail butirannya.** Jangan baca yang tak berkaitan.
 
-- `skills/reel-editor`: edit Reel 9:16 terus dalam projek CapCut (talking-head, vlog, faceless; style pack; format education, do & don't, before/after, story). Bergantung pada `capcut-talking-head-edit`.
-- `skills/capcut-talking-head-edit`: tulis fail timeline CapCut terus, tambah motion graphics.
-- `skills/voiceover-glass-reel`: voiceover jadi reel dokumentari 16:9 dalam After Effects.
-- `skills/caption`: caption "word behind head" (perkataan besar di belakang kepala via cut-out rembg, caption kecil ikut masa whisper) + cara bina gaya caption sendiri. Skrip `scripts/word_behind_head.py` (transcribe / render / --still).
-- `skills/video-effect`: 51 video effect yang ikut muka (orbit, spotlight, glass-widgets, locked-on, reject-stamp, ...), Python + ffmpeg + MediaPipe. Dari github.com/Vibha-Ramprakash/claude-video-effects, disesuaikan untuk Windows. Venv dalam folder skill (`.venv/Scripts/python.exe`).
-- `skills/video-review`: semak video macam Frame.io. Video diterbitkan sebagai Artifact dengan komen ikut saat (db `comments`); Claude baca komen, edit, terbitkan v2 di link sama. Skrip `scripts/build_review.py`.
-- `skills/brand-style`: papan semakan gaya (Artifact) dengan kad animasi 9:16 + SFX; dia pilih Simpan/Mungkin/Buang + nota (db `reviews/rN`), Claude buat pusingan seterusnya dan kunci gaya dalam `brand/<brand>/STYLE.md` + `style.json`. Skrip `scripts/build_board.py`.
-- `skills/cinematic-text`: gaya teks omgadrian (diluluskan 23 Nov): perkataan kabur→tajam satu-satu ikut sebutan, Playfair Italic kecil + Anton kuning besar, kotak kuning tersapu, tajuk belakang kepala, subtitle EB Garamond, whip blur. Skrip `scripts/cinematic_text.py plan.json` (venv video-effect). Fon dalam `D:\CLAUDE\kerja\_fonts\`.
-- `skills/motion-broll-reel`: gaya "New Era" (5 reel rujukan `D:\NEW ERA 28HB\`, 23 Nov): caption 2 tingkat (baris kecil + kata kunci kuning dalam kotak / hijau limau), icon 3D pop-up dekat kepala, cincin muka, B-roll motion graphics ikut skrip (title, pills, chart, checklist, timeline, network, hero), tema gold / red. Skrip `scripts/motion_reel.py plan.json` (venv video-effect), draf dari transkrip `scripts/suggest.py`. Icon dalam `D:\CLAUDE\kerja\_icons\fluent3d\`.
-- `skills/beat-montage`: montaj vlog 9:16 ikut beat 120 BPM (lulus 23 Nov pada reel 1 Berekeh): shot 0.5-1 s, zoom/punch/flash, teks minimum, beat bebas hak cipta dari `beat.py`. Untuk vlog tanpa orang bercakap. `auto_montage.py` buat plan dari kolam klip, `montage.py` render. Projek Berekeh: `D:\CLAUDE\kerja\berekeh\` (exclude klip #80 #46 #48 #84: orang yang dia minta buang).
-- `skills/cinematic-quote` (dulu trail-reel; nama dari dia 4 Dis): reel hiking gaya "hiking aesthetic" b-roll (5 reel rujukan @hikingaesthetics, 4 Dis, salinan `D:\CLAUDE\kerja\_ref\hiking\`): shot pemandangan stabil 7-15 s, quote inspiring Playfair Display (mod `quote` = perenggan rata kiri + satu frasa italic; mod `phrases` = frasa kecil bertukar di tengah), grade bermood (cinematic / moody / overcast / golden, langit digelapkan + glow + vignette), lagu dijana kod ikut rujukan (piano lo-fi A major 86 BPM / rain / emotive), -14 LUFS. Skrip `scripts/cinematic_quote.py plan.json` (Python sistem), `sheet` / `steady` untuk pilih shot tak goyang. Sampel Berekeh: `D:\CLAUDE\kerja\berekeh\trail\q01.mp4`, `p01.mp4` (menunggu semakan).
-- `skills/website-studio` (16 Dis): bina website / landing page nampak international. Brief → 3 arah gaya (`references/directions.md`) → hero dulu sebagai Artifact → halaman penuh → semak `anti-slop.md`. Rujukan galeri (supahero, navbar.gallery, refero, kage, scrolltide, motionsites, originkit, 21st.dev, aimotions, usemodify) dan skill luar pilihan (Hallmark, Astryx, Hairline; pasang hanya bila dia setuju) dalam `references/sources.md`. Sampel: `examples/the-rollers.html` (Artifact https://claude.ai/artifact/VBS1gedT7UjvetKohp7rDP, menunggu semakan). Fail kerja web di `D:\CLAUDE\kerja\web\<projek>\`.
-- `tools/agent-studio/index.html`: salinan Agent Studio (https://claude.ai/artifact/KaAo8haEaqFCnNngfYV4WR), dashboard pusat. Video Agent ikut pipeline: Kumpul footage → Transkrip & pecah → Render & gaya → Semak → Final di D: → Posted. Data video dalam db `projects` (medan series, review, source, finalDir, length). Kemas kini status reel dengan ArtifactData, bukan republish. Butang "Hantar ke Claude" dalam drawer video/tugas hantar arahan sebagai komen artifact (capability `comments`) ke sesi Claude yang memantau artifact tu: dalam chat baru, mula pantau Agent Studio dengan ArtifactComments supaya arahan sampai, dan balas dalam thread komen tu. Dropdown folder footage dibaca dari `settings/main.folders`: bila dia kata ada folder baru, jalankan `tools/agent-studio/scan_footage.py D:/` (PYTHONIOENCODING=utf-8) dan update `folders` + `foldersAt`. Lepas render reel: buat salinan preview 540p bawah 8 MB (9 Dis, jimat storan asset 1 GB: `ffmpeg -i in.mp4 -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 30 -maxrate 1M -bufsize 2M -c:a aac -b:a 64k -movflags +faststart out.mp4`; naikkan crf kalau masih lebih 8 MB), buang preview reel yang dah posted bila storan sempit, muat naik ke asset store studio (Artifact asset:true) dan tulis url ke `projects/<id>.preview`. Workflow post: Lulus (dia tekan) → "Jana 3 caption" (Claude tulis medan `captions` [A hook, B pendek, C cerita] dan `capPick` null, JANGAN tulis `caption`; dia pilih satu dan ia masuk ke `caption`) → pilih akaun Zernio (`settings/main.zernio`) → "Post guna Zernio": guna `projects/<id>.mediaUrl` kalau ada, kalau tak upload fail final penuh via presigned URL (lihat "Simpan video": fail final mesti dah wujud sejak lulus), SAHKAN dengan dia (akaun, caption, masa) sebelum posts_create, kemudian set stage `posted` + `posts`. Akaun Zernio 1 yang bersambung ialah IG + TikTok @therollersmy (dulu @firaworldwide / @firaindicator): jangan post vlog peribadi ke situ tanpa dia sahkan. Kalau ubah dashboard, terbitkan ke url sama dan salin balik ke sini. Halaman `#audio` ("Pustaka Audio", 7 Dis): lagu untuk reel dalam db `audio/<id>` (title, artist, url, duration, localFile); fail asal `.m4a` di `D:\CLAUDE\kerja\_audio\`. Asset store tak terima audio (.m4a/.mp3) atau MP4 tanpa video, jadi audio dibalut dalam MP4 dengan video hitam 64x64 1 fps sebelum `upload_asset` (salin ke scratchpad dulu: D: tak boleh dilampir terus). Borang "Tambah audio" hantar komen `[Agent Studio · Pustaka Audio · Tambah]`: buat terus dalam sesi pemantau.
-- `skills/autopost-zernio`: jadual / post video yang DAH SIAP (link Google Drive) ke TikTok + IG @therollersmy (dulu @firaindicator / @firaworldwide) guna Zernio. Claude tengok video (contact sheet), tulis 3 caption (A hook, B pendek, C cerita), dia pilih, Claude `posts_create_post` dengan `scheduled_for` + `Asia/Kuala_Lumpur`. FB dapat melalui kongsi automatik IG (Zernio percuma had 2 akaun). Dia guna lebih dari satu akaun Zernio dan tukar connector: semak `accounts_list` dulu dan padankan dengan db `settings/main.zernioWorkspaces` (Zernio 1 melalui connector = IG + TikTok @therollersmy, dulu @firaworldwide / @firaindicator, tukar nama 9 Dis; Zernio 2 melalui API key di zernio.com = IG @kaernaqib + TikTok @ceocarbo; Zernio 3 melalui API key di api.zernio.com = Threads @kaernaqib + TikTok @realtalk.official1); jangan guna ID tetap. State dalam db Agent Studio koleksi `autopost`; halaman `#jadual` ("Jadual Post") dalam Agent Studio hantar permintaan sebagai komen bermula `[Agent Studio · Jadual Post · ...]` (jana caption, jadualkan, batal, import folder Drive atau PC, jadual pukal dengan mod "Aku pilih caption" atau "Terus jadual", semak status). Butang "Jadualkan guna Zernio" dalam halaman tu dikira pengesahan dia. 7 video NEW ERA 28HB dah dijadualkan (23-27 Nov), dokumen `autopost/newera-1..7`.
-- `skills/clipper-agent`: agent clipper untuk kempen ClippersFarm (macam OpusClip). Brief kempen + video sumber (YouTube / Google Drive / fail PC) → transkrip whisper → calon momen (skor heuristik) → Claude pilih ikut rubrik virality 0-100 dan tulis `clips.json` (hook title, keywords, cuts, caption post) → render 9:16 (jump cut senyap, reframe ikut muka: track / screencam / split2 / fit, caption animasi pop/box/bold/clean, transition zoom punch-in pada setiap jump cut, progress bar, -14 LUFS; `"style": "utama"` pakai gaya brand Utama: hook bertindan kuning, kata kunci pop + SFX dijana, kilat hitam putih, punch-in 1.25x, modul `scripts/stylefx.py`) → `check` ikut syarat brief. Satu skrip `scripts/clipper.py` (ingest, transcribe, candidates, render, check). Kerja di `D:\CLAUDE\kerja\clippersfarm\<kempen>\`, siap di `D:\Video\clippersfarm\<kempen>\`. YouTube disekat dalam sesi cloud (bot check): jalankan ingest di PC, atau `--cookies-from-browser chrome`. Mod cloud (dari phone): `scripts/cloud_setup.sh` pasang venv, sumber dari link Drive, salinan kecil (`small`, ≤ 7.2 MB, had connector Drive) ke folder Drive "claude" `1Lj6kvDWFWtitCSpyGzCvMjwJzSWMPZ54` (milik Gmail kedua, dikongsi; subfolder ikut kempen), fail penuh terus ke Zernio masa post. Galeri semakan **Clipper Studio** https://claude.ai/artifact/215hip51JguhQDjj6mesrE (salinan `tools/clipper-studio/index.html`, db `clips`): kad 9:16 dengan skor virality, butang Lulus & jadualkan / Minta edit / Tolak hantar komen `[Clipper Studio · …]` ke sesi yang memantau. Butang "+ Kempen baru" (brief, link video, bilangan klip, panjang, gaya caption) simpan `campaigns/<slug>` dan hantar `[Clipper Studio · Kempen baru · …]`: sesi pemantau buka chat baru `Clip: <nama kempen>` (macam peraturan satu video = satu chat), bukan buat sendiri.
-- `tools/susun-klip/index.html`: salinan Susun Klip (https://claude.ai/artifact/U4ZW7AYfZRFRzamG6KkYKN). Dia pilih, susun dan trim footage + pilih gaya; **Claude buat semua edit** guna skill gaya (jangan tambah track teks/effect manual, dah ditolak). Projek ikut link `#<key>`; db `library/<key>` (footage, atau `{alias}` untuk kongsi kolam footage) dan `timelines/<key>` (items, style, opts, note, status edit/betulkan/lulus, draft, feedback). Agent Studio: medan projek `srcType` (d/g/url), `srcUrl`, `susun` (key) dan `susunStatus`; butang "Sediakan footage untuk Susun Klip" hantar arahan ke Claude. Folder Google Drive: `scan_footage.py G:/` → `settings/main.foldersG` (output cp1252, decode). Link YouTube: video dia sendiri sahaja, sahkan nama + saiz sebelum muat turun (yt-dlp ada dalam PATH). Lepas draf/final siap, kemas kini kad projek Agent Studio juga (stage, preview). **Mod cloud (8 Dis):** sumber "Link Drive (cloud)" (`srcType` gd, `srcUrl`) boleh disediakan dan dirender dalam sesi cloud: `tools/susun-klip/prep_footage.py` (ingest dari link Drive / finalize / fetch klip yang dipakai sahaja), `cloud_setup.sh`, panduan `tools/susun-klip/CLOUD.md`. Fon dalam `assets/fonts/` (bila D: tiada). Gambar (jpg/heic/png) masuk sebagai klip `kind: "photo"` (label FOTO, 3 s default, maks 8 s, zoom perlahan masa render). **Pecah jadi reel (9 Dis):** bila dia minta "analyze dan bagi suggestion berapa banyak video" untuk projek yang footage-nya dah dalam Susun Klip (atau komen `[Agent Studio · Pecah jadi reel]`), Claude buat satu projek Susun Klip setiap reel (`library/<key>-rNN = {alias}`, timeline dah disusun, gaya + `claudeNote`) dan satu kad setiap reel (stage `render`), tanpa render; dia semak susunan dan tekan Claude edit. Panduan: `tools/susun-klip/PECAH.md`. Ujian pertama: `ujian-drive-r01..r03`.
-- **Aliran video baru (24 Dis 2026):** Cadang video → dia tanda → Claude buat satu sampel → dia pinda dalam editor Susun Klip (klip, teks, subtitle, lagu) → Claude render semula. Panduan `tools/susun-klip/EDITOR.md` + `PECAH.md`, skrip `render_edit.py`. Lata Perangin reel 01-04 (`lata-perangin-r01..r04`) dah dalam editor.
-- `tools/weby-reel`: pipeline render ffmpeg + libass (`render.py`, `transcribe.py`, contoh job JSON).
-- `tools/remotion-reel`: pipeline Remotion (React) untuk motion graphics. Komposisi `PosterReel` (layout poster-frame, props: poster, video, videoStartSec, durationSec, headline, captions). Media letak dalam `public/` (tak masuk git). Render: `npx remotion render src/index.ts PosterReel out/x.mp4 --props=job.json`. Studio: `npm run studio`.
+| Kerja | Baca |
+|---|---|
+| Komen `[Agent Studio · …]`, kad `projects/<id>`, preview, post, Pustaka Audio, ubah dashboard | `docs/claude/agent-studio.md` |
+| Jadual / post ke TikTok, IG, Threads; komen `Jadual Post` | `docs/claude/zernio.md` + skill `autopost-zernio` |
+| ClippersFarm, komen `[Clipper Studio · …]` | `docs/claude/clipper.md` + skill `clipper-agent` |
+| Susun Klip, pecah footage jadi reel, render dari editor | `docs/claude/susun-klip.md` (tunjuk ke `tools/susun-klip/EDITOR.md`, `PECAH.md`, `CLOUD.md`) |
+| Script, hook, ads, caption forex / Amway / The Rollers, first-million | `docs/claude/script-video.md` |
+| Render final, simpan atau serah video siap | `docs/claude/simpan-video.md` |
+| Reel gaya poster-frame | `docs/claude/poster-frame.md` + skill `poster-frame-reel` |
+| Pilih skill gaya, cari skrip, fon, icon atau lokasi projek (Berekeh, website) | `docs/claude/skills.md` |
+| Projek 1228 (Melbourne) | `docs/claude/projek-1228.md` |
 
-## Script video (Script Agent)
+## Skill ikut keperluan (`skills/`)
 
-Dipindah dari repo `kaernaqib/Script-video` pada 2 Dis 2026, supaya chat baru dari Agent Studio (Script Agent atau Video Agent) terus jumpa skill script tanpa sambung repo lain. Repo ni kini sumber utama; `Script-video` jadi arkib.
-
-- `.claude/agents/social-script-writer.md`: agent penulis script (hook, visual, VO, teks skrin, CTA, semakan compliance).
-- `.claude/skills/social-video-scripts/`: house style forex, character (`fira.md`, `abang-g.md`, `arif.md`), kempen (`new-era-launch.md`), niche (forex-trading, forex-academy, amway/), `compliance.md`, `formats.md`, template output.
-- `.claude/skills/viral-content/`: skill umum semua niche: 40 archetype hook, struktur badan, resipi editing, `creator-vision.md`, `story-selling.md` (3P, CTA kata kunci, launch 4 fasa).
-- `.claude/skills/first-million/` (16 Dis 2026): framework juta pertama, gabungan Kallaway (podcast Open Residency 19 Okt 2026, https://youtu.be/5_ycP39T6Vo: content, positioning, emel) dan Hormozi (10 video, `references/hormozi-framework.md`: kenderaan idiot index, LTGP:CAC, Grand Slam Offer, model duit, Core Four, lead magnet, jualan 3A). Tak terikat bisnes, 9 fasa: temuduga → kenderaan → unit ekonomi (`scripts/million_math.py`) → tawaran → positioning → content 3-2-1 → leads + emel → jualan → ukur. Script diserah ke `viral-content`. Juga disalin ke `~/.claude/skills/first-million/`.
-- Forex & Amway guna **kedua-dua skill**; `social-video-scripts` (house style, character, kempen, compliance) menang bila bercanggah.
-- Peraturan niche: **Forex trading & academy:** ads + organic, ads = 3 level agresif (LOW / MODERATE / HIGH, tag "Risiko Meta"). **Amway:** organic & viral sahaja, **tiada ads**.
-- Tiada angka, testimoni atau cerita rekaan: guna `[ISI SEBENAR]`. Tiada janji profit / win rate / pendapatan.
-- `scripts/<niche>/<tarikh>-<tajuk>.md`: script sebenar yang dah diluluskan sahaja (untuk elak ulang hook / sudut), simpan hanya bila dia approve. Jangan simpan script ujian. Baca folder ni hanya bila perlu semak ulangan.
-- Status terakhir script: `.claude/handoffs/2026-12-01-script.md`. 2 Dis 2026: Fira Worldwide jadi **The Rollers** (Townhall 1 Dis). 10 script ads showcase Abang G & Sir Arif diluluskan (`scripts/forex/2026-12-02-the-rollers-10-ads-abang-g-sir-arif.md`, CTA Bootcamp High Rollers 2.0, 19–20 Dis). Cerita trainer menunggu jawapan doc "Soalan untuk Abang G & Sir Arif". Detail Fira (FIRA ONE, Creator Vision) belum masuk repo atas permintaan dia. **16 Dis 2026:** Fira dah keluar; muka utama Big G + Sir Arif; Smart Desk → Smart Rollers, FIRA ONE → Rollers One; funnel = content → Telegram → PM admin → deposit di broker → VIP. Fakta brand: `.claude/skills/social-video-scripts/references/brands/the-rollers.md` (menang atas `fira.md` / `new-era-launch.md`, dua-dua arkib). Angka bisnes dalaman tak masuk repo.
-
-Skill editing yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo ni, salin semula ke situ (atau sebaliknya) supaya dua-dua sama.
-
-## Peraturan
-
-- **Resit hantaran (11 Dis).** Setiap komen dari Agent Studio ada baris `Ref: inbox/<id>`. SEBAIK terima komen, sebelum buat kerja: ArtifactData / `db_write` merge `inbox/<id>` = `{status: "diterima", receivedAt: <ms>}` (dia nampak "Claude dah terima ✓" dalam kad bawah kanan + ikon ✈ bar atas). Bila mula kerja panjang: `status: "jalan"`. Bila habis: `status: "siap"` (atau `"gagal"`) + `note` satu ayat ringkas dan `doneAt`. Kalau kerja dihantar ke chat baru, tulis `siap` + note "Chat baru dibuka: <tajuk>". Status "dihantar" lebih 3 minit dipapar sebagai "Belum diterima".
-
-- **Satu video baru = satu chat baru.** Bila komen `[Agent Studio · Video Agent · …]` untuk kad video baru (atau brief video baru) sampai ke sesi yang memantau Agent Studio, JANGAN buat kerja video dalam sesi tu. Panggil `start_session` (initiation "user_asked", tajuk `Video: <tajuk kad>`) dengan prompt penuh: isi komen (brief, folder footage, gaya, format), id kad `projects/<id>`, url Agent Studio, dan arahan untuk ikut CLAUDE.md, kemas kini kad dengan ArtifactData (preview, stage, caption) dan balas sebarang soalan dalam chat baru tu. Kemudian balas dalam thread komen: "Chat baru dibuka: Video: <tajuk>. Tekan kad dalam app Claude desktop (buka di PC supaya D: boleh dibaca)." dan resolve thread. Komen Jadual Post (`[Agent Studio · Jadual Post · …]`) dan tugas kecil lain dibuat terus dalam sesi pemantau.
-
-- **Satu reel = satu kad.** Bila satu projek dipecah jadi beberapa reel, buat kad Agent Studio berasingan untuk setiap reel (`projects/<id>-rNN`, medan `parent`, `reel`, `file`, `preview`, `caption` sendiri, stage `semak`), supaya setiap reel boleh dilulus dan dipost guna Zernio sendiri. Kad induk jadi arkib. (4 Dis 2026, Berekeh.)
-
-- **Footage di D: perlukan sesi local.** Sesi awan (claude.ai/code, container Linux) tak boleh baca D:. Kalau brief perlukan fail di D: dan sesi ni sesi awan, JANGAN mula kerja video di awan: buat kad projek/nota dengan ArtifactData kalau perlu, kemudian terus cadangkan tugas local (spawn_task, prompt penuh berdiri sendiri: brief, folder, id kad, branch) dan minta dia mulakan di PC. Supaya video baru dari "Hantar ke Claude" terus jalan di PC, sesi yang memantau Agent Studio patut dibuka local dalam app desktop di folder VIDEOEDITOR.
-
-- Jangan simpan API key dalam repo. Guna env var `PIXABAY_API_KEY`, `PEXELS_API_KEY`.
-- Output render (`renders/`, `*.mp4`, `*.mov`) tak masuk git.
-- Projek CapCut sendiri ada dalam folder CapCut kat PC, bukan dalam repo ni.
+- Orang bercakap: `poster-frame-reel` (default klip pendek), `motion-broll-reel` (New Era), `cinematic-text` (omgadrian), `caption` (word behind head), `video-effect` (51 effect).
+- Tanpa cakap: `beat-montage` (laju ikut beat), `cinematic-quote` (hiking tenang + quote).
+- CapCut: `reel-editor`, `capcut-talking-head-edit`. After Effects 16:9: `voiceover-glass-reel`.
+- Semak / gaya: `video-review`, `brand-style`. Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
+- Pipeline dalam `tools/`: `weby-reel` (ffmpeg), `remotion-reel` (React), `susun-klip`, `agent-studio`, `clipper-studio`.
+- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`.
+- Skill yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo, salin ke situ juga (dan sebaliknya).
 
 ## Pilihan orang tu (wajib ikut)
 
-- **Satu sampel dulu.** Lepas apa-apa perubahan gaya (framing, subtitle, B-roll, grade, susunan), render dan hantar SATU reel dulu (biasanya reel 01) untuk dia semak. Jangan render semua atau pasang ke CapCut sebelum dia kata OK. Sebab: jimat kredit.
-- **Subtitle di bawah muka.** Letak subtitle di paras dada, kira-kira 76% ketinggian skrin (CapCut caption y = -0.52). Jangan letak di tengah sebab muka jadi tertutup.
-- **Muka jangan besar sangat.** Untuk footage 16:9, jangan crop penuh ke 9:16. Guna bingkai yang lebih kecil (lebar ~2.0x kanvas) dengan canvas blur di atas dan bawah.
+- **Satu sampel dulu.** Lepas apa-apa perubahan gaya, render dan hantar SATU reel (biasanya 01). Jangan render semua atau pasang ke CapCut sebelum dia kata OK.
+- **Subtitle di bawah muka**, paras dada, ~76% ketinggian skrin (CapCut caption y = -0.52). Jangan di tengah.
+- **Muka jangan besar sangat.** Footage 16:9: jangan crop penuh ke 9:16; guna bingkai ~2.0x lebar kanvas dengan canvas blur atas dan bawah.
 - **Tiada B-roll stok untuk vlog peribadi.** Guna footage dia sendiri sahaja.
-- **Klip ada konteks penuh.** Bila potong vlog jadi reel, setiap reel 60 hingga 120 saat (boleh lebih) dan mesti ceritakan satu situasi dari awal sampai habis, supaya penonton faham apa yang berlaku. Jangan potong 20 hingga 40 saat sahaja.
+- **Klip ada konteks penuh.** Reel dari vlog 60 hingga 120 saat (boleh lebih), satu situasi dari awal sampai habis. Bukan 20 hingga 40 saat.
+- **Berekeh:** jangan guna klip #80 #46 #48 #84 (orang yang dia minta buang).
 
-## Gaya edit pilihan: poster-frame (skill `skills/poster-frame-reel`)
+## Peraturan kerja
 
-Diluluskan 19 Nov 2026 pada reel 01 projek 1228. Ini gaya default untuk klip pendek dia:
-
-- Kanvas 9:16 (1080x1920). Ikut "gradient frame": poster di atas (0 hingga ~610, pudar ke hitam antara y 300 hingga 470), video landskap dikecilkan ke jalur ~4:3 di tengah (y 608 hingga 1414), dan bahagian bawah hitam.
-- **Poster:** SATU poster umum untuk semua klip dalam siri, gaya thumbnail YouTube: kolaj 2-3 gambar dia sendiri di tempat cantik, warna terang, tajuk kuning bergradien dengan outline hitam (cth. "DAY 1 DI MELBOURNE"). Poster tak perlu berkait dengan isi klip. Muka mesti berada di atas headline. Buat dengan `make_poster.py`.
-- **Headline hook:** 2 baris Impact huruf besar, satu baris ungu `#CA00FF` dan satu putih, di y ~375 dan ~482.
-- **Tiada capsule/pill** di bawah headline.
-- **Subtitle:** di bawah video (y ~1466), 1-3 perkataan, Segoe UI Bold, putih dengan satu perkataan ungu `#A773F8` dan glow ungu. JANGAN guna gaya putih bertukar kuning (karaoke); dah dicuba dan ditolak.
-- **SFX / bunyi meme** di bahagian kelakar atau penting, 3-5 bunyi satu klip, volume rendah. Pustaka ada dalam `D:\CLAUDE\kerja\_sfx\library.json`.
+- **Resit hantaran.** Komen Agent Studio ada `Ref: inbox/<id>`. SEBAIK terima, sebelum buat kerja: merge `inbox/<id>` = `{status: "diterima", receivedAt: <ms>}`. Kemudian `jalan`, dan bila habis `siap` / `gagal` + `note` satu ayat + `doneAt`.
+- **Satu video baru = satu chat baru.** Sesi yang memantau Agent Studio / Clipper Studio JANGAN buat kerja video sendiri: buka dengan `start_session` ("user_asked", tajuk `Video: <tajuk kad>` atau `Clip: <kempen>`, prompt penuh), balas dalam thread, resolve. Jadual Post, Pustaka Audio dan tugas kecil dibuat terus dalam sesi pemantau.
+- **Satu reel = satu kad** Agent Studio (`projects/<id>-rNN`).
+- **Post / jadual ke media sosial:** sahkan akaun, caption dan masa dengan dia dulu (butang "Jadualkan guna Zernio" dikira pengesahan). Semak `accounts_list`, jangan guna ID tetap. Jangan post vlog peribadi ke @therollersmy tanpa dia sahkan.
+- **Footage di D: perlukan sesi local.** Sesi cloud tak boleh baca D:. Jangan mula kerja tu di cloud; cadangkan tugas local dengan prompt penuh. Pengecualian: sumber dari link Drive (Susun Klip, Clipper).
+- **Script:** tiada angka, testimoni atau cerita rekaan (guna `[ISI SEBENAR]`), tiada janji profit / win rate / pendapatan. Amway: organic sahaja, tiada ads. Brand forex sekarang **The Rollers**; `references/brands/the-rollers.md` menang atas fail Fira lama.
+- Angka bisnes dalaman dan API key tak masuk repo. Key guna env var (`PIXABAY_API_KEY`, `PEXELS_API_KEY`).
+- Output render (`renders/`, `*.mp4`, `*.mov`) tak masuk git. Projek CapCut ada dalam folder CapCut di PC, bukan dalam repo.
 
 ## Simpan video
 
-- **`D:\Video\<nama projek>\` untuk video siap SAHAJA** (versi penuh, tiada `_phone`, tiada folder kerja). Orang tu tak nak nampak fail kerja dalam folder Video. Guna copy, bukan move, dan semak saiz fail sama selepas copy.
-- **Fail kerja** (venv, model AI, mask, klip potongan, preview, versi lama, SFX) dalam `D:\CLAUDE\kerja\<nama projek>\`. Pustaka SFX: `D:\CLAUDE\kerja\_sfx\`. Fail besar ni tak masuk GitHub (had 100 MB satu fail); yang masuk GitHub cuma skrip, skill dan config.
-- Jangan simpan video dalam Google Drive (storan terhad) atau dalam repo. Pengecualian (3 Dis 2026, dia minta): klip ClippersFarm dari sesi cloud disimpan dalam folder Drive "claude" (lihat `skills/clipper-agent`).
-- Kalau drive D: tak ada, berhenti dan beritahu orang tu. Jangan simpan di tempat lain tanpa tanya.
-- **Video lulus mesti ada fail final penuh yang boleh dipost terus (15 Dis 2026, dia minta).** Bila reel dilulus, render terus versi penuh 1080p dalam sesi yang sama (cloud pun boleh: muat turun footage dari Drive, jalankan skrip render). Jangan tangguh "render di PC nanti". Simpan di tempat yang butang "Post guna Zernio" boleh capai, dan tulis ke kad:
-  - Di PC: `D:\Video\<projek>\`, `projects/<id>.finalFile` = path fail.
-  - Di cloud: muat naik fail penuh ke storan Zernio (`media_get_media_presigned_url` + PUT) dan tulis `publicUrl` ke `projects/<id>.mediaUrl`. Kalau ada folder Drive final untuk projek tu, letak juga salinan di situ (connector Drive had ~7 MB satu fail; lebih besar, cukup `mediaUrl`).
-  - `finalDir` mesti tunjuk ke tempat fail final sebenar, BUKAN folder footage mentah. Preview 540p/720p dalam studio bukan fail final.
+- `D:\Video\<projek>\`: video siap versi penuh SAHAJA. Copy (bukan move) dan semak saiz sama.
+- `D:\CLAUDE\kerja\<projek>\`: semua fail kerja. SFX: `D:\CLAUDE\kerja\_sfx\`. Website: `D:\CLAUDE\kerja\web\<projek>\`.
+- Jangan simpan video dalam repo atau Google Drive (kecuali klip ClippersFarm dari cloud). Kalau D: tiada, berhenti dan beritahu dia.
+- Bila reel dilulus, render terus final penuh 1080p dalam sesi sama dan tulis `finalFile` (PC) atau `mediaUrl` (cloud) ke kad.
 
 ## Cara sambung kerja (jimat token)
 
-1. Chat baru: buka dalam folder repo ni. Claude baca `CLAUDE.md`, kemudian nota terbaru dalam `.claude/handoffs/`.
-2. Sebelum berhenti kerja (masa chat masih warm, dalam masa ~1 jam dari balasan terakhir): taip `/handoff`. Nota disimpan dalam `.claude/handoffs/` dan chat baru dibuka dari nota tu.
-3. Kemas kini bahagian **Status semasa** di bawah kalau ada perubahan besar, kemudian commit dan push:
-   `git add -A && git commit -m "Update status" && git push`
+1. Chat baru dibuka dalam folder repo ni. Kalau sambung kerja lama, baca nota berkaitan yang terbaru dalam `.claude/handoffs/`.
+2. Sebelum berhenti (masa chat masih warm, ~1 jam dari balasan terakhir): `/handoff`.
+3. Perubahan besar: kemas kini **Status semasa**, kemudian `git add` fail berkaitan, commit dan push.
 4. Kalau card "went cold" keluar, tekan **Start fresh**, jangan **Send anyway**.
+5. **Kekalkan fail ni bawah 8 KB.** Butiran baru (lokasi, id, sejarah, cara guna) masuk `docs/claude/` atau `SKILL.md`; di sini cuma peraturan yang kena pada setiap chat.
 
 ## Status semasa
 
-<!-- Kemas kini bahagian ni hujung setiap sesi kerja. Ringkas: apa siap, apa seterusnya. -->
-
-- Projek CapCut aktif: **1228** (vlog Melbourne 29 minit) dipecah jadi 15 reel. Subtitle dan hook dah dibetulkan. v2 (16 Nov): framing muka dikecilkan (latar blur) dan B-roll dibuang; preview v2 dalam `reels_v2/`. Dah dipasang ke CapCut sebagai "1228 Reel 01 - ..." hingga "1228 Reel 15 - ...". Poin 1 permintaan orang tu masih belum diketahui.
-- 19 Nov: gaya poster-frame diluluskan. Poster umum: `D:\CLAUDE\kerja\1228\work\poster_melbourne.jpg` (config `data/poster_melbourne.json`).
-- 20 Nov (v4): 15 reel pendek dianggap kurang konteks. Vlog dipecah semula jadi **10 reel panjang (70 hingga 140 saat)**, setiap satu satu situasi penuh, dipotong terus dari timeline 1228. Pelan dalam `projects/1228/scripts/data/long_plan.json` (julat masa timeline + headline), SFX ikut frasa (`"at"`) dalam `poster_hooks.json` di bawah kunci `L01`..`L10`. Render: `long_reels.py D:/CLAUDE/kerja/1228/work D:/CLAUDE/kerja/1228/preview/reels_long 01 ...`. Output: `D:\CLAUDE\kerja\1228\preview\reels_long\long_NN.mp4` (penuh) dan `long_NN_phone.mp4` (720p untuk telefon). **Pilihan dia: reel ambil konteks penuh, 60 hingga 120 saat, boleh lebih kalau perlu.** Reel poster-frame lama (`reels_poster/`) dan 15 projek CapCut lama dah tak dipakai.
-- Skrip 1228 dalam `projects/1228/scripts/`. Folder kerja penuh dan preview dalam `D:\CLAUDE\kerja\1228\` (dipindah 20 Nov). 10 reel panjang (versi penuh) disalin ke `D:\Video\1228\long_NN.mp4`.
-- Butiran penuh dan lokasi fail: `.claude/handoffs/2026-11-16-capcut-1228.md`.
-- Nota handoff terkini: lihat fail paling baru dalam `.claude/handoffs/`.
+- 24 Dis 2026: aliran video baru = cadang video → dia tanda → satu sampel → dia pinda dalam editor Susun Klip → Claude render semula. Lata Perangin reel 01-04 (`lata-perangin-r01..r04`) dah dalam editor.
+- Status script: `docs/claude/script-video.md`. Projek 1228: `docs/claude/projek-1228.md`.
