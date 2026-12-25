@@ -45,6 +45,14 @@ Tulis `beats/<id>/graphic.html` (serpihan HTML + `<style>`, id unik) **tanpa ani
 
 Kosongkan `needs` dan `note` yang dah selesai.
 
+**Lagu + SFX (pilihan):** `audio.json` dalam projek, dicampur setiap kali cantum (tukar bunyi tak render semula gambar):
+```json
+{"music": {"file": "audio/lagu.wav", "under": 11, "duck": 4, "fade_out": 0.5},
+ "sfx": [{"beat": "buat", "file": "audio/impact.mp3", "word": "dulu", "n": 1, "offset": 0.1, "db": -13}]}
+```
+- `under` = berapa LU lagu bawah suara, `duck` = turun lagi berapa dB masa dia bercakap. `db` = puncak SFX (-13 kuat, -21 halus). SFX jatuh ikut puncak bunyi; `"align": "start"` untuk bunyi panjang macam pen. Tanpa `word` = mula beat.
+- SFX sedia ada: `../media-use/audio/assets/sfx/` (lesen Pixabay). Lagu: fail dia sendiri, atau jana dengan kod dalam repo. Jangan guna fail preview Epidemic Sound (tak berlesen).
+
 ## Cara tunjuk halaman (`cut`, `board`, `edit`)
 - **PC:** `E serve <projek>` di latar belakang, beri `http://localhost:5188/cut` (`/board`, `/edit`). Simpan terus ke fail. Hentikan server bila habis.
 - **Cloud / phone:** `E page <projek> cut` buat satu HTML siap video 480p. Terbitkan sebagai Artifact (peribadi). Dia tekan Simpan / OK, salin teks, tampal dalam chat → simpan ke fail → `E apply <projek> fail.json`. Video panjang tak muat satu halaman: guna PC.

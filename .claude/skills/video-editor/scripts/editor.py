@@ -495,6 +495,86 @@ def cmd_render(a):
     join(p, doc)
 
 
+def loudness(src):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-vn", "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    if r.returncode:
+        die(f"bunyi tak boleh dibaca: {src}")
+    return json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+
+
+def mix_audio(p, doc, tmp):
+    """audio.json (pilihan): lagu bawah suara + SFX yang puncaknya jatuh tepat pada perkataan. Pulang fail bunyi untuk final."""
+    import numpy as np
+    cfg, src = load(p / "audio.json", {}), p / "cut.mp4"
+    if not cfg.get("music") and not cfg.get("sfx"):
+        return src
+    sr = 48000
+
+    def read(f):
+        f = f if Path(f).is_absolute() else p / f
+        if not Path(f).exists():
+            die(f"bunyi tak jumpa: {f}")
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vn", "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True)
+        if r.returncode or not r.stdout:
+            die(f"bunyi rosak: {f}")
+        return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy()
+    db = lambda v: 10 ** (v / 20)
+    n = doc["beats"][-1]["f1"] * sr // FPS
+    voice = read("cut.mp4")[:n]
+    voice = np.pad(voice, ((0, n - len(voice)), (0, 0)))
+    lv = loudness(src)["input_i"]
+    if "inf" not in lv:
+        voice *= db(-14 - float(lv))
+    bed = np.zeros_like(voice)
+    m = cfg.get("music")
+    if m:
+        a = read(m["file"])[int(m.get("start", 0) * sr):]
+        if not len(a):
+            die("lagu: 'start' melepasi hujung fail")
+        li = loudness(p / m["file"])["input_i"]
+        a = np.tile(a, (n // len(a) + 1, 1))[:n] * (db(-14 - m.get("under", 16) - float(li)) if "inf" not in li else 0)
+        # lagu turun masa orang bercakap, naik balik masa dia diam
+        w = sr // 50
+        e = np.sqrt(np.add.reduceat((voice ** 2).mean(1), np.arange(0, n, w)) / w)
+        talk, g, cur = e > db(-32), [], 0.0
+        for x in talk:
+            cur += (float(x) - cur) * (0.35 if x else 0.05)
+            g.append(cur)
+        g = np.interp(np.arange(n), np.arange(len(g)) * w, g)
+        a *= db(-m.get("duck", 5) * g)[:, None]
+        fo = min(n, int(m.get("fade_out", 0.8) * sr))
+        if fo:
+            a[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        bed += a
+    beats = {b["id"]: b for b in doc["beats"]}
+    for x in cfg.get("sfx", []):
+        b = beats.get(x["beat"]) or die(f"sfx: beat {x['beat']} tak wujud")
+        t = 0.0
+        if x.get("word"):
+            hit = [w["s"] for w in b["words"] if norm(w["w"]) == norm(x["word"])]
+            if len(hit) < x.get("n", 1):
+                die(f"sfx: \"{x['word']}\" ke-{x.get('n', 1)} tak disebut dalam beat {x['beat']}")
+            t = hit[x.get("n", 1) - 1]
+        a = read(x["file"])
+        if x.get("dur"):
+            a = a[:int(x["dur"] * sr)]
+            k = min(len(a), sr // 20)
+            a[-k:] *= np.linspace(1, 0, k)[:, None]
+        pk = np.abs(a).max(1)
+        a *= db(x.get("db", -14)) / max(float(pk.max()), 1e-6)
+        i = int((b["f0"] / FPS + t + x.get("offset", 0)) * sr) - (int(pk.argmax()) if x.get("align", "peak") == "peak" else 0)
+        a, i = a[max(0, -i):], max(0, i)
+        a = a[:max(0, n - i)]
+        bed[i:i + len(a)] += a
+    out = Path(tmp) / "mix.wav"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", str(out)],
+                       input=(voice + bed).astype(np.float32).tobytes(), capture_output=True, text=False)
+    if r.returncode:
+        die("campuran bunyi gagal")
+    return out
+
+
 def join(p, doc):
     import numpy as np
     out = p / "final.mp4"
@@ -507,14 +587,13 @@ def join(p, doc):
                 die(f"beat {b['id']} dah lapuk (potongan berubah). Jalankan render tanpa id.")
             rows.append("file '" + f.as_posix().replace("'", "'\\''") + "'")
         lst.write_text("\n".join(rows), encoding="utf-8")
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p / "cut.mp4"), "-vn", "-af",
-                            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
-        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        snd = mix_audio(p, doc, t)
+        m = loudness(snd)
         ln = "anull" if "inf" in m["input_i"] else (
             f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
             f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
-        ff("-f", "concat", "-safe", "0", "-i", lst, "-i", p / "cut.mp4", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-           "-af", ln + ",aresample=48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
+        ff("-f", "concat", "-safe", "0", "-i", lst, "-i", snd, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+           "-af", ln + ",aresample=192000,alimiter=limit=0.8:level=0:attack=2:release=60:latency=1,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
     total = doc["beats"][-1]["f1"]
     if frames_of(out) != total:
         die(f"final {frames_of(out)} frame, patut {total}")
