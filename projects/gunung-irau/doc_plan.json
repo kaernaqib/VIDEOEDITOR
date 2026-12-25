@@ -1,0 +1,2003 @@
+{
+ "project": "gunung-irau",
+ "format": "Siri dokumentari TikTok 5 part, VO ElevenLabs (Daud, narrator Melayu), freeze frame + kad info",
+ "voice": "VbhRlZCHaUh9hxeUyRBD",
+ "model": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "use_speaker_boost": true
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Mount_Irau",
+  "https://www.gunungbagging.com/irau-malaysia/",
+  "https://nst.com.my/lifestyle/jom/2020/08/617972/jom-go-dreamy-trek-through-mossy-forest"
+ ],
+ "outline": {
+  "1": "Permulaan: pickup naik ke Mossy Forest, ladang teh, kabus, taklimat. Ilmu: Irau 2,110 m, sempadan Pahang-Perak, Titiwangsa; suhu turun ~0.6 C setiap 100 m.",
+  "2": "Hutan lumut: boardwalk, tangga, akar. Ilmu: hutan awan (montane cloud forest), kenapa lumut tumbuh, lumut lambat tumbuh balik, jangan pijak.",
+  "3": "Puncak palsu: sampai Mini Irau, semua ingat dah habis. Ilmu: apa itu false summit, beza tinggi Mini Irau vs puncak sebenar (infografik bar).",
+  "4": "Puncak sebenar: akar, tali, CP10 2,089 m, Puncak Gunung Irau 2,110 m, makan di puncak. Ilmu: tanda checkpoint, kenapa denai berlumpur di hutan awan.",
+  "5": "Turun & balik: selfie group, ladang teh petang, pickup, makan malam. Ilmu penutup: permit + malim gunung, bawa turun sampah (leave no trace), ringkasan siri."
+ },
+ "parts": [
+  {
+   "id": "1",
+   "badge": "SIRI 5 PART",
+   "headline": [
+    "EKSPEDISI GUNUNG IRAU",
+    "PART 1: PERMULAAN"
+   ],
+   "music": {
+    "style": "epic",
+    "drop": 7.5,
+    "gain": 0.2,
+    "seed": 3
+   },
+   "beats": [
+    {
+     "vo": "Ni gunung paling tinggi kat Cameron Highlands. Ramai yang daki, ingat dah sampai puncak. Padahal... belum lagi.",
+     "hl": [
+      "tinggi",
+      "puncak",
+      "belum"
+     ],
+     "clips": [
+      [
+       "IMG_7697",
+       0.0,
+       1.7,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7452",
+       14.0,
+       16.5,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7609",
+       1.0,
+       3.0,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7494",
+       0.0,
+       2.5,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7537",
+       0.3,
+       2.5,
+       {
+        "vol": 0.1
+       }
+      ]
+     ],
+     "whoosh": true
+    },
+    {
+     "nat": [
+      "IMG_7338",
+      2.6,
+      6.6,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       2.8,
+       4.6,
+       "Ke mana",
+       "mana"
+      ],
+      [
+       4.6,
+       6.6,
+       "kita hari ni?",
+       "hari"
+      ]
+     ]
+    },
+    {
+     "vo": "Pukul lapan pagi. Kitorang tak naik kereta sendiri. Naik pickup, sebab jalan ke atas sempit, curam, berliku.",
+     "hl": [
+      "lapan",
+      "pickup",
+      "curam"
+     ],
+     "clips": [
+      [
+       "IMG_7340",
+       8.6,
+       10.55
+      ],
+      [
+       "IMG_7341",
+       0.0,
+       2.1
+      ]
+     ],
+     "map_from": 4.0,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5125,
+        101.4045,
+        4200,
+        -40,
+        50
+       ],
+       [
+        4.1,
+        4.515,
+        101.3925,
+        10000,
+        -48,
+        54
+       ]
+      ],
+      "lines": [
+       {
+        "path": "road",
+        "t0": 0.35,
+        "t1": 3.5
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5095,
+         101.4075
+        ],
+        "text": "Kea Farm",
+        "sub": "1,630 m",
+        "t": 0.2,
+        "side": "t",
+        "size": 40
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "1,980 m",
+        "t": 3.0,
+        "side": "t",
+        "size": 40
+       }
+      ]
+     }
+    },
+    {
+     "nat": [
+      "IMG_7351",
+      0.0,
+      1.85,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0.0,
+       1.85,
+       "Tengok ni, diskriminasi",
+       "diskriminasi"
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7351",
+      7.4,
+      8.9,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       7.5,
+       8.8,
+       "Apa aku duduk depan?",
+       "depan"
+      ]
+     ]
+    },
+    {
+     "vo": "Sepanjang jalan, ladang teh je kiri kanan. Kat sini sejuk, lembap, selalu berkabus. Cuaca macam ni lah yang pokok teh suka.",
+     "hl": [
+      "teh",
+      "berkabus",
+      "suka"
+     ],
+     "clips": [
+      [
+       "IMG_7352",
+       1.0,
+       5.0,
+       {
+        "speed": 2
+       }
+      ],
+      [
+       "IMG_7353",
+       4.0,
+       16.0,
+       {
+        "speed": 3
+       }
+      ],
+      [
+       "IMG_7354",
+       4.0,
+       16.0,
+       {
+        "speed": 3
+       }
+      ],
+      [
+       "IMG_7354",
+       16.0,
+       24.0,
+       {
+        "speed": 3
+       }
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7355",
+      1.8,
+      7.0,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       2.0,
+       4.0,
+       "Ni lah daun teh",
+       "teh"
+      ],
+      [
+       4.0,
+       7.0,
+       "daun yang korang hisap",
+       "hisap"
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7355",
+      9.0,
+      12.2,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       9.0,
+       10.0,
+       "sorry sorry",
+       "sorry"
+      ],
+      [
+       10.0,
+       11.0,
+       "salah salah",
+       "salah"
+      ],
+      [
+       11.0,
+       12.2,
+       "my bad",
+       "bad"
+      ]
+     ],
+     "sfx": [
+      [
+       "scratch",
+       9.0,
+       0.35
+      ]
+     ]
+    },
+    {
+     "vo": "Okay, pause kejap. Gunung Irau ni tinggi {2,110|dua ribu seratus sepuluh} meter dari aras laut. Duduk atas sempadan Pahang dan Perak, dalam Banjaran Titiwangsa.",
+     "hl": [
+      "2,110",
+      "Pahang",
+      "Titiwangsa."
+     ],
+     "map": {
+      "cam": [
+       [
+        0,
+        4.52,
+        101.385,
+        9000,
+        -25,
+        62
+       ],
+       [
+        2.9,
+        4.529,
+        101.3652,
+        2700,
+        -55,
+        38
+       ],
+       [
+        5.4,
+        4.529,
+        101.3652,
+        2500,
+        -40,
+        36
+       ],
+       [
+        7.8,
+        4.533,
+        101.368,
+        9000,
+        -8,
+        60
+       ],
+       [
+        11,
+        4.536,
+        101.368,
+        14500,
+        0,
+        66
+       ]
+      ],
+      "lines": [
+       {
+        "path": "border",
+        "t0": 5.6,
+        "t1": 7.6,
+        "color": "dash"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "count": [
+         0,
+         2110,
+         1.4
+        ],
+        "t": 1.75,
+        "side": "t",
+        "size": 54
+       },
+       {
+        "at": [
+         4.553,
+         101.379
+        ],
+        "text": "PAHANG",
+        "t": 7.2,
+        "dot": false,
+        "side": "c",
+        "size": 50
+       },
+       {
+        "at": [
+         4.5215,
+         101.3625
+        ],
+        "text": "PERAK",
+        "t": 7.6,
+        "dot": false,
+        "side": "c",
+        "size": 50
+       },
+       {
+        "at": [
+         4.571,
+         101.367
+        ],
+        "text": "BANJARAN TITIWANGSA",
+        "t": 8.7,
+        "dot": false,
+        "side": "c",
+        "size": 46
+       }
+      ]
+     }
+    },
+    {
+     "vo": "Makin naik, makin tebal kabus. Sampai je kat sini, ni lah pintu masuk dia. Mossy Forest.",
+     "hl": [
+      "kabus",
+      "Mossy",
+      "Forest."
+     ],
+     "clips": [
+      [
+       "IMG_7359",
+       0.0,
+       6.0,
+       {
+        "speed": 3
+       }
+      ],
+      [
+       "IMG_7360",
+       1.0,
+       13.0,
+       {
+        "speed": 3
+       }
+      ],
+      [
+       "IMG_7361",
+       4.5,
+       6.5
+      ],
+      [
+       "IMG_7362",
+       6.0,
+       9.0
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7367",
+      0.4,
+      3.0,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0.5,
+       3.0,
+       "Dah ready ni?",
+       "ready"
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7369",
+      0.5,
+      2.5,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0.6,
+       2.5,
+       "1, 2, 3!",
+       "3!"
+      ]
+     ]
+    },
+    {
+     "vo": "Nak naik Irau, kena ada permit dengan malim gunung. Taklimat dulu, regangan sikit, baru boleh mula jalan.",
+     "hl": [
+      "permit",
+      "malim",
+      "jalan."
+     ],
+     "clips": [
+      [
+       "IMG_7374",
+       2.0,
+       8.0
+      ],
+      [
+       "IMG_7375",
+       0.0,
+       4.0
+      ],
+      [
+       "IMG_7375",
+       6.0,
+       10.0
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7376",
+      0.0,
+      1.9,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0.0,
+       1.8,
+       "Jumpa kat Mini eh",
+       "Mini"
+      ]
+     ]
+    },
+    {
+     "vo": "Satu ilmu sebelum masuk hutan. Setiap kali naik seratus meter, suhu turun lebih kurang {0.6|kosong perpuluhan enam} darjah. Sebab tu atas sana, sejuk dia lain macam. Part dua, kita masuk hutan lumut.",
+     "hl": [
+      "ilmu",
+      "0.6",
+      "sejuk",
+      "lumut."
+     ],
+     "post": 0.9,
+     "freeze": [
+      "IMG_7365",
+      1.5
+     ],
+     "card": {
+      "type": "stats",
+      "kicker": "Ilmu hari ni",
+      "title": "Kenapa makin sejuk?",
+      "rows": [
+       [
+        "-0.6 °C",
+        "setiap naik 100 meter"
+       ],
+       [
+        "±17 °C",
+        "anggaran di puncak, kalau bawah 30 °C"
+       ]
+      ],
+      "dy": 85
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "badge": "SIRI 5 PART",
+   "headline": [
+    "EKSPEDISI GUNUNG IRAU",
+    "PART 2: HUTAN LUMUT"
+   ],
+   "music": {
+    "style": "epic",
+    "drop": 6.5,
+    "gain": 0.2,
+    "seed": 5
+   },
+   "beats": [
+    {
+     "vo": "Hutan ni bukan hutan biasa. Pokok dia berselimut lumut... dan dia hidup dalam awan.",
+     "clips": [
+      [
+       "IMG_7697",
+       0,
+       1.7,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7377",
+       23.5,
+       26,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7491",
+       4.5,
+       7.5,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7698",
+       0,
+       3,
+       {
+        "vol": 0.1
+       }
+      ]
+     ],
+     "hl": [
+      "lumut...",
+      "awan."
+     ],
+     "whoosh": true
+    },
+    {
+     "nat": [
+      "IMG_7607",
+      12.2,
+      16.5,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       12.3,
+       13.3,
+       "Okay kaki?",
+       "kaki"
+      ],
+      [
+       13.5,
+       14.2,
+       "Okay okay",
+       "okay"
+      ],
+      [
+       14.2,
+       15.0,
+       "So far so good",
+       "good"
+      ],
+      [
+       15.0,
+       16.4,
+       "Let's go",
+       "go"
+      ]
+     ]
+    },
+    {
+     "vo": "Kitorang mula masuk. Awal-awal, jalan atas papan je. Senang. Konon.",
+     "clips": [
+      [
+       "IMG_7376",
+       13,
+       15
+      ],
+      [
+       "IMG_7501",
+       0,
+       1.75
+      ],
+      [
+       "IMG_7377",
+       0.5,
+       6
+      ]
+     ],
+     "hl": [
+      "papan",
+      "Konon."
+     ],
+     "map_first": 2.5,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5255,
+        101.38,
+        2600,
+        -50,
+        60
+       ],
+       [
+        2.6,
+        4.527,
+        101.3775,
+        4000,
+        -40,
+        58
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0,
+         0.4
+        ],
+        "t0": 0.3,
+        "t1": 2.4,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "1,980 m",
+        "t": 0.1,
+        "side": "b",
+        "size": 44
+       }
+      ]
+     }
+    },
+    {
+     "nat": [
+      "IMG_7607",
+      25.6,
+      30.2,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       25.6,
+       26.8,
+       "Elok-elok",
+       "elok-elok"
+      ],
+      [
+       26.8,
+       27.9,
+       "video dia goyang",
+       "goyang"
+      ],
+      [
+       27.9,
+       30.1,
+       "dia boleh langgar aku",
+       "langgar"
+      ]
+     ]
+    },
+    {
+     "vo": "Okay, kenapa banyak sangat lumut kat sini? Sebab gunung ni selalu diselubungi awan rendah. Kabus tu bawa air, jadi udara sentiasa lembap. Lumut suka tempat macam ni, sampai dia tumbuh atas batang pokok.",
+     "freeze": [
+      "IMG_7698",
+      1.0
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Ilmu: hutan awan",
+      "title": "Kenapa banyak lumut?",
+      "lines": [
+       "Awan rendah selubungi gunung",
+       "Kabus bawa air, udara lembap",
+       "Lumut tumbuh atas dahan"
+      ]
+     },
+     "hl": [
+      "lumut",
+      "awan",
+      "lembap.",
+      "pokok."
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7378",
+      0.8,
+      5.8,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       1.2,
+       2.6,
+       "Eh adik tak sekolah kan?",
+       "sekolah"
+      ],
+      [
+       4.3,
+       5.7,
+       "Tak sekolah kan hari ni?",
+       "hari"
+      ]
+     ]
+    },
+    {
+     "vo": "Lepas tu baru rasa. Akar berselirat, tangga kayu, tanah licin. Tangan pun kena kerja sekali.",
+     "clips": [
+      [
+       "IMG_7379",
+       3.5,
+       8.5
+      ],
+      [
+       "IMG_7491",
+       0,
+       7.5,
+       {
+        "speed": 1.5
+       }
+      ],
+      [
+       "IMG_7609",
+       0.5,
+       6
+      ]
+     ],
+     "hl": [
+      "Akar",
+      "licin.",
+      "Tangan"
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7701",
+      0.2,
+      1.9,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0.2,
+       1.8,
+       "Satu, dua, tiga. Ada orang?",
+       "orang?"
+      ]
+     ]
+    },
+    {
+     "vo": "Satu pesan. Lumut ni ambil masa lama nak tumbuh balik. Sekali pijak, rosak. Jadi ikut denai, jangan sentuh, jangan cabut. Part tiga, kitorang sampai puncak. Tapi... puncak yang mana?",
+     "freeze": [
+      "IMG_7699",
+      1.0
+     ],
+     "card": {
+      "type": "stats",
+      "kicker": "Ilmu hari ni",
+      "title": "Jaga lumut",
+      "rows": [
+       [
+        "LAMBAT",
+        "nak tumbuh balik lepas rosak"
+       ],
+       [
+        "IKUT DENAI",
+        "jangan pijak, jangan cabut"
+       ]
+      ],
+      "dy": -20
+     },
+     "hl": [
+      "lama",
+      "rosak.",
+      "denai,",
+      "mana?"
+     ],
+     "post": 0.9,
+     "map_from": 10.4,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.526,
+        101.379,
+        4200,
+        -65,
+        45
+       ],
+       [
+        2.8,
+        4.529,
+        101.3695,
+        4200,
+        -55,
+        40
+       ],
+       [
+        6.5,
+        4.529,
+        101.368,
+        5200,
+        -42,
+        42
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0,
+         0.647
+        ],
+        "t0": 0.3,
+        "t1": 2.6,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5296,
+         101.3715
+        ],
+        "text": "Mini Irau",
+        "sub": "puncak?",
+        "t": 2.4,
+        "side": "b",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "puncak?",
+        "t": 3.7,
+        "side": "t",
+        "size": 44
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "badge": "SIRI 5 PART",
+   "headline": [
+    "EKSPEDISI GUNUNG IRAU",
+    "PART 3: PUNCAK PALSU"
+   ],
+   "music": {
+    "style": "folk",
+    "drop": 6.0,
+    "gain": 0.2,
+    "seed": 7
+   },
+   "beats": [
+    {
+     "vo": "Dua jam mendaki. Nampak papan tanda. Semua dah menjerit, sampai! Tapi sebenarnya...",
+     "clips": [
+      [
+       "IMG_7694",
+       0,
+       3,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7692",
+       0,
+       1.8,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7695",
+       0,
+       2.9,
+       {
+        "vol": 0.1
+       }
+      ]
+     ],
+     "hl": [
+      "jam",
+      "sampai!",
+      "sebenarnya..."
+     ],
+     "whoosh": true
+    },
+    {
+     "nat": [
+      "IMG_7691",
+      4.5,
+      10.0,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       4.5,
+       8.0,
+       "puncak ni ni ni",
+       "ni"
+      ],
+      [
+       8.0,
+       10.0,
+       "Mini Irau!",
+       "Irau!"
+      ]
+     ]
+    },
+    {
+     "vo": "Tengok papan tanda ni. Mini Irau. {2,024|Dua ribu dua puluh empat} meter.",
+     "clips": [
+      [
+       "IMG_7691",
+       11.0,
+       15.0
+      ]
+     ],
+     "hl": [
+      "Mini",
+      "2,024"
+     ]
+    },
+    {
+     "vo": "Puncak sebenar, {2,110|dua ribu seratus sepuluh} meter. Lagi {86|lapan puluh enam} meter ke atas. Ni yang orang gunung panggil, puncak palsu. Atau false summit.",
+     "hl": [
+      "2,110",
+      "86",
+      "palsu."
+     ],
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5296,
+        101.3715,
+        2200,
+        -62,
+        38
+       ],
+       [
+        1.9,
+        4.5295,
+        101.371,
+        2400,
+        -58,
+        38
+       ],
+       [
+        4.3,
+        4.529,
+        101.368,
+        3000,
+        -50,
+        40
+       ],
+       [
+        13,
+        4.529,
+        101.3682,
+        3700,
+        -28,
+        42
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0.647,
+         1
+        ],
+        "t0": 5,
+        "t1": 7,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5296,
+         101.3715
+        ],
+        "text": "Mini Irau",
+        "sub": "2,024 m",
+        "t": 0.2,
+        "side": "b",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "",
+        "t": 2.0,
+        "side": "t",
+        "size": 50,
+        "count": [
+         2024,
+         2110,
+         1.2
+        ]
+       },
+       {
+        "at": [
+         4.5268,
+         101.3676
+        ],
+        "text": "+86 m",
+        "sub": "",
+        "t": 5.3,
+        "side": "c",
+        "size": 54,
+        "dot": false,
+        "off": 0,
+        "color": [
+         255,
+         205,
+         90
+        ],
+        "until": 10
+       },
+       {
+        "at": [
+         4.5296,
+         101.3715
+        ],
+        "text": "PUNCAK PALSU",
+        "sub": "",
+        "t": 10.2,
+        "side": "b",
+        "size": 40,
+        "dot": false,
+        "clamp": true,
+        "off": 125,
+        "color": [
+         255,
+         110,
+         110
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "nat": [
+      "IMG_7552",
+      0,
+      2.0,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0,
+       2.0,
+       "Cakap keju!",
+       "keju!"
+      ]
+     ]
+    },
+    {
+     "vo": "Takpe. Bergambar dulu, bendera keluar. Rehat kejap sebelum tolak lagi.",
+     "clips": [
+      [
+       "IMG_7523",
+       0,
+       2.9
+      ],
+      [
+       "IMG_7526",
+       0,
+       2.7
+      ],
+      [
+       "IMG_7528",
+       0,
+       2.0
+      ],
+      [
+       "IMG_7537",
+       0,
+       3.3
+      ]
+     ],
+     "hl": [
+      "bendera",
+      "Rehat"
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7570",
+      0,
+      2.5,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       0,
+       1.0,
+       "40 minit",
+       "40"
+      ],
+      [
+       1.0,
+       2.4,
+       "boleh less daripada sejam",
+       "sejam"
+      ]
+     ]
+    },
+    {
+     "vo": "Kenapa ada puncak palsu? Dari bawah, mata kita nampak bonggol yang paling dekat, bukan yang paling tinggi. Bila sampai atas, baru nampak ada lagi. Jadi masa mendaki, jangan ukur dengan mata. Tengok peta. Part empat, puncak yang betul.",
+     "freeze": [
+      "IMG_7570",
+      1.2
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Ilmu hari ni",
+      "title": "Kenapa ada puncak palsu?",
+      "lines": [
+       "Bonggol dekat nampak paling tinggi",
+       "Sampai atas, baru nampak ada lagi",
+       "Rujuk peta / GPS, bukan mata"
+      ],
+      "dy": 125
+     },
+     "hl": [
+      "dekat,",
+      "mata.",
+      "peta.",
+      "betul."
+     ],
+     "post": 0.9
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "badge": "SIRI 5 PART",
+   "headline": [
+    "EKSPEDISI GUNUNG IRAU",
+    "PART 4: PUNCAK SEBENAR"
+   ],
+   "music": {
+    "style": "epic",
+    "drop": 4.5,
+    "gain": 0.2,
+    "seed": 11
+   },
+   "beats": [
+    {
+     "nat": [
+      "IMG_7450",
+      7.4,
+      12.2,
+      {
+       "vol": 1.4,
+       "look": "near"
+      }
+     ],
+     "subs": [
+      [
+       7.5,
+       9.4,
+       "Tangan kotor",
+       "kotor"
+      ],
+      [
+       9.4,
+       12.2,
+       "kaki barai",
+       "barai"
+      ]
+     ]
+    },
+    {
+     "vo": "{86|Lapan puluh enam} meter je lagi. Tapi ni lah bahagian paling susah.",
+     "clips": [
+      [
+       "IMG_7442",
+       0.5,
+       3.0
+      ],
+      [
+       "IMG_7452",
+       14.0,
+       16.5
+      ]
+     ],
+     "hl": [
+      "86",
+      "susah."
+     ],
+     "whoosh": true
+    },
+    {
+     "vo": "Denai lepas Mini Irau lain macam. Akar besar, lubang lumpur, cerun curam. Satu langkah salah, kasut tenggelam.",
+     "clips": [
+      [
+       "IMG_7440",
+       3,
+       8
+      ],
+      [
+       "IMG_7441",
+       0.5,
+       4.5
+      ],
+      [
+       "IMG_7442",
+       3.0,
+       6.4
+      ],
+      [
+       "IMG_7443",
+       0,
+       2.5
+      ]
+     ],
+     "hl": [
+      "Akar",
+      "lumpur,",
+      "tenggelam."
+     ]
+    },
+    {
+     "vo": "Ada bahagian, kena pegang tali. Seorang demi seorang. Tunggu yang depan lepas dulu.",
+     "clips": [
+      [
+       "IMG_7452",
+       6,
+       12
+      ],
+      [
+       "IMG_7452",
+       16,
+       21.5
+      ]
+     ],
+     "hl": [
+      "tali.",
+      "seorang."
+     ]
+    },
+    {
+     "vo": "Kenapa tanah kat sini sentiasa basah? Hutan awan dapat air bukan dari hujan je, tapi dari kabus yang melekat kat daun dan lumut. Air tu menitis ke tanah, hari-hari. Sebab tu denai Irau jarang kering.",
+     "freeze": [
+      "IMG_7452",
+      9.0
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Ilmu: air dari kabus",
+      "title": "Kenapa denai berlumpur?",
+      "lines": [
+       "Kabus melekat pada daun & lumut",
+       "Air menitis ke tanah setiap hari",
+       "Denai jarang kering"
+      ]
+     },
+     "hl": [
+      "basah?",
+      "kabus",
+      "kering."
+     ]
+    },
+    {
+     "vo": "Pukul dua belas dua puluh tiga. {CP10|C P sepuluh}. {2,089|Dua ribu lapan puluh sembilan} meter. {21|Dua puluh satu} meter je lagi.",
+     "clips": [
+      [
+       "IMG_7494",
+       0,
+       3.5
+      ],
+      [
+       "IMG_7494",
+       6.5,
+       12
+      ]
+     ],
+     "hl": [
+      "2,089",
+      "21"
+     ],
+     "map_from": 5.8,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.5286,
+        101.3668,
+        1900,
+        -50,
+        36
+       ],
+       [
+        4.2,
+        4.5289,
+        101.3657,
+        2000,
+        -35,
+        36
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         0.91,
+         1
+        ],
+        "t0": 1.9,
+        "t1": 3.1,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5286,
+         101.3669
+        ],
+        "text": "CP10",
+        "sub": "2,089 m",
+        "t": 0.1,
+        "side": "b",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "",
+        "t": 1.6,
+        "side": "t",
+        "size": 50,
+        "count": [
+         2089,
+         2110,
+         0.8
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "nat": [
+      "IMG_7450",
+      4.0,
+      7.4,
+      {
+       "vol": 1.4,
+       "look": "near"
+      }
+     ],
+     "subs": [
+      [
+       4.0,
+       5.2,
+       "Sampai ke puncak",
+       "puncak"
+      ],
+      [
+       5.2,
+       7.4,
+       "puncak Irau!",
+       "Irau!"
+      ]
+     ],
+     "sfx": [
+      [
+       "boom",
+       4.0,
+       0.45
+      ]
+     ]
+    },
+    {
+     "vo": "Pukul dua belas tiga puluh tujuh. Puncak Gunung Irau. Atap Cameron Highlands.",
+     "clips": [
+      [
+       "IMG_7450",
+       7.9,
+       11.3,
+       {
+        "speed": 0.58,
+        "look": "near"
+       }
+      ]
+     ],
+     "hl": [
+      "Puncak",
+      "Atap"
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7450",
+      0,
+      2.9,
+      {
+       "vol": 1.4,
+       "look": "cine"
+      }
+     ],
+     "subs": [
+      [
+       0,
+       2.9,
+       "Loading dulu guys",
+       "loading"
+      ]
+     ]
+    },
+    {
+     "vo": "Ilmu part ni. {A.S.L|A S L} kat papan tu maksudnya above sea level. Tinggi dari aras laut. {2,110|Dua ribu seratus sepuluh} meter tu, hampir lima kali tinggi Menara Berkembar Petronas. Part lima, kitorang turun balik.",
+     "freeze": [
+      "IMG_7450",
+      6.5
+     ],
+     "hl": [
+      "sea",
+      "2,110",
+      "Petronas.",
+      "turun"
+     ],
+     "post": 0.9,
+     "map_from": 7.2,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.529,
+        101.3652,
+        2500,
+        -60,
+        34
+       ],
+       [
+        5.7,
+        4.529,
+        101.3652,
+        3000,
+        -25,
+        36
+       ],
+       [
+        8.8,
+        4.5265,
+        101.3725,
+        7000,
+        -12,
+        50
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         1,
+         0
+        ],
+        "t0": 5.9,
+        "t1": 8.4,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "2,110 m",
+        "t": 0.2,
+        "side": "t",
+        "size": 54
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "4.7 x Menara Petronas",
+        "sub": "",
+        "t": 2.2,
+        "side": "b",
+        "size": 42,
+        "dot": false,
+        "clamp": true,
+        "off": 60,
+        "color": [
+         255,
+         205,
+         90
+        ],
+        "until": 5.8
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "",
+        "t": 8.0,
+        "side": "b",
+        "size": 44
+       }
+      ]
+     },
+     "look": "near"
+    }
+   ],
+   "look": "moody",
+   "level": "terang"
+  },
+  {
+   "id": "5",
+   "badge": "SIRI 5 PART",
+   "headline": [
+    "EKSPEDISI GUNUNG IRAU",
+    "PART 5: TURUN & BALIK"
+   ],
+   "music": {
+    "style": "folk",
+    "drop": 5.5,
+    "gain": 0.2,
+    "seed": 13
+   },
+   "beats": [
+    {
+     "vo": "Orang kata, sampai puncak baru separuh perjalanan. Hari ni kitorang faham kenapa.",
+     "clips": [
+      [
+       "IMG_7414",
+       0,
+       2.2,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7435",
+       0,
+       2.7,
+       {
+        "vol": 0.1
+       }
+      ],
+      [
+       "IMG_7451",
+       3,
+       6,
+       {
+        "vol": 0.1
+       }
+      ]
+     ],
+     "hl": [
+      "separuh",
+      "faham"
+     ],
+     "whoosh": true
+    },
+    {
+     "nat": [
+      "IMG_7404",
+      0,
+      2.2,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": []
+    },
+    {
+     "nat": [
+      "IMG_7407",
+      0,
+      2.6,
+      {
+       "vol": 1.4
+      }
+     ],
+     "subs": [
+      [
+       1.6,
+       2.6,
+       "Selfie sekali bang",
+       "selfie"
+      ]
+     ]
+    },
+    {
+     "vo": "Turun ikut jalan sama. Lutut mula bergetar. Tapi group ni, takde siapa kena tinggal.",
+     "clips": [
+      [
+       "IMG_7408",
+       0,
+       2.0
+      ],
+      [
+       "IMG_7414",
+       0,
+       2.2
+      ],
+      [
+       "IMG_7424",
+       0,
+       3.1
+      ],
+      [
+       "IMG_7435",
+       0,
+       2.7
+      ]
+     ],
+     "hl": [
+      "Lutut",
+      "tinggal."
+     ],
+     "map_first": 2.9,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.529,
+        101.3665,
+        3200,
+        -40,
+        42
+       ],
+       [
+        2.9,
+        4.527,
+        101.3725,
+        7000,
+        -30,
+        50
+       ]
+      ],
+      "lines": [
+       {
+        "path": "trail",
+        "range": [
+         1,
+         0
+        ],
+        "t0": 0.2,
+        "t1": 2.5,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "2,110 m",
+        "t": 0,
+        "side": "t",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "",
+        "t": 2.0,
+        "side": "b",
+        "size": 44
+       }
+      ]
+     }
+    },
+    {
+     "vo": "Kenapa turun lagi penat untuk lutut? Masa turun, otot paha jadi brek. Setiap langkah, lutut tahan berat badan yang menolak ke bawah. Jadi, langkah pendek, lutut bengkok sikit, dan guna tongkat kalau ada.",
+     "freeze": [
+      "IMG_7440",
+      4.0
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Ilmu: teknik turun",
+      "title": "Jaga lutut masa turun",
+      "lines": [
+       "Langkah pendek",
+       "Lutut bengkok sikit",
+       "Guna tongkat kalau ada"
+      ],
+      "dy": 60
+     },
+     "hl": [
+      "lutut?",
+      "brek.",
+      "tongkat"
+     ]
+    },
+    {
+     "vo": "Petang, baru keluar hutan. Ladang teh yang pagi tadi berkabus, sekarang dah terang.",
+     "clips": [
+      [
+       "IMG_7451",
+       3,
+       15,
+       {
+        "speed": 2
+       }
+      ],
+      [
+       "IMG_7451",
+       28,
+       34,
+       {
+        "speed": 2
+       }
+      ]
+     ],
+     "hl": [
+      "teh",
+      "terang."
+     ]
+    },
+    {
+     "vo": "Naik pickup balik. Dan malam tu, makan macam tak pernah makan.",
+     "clips": [
+      [
+       "IMG_7451",
+       36.5,
+       39.9
+      ],
+      [
+       "IMG_7453",
+       0,
+       3
+      ]
+     ],
+     "hl": [
+      "pickup",
+      "makan."
+     ]
+    },
+    {
+     "nat": [
+      "IMG_7453",
+      4.5,
+      9.0,
+      {
+       "vol": 1.2
+      }
+     ],
+     "subs": []
+    },
+    {
+     "vo": "Nak naik Irau? Ingat tiga benda. Satu, kena ada permit dan malim gunung. Dua, bawa turun semua sampah. Tiga, ikut denai, jaga lumut. Tu lah siri Gunung Irau. Gunung mana kitorang patut naik lepas ni? Komen kat bawah.",
+     "freeze": [
+      "IMG_7453",
+      0.5
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Sebelum korang pergi",
+      "title": "Nak naik Irau?",
+      "lines": [
+       "1. Permit + malim gunung",
+       "2. Bawa turun semua sampah",
+       "3. Ikut denai, jaga lumut"
+      ],
+      "dy": 60
+     },
+     "hl": [
+      "permit",
+      "sampah.",
+      "lumut.",
+      "Komen"
+     ],
+     "post": 1.2,
+     "map_from": 10.75,
+     "map": {
+      "cam": [
+       [
+        0,
+        4.514,
+        101.398,
+        7000,
+        -45,
+        50
+       ],
+       [
+        6.6,
+        4.5175,
+        101.3865,
+        14000,
+        -25,
+        58
+       ]
+      ],
+      "lines": [
+       {
+        "path": "road",
+        "range": [
+         0,
+         1
+        ],
+        "t0": 0.2,
+        "t1": 2.1,
+        "color": "cyan"
+       },
+       {
+        "path": "trail",
+        "range": [
+         0,
+         1
+        ],
+        "t0": 2.1,
+        "t1": 3.8,
+        "color": "gold"
+       }
+      ],
+      "labels": [
+       {
+        "at": [
+         4.5095,
+         101.4075
+        ],
+        "text": "Kea Farm",
+        "sub": "",
+        "t": 0.05,
+        "side": "t",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5242,
+         101.3818
+        ],
+        "text": "Mossy Forest",
+        "sub": "",
+        "t": 1.9,
+        "side": "r",
+        "size": 44
+       },
+       {
+        "at": [
+         4.5289763,
+         101.3651747
+        ],
+        "text": "Gunung Irau",
+        "sub": "2,110 m",
+        "t": 3.6,
+        "side": "t",
+        "size": 44
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
