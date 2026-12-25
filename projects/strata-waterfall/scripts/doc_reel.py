@@ -407,6 +407,65 @@ def run_jobs(jobs):
             one(j)
 
 
+# ------------------------------------------------------------------ audio
+def _load(path, n, af="anull"):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-af", af, "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"],
+                         check=True, stdin=subprocess.DEVNULL, capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32).reshape(-1, 2)[:n]
+    return np.pad(a, ((0, n - len(a)), (0, 0))).astype(np.float32)
+
+
+def _db(a):
+    return 20 * math.log10(max(1e-6, float(np.sqrt(np.mean(a ** 2)))))
+
+
+def mix_voice_first(base, vow, mus, fxw, out, n, vo_place, under, gap):
+    """Suara di depan. Paras muzik diukur, bukan diagak: 'under' dB bawah suara masa VO, 'gap' dB bawah suara masa tiada VO.
+    Muzik juga dikurangkan pada 1.2-4.5 kHz (kawasan sebutan) masa VO. Tiada loudnorm dinamik (dia yang naikkan muzik balik)."""
+    vo = _load(vow, n, "highpass=f=85,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3300:t=q:w=0.9:g=3,"
+                       "acompressor=threshold=0.09:ratio=3:attack=6:release=120:makeup=1.6,deesser=i=0.25")
+    m, mcut = _load(mus, n), _load(mus, n, "equalizer=f=2400:t=q:w=0.7:g=-7,equalizer=f=500:t=q:w=1:g=-3")
+    amb, fx = _load(base, n), _load(fxw, n)
+    on = np.zeros(n, np.float32)
+    for at, au in vo_place:
+        on[max(0, round((at - 0.25) * SR)): min(n, round(at * SR) + len(au) + round(0.15 * SR))] = 1
+    k = round(0.3 * SR)
+    c = np.cumsum(np.concatenate([np.repeat(on[:1], k // 2), on, np.repeat(on[-1:], k - k // 2)]))
+    env = ((c[k:] - c[:-k]) / k)[:n, None]
+    speech = np.abs(vo).max(1) > 0.02
+    ref = _db(vo[speech])
+    act = on > 0
+    # muzik diratakan ikut tetingkap 3 s supaya chorus tak tiba-tiba menenggelamkan suara
+    w = 3 * SR
+    p = np.cumsum(np.concatenate([[0.0], (m.astype(np.float64) ** 2).mean(1)]))
+    lo = np.clip(np.arange(n) - w // 2, 0, n); hi = np.clip(np.arange(n) + w // 2, 0, n)
+    rms = np.sqrt((p[hi] - p[lo]) / np.maximum(1, hi - lo))[:, None]
+    rms = np.maximum(rms, 0.3 * float(np.sqrt(np.mean(m ** 2))))
+    g_on, g_off = 10 ** ((ref - under) / 20) / rms, 10 ** ((ref - gap) / 20) / rms
+    music = m * (g_off * (1 - env)) + mcut * (g_on * env)
+    # bunyi asal: masa VO sekurang-kurangnya 22 dB bawah suara; masa NAT ikut asal, dihadkan 3 dB bawah suara
+    ga = 1.0
+    if act.any():
+        ga = min(1.0, 10 ** ((ref - 22 - _db(amb[act])) / 20))
+    off = ~act
+    gn = 10 ** ((ref - 3 - _db(amb[off])) / 20) if off.any() else 1.0
+    amb = amb * (ga * env + min(gn, 2.5) * (1 - env))
+    fx = fx * (0.18 * env + 0.45 * (1 - env))
+    y = vo + music.astype(np.float32) + amb.astype(np.float32) + fx.astype(np.float32)
+    tmp = out + ".f32"
+    y.astype(np.float32).tofile(tmp)
+    src = ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", tmp]
+    g = 0.0
+    lim = "aresample=192000,alimiter=limit=0.79:attack=3:release=60:level=0,aresample=48000"
+    for _ in range(3):      # gain tetap sampai -14 LUFS
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *src, "-af", f"volume={g:.2f}dB,{lim},ebur128", "-f", "null", "-"],
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL).stderr
+        g += -14.0 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    run(["ffmpeg", "-y", "-v", "error", *src, "-af", f"volume={g:.2f}dB,{lim},atrim=end_sample={n}", "-c:a", "pcm_s16le", out])
+    os.remove(tmp)
+    print(f"suara {ref:.1f} dB | muzik masa VO {_db(music[act]) - ref:+.1f} dB | bunyi asal masa VO {_db(amb[act]) - ref:+.1f} dB | gain {g:+.1f}")
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser()
@@ -438,6 +497,7 @@ def main():
         jobs.append((fn, args))
     t = 0.0
     parts, caps, vo_place, events = [], [], [], []
+    cards = []   # kad atas klip bergerak: (png, mula, tamat)
     k = 0
     dlook, level = {"moody": "wide", "none": "none", "natural": "natural"}.get(part.get("look"), "cine"), part.get("level", "terang")
 
@@ -473,6 +533,10 @@ def main():
                 add_map(b["map"], nf_total, t)
             else:
                 clips = b["clips"]
+                if b.get("card"):
+                    cp = os.path.join(work, f"card{i}.png"); make_card(b["card"], cp)
+                    cards.append((cp, t + float(b.get("card_at", 0.3)), t + nf_total / FPS - 0.15))
+                    events.append(("whoosh", t + float(b.get("card_at", 0.3)), 0.3))
                 lens = [(c[2] - c[1]) / float((c[3] if len(c) > 3 else {}).get("speed", 1.0)) for c in clips]
                 L = sum(lens)
                 nf_all = nf_total
@@ -542,22 +606,21 @@ def main():
     fxw = os.path.join(work, "sfx.wav")
     sfx.track(events, total, fxw)
     mix = os.path.join(work, "mix.wav")
-    g = float(mu.get("gain", 0.22))
-    run(["ffmpeg", "-y", "-v", "error", "-i", base, "-i", vow, "-i", mus, "-i", fxw, "-filter_complex",
-         f"[1:a]aformat=channel_layouts=stereo,asplit=2[vo][key];"
-         f"[2:a]aresample=48000,volume={g}[m];"
-         f"[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
-         f"[0:a]volume=0.9[amb];[3:a]volume=0.5[fx];[vo]volume=1.0[v1];"
-         f"[amb][v1][md][fx]amix=inputs=4:duration=first:normalize=0,"
-         f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.75:attack=3:release=60:level=0,aresample=48000,atrim=end_sample={n}",
-         "-c:a", "pcm_s16le", mix])
+    mix_voice_first(base, vow, mus, fxw, mix, n, vo_place, float(mu.get("under", 17)), float(mu.get("gap", 8)))
 
     # 4) video + teks
     ass = os.path.join(work, "text.ass")
     caps = [(c[0], min(c[1], caps[n + 1][0]) if n + 1 < len(caps) else c[1], *c[2:]) for n, c in enumerate(caps)]  # tak bertindih
     build_ass(ass, part, caps, total)
     vid = os.path.join(work, "video.mp4")
-    run(["ffmpeg", "-y", "-v", "error", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS}", "-an",
+    inp, fc, last = [], "", "0:v"
+    for q, (cp, c0, c1) in enumerate(cards):
+        inp += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total:.3f}", "-i", cp]
+        fc += (f"[{q + 1}:v]format=rgba,fade=t=in:st={c0:.3f}:d=0.25:alpha=1,fade=t=out:st={c1 - 0.25:.3f}:d=0.25:alpha=1[k{q}];"
+               f"[{last}][k{q}]overlay=x=(W-w)/2:y='(H-h)/2-170+max(0,({c0:.3f}+0.35-t))*160':enable='between(t,{c0:.3f},{c1:.3f})':format=auto[o{q}];")
+        last = f"o{q}"
+    fc += f"[{last}]ass={ass}:fontsdir={FONTS}[v]"
+    run(["ffmpeg", "-y", "-v", "error", "-i", base, *inp, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(round(total * FPS)), "-an",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", vid])
     run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out])
