@@ -16,6 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import render_reel as R  # noqa: E402
 import doc_cards  # noqa: E402
+import grade_lut  # noqa: E402
 stylefx = R.stylefx
 W, H, FPS, SR = R.W, R.H, R.FPS, 48000
 D = os.path.join(HERE, "..")
@@ -136,7 +137,7 @@ def freeze_vf(sg, d):
         base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
     z = f"1+0.06*t/{d:.2f}"
     return ",".join([base, f"scale=w='trunc({W}*({z})/2)*2':h='trunc({H}*({z})/2)*2':eval=frame", f"crop={W}:{H}",
-                     *(["eq=" + sg["eq"]] if sg.get("eq") else []), "eq=brightness=-0.13:saturation=0.7:contrast=1.05",
+                     *(["eq=" + sg["eq"]] if sg.get("eq") else []), "eq=brightness=-0.07:saturation=0.92:contrast=1.03" if GRADE else "eq=brightness=-0.13:saturation=0.7:contrast=1.05",
                      "drawbox=c=white@0.9:t=fill:enable='lt(t,0.08)'", "setsar=1", f"fps={FPS}", "format=yuv420p"])
 
 
@@ -160,14 +161,21 @@ def fx_vf(sg, d):
     return f
 
 
+GRADE = None  # folder LUT (grade_lut.py) bila spesifikasi ada "grade"
+
+
 def render_seg(sg, src, work):
     d = seglen(sg)
+    gm = grade_lut.meta(os.path.join(src, sg["src"])) if GRADE else None
     if sg.get("freeze") is not None:
         vf = freeze_vf(sg, d)
     else:
         vf, _ = R.seg_filter(sg)
     extra = fx_vf(sg, d)
     if extra: vf = vf + "," + ",".join(extra)
+    if GRADE:
+        vf = (grade_lut.TO709 if sg.get("freeze") is not None else
+              grade_lut.vf(GRADE, gm, "" if sg.get("fit") else f"{W}:{H}:force_original_aspect_ratio=increase")) + "," + vf
     p = os.path.join(work, "seg", h(sg["src"], sg["in"], sg["out"], sg.get("freeze"), vf, sg.get("vol", 1), sg.get("mute")) + ".mp4")
     if os.path.exists(p):
         return p
@@ -175,7 +183,7 @@ def render_seg(sg, src, work):
     inp = os.path.join(src, sg["src"])
     if sg.get("freeze") is not None:
         png = p[:-4] + ".png"
-        R.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, "-frames:v", "1", png])
+        R.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, *(["-vf", grade_lut.rgb(GRADE, gm) + ",format=rgb24"] if GRADE else []), "-frames:v", "1", png])
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", png,
                "-f", "lavfi", "-t", f"{d:.3f}", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
                "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
@@ -304,6 +312,10 @@ def cue_music(cfg, bstarts, dur):
 
 def main(spec_p, src, work, out):
     S = json.load(open(spec_p, encoding="utf-8"))
+    global GRADE
+    if S.get("grade"):  # nama folder ikut isi skrip + kekuatan, jadi segmen lama tak terpakai bila grade berubah
+        GRADE = os.path.join(work, "lut_" + h(open(grade_lut.__file__).read(), S["grade"]))
+        if not os.path.exists(os.path.join(GRADE, "hlg.cube")): grade_lut.build(GRADE, float(S["grade"]))
     work = os.path.abspath(work); os.makedirs(work, exist_ok=True)
     clips_js = json.load(open(os.path.join(D, "data", "clips.json"), encoding="utf-8"))
     probe = {c["path"]: c for c in clips_js}

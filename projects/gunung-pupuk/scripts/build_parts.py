@@ -7,7 +7,7 @@ FT = sys.argv[1]
 P1 = json.load(open(os.path.join(D, "part1.json")))
 CL = {c["id"]: c for c in json.load(open(os.path.join(D, "..", "clips.json")))}
 SUB = json.load(open(os.path.join(D, "subs.json")))
-N = "brightness=0.03:gamma=1.3:saturation=1.05"
+N = "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
 DARK = "contrast=1.15:gamma=1.4:brightness=-0.01:saturation=1.05"
 NWS = "Sumber: National Weather Service (Amerika Syarikat)"
 
@@ -92,7 +92,7 @@ PARTS = {
  V("Masa turun, baru kitorang nampak, apa yang kitorang lalu dalam gelap tadi. Satu hutan... penuh *lumut*. Tengok *{Part 4|part four}*.", ["P060", 0, None], ["P070", 5.0, None],
    cards=[C("Tengok", ["pill", "BERSAMBUNG"], ["title", "TENGOK PART 4 LEPAS NI →"])], pad=1.8)]),
 4: ("Hutan yang tak boleh dipijak", ["JANGAN PIJAK", "BENDA HIJAU", "NI!"], [0, 5, 8], [
- V("Dalam hutan ni, ada satu benda yang korang *tak boleh pijak*. Nampak macam karpet. Tapi sebenarnya... dia *hidup*.", ["P070", 4.0, None], ["P086", 0, None], ["P084", 3.0, None]),
+ V("Dalam hutan ni, ada satu benda yang korang *tak boleh pijak*. Nampak macam karpet. Tapi sebenarnya... dia *hidup*.", ["P070", 4.0, None], ["P084", 3.0, None], ["P086", 0, None]),
  V("Ni Gunung *Bubu*, di Gerik. Pukul lapan setengah pagi, kitorang mula turun. Tapi biasalah, nak masuk *frame* dulu.", ["P060", 1.0, None], ["P061", 10.0, None]),
  T(["P061", 29.8, 35.8, {"sfx": [[33.4, "boing"]]}]),
  V("Malam tadi, kitorang dah lalu sini. Masa tu *gelap*, dan papan tanda dia, dah bagi *amaran*.", ["P048", 3.0, None, {"eq": N}], ["P048", 9.0, None, {"eq": N}]),
@@ -154,7 +154,7 @@ for n, (title, hook, drops, beats) in PARTS.items():
             if len(c) < 4: c.append({})
             c[3]["vol"] = round(float(10 ** (np.clip(-21 - loud(c[0], q), -8, 11) / 20)), 2)
     S = {k: P1[k] for k in ("of", "series", "voice", "model", "voice_settings")}
-    S.update(part=n, title=f"Part {n}: {title}", hook=hook, hook_end=5.5,
+    S.update(part=n, title=f"Part {n}: {title}", hook=hook, hook_end=5.5, grade=1.0,
              music={"gain": 0.22, "vo_duck": 0.18, "speech_duck": 0.14, "file": "$PUPUK_MUSIC", "cues": "auto", "drop_at": 61.78, "drops": drops, **({"full": 12.0} if n == 3 else {})}, beats=beats)
     json.dump(S, open(os.path.join(D, f"part{n}.json"), "w"), ensure_ascii=False, indent=1)
     print(n, "aksara VO", sum(len(b.get("vo", "")) for b in beats))

@@ -38,3 +38,4 @@ Lagu mesti ~15 dB bawah suara bila narator ATAU orang dalam video bercakap: `vo_
 - Lagu Part 2-5: `"cues": "auto"` + `drops` (beat yang kena drop). Ukur dulu guna `REMIX=ukur`; lagu mesti sekurang-kurangnya ~15 dB bawah suara.
 - Elak: klip orang bersandar atas lumut (bercanggah dengan mesej Part 4), P046 9-19 s (skrin hampir gelap), freeze lebih ~6 s.
 - Sumber tambahan: makan lepas hiking = ISSN nutrient timing 2017 (PMC5596471).
+- **Warna (dia minta 25 Dis: hijau cantik, nampak premium):** `"grade": 1.0` dalam spesifikasi guna `scripts/grade_lut.py`. Sebahagian klip ialah HDR HLG (kebanyakannya Part 5) dan perlu LUT `hlg`; sebelum ini tak ditukar, jadi nampak pudar. Sampel = Part 4, tunggu kelulusan sebelum render part lain (termasuk Part 1 semula).
