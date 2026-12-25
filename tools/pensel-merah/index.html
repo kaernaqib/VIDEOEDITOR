@@ -1,21 +1,21 @@
-<!doctype html><meta charset=utf-8><style>
+<!doctype html><meta charset=utf-8><style>:root{--bg:#e31b27;--kotak:#6b0d0d;--glow:rgba(255,90,90,.28);--gelap:rgba(95,0,8,.55);--kad1:#64120f;--kad2:#3f0705;--aksen:#d3141f}
 @font-face{font-family:N;font-weight:900;src:url(/node_modules/@fontsource/noto-sans/files/noto-sans-latin-900-normal.woff2)}
 @font-face{font-family:N;font-weight:600;src:url(/node_modules/@fontsource/noto-sans/files/noto-sans-latin-600-normal.woff2)}
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:N;color:#fff;background:#e31b27}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:N;color:#fff;background:var(--bg)}
 #bg{position:absolute;inset:-60px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 34px,rgba(0,0,0,.045) 34px 68px)}
-#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,90,90,.28),transparent 55%),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(95,0,8,.55) 115%)}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,var(--glow),transparent 55%),radial-gradient(ellipse at 50% 45%,transparent 45%,var(--gelap) 115%)}
 .sc{position:absolute;inset:0}.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.12;white-space:nowrap}
-.k{display:inline-block;background:#6b0d0d;border-radius:16px;padding:6px 30px 10px}
+.k{display:inline-block;background:var(--kotak);border-radius:16px;padding:6px 30px 10px}
 .pic{position:absolute;left:110px;width:860px;height:600px;background:#fff;border-radius:44px;box-shadow:0 22px 50px rgba(70,0,0,.35)}
 .pic svg{position:absolute;inset:0;overflow:visible}
-.stamp{position:absolute;font-weight:900;background:#6b0d0d;border:9px solid #fff;border-radius:22px;padding:4px 40px 10px;font-size:104px;white-space:nowrap;box-shadow:0 14px 34px rgba(50,0,0,.45)}
+.stamp{position:absolute;font-weight:900;background:var(--kotak);border:9px solid #fff;border-radius:22px;padding:4px 40px 10px;font-size:104px;white-space:nowrap;box-shadow:0 14px 34px rgba(50,0,0,.45)}
 #sub{position:absolute;top:1440px;left:120px;right:120px;text-align:center;font-weight:600;font-size:45px;line-height:1.4}
 #disc{position:absolute;top:1650px;width:100%;text-align:center;font-weight:600;font-size:25px;opacity:.85}
 #bar{position:absolute;left:80px;right:80px;top:1846px;height:9px;border-radius:9px;background:#ffffff44}#bar i{display:block;height:100%;border-radius:9px;background:#fff}
 #card{position:absolute;left:90px;top:480px;width:900px;height:590px;border-radius:40px;background:#fff;color:#1b1b1b;overflow:hidden;box-shadow:0 26px 60px rgba(60,0,0,.45)}
-#card .l{position:absolute;left:0;top:0;bottom:0;width:310px;background:linear-gradient(#64120f,#3f0705);text-align:center;color:#fff;font-weight:900;font-size:29px;letter-spacing:3px;line-height:1.35}
+#card .l{position:absolute;left:0;top:0;bottom:0;width:310px;background:linear-gradient(var(--kad1),var(--kad2));text-align:center;color:#fff;font-weight:900;font-size:29px;letter-spacing:3px;line-height:1.35}
 #card .l img{display:block;width:250px;height:323px;object-fit:cover;margin:56px 30px 34px;border-radius:24px;border:5px solid #fff}
 #card .r{position:absolute;left:350px;top:66px;right:20px}
-#btn{position:absolute;left:250px;width:580px;top:1160px;background:#fff;color:#d3141f;border-radius:80px;text-align:center;font-weight:900;font-size:50px;padding:24px;box-shadow:0 14px 34px rgba(60,0,0,.35)}
+#btn{position:absolute;left:250px;width:580px;top:1160px;background:#fff;color:var(--aksen);border-radius:80px;text-align:center;font-weight:900;font-size:50px;padding:24px;box-shadow:0 14px 34px rgba(60,0,0,.35)}
 </style><div id=bg></div><div id=vg></div><div id=root></div><div id=sub></div><div id=disc></div><div id=bar><i></i></div>
-<script src="/node_modules/roughjs/bundled/rough.js"></script><script src="/job.js"></script><script src="/scenes.js"></script><script src="/engine.js"></script>
+<script src="/node_modules/roughjs/bundled/rough.js"></script><script src="/job.js"></script><script src="/lukisan.js"></script><script src="/scenes.js"></script><script src="/engine.js"></script>

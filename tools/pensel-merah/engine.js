@@ -2,6 +2,7 @@
 const NS='http://www.w3.org/2000/svg',gen=rough.generator(),$=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
 const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-C(x),3),back=x=>{x=C(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const anims=[],tone={red:'#d3202b',gray:'#9a9a9a',dark:'#3a3a3a',skin:'#d9d9d9'},base={red:'#ef4a50',gray:'#e4e4e4',dark:'#5a5a5a',skin:'#fafafa',white:'#fff'};
+const TH=JOB.theme||{};for(const k in TH.css||{})document.documentElement.style.setProperty('--'+k,TH.css[k]);Object.assign(tone,TH.tone);Object.assign(base,TH.base);const PEN=TH.pen||'#c8101c',PENG=TH.penGaris||'#8d1016';
 let seed=7;
 function drawing(svg,shapes,t0,dur){ // lukis strok demi strok dengan pen
   const segs=[];
@@ -15,7 +16,7 @@ function drawing(svg,shapes,t0,dur){ // lukis strok demi strok dengan pen
       e.setAttribute('d',m);e.setAttribute('fill','none');e.setAttribute('stroke',p.stroke);e.setAttribute('stroke-width',p.strokeWidth);e.setAttribute('stroke-linecap','round');g.append(e);
       const L=e.getTotalLength();if(L<.5){e.remove();continue}e.style.strokeDasharray=L+' '+(L+9);segs.push({e,L,w:L*(s.s||1)*(hatch?.12:1),s,b:first?b:null});first=false}}}
   let tot=0;for(const q of segs){q.a=tot;tot+=q.w}
-  const pen=document.createElementNS(NS,'g');pen.innerHTML='<path d="M0 0L10 -34L30 -22Z" fill="#c8101c"/><path d="M10 -34L46 -96L68 -82L30 -22Z" fill="#fff" stroke="#8d1016" stroke-width="4"/><path d="M34 -50C20 -74 36 -112 70 -140C104 -168 142 -150 134 -116C126 -82 92 -58 72 -46C58 -38 42 -38 34 -50Z" fill="#fff" stroke="#8d1016" stroke-width="4"/>';svg.append(pen);
+  const pen=document.createElementNS(NS,'g');pen.innerHTML='<path d="M0 0L10 -34L30 -22Z" fill="'+PEN+'"/><path d="M10 -34L46 -96L68 -82L30 -22Z" fill="#fff" stroke="'+PENG+'" stroke-width="4"/><path d="M34 -50C20 -74 36 -112 70 -140C104 -168 142 -150 134 -116C126 -82 92 -58 72 -46C58 -38 42 -38 34 -50Z" fill="#fff" stroke="'+PENG+'" stroke-width="4"/>';svg.append(pen);
   const at=u=>{u=C(u)*tot;let q=segs.find(q=>u<=q.a+q.w)||segs.at(-1);const f=C((u-q.a)/q.w);const p=q.txt?{x:q.x+(f-.5)*80,y:q.y}:q.e.getPointAtLength(f*q.L);const k=q.s;return[(k.tx||0)+(k.s||1)*p.x,(k.ty||0)+(k.s||1)*p.y]};
   anims.push(t=>{const u=(t-t0)/dur;for(const q of segs){const f=C((u*tot-q.a)/q.w);if(q.txt)q.e.style.opacity=f;else{q.e.style.strokeDashoffset=q.L*(1-f);q.e.style.opacity=f>0?1:0}if(q.b)q.b.style.opacity=C(f*3)}
     if(u>-.02&&u<1.06){let x=0,y=0,n=0;for(let i=-6;i<=6;i++){const p=at(u+i*.007);x+=p[0];y+=p[1];n++}pen.style.opacity=u>1?C(1-(u-1)/.06):1;pen.setAttribute('transform',`translate(${x/n},${y/n})`)}else pen.style.opacity=0})}

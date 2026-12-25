@@ -7,3 +7,5 @@ Reel 9:16 motion graphics: latar merah berjalur, lukisan pensel dilukis pen, tek
 3. `node render.js <kerja> stills 0,5,10` untuk semak, juga tulis `sfx.json`.
 4. `python audio.py <kerja> <saat>` jana SFX + muzik, hasil `mix.wav`.
 5. `node render.js <kerja> frames 0 999` (boleh pecah julat, jalan serentak), kemudian gabung `fr/%05d.jpg` + `mix.wav` guna ffmpeg, -14 LUFS.
+
+Lukisan kongsi (kad, orang, bangunan) dalam `lukisan.js`. Warna tukar dalam `JOB.theme` (lihat `contoh-probiotic/prep.py`, tema hijau). `JOB.photo` = gambar pada kad nama; tanpa gambar, huruf K dipapar.
