@@ -16,7 +16,7 @@ Dijalankan **selepas** script ditulis, sebelum serah. Compliance dan fakta tak b
 
 ## Susunan cerita (Jun Yuh, `viral-content/references/story-selling.md`)
 
-Masalah (penonton rasa "tu aku") → sebab sebenar (tanya kenapa dua tiga kali: SELAMAT → BENAR → MENTAH) → usaha (satu benda; dalam video tawaran, usaha = produk) → hasil (rutin atau cara fikir, bukan kesan badan) → satu ayat pengajaran atau satu soalan. Cerita peribadi mesti sebenar, kalau takda guna situasi penonton.
+Masalah (penonton rasa "tu aku") → sebab sebenar (tanya kenapa dua tiga kali: SELAMAT → BENAR → MENTAH) → usaha (satu benda; dalam video tawaran, usaha = produk) → hasil (rutin atau cara fikir, bukan kesan badan) → satu ayat pengajaran atau satu soalan. Situasi harian boleh direka sendiri (dia minta, 25 Dis: "tak perlu cerita dari aku, kau boleh create situation tu sendiri"), guna watak contoh macam Aina (32, kerja ofis, anak dua): "Bayangkan Aina...". Jangan reka testimoni, kesan produk, angka, atau pengalaman yang jurucakap dakwa betul.
 
 ## Kenapa script bunyi AI
 
