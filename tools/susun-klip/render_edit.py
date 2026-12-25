@@ -3,7 +3,7 @@
 usage:
   PY render_edit.py from-montage plan.json library.json songs.json SONG_ID SONG_START out_doc.json [--key KEY] [--note TEKS]
   PY render_edit.py check  doc.json library.json
-  PY render_edit.py render doc.json library.json songs.json out.mp4 [--folder DIR] [--song FAIL] [--draft]
+  PY render_edit.py render doc.json library.json songs.json out.mp4 [--folder DIR] [--song FAIL] [--draft] [--cache DIR] [--fresh]
   (semua JSON boleh terus dari db_get / db_list as_file; --song = fail lagu, cth asset yang diambil dengan read_asset)
 
 doc (satu format untuk semua gaya; dia ubah dalam editor, renderer baca terus):
@@ -15,9 +15,13 @@ doc (satu format untuk semua gaya; dia ubah dalam editor, renderer baca terus):
   base  {items, texts, subs, subY, music, grade}                             versi terakhir yang Claude render
 songs.json: {"<id>": {"title", "file" (laluan penuh), "gid" (id Drive, pilihan), "bpm", "phase"}}
 
+Render ikut bahagian: setiap klip (c_*) dan setiap klip + teks (v_*) disimpan dalam cache ("_cache" sebelah out.mp4).
+Nama fail = hash arahan ffmpeg + isi footage, jadi cuma yang berubah dirender semula; audio sentiasa dicampur semula (cepat).
+Guna folder output yang sama untuk semua versi. --fresh = abaikan cache. Fail tak dipakai 14 hari dibuang sendiri.
+
 Rupa beat-montage sama macam skills/beat-montage/scripts/montage.py (grade, zoom, kad teks, -14 LUFS).
 """
-import argparse, json, os, subprocess, sys
+import argparse, functools, hashlib, json, math, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 FPS = 30
@@ -60,9 +64,31 @@ def speed(it):
     return 1.6 if "fast" in (it.get("fx") or []) else 1.0
 
 
+@functools.lru_cache(None)
 def full_range(src):
     r = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_range", "-of", "csv=p=0", src])
     return r.stdout.strip().strip(",").startswith("pc")
+
+
+@functools.lru_cache(None)
+def fingerprint(src):
+    """Isi fail (saiz + hujung-hujung), bukan tarikh: footage yang dimuat turun semula kekal sama."""
+    n = os.path.getsize(src)
+    h = hashlib.sha1(str(n).encode())
+    with open(src, "rb") as f:
+        h.update(f.read(1 << 20))
+        f.seek(max(0, n - (1 << 20)))
+        h.update(f.read())
+    return h.hexdigest()
+
+
+def digest(*x):
+    return hashlib.sha1(json.dumps(x, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
+
+
+def frames(path):
+    r = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", path])
+    return int(r.stdout.strip().strip(",") or 0)
 
 
 def from_montage(a):
@@ -122,7 +148,7 @@ def check(doc, lib, songs=None):
     return out
 
 
-def render(doc, lib, songs, out, folder=None, draft=False):
+def render(doc, lib, songs, out, folder=None, draft=False, cache=None, fresh=False):
     from PIL import Image, ImageDraw, ImageFont
     W, H = (720, 1280) if draft else (1080, 1920)
     k = W / 1080
@@ -133,6 +159,22 @@ def render(doc, lib, songs, out, folder=None, draft=False):
     out = os.path.abspath(out)
     work = os.path.splitext(out)[0] + "_work"
     os.makedirs(work, exist_ok=True)
+    cache = os.path.abspath(cache or os.path.join(os.path.dirname(out), "_cache"))
+    os.makedirs(cache, exist_ok=True)
+    made = set()
+
+    def cached(name, build):
+        """build(tmp) dipanggil hanya kalau fail belum ada; tulis ke tmp dulu supaya render yang terputus tak tinggal fail rosak."""
+        path = os.path.join(cache, name)
+        if os.path.exists(path) and (not fresh or name in made):
+            os.utime(path)
+            return path
+        tmp = os.path.join(cache, f"tmp{os.getpid()}_{name}")
+        build(tmp)
+        os.replace(tmp, path)
+        made.add(name)
+        return path
+
     grade = GRADES[doc.get("grade") or "default"]
     # bingkai tepat: potongan dibundarkan dari jumlah terkumpul, jadi kekal atas beat
     jobs, t = [], 0.0
@@ -141,8 +183,10 @@ def render(doc, lib, songs, out, folder=None, draft=False):
         jobs.append((i, it, nf)); t += seg(it)
     total = round(t * FPS) / FPS
 
-    def part(job):
-        i, it, nf = job
+    def plan(it):
+        """Arahan ffmpeg untuk satu klip, tanpa kedudukan dalam timeline: alih klip = guna semula."""
+        # bundar terkumpul boleh beza satu bingkai ikut kedudukan: render lebih, potong kemudian
+        nf = math.ceil(seg(it) * FPS - 1e-6) + 1
         c, fx, d = clips[it["clip"]], it.get("fx") or [], nf / FPS
         src, photo = os.path.join(folder, c["name"]), c.get("kind") == "photo"
         if photo and not fx:
@@ -152,7 +196,8 @@ def render(doc, lib, songs, out, folder=None, draft=False):
         w, h = W * s, H * s
         fill = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
         base = fill if c["h"] >= c["w"] else (f"split[a][b];[a]{fill},boxblur={20 * s}:4,eq=brightness=-0.12[bg];[b]scale={w}:-2[fg];[bg][fg]overlay=0:(H-h)/2")
-        z = {"zin": f"1+0.10*on/{nf}", "zout": f"1.10-0.10*on/{nf}", "punch": "if(lt(on,4),1.18-0.045*on,1.0)"}.get(zoom)
+        nz = max(1, round(seg(it) * FPS))         # kelajuan zoom ikut panjang sebenar, bukan bingkai lebihan
+        z = {"zin": f"1+0.10*on/{nz}", "zout": f"1.10-0.10*on/{nz}", "punch": "if(lt(on,4),1.18-0.045*on,1.0)"}.get(zoom)
         # klip julat warna penuh (WhatsApp, gambar): tukar ke julat video, kalau tak ia jadi lebih kontras
         full = "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p," if photo or full_range(src) else ""
         vf = f"setpts=(PTS-STARTPTS)/{speed(it)},fps={FPS},{full}{base}"
@@ -162,26 +207,43 @@ def render(doc, lib, songs, out, folder=None, draft=False):
         vf += f",setsar=1,{grade},format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709,tpad=stop_mode=clone:stop_duration=3"
         if "flash" in fx:
             vf += ",fade=t=in:st=0:d=0.16:color=white"
-        if photo:
-            sys.path.insert(0, HERE)
-            from prep_footage import open_photo
-            jpg = f"{work}/photo{i:03d}.jpg"
-            im = open_photo(src); im.thumbnail((3840, 3840)); im.save(jpg, quality=92)
-            vin = ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.3:.3f}", "-i", jpg]
-        else:
-            vin = ["-ss", f"{it['in']:.4f}", "-t", f"{d * speed(it) + 0.3:.3f}", "-i", src]
         vol = float(it.get("vol") or 0)
         au = f"[0:a]atempo={speed(it)},volume={vol},aresample=48000,aformat=channel_layouts=stereo[a0];[a0][1:a]amix=inputs=2:duration=longest:normalize=0[a]" if vol and c.get("audio") and not photo else "[1:a]anull[a]"
-        p = f"{work}/p{i:03d}.mov"                # PCM: tiada sela priming AAC pada setiap potongan
-        run(["ffmpeg", "-v", "error", "-y", "-threads", "4"] + vin + ["-f", "lavfi", "-t", f"{d + 0.3:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
-             "-filter_complex", f"[0:v]{vf}[v];{au}", "-map", "[v]", "-map", "[a]", "-frames:v", str(nf), "-t", f"{d:.5f}",
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-threads", "4", "-c:a", "pcm_s16le", p])
-        return p
+        return {"src": src, "photo": photo, "in": it["in"], "read": d * speed(it) + 0.3, "nf": nf, "fc": f"[0:v]{vf}[v];{au}",
+                "key": digest(fingerprint(src), photo, 0 if photo else round(it["in"], 4), nf, vf, au)}
 
+    def part(p):
+        d, wav = p["nf"] / FPS, os.path.join(cache, f"c_{p['key']}.pcm")
+
+        def build(tmp):
+            if p["photo"]:
+                sys.path.insert(0, HERE)
+                from prep_footage import open_photo
+                jpg = tmp + ".jpg"
+                im = open_photo(p["src"]); im.thumbnail((3840, 3840)); im.save(jpg, quality=92)
+                vin = ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.3:.3f}", "-i", jpg]
+            else:
+                vin = ["-ss", f"{p['in']:.4f}", "-t", f"{p['read']:.3f}", "-i", p["src"]]
+            run(["ffmpeg", "-v", "error", "-y", "-threads", "4"] + vin + ["-f", "lavfi", "-t", f"{d + 0.3:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+                 "-filter_complex", p["fc"], "-map", "[v]", "-frames:v", str(p["nf"]),
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-threads", "4", tmp,
+                 "-map", "[a]", "-t", f"{d:.5f}", "-ar", "48000", "-ac", "2", "-f", "s16le", tmp + ".pcm"])
+            if p["photo"]:
+                os.remove(jpg)
+            os.replace(tmp + ".pcm", wav)
+        if not os.path.exists(wav):               # video dan bunyi mesti berpasangan
+            made.discard(f"c_{p['key']}.mov")
+            if os.path.exists(os.path.join(cache, f"c_{p['key']}.mov")):
+                os.remove(os.path.join(cache, f"c_{p['key']}.mov"))
+        path = cached(f"c_{p['key']}.mov", build)
+        os.utime(wav)
+        return path
+
+    plans = [plan(it) for _, it, _ in jobs]
+    uniq = {p["key"]: p for p in plans}
     with ThreadPoolExecutor(3) as ex:
-        parts = list(ex.map(part, jobs))
-    print(f"{len(parts)} klip siap", flush=True)
-    open(f"{work}/list.txt", "w", encoding="utf-8").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
+        parts = dict(zip(uniq, ex.map(part, uniq.values())))
+    print(f"klip: {len(made)} dirender, {len(uniq) - len(made)} guna semula", flush=True)
 
     def font(size, wght):
         f = ImageFont.truetype(f"{fonts}/Montserrat-VF.ttf", max(8, round(size)))
@@ -232,32 +294,69 @@ def render(doc, lib, songs, out, folder=None, draft=False):
             y += lh
         im.save(path)
 
-    ins, fc, last, n = ["-f", "concat", "-safe", "0", "-i", "list.txt"], "", "[0:v]", 1
-    for i, tx in enumerate(x for x in doc.get("texts") or [] if (x.get("small") or x.get("big")) and x["t"] < total):
-        card(tx, f"{work}/text{i}.png")
-        t0, t1 = float(tx["t"]), min(total, float(tx["t"]) + float(tx["d"]))
-        ins += ["-i", f"text{i}.png"]             # penapis loop, bukan -loop 1: ffmpeg 9 tersekat dengan PNG berulang
-        fc += (f"[{n}:v]format=rgba,loop={max(1, round((t1 - t0) * FPS))}:1:0,setpts=N/{FPS}/TB,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={max(0, t1 - t0 - 0.15):.3f}:d=0.15:alpha=1,setpts=PTS+{t0:.4f}/TB[t{i}];"
-               f"{last}[t{i}]overlay=0:{round(float(tx.get('y', 0.135)) * H)}:enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[v{i}];")
-        last = f"[v{i}]"; n += 1
+    def picture(draw, *args):
+        """PNG teks dinamakan ikut isinya."""
+        tmp = f"{work}/card.png"
+        draw(*args, tmp)
+        name = f"t_{hashlib.sha1(open(tmp, 'rb').read()).hexdigest()[:20]}.png"
+        return os.path.basename(cached(name, lambda t: shutil.copyfile(tmp, t)))
+
+    # lapisan teks dalam bingkai global: (gambar, y, mula, tamat, pudar)
+    layers = []
+    for tx in doc.get("texts") or []:
+        if (tx.get("small") or tx.get("big")) and tx["t"] < total:
+            t0, t1 = float(tx["t"]), min(total, float(tx["t"]) + float(tx["d"]))
+            g0 = math.ceil(t0 * FPS - 1e-6)
+            layers.append((picture(card, tx), round(float(tx.get("y", 0.135)) * H), g0, g0 + max(1, round((t1 - t0) * FPS)), True))
     subs = sorted((s for s in doc.get("subs") or [] if (s.get("text") or "").strip() and s["t"] < total), key=lambda s: s["t"])
-    if subs:                                       # semua subtitle = satu trek gambar
-        Image.new("RGBA", (W, H), (0, 0, 0, 0)).save(f"{work}/sub_blank.png")
-        rows, cur = ["ffconcat version 1.0"], 0.0
-        for i, s in enumerate(subs):
-            a, b = max(cur, s["t"]), min(total, s["t"] + s["d"], subs[i + 1]["t"] if i + 1 < len(subs) else total)
-            if b - a < 1 / FPS:
+    cur = 0.0
+    for i, s in enumerate(subs):
+        a, b = max(cur, s["t"]), min(total, s["t"] + s["d"], subs[i + 1]["t"] if i + 1 < len(subs) else total)
+        if b - a < 1 / FPS:
+            continue
+        layers.append((picture(subcard, s["text"].strip()), 0, round(a * FPS), round(b * FPS), False)); cur = b
+
+    # satu potongan video akhir setiap klip, teks sekali; masa teks dikira dari mula potongan
+    chunks, f0 = [], 0
+    for (_, _, nf), p in zip(jobs, plans):
+        if nf < 1:
+            continue
+        ins, fc, last = [], f"[0:v]trim=end_frame={nf},setpts=N/{FPS}/TB[b]", "[b]"
+        for png, y, g0, g1, fade in layers:
+            if g0 >= f0 + nf or g1 <= f0:
                 continue
-            if a > cur + 1e-3:
-                rows += ["file 'sub_blank.png'", f"duration {a - cur:.4f}"]
-            subcard(s["text"].strip(), f"{work}/sub{i}.png")
-            rows += [f"file 'sub{i}.png'", f"duration {b - a:.4f}"]; cur = b
-        rows += ["file 'sub_blank.png'", f"duration {max(0.1, total - cur + 0.5):.4f}", "file 'sub_blank.png'"]
-        open(f"{work}/subs.ffconcat", "w").write("\n".join(rows) + "\n")
-        ins += ["-f", "concat", "-safe", "0", "-i", "subs.ffconcat"]
-        fc += f"[{n}:v]fps={FPS},format=rgba[sb];{last}[sb]overlay=0:0:eof_action=pass[vs];"
-        last = "[vs]"; n += 1
-    m, ain, afc = doc.get("music"), ["-f", "concat", "-safe", "0", "-i", "list.txt"], ""
+            j, skip, lead, L = len(ins) + 1, max(0, f0 - g0), max(0, g0 - f0), g1 - g0
+            fd = f",fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={max(0, L / FPS - 0.15):.3f}:d=0.15:alpha=1" if fade else ""
+            ins.append(png)                       # penapis loop, bukan -loop 1: ffmpeg 9 tersekat dengan PNG berulang
+            fc += (f";[{j}:v]format=rgba,loop={L}:1:0,trim=end_frame={L},setpts=N/{FPS}/TB{fd},trim=start_frame={skip},setpts=(N+{lead})/{FPS}/TB[t{j}];"
+                   f"{last}[t{j}]overlay=0:{y}:eof_action=pass[v{j}]")
+            last = f"[v{j}]"
+        chunks.append((digest(p["key"], nf, ins, fc, enc), parts[p["key"]], nf, ins, fc + f";{last}null[vo]"))
+        f0 += nf
+    made.clear()
+
+    def chunk(c):
+        key, src, nf, ins, fc = c
+
+        def build(tmp):
+            run(["ffmpeg", "-v", "error", "-y", "-i", src] + [x for p in ins for x in ("-i", os.path.join(cache, p))] +
+                ["-filter_complex", fc, "-map", "[vo]", "-an", "-frames:v", str(nf)] + enc + ["-r", str(FPS), "-video_track_timescale", "15360", "-threads", "4", tmp])
+            if frames(tmp) != nf:
+                raise RuntimeError(f"potongan {os.path.basename(src)}: bilangan bingkai tak tepat")
+        return cached(f"v_{key}.mp4", build)
+
+    uniq = {c[0]: c for c in chunks}
+    with ThreadPoolExecutor(3) as ex:
+        done = dict(zip(uniq, ex.map(chunk, uniq.values())))
+    print(f"potongan akhir: {len(made)} dirender, {len(uniq) - len(made)} guna semula", flush=True)
+    with open(f"{work}/list.txt", "w", encoding="utf-8") as f:
+        for c in chunks:
+            f.write("file '" + done[c[0]].replace("\\", "/").replace("'", "'\\''") + "'\n")
+    with open(f"{work}/orig.pcm", "wb") as f:     # 1600 sampel stereo s16 setiap bingkai: tepat, tiada sela antara klip
+        for (_, _, nf), p in zip(jobs, plans):
+            with open(os.path.join(cache, f"c_{p['key']}.pcm"), "rb") as g:
+                f.write(g.read(nf * 6400).ljust(nf * 6400, b"\0"))
+    m, ain, afc = doc.get("music"), ["-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "orig.pcm"], ""
     if m:
         s = songs[m["id"]]
         if not os.path.exists(s["file"]):
@@ -274,13 +373,15 @@ def render(doc, lib, songs, out, folder=None, draft=False):
         aud = "[0:a]"
     silent = not m and not any(float(it.get("vol") or 0) for it in doc["items"])
     afc += f"{aud}{'anull' if silent else 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000'}[ao]"
-    # video dan audio dua proses berasingan: satu graf besar boleh buntu (deadlock) dalam ffmpeg baru
     ff = ["ffmpeg", "-v", "error", "-y"]
-    with ThreadPoolExecutor(2) as ex:
-        v = ex.submit(run, ff + ["-reinit_filter", "0"] + ins + ["-filter_complex", fc + f"{last}null[vo]", "-map", "[vo]"] + enc + ["-r", str(FPS), "-t", f"{total:.4f}", "video.mp4"], cwd=work)
-        s = ex.submit(run, ff + ain + ["-filter_complex", afc, "-map", "[ao]", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.4f}", "audio.m4a"], cwd=work)
-        v.result(); s.result()
-    run(ff + ["-i", "video.mp4", "-i", "audio.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", out], cwd=work)
+    run(ff + ain + ["-filter_complex", afc, "-map", "[ao]", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.4f}", "audio.m4a"], cwd=work)
+    run(ff + ["-f", "concat", "-safe", "0", "-i", "list.txt", "-i", "audio.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", out], cwd=work)
+    if frames(out) != round(total * FPS):
+        raise RuntimeError(f"video {frames(out)} bingkai, patut {round(total * FPS)}: cuba --fresh")
+    os.remove(f"{work}/orig.pcm")
+    for f in os.listdir(cache):                   # hanya fail yang skrip ni buat
+        if re.fullmatch(r"(tmp\d+_)?[cvt]_[0-9a-f]{20}\..+", f) and time.time() - os.path.getmtime(os.path.join(cache, f)) > 14 * 86400:
+            os.remove(os.path.join(cache, f))
     print("done", out, f"{total:.2f}s", f"{os.path.getsize(out) / 1e6:.1f} MB")
 
 
@@ -296,6 +397,7 @@ if __name__ == "__main__":
     for x in ("doc", "lib", "songs", "out"):
         p.add_argument(x)
     p.add_argument("--folder"); p.add_argument("--song"); p.add_argument("--draft", action="store_true")
+    p.add_argument("--cache", help="folder cache (asal: _cache sebelah out)"); p.add_argument("--fresh", action="store_true", help="render semua semula")
     a = ap.parse_args()
     if a.cmd == "from-montage":
         from_montage(a)
@@ -308,4 +410,4 @@ if __name__ == "__main__":
             s[d["music"]["id"]]["file"] = a.song
         for w in check(d, l, s):
             print("AMARAN", w)
-        render(d, l, s, a.out, a.folder, a.draft)
+        render(d, l, s, a.out, a.folder, a.draft, a.cache, a.fresh)

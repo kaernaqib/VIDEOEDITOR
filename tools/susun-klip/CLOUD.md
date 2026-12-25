@@ -36,7 +36,7 @@ Output: `$W/library.json` (url kosong), `$W/uploads.json`, `$W/sprite.jpg`, `$W/
 
 ## 2. Render projek editor (`"edit": 1`: pindaan, lulus, sampel baru)
 
-Diuji 24 Dis 2026 dengan `lata-perangin-r02` (di PC, fail dari Drive, tanpa D:). Belum dijalankan dalam container Linux.
+Diuji 24 Dis 2026 dengan `lata-perangin-r02` (di PC, fail dari Drive, tanpa D:). `render_edit.py` diuji dalam container Linux 25 Dis (footage ujian).
 
 1. Ambil data dengan `as_file: true` dan salin ke folder kerja: `db_get timelines/<projek>` → `tl.json`, `db_get library/<key>` → `lib.json` (kalau `library/<projek>` cuma ada `alias`, ambil library alias tu), `db_list music` → `songs.json`. Skrip baca fail tu terus.
 2. Lagu: `music/<id>.url` = `/_blob/<opaque_id>`. Ambil dengan `read_asset` (slug Susun Klip, `max_bytes` 4194304) dan salin jadi `song.mp4`. Jalan untuk semua lagu, tanpa D: atau Drive.
@@ -51,6 +51,8 @@ $PY tools/susun-klip/render_edit.py render $W/tl.json $W/lib.json $W/songs.json 
 ```
 
 4. Tengok contact sheet, buat salinan 540p bawah 8 MB, `upload_asset`, tulis `draft` + `base` ikut EDITOR.md. Bila lulus, buang `--draft` dan ikut bahagian 3.
+
+Pindaan seterusnya dalam sesi yang sama cuma render bahagian yang berubah (`$W/_cache`). Container baru = cache kosong, render pertama penuh semula.
 
 Lagu baru untuk projek: tambah `music/<id>` + asset macam yang sedia ada. Render makan masa: jalankan di latar belakang.
 
