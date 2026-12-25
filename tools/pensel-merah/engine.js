@@ -9,7 +9,7 @@ function drawing(svg,shapes,t0,dur){ // lukis strok demi strok dengan pen
   for(const s of shapes){const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${s.tx||0},${s.ty||0}) scale(${s.s||1})`);svg.append(g);
     if(s.text){const e=document.createElementNS(NS,'text');e.textContent=s.text;e.setAttribute('x',s.x);e.setAttribute('y',s.y);e.setAttribute('text-anchor','middle');e.setAttribute('style',`font:900 ${s.size}px N;fill:${s.col||'#333'}`);g.append(e);segs.push({e,txt:1,w:90,s,x:s.x,y:s.y});continue}
     let b=null;if(s.fill){b=document.createElementNS(NS,'path');b.setAttribute('d',s.d);b.setAttribute('fill',base[s.fill]);g.append(b)}
-    const o={seed:seed++,roughness:s.r??.9,bowing:.8,stroke:'#2f2f2f',strokeWidth:s.sw||3.4};
+    const o={seed:seed++,roughness:s.r??.9,bowing:.8,stroke:s.stroke||'#2f2f2f',strokeWidth:s.sw||3.4};
     if(s.fill&&tone[s.fill])Object.assign(o,{fill:tone[s.fill],fillStyle:'hachure',hachureGap:s.gap||8,fillWeight:1.5,hachureAngle:s.ang??-50});
     let paths=gen.toPaths(gen.path(s.d,o));paths=[...paths.filter(p=>p.stroke!=o.stroke||p.strokeWidth==1.5),...paths.filter(p=>!(p.stroke!=o.stroke||p.strokeWidth==1.5))];
     let first=true;for(const p of paths){const hatch=p.strokeWidth==1.5;for(const m of p.d.split(/(?=M)/)){if(m.trim().length<4)continue;const e=document.createElementNS(NS,'path');
