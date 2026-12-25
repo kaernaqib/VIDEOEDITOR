@@ -80,12 +80,20 @@ def tx(a, D):
             W(o, {"t": " ".join(x.text.strip() for x in s), "l": i.language, "s": round(i.duration)}); print(os.path.basename(f), i.language, round(i.duration), flush=True)
         except Exception as e: print(f, "GAGAL", str(e)[:80], flush=True)
 
+def lang(t, l):
+    """Bahasa ads: transkrip dulu, kemudian ayat ads."""
+    n = {"ms": "Melayu", "id": "Indonesia", "en": "English", "tl": "Tagalog", "zh": "Cina", "ko": "Korea"}
+    if l: return n.get(l, "Lain")
+    if re.search(r"[\u4e00-\u9fff]", t): return "Cina"
+    return "Melayu" if len(re.findall(r"\b(yang|dan|untuk|dengan|nak|anda|kau|dari)\b", t, re.I)) >= 2 else "English" if t else "Lain"
+
 def build(a, D, slug):
     A = J(D + "ads_an.json", {}); R = J(D + "ads.json"); out = []
     for r in R:
         q = {k: v for k, v in r.items() if k[0] != "_"}; t = J(D + "ads_media/" + r["i"] + ".json", {})
         if t.get("s"): q["l"] = t["s"]
         if len(t.get("t", "")) >= 60: q["x"] = t["t"][:3000]
+        q["g"] = lang(r["t"], t.get("l") if "x" in q else "")
         if r["i"] in A: q["a"] = A[r["i"]]
         out.append(q)
     W(D + "gs/ads.json", {"asOf": a.date, "covers": f"ads-{slug}.jpg", "cols": 10, "coverN": sum("p" in r for r in out), "rows": out})

@@ -111,3 +111,11 @@ Outlier = views ÷ purata views channel tu dalam 90 hari **sebelum** video (perl
 - Jangan salin script pesaing. Topik terbukti + angle, isi dan suara sendiri.
 - Tiada angka / testimoni / cerita rekaan: `[ISI SEBENAR]`. Forex: tiada janji profit / win rate (`social-video-scripts/references/compliance.md`); Amway: organic sahaja.
 - Satu sampel dulu: tunjuk hasil setiap langkah dan tunggu dia sahkan sebelum langkah seterusnya.
+
+## Tab Ads (Meta Ad Library)
+
+1. Bagi anggaran kos, kemudian `growth.py apify apify/facebook-ads-scraper adsN.json -o raw/ads-<nama>N.json` (~USD 0.004 satu ads; tapis `start_date[max]` supaya dapat yang dah lama jalan). Kata kunci umum bagi banyak ads tak berkaitan: guna beberapa kata kunci BM.
+2. `scripts/ads.py pick growth/<slug> --rel ... --drop ...`, terus `media` (link luput), `tx` (faster-whisper, percuma), tulis `data/ads_an.json` ({id: {hook_spoken, hook_type, topic, angle, structure, notes, claim}}; hook dibersihkan ikut maksud, `claim` = ayat yang tak patut ditiru), `build`.
+3. `db_write_files` ke `n/<slug>/p/ads` + `publish_files` `ads-<slug>.jpg`.
+
+Lama jalan cuma petanda, bukan bukti untung. Amway: ads untuk rujukan organik sahaja.
