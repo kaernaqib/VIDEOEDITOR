@@ -167,6 +167,17 @@ def main():
     dl.sort(key=lambda q: -(q["f"] or 0))
     json.dump({"rows": dl}, open(O + "disc.json", "w", encoding="utf-8"), ensure_ascii=False)
 
+    # had 256 KiB satu dokumen: video yang dianalisis dulu, kemudian ikut outlier, yang lain dipendekkan / ditinggalkan
+    size = lambda m: len(json.dumps(m, ensure_ascii=False).encode())
+    if size(tx) > 240_000:
+        full, tx, used = tx, {}, 0
+        for i in [i for i in an if i in full] + [r["id"] for r in rows if r["id"] in full and r["id"] not in an]:
+            v = {**full[i], "t": full[i]["t"][:3500 if i in an else 1000]}
+            z = size({i: v})
+            if used + z > 240_000:
+                break
+            tx[i], used = v, used + z
+        print(f"transkrip dipendekkan: {len(tx)}/{len(full)} disimpan")
     json.dump({"map": tx}, open(O + "tx.json", "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"map": an}, open(O + "an.json", "w", encoding="utf-8"), ensure_ascii=False)
     last = max(r["posted_at"] for r in rows)[:10]

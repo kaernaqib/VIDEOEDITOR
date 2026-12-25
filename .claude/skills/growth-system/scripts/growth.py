@@ -157,6 +157,7 @@ def norm_row(r, platform, handle_override=None):
             "transcript": first(r, "transcript", "subtitles") or "",
             "pinned": bool(first(r, "isPinned")),
             "paid": bool(first(r, "isAd", "isSponsored")),
+            "sponsored": bool(r.get("isSponsored")),
             "is_video": True,
         }
     if platform == "yt":
@@ -271,7 +272,7 @@ def cmd_score(a):
             if r.get("pinned"):
                 dropped["pinned"] += 1
                 continue
-            if r.get("paid"):
+            if r.get("sponsored") if a.keep_promo else r.get("paid"):
                 dropped["paid partnership"] += 1
                 continue
             if r["engagement"] is not None and r["engagement"] < a.min_eng and (r.get("likes") is not None):
@@ -613,6 +614,7 @@ def main():
     s.add_argument("--min-prior", type=int, default=3, help="minimum video sebelumnya untuk purata bergerak")
     s.add_argument("--min-eng", type=float, default=0.02, help="(likes+comments)/views minimum")
     s.add_argument("--cap", type=float, default=200)
+    s.add_argument("--keep-promo", action="store_true", help="TikTok: kekalkan video bertanda promosi (isAd), buang yang isSponsored sahaja. Untuk niche produk / brand")
     s.set_defaults(f=cmd_score)
 
     s = sp.add_parser("shortlist")
