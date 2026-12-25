@@ -154,7 +154,7 @@ for n, (title, hook, drops, beats) in PARTS.items():
             if len(c) < 4: c.append({})
             c[3]["vol"] = round(float(10 ** (np.clip(-21 - loud(c[0], q), -8, 11) / 20)), 2)
     S = {k: P1[k] for k in ("of", "series", "voice", "model", "voice_settings")}
-    S.update(part=n, title=f"Part {n}: {title}", hook=hook, hook_end=5.5, grade=1.0,
+    S.update(part=n, title=f"Part {n}: {title}", hook=hook, hook_end=4.4 if n == 4 else 5.5, grade=1.0,
              music={"gain": 0.22, "vo_duck": 0.18, "speech_duck": 0.14, "file": "$PUPUK_MUSIC", "cues": "auto", "drop_at": 61.78, "drops": drops, **({"full": 12.0} if n == 3 else {})}, beats=beats)
     json.dump(S, open(os.path.join(D, f"part{n}.json"), "w"), ensure_ascii=False, indent=1)
     print(n, "aksara VO", sum(len(b.get("vo", "")) for b in beats))
