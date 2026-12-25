@@ -25,3 +25,8 @@ Lagu: `music.cues` + `music.drop` (drop lagu jatuh tepat pada beat yang dipilih)
 - Nama Gerik: Pejabat Daerah dan Tanah Hulu Perak (pdtgerik.perak.gov.my). Raja Reman dengar bunyi pelik dari perdu buluh dekat Kuala Kenderong, rupanya dekan makan akar buluh; Kampung Gerit, jadi Grik, jadi Gerik.
 - Lumut: PMC12430300 (2025), simpanan air 300-700% berat kering. Itu spesies kawasan separa gersang, BUKAN lumut Bubu; jangan sebut seolah-olah angka Bubu.
 - JANGAN guna: "hutan 130 juta tahun" (tiada bukti saintifik kukuh), asal nama Pupuk (tak jumpa sumber), ketinggian Ulu Semangkok tanpa semak papan tanda (sumber bercanggah).
+
+## Audio (25 Dis, komen dia: "bila orang bercakap, slow kan music")
+
+Lagu mesti ~15 dB bawah suara bila narator ATAU orang dalam video bercakap: `vo_duck` 0.18, `speech_duck` 0.14. Suara asal yang perlahan dinaikkan dengan `vol` per klip.
+`REMIX=ukur` cetak beza suara lawan lagu; `REMIX=<video siap>` tukar audio sahaja tanpa encode semula video.

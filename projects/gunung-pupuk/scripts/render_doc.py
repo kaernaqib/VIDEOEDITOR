@@ -404,7 +404,11 @@ def main(spec_p, src, work, out):
     mix = np.zeros((n, 2), np.float32)
     ba = decode(body); mix[:len(ba)] += ba[:n]
     env = np.ones(n, np.float32)
-    for s0, s1, dep in duck:  # lagu turun bila narator ATAU orang dalam video bercakap
+    duck.sort(); md = []  # sambung jurang pendek supaya lagu tak naik turun antara ayat
+    for s0, s1, dep in duck:
+        if md and s0 - md[-1][1] < 1.6: md[-1] = (md[-1][0], max(md[-1][1], s1), min(md[-1][2], dep))
+        else: md.append((s0, s1, dep))
+    for s0, s1, dep in md:  # lagu turun bila narator ATAU orang dalam video bercakap
         a0, a1 = int((s0 - 0.25) * SR), int((s1 + 0.35) * SR)
         env[max(0, a0):a1] = np.minimum(env[max(0, a0):a1], dep)
     k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
@@ -437,6 +441,17 @@ def main(spec_p, src, work, out):
     R.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
            f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
            f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", "-ar", str(SR), norm])
+
+    db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+    mm = m[:n] * S["music"]["gain"] * env[:, None]; fg = np.zeros((n, 2), np.float32); fg[:len(ba)] += ba[:n]
+    for s0, a in vo_place: i0 = int(s0 * SR); fg[i0:i0 + len(a[:n - i0])] += a[:n - i0]
+    for s0, s1, dep in md:
+        q = slice(int(s0 * SR), int(s1 * SR)); print(f"  cakap {s0:6.1f}-{s1:6.1f}: suara {db(fg[q]):.1f} dB, lagu {db(mm[q]):.1f} dB, beza {db(fg[q]) - db(mm[q]):.1f}")
+    if os.environ.get("REMIX"):  # tukar audio sahaja: guna video siap yang sama panjang
+        if os.environ["REMIX"] != "ukur":
+            R.run(["ffmpeg", "-v", "error", "-y", "-i", os.environ["REMIX"], "-i", norm, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                   "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out])
+        print("audio siap"); return
 
     # ASS: hook, kata kunci, caption, lencana part
     st = {"accent": R.YEL, "stack": {"y_frac": 0.06, "scale_in": [1.35, 1.0]}, "kw": {"hold_s": 2.0, "scale_in": [2.2, 1.0]}}
