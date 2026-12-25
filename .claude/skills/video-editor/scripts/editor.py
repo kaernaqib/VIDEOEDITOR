@@ -120,6 +120,13 @@ def cmd_transcribe(a):
         au, language=a.lang, word_timestamps=True, condition_on_previous_text=False)
     words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3), "p": round(w.probability, 2)}
              for s in segs for w in s.words]
+    joined = []
+    for w in words:                     # whisper pecahkan "betul-betul" jadi "betul" + "-betul"
+        if joined and w["w"].startswith("-") and len(w["w"]) > 1:
+            joined[-1].update(w=joined[-1]["w"] + w["w"], e=w["e"], p=min(joined[-1]["p"], w["p"]))
+        else:
+            joined.append(w)
+    words = joined
     save(p / "words.json", {"source": str(src), **info, "lang": meta.language, "words": words})
     print(f"{len(words)} perkataan, bahasa {meta.language}. Semak ejaan nama dalam words.json sebelum teruskan.")
 
