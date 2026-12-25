@@ -8,7 +8,7 @@ Plan (doc_plan.json):
   beat VO:  {"vo": "teks", "clips": [[IMG, in, out, {speed, zoom, vol, fit}] ...], "hl": [kata], "post": 0.35,
              "freeze": [IMG, t] , "card": {...}}   (freeze -> gambar beku + kad, ganti clips)
   parts[].look = "moody": warna tools/moody-grade. Setiap klip/freeze boleh pilih "look": "near" (orang dekat, latar kabur) |
-             "wide" (default) | "cine" (warna lama, contoh makanan). parts[].level = "terang" | "normal"
+             "wide" (default) | "cine" (warna lama, contoh makanan) | "none" (footage asal, tiada grade; boleh juga untuk seluruh part). parts[].level = "terang" | "normal"
   beat NAT: {"nat": [IMG, in, out, {vol, speed}], "subs": [[in, out, teks, hl]]}  (bunyi asal, tiada VO)
 
 - Masa setiap beat VO = panjang suara + jeda; klip dibahagi ikut nisbah panjang, klip terakhir dibeku kalau tak cukup.
@@ -323,7 +323,10 @@ def render_clip(src, name, t0, t1, nf, opt, out):
           + f",volume={vol},apad,atrim=end_sample={ns},asetpts=N/SR/TB")
     vin, vsrc = [], "0:v"
     look = opt.get("look", "cine")
-    if look != "cine":
+    if look == "none":
+        vf = f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1,format=yuv420p" + (
+            ",fade=t=in:st=0:d=0.15:color=white" if opt.get("flash") else "") + ",tpad=stop_mode=clone:stop_duration=30"
+    elif look != "cine":
         tmp = out + ".moody.mp4"
         run([sys.executable, moody_grade.__file__, path, str(t0), str(t1 - t0 + 0.5), tmp, "--nf", str(nf), "--speed", str(sp),
              "--mode", look, "--level", opt.get("level", "terang")])     # proses berasingan: numba tak selamat merentas thread
@@ -339,13 +342,15 @@ def render_freeze(src, name, t, nf, card_png, out, work, dy=0, look="cine", leve
     fr = os.path.join(work, f"fr_{name}_{t}.png")
     fit = is_landscape(path)
     g0, g1 = grade(path, max(0, t - 0.75), 1.5, "rgb24")
-    if look != "cine":
+    if look == "none":
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", g0 + vf_for(path, 1.0, fit) + ",format=rgb24", fr])
+    elif look != "cine":
         run([sys.executable, moody_grade.__file__, path, str(t), "1", fr, "--mode", look, "--level", level, "--frame"])
     else:
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", g0 + vf_for(path, 1.0, fit) + g1, fr])
     ns = round(nf / FPS * SR)
     z = f"zoompan=z='1+0.06*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
-    fc = (f"[0:v]{z},eq=saturation=0.85:brightness=-0.05,format=yuv420p,"
+    fc = (f"[0:v]{z},{'' if look == 'none' else 'eq=saturation=0.85:brightness=-0.05,'}format=yuv420p,"
           f"fade=t=in:st=0:d=0.18:color=white[bgv]")
     inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{nf / FPS + 0.5:.3f}", "-i", fr]
     if card_png:
@@ -420,7 +425,7 @@ def main():
     t = 0.0
     parts, caps, vo_place, events = [], [], [], []
     k = 0
-    dlook, level = "wide" if part.get("look") == "moody" else "cine", part.get("level", "terang")
+    dlook, level = {"moody": "wide", "none": "none"}.get(part.get("look"), "cine"), part.get("level", "terang")
 
     def add_map(spec, nf, at):
         nonlocal k
