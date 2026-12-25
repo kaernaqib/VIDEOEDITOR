@@ -1,0 +1,7 @@
+/* Gaya asas: ubah di sini untuk fon, warna dan caption seluruh video. */
+:root { --bg: #101418; --ink: #ffffff; --accent: #ffd21f; --card: #1b222a; }
+#root { background: var(--bg); color: var(--ink); font-family: Montserrat, sans-serif; }
+/* Caption bawah muka, paras dada. */
+.cap { top: 1460px; font-size: 64px; font-weight: 900; line-height: 1.15; }
+.split .cap { top: 1730px; }
+.cap span { display: inline-block; padding: 10px 26px; border-radius: 14px; background: rgba(10, 14, 18, .82); color: #fff; }
