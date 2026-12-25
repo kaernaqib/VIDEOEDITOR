@@ -543,7 +543,7 @@ def main():
          f"[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
          f"[0:a]volume=0.9[amb];[3:a]volume=0.5[fx];[vo]volume=1.0[v1];"
          f"[amb][v1][md][fx]amix=inputs=4:duration=first:normalize=0,"
-         f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,atrim=end_sample={n}",
+         f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.75:attack=3:release=60:level=0,aresample=48000,atrim=end_sample={n}",
          "-c:a", "pcm_s16le", mix])
 
     # 4) video + teks
