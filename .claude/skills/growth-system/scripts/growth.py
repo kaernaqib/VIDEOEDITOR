@@ -179,6 +179,28 @@ def norm_row(r, platform, handle_override=None):
             "paid": False,
             "is_video": True,
         }
+    if platform == "fb":      # apify/facebook-posts-scraper
+        m = first(r, "media") or [{}]
+        m = m[0] if isinstance(m, list) and m and isinstance(m[0], dict) else {}
+        ms = first(m, "playable_duration_in_ms", "length_in_second")
+        return {
+            "id": str(first(r, "postId", "post_id")),
+            "platform": "fb",
+            "handle": handle_override or first(r, "pageName", "user.name"),
+            "url": first(r, "url", "topLevelUrl"),
+            "posted_at": first(r, "time", "timestamp"),
+            "views": num(first(r, "viewsCount", "videoPostViewCount")),
+            "likes": num(first(r, "likes")),
+            "comments": num(first(r, "comments")),
+            "shares": num(first(r, "shares")),
+            "duration": (num(ms) / 1000 if "playable_duration_in_ms" in m else num(ms)) if ms else None,
+            "caption": first(r, "text") or "",
+            "transcript": first(r, "captionText", "transcript") or "",
+            "pinned": False,
+            "paid": bool(first(r, "paidPartnership")),
+            "sponsored": bool(first(r, "paidPartnership")),
+            "is_video": bool(r.get("isVideo")),
+        }
     if platform == "zernio":
         a = r.get("analytics") or r.get("metrics") or {}
         g = lambda *k: first(r, *k) if first(r, *k) is not None else first(a, *k)
@@ -226,9 +248,9 @@ def cmd_normalize(a):
     # nama sama di dua platform = dua channel berbeza (purata views lain): "nama (IG)", "nama (YT)"
     pf = defaultdict(set)
     for o in out:
-        pf[re.sub(r" \((IG|YT)\)$", "", o["handle"] or "")].add(o["platform"])
+        pf[re.sub(r" \((IG|YT|FB)\)$", "", o["handle"] or "")].add(o["platform"])
     for o in out:
-        tag = {"ig": " (IG)", "yt": " (YT)"}.get(o["platform"])
+        tag = {"ig": " (IG)", "yt": " (YT)", "fb": " (FB)"}.get(o["platform"])
         if tag and o["handle"] and not o["handle"].endswith(tag) and len(pf[o["handle"]]) > 1:
             o["handle"] += tag
     dump(out, a.out)
@@ -607,7 +629,7 @@ def main():
     sp = p.add_subparsers(dest="cmd", required=True)
 
     s = sp.add_parser("normalize")
-    s.add_argument("--platform", required=True, choices=["ig", "tiktok", "yt", "zernio"])
+    s.add_argument("--platform", required=True, choices=["ig", "tiktok", "yt", "fb", "zernio"])
     s.add_argument("--handle", help="paksa nama akaun (cth. YTPuller tanpa channel)")
     s.add_argument("--append", action="store_true", help="gabung dengan fail --out sedia ada")
     s.add_argument("-o", "--out", required=True)

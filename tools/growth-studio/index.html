@@ -139,7 +139,7 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 14px;margin:0}dt
     <div class="vids" id="f-list" style="margin-top:12px"></div>
     <p style="margin-top:16px"><button id="f-more" type="button">Load more</button></p>
     <div id="pbar" class="row sp" hidden><span id="pb-n" aria-live="polite"></span><button class="pri" type="button" id="pb-go">Build calendar</button></div>
-    <div class="card mt"><h3>Analisis video lain</h3><p class="mu">Tampal link TikTok, Reels atau Shorts. Claude tarik transkrip dan breakdown, kemudian video tu masuk ke sini.</p><div class="row"><input id="an-url" type="url" placeholder="https://www.tiktok.com/@…/video/…" style="flex:1 1 260px" aria-label="Link video"><button id="an-go" type="button">Add to queue</button></div></div>
+    <div class="card mt"><h3>Analisis video lain</h3><p class="mu">Tampal link TikTok, Reels, Facebook atau Shorts. Claude tarik transkrip dan breakdown, kemudian video tu masuk ke sini.</p><div class="row"><input id="an-url" type="url" placeholder="https://www.tiktok.com/@…/video/…" style="flex:1 1 260px" aria-label="Link video"><button id="an-go" type="button">Add to queue</button></div></div>
   </section>
 
   <section id="v-channel" hidden>
@@ -233,7 +233,7 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 14px;margin:0}dt
   <label>Kata kunci atau hashtag (pilihan)<input id="nn-k" placeholder="contoh: jerawat, sunscreen, #skincaremalaysia"></label>
   <label>Channel yang kau dah tahu (pilihan)<textarea id="nn-c" rows="3" placeholder="link atau @handle, satu baris satu"></textarea></label>
   <div class="filt"><label>Pasaran<select id="nn-m"><option>Malaysia</option><option>Indonesia</option><option>Global (English)</option><option>Malaysia dan global</option></select></label><label>Channel setiap platform<select id="nn-z"><option>10</option><option selected>20</option><option>30</option></select></label></div>
-  <fieldset id="nn-p"><legend>Platform (boleh pilih lebih dari satu)</legend><div class="row"><label class="ck"><input type="checkbox" value="TikTok" checked>TikTok</label><label class="ck"><input type="checkbox" value="Instagram Reels">Instagram Reels</label><label class="ck"><input type="checkbox" value="YouTube Shorts">YouTube Shorts</label></div><small id="nn-t" aria-live="polite"></small></fieldset>
+  <fieldset id="nn-p"><legend>Platform (boleh pilih lebih dari satu)</legend><div class="row"><label class="ck"><input type="checkbox" value="TikTok" checked>TikTok</label><label class="ck"><input type="checkbox" value="Instagram Reels">Instagram Reels</label><label class="ck"><input type="checkbox" value="Facebook Reels">Facebook Reels</label><label class="ck"><input type="checkbox" value="YouTube Shorts">YouTube Shorts</label></div><small id="nn-t" aria-live="polite"></small></fieldset>
   <button class="pri">Prepare request</button><p class="mu">Claude cari channel, tarik video dan kira outlier guna kredit Apify kau. Dia bagi anggaran kos dulu sebelum tarik.</p></form></dialog>
 <dialog id="db" aria-labelledby="db-h"><div class="dh"><b id="db-h"></b><button type="button" data-close>Close</button></div><form class="in stack" id="nb-f">
   <div class="card stack"><label>Terangkan bisnes kau macam bercakap<textarea id="nb-x" rows="4" placeholder="Apa kau jual, siapa beli, apa masalah dorang, apa yang buat kau lain, siapa yang bercakap dalam video"></textarea></label><div class="row"><button type="button" id="nb-ai">Fill with Claude</button><small id="nb-s"></small></div></div>
@@ -277,7 +277,7 @@ const PARTS=["feed","tx","an","hk","chan","disc","hooks"],SPARTS=["profile","pos
 let db=null,ai=null,slug=null,NL=[],BL0=[],B=null,FD0={},S={},P={},V=[],by={},T={},A={},picks={},likes={},saved=[],cols=[],inbox=[],queue=[],shown=36,hshown=40,csort="m",refs=[],adding=false,hgRef="",openCol=null,un=[];const cache={};
 let tT;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,3500)}
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast("Disalin"),()=>toast("Tak dapat salin di sini"));
-const pfm=v=>/instagram\.com/.test(v.u||"")?"Reels":/youtu\.?be/.test(v.u||"")?"Shorts":"TikTok";
+const pfm=v=>/instagram\.com/.test(v.u||"")?"Reels":/facebook\.com|fb\.watch/.test(v.u||"")?"Facebook":/youtu\.?be/.test(v.u||"")?"Shorts":"TikTok";
 const url=v=>/^https:\/\//.test(v.u||"")?v.u:`https://www.tiktok.com/@${encodeURIComponent(v.h)}/video/${encodeURIComponent(v.i)}`;
 const own=()=>B?.own||"\u0000",isOwn=v=>v.h===own(),nName=n=>NL.find(x=>x.id===n)?.name||n,nLabel=()=>slug==="*"?"semua niche":nName(slug),bName=()=>B?.name||"bisnes aku",bid=()=>B?.id||"none";
 const tier=h=>P.chan?.rows?.find(c=>c.h===h)?.t;
@@ -657,7 +657,7 @@ function rUrus(){$("#u-n").innerHTML=NL.map(n=>`<div class="ln"><div><b>${esc(n.
   $("#u-b").innerHTML=BL0.map(b=>`<div class="ln"><div><b>${esc(b.name)}</b>${b.id===B?.id?' <span class="tag ac">Dipakai</span>':""}<br><small>${esc((b.brand||"").slice(0,140))}</small></div><div class="row"><button type="button" data-bopen="${esc(b.id)}">Use</button><button type="button" data-bedit="${esc(b.id)}">Edit</button></div></div>`).join("")||'<p class="empty">Belum ada bisnes. Tambah satu supaya hook dan script ikut suara kau.</p>'}
 $("#nn-open").onclick=()=>$("#dn").showModal();
 const nnP=()=>[...document.querySelectorAll("#nn-p input:checked")].map(x=>x.value);
-const nnT=()=>{const n=nnP().length,z=+$("#nn-z").value;$("#nn-t").textContent=!n?"Pilih sekurang-kurangnya satu platform.":n===1?`Sampai ${z} channel.`:`${n} platform x ${z}, jadi sampai ${n*z} channel. Lagi banyak channel, lagi tinggi kos.`};
+const nnT=()=>{const n=nnP().length,z=+$("#nn-z").value;$("#nn-t").textContent=!n?"Pilih sekurang-kurangnya satu platform.":n===1?`Sampai ${z} channel.`:`${n} platform x ${z}, jadi sampai ${n*z} channel. Lagi banyak channel, lagi tinggi kos.`;if(nnP().includes("Facebook Reels"))$("#nn-t").textContent+=" Facebook tak boleh dicari ikut kata kunci. Kalau ada, tampal link page kat atas."};
 $("#nn-p").addEventListener("change",nnT);$("#nn-z").addEventListener("change",nnT);nnT();
 $("#nn-f").onsubmit=e=>{e.preventDefault();const v=i=>$("#nn-"+i).value.trim(),pf=nnP();if(!pf.length){nnT();$("#nn-p input").focus();return}$("#dn").close();openQ(`Tambah niche baru: ${v("n")}\nPasaran: ${v("m")}. Platform: ${pf.join(", ")}. Channel setiap platform: ${v("z")}${pf.length>1?` (jumlah sampai ${pf.length*v("z")})`:""}.\nKata kunci: ${v("k")||"Claude cadangkan"}\nChannel yang aku tahu:\n${v("c")||"tiada"}\nBagi anggaran kos dulu sebelum tarik data.`)};
 let eb=null;const BF=["name","brand","avatar","lane","own","style","cta","rules","disclaimer"];

@@ -201,7 +201,9 @@ def covers(path, out, cw=108, ch=144, cols=20):
 
     def grab(r):
         u = (r.get("videoMeta") or {}).get("coverUrl") or ((r.get("slideshowImageLinks") or [{}])[0].get("tiktokLink"))
-        rid = r.get("shortCode") or r.get("id")     # IG: shortCode + displayUrl
+        rid = r.get("shortCode") or r.get("id") or r.get("postId")     # IG: shortCode + displayUrl, FB: postId + media.thumbnail
+        if not u and isinstance(r.get("media"), list) and r["media"] and isinstance(r["media"][0], dict):
+            u = r["media"][0].get("thumbnail")
         u = u or r.get("displayUrl")
         if not u or not rid:
             return None
