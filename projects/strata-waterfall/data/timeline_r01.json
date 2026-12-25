@@ -1,0 +1,590 @@
+{
+ "project": "strata-waterfall-r01",
+ "edit": 1,
+ "style": "utama",
+ "opts": {},
+ "note": "",
+ "items": [
+  {
+   "id": "k01",
+   "clip": "c081",
+   "in": 12.0,
+   "out": 15.324,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k02",
+   "clip": "c077",
+   "in": 0.0,
+   "out": 4.773,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k03",
+   "clip": "c078",
+   "in": 0.0,
+   "out": 8.182,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k04",
+   "clip": "c024",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k05",
+   "clip": "c025",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k06",
+   "clip": "c027",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k07",
+   "clip": "c002",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k08",
+   "clip": "c005",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k09",
+   "clip": "c079",
+   "in": 0.0,
+   "out": 14.318,
+   "fx": [],
+   "vol": 1.0
+  },
+  {
+   "id": "k10",
+   "clip": "c072",
+   "in": 0,
+   "out": 2.045,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k11",
+   "clip": "c016",
+   "in": 0,
+   "out": 2.045,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k12",
+   "clip": "c019",
+   "in": 0,
+   "out": 2.045,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k13",
+   "clip": "c075",
+   "in": 0.0,
+   "out": 25.227,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k14",
+   "clip": "c080",
+   "in": 0.0,
+   "out": 13.636,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k15",
+   "clip": "c081",
+   "in": 0.0,
+   "out": 11.591,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k16",
+   "clip": "c083",
+   "in": 0.0,
+   "out": 6.136,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k17",
+   "clip": "c085",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k18",
+   "clip": "c088",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k19",
+   "clip": "c091",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k20",
+   "clip": "c094",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k21",
+   "clip": "c098",
+   "in": 0,
+   "out": 1.364,
+   "fx": [
+    "flash"
+   ],
+   "vol": 0
+  }
+ ],
+ "texts": [
+  {
+   "id": "t00",
+   "t": 0.1,
+   "d": 2.8,
+   "small": "",
+   "big": "MASUK HUTAN 2 JAM\nDEMI AIR TERJUN NI",
+   "y": 0.1354,
+   "size": 1.0
+  },
+  {
+   "id": "t01",
+   "t": 3.474,
+   "d": 2.2,
+   "small": "08:24",
+   "big": "MULA JALAN",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t02",
+   "t": 8.247,
+   "d": 2.2,
+   "small": "09:33",
+   "big": "JUMPA SUNGAI",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t03",
+   "t": 16.429,
+   "d": 2.2,
+   "small": "09:35",
+   "big": "POSING DULU",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t04",
+   "t": 23.247,
+   "d": 2.2,
+   "small": "09:37",
+   "big": "LINTAS SUNGAI",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t05",
+   "t": 37.565,
+   "d": 2.2,
+   "small": "10:01",
+   "big": "REHAT JAP",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t06",
+   "t": 68.929,
+   "d": 2.2,
+   "small": "10:34",
+   "big": "SAMPAI!",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t07",
+   "t": 100.292,
+   "d": 2.2,
+   "small": "10:39",
+   "big": "BERBALOI TAK?",
+   "y": 0.1354,
+   "size": 0.85
+  }
+ ],
+ "subs": [
+  {
+   "id": "s01",
+   "t": 26.297,
+   "d": 2.0,
+   "text": "Linda! Linda!"
+  }
+ ],
+ "subY": 0.76,
+ "grade": "default",
+ "music": {
+  "id": "on-and-on",
+  "start": 0.0,
+  "vol": 0.85
+ },
+ "base": {
+  "items": [
+   {
+    "id": "k01",
+    "clip": "c081",
+    "in": 12.0,
+    "out": 15.324,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k02",
+    "clip": "c077",
+    "in": 0.0,
+    "out": 4.773,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k03",
+    "clip": "c078",
+    "in": 0.0,
+    "out": 8.182,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k04",
+    "clip": "c024",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k05",
+    "clip": "c025",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k06",
+    "clip": "c027",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k07",
+    "clip": "c002",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k08",
+    "clip": "c005",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k09",
+    "clip": "c079",
+    "in": 0.0,
+    "out": 14.318,
+    "fx": [],
+    "vol": 1.0
+   },
+   {
+    "id": "k10",
+    "clip": "c072",
+    "in": 0,
+    "out": 2.045,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k11",
+    "clip": "c016",
+    "in": 0,
+    "out": 2.045,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k12",
+    "clip": "c019",
+    "in": 0,
+    "out": 2.045,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k13",
+    "clip": "c075",
+    "in": 0.0,
+    "out": 25.227,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k14",
+    "clip": "c080",
+    "in": 0.0,
+    "out": 13.636,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k15",
+    "clip": "c081",
+    "in": 0.0,
+    "out": 11.591,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k16",
+    "clip": "c083",
+    "in": 0.0,
+    "out": 6.136,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k17",
+    "clip": "c085",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k18",
+    "clip": "c088",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k19",
+    "clip": "c091",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k20",
+    "clip": "c094",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k21",
+    "clip": "c098",
+    "in": 0,
+    "out": 1.364,
+    "fx": [
+     "flash"
+    ],
+    "vol": 0
+   }
+  ],
+  "texts": [
+   {
+    "id": "t00",
+    "t": 0.1,
+    "d": 2.8,
+    "small": "",
+    "big": "MASUK HUTAN 2 JAM\nDEMI AIR TERJUN NI",
+    "y": 0.1354,
+    "size": 1.0
+   },
+   {
+    "id": "t01",
+    "t": 3.474,
+    "d": 2.2,
+    "small": "08:24",
+    "big": "MULA JALAN",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t02",
+    "t": 8.247,
+    "d": 2.2,
+    "small": "09:33",
+    "big": "JUMPA SUNGAI",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t03",
+    "t": 16.429,
+    "d": 2.2,
+    "small": "09:35",
+    "big": "POSING DULU",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t04",
+    "t": 23.247,
+    "d": 2.2,
+    "small": "09:37",
+    "big": "LINTAS SUNGAI",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t05",
+    "t": 37.565,
+    "d": 2.2,
+    "small": "10:01",
+    "big": "REHAT JAP",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t06",
+    "t": 68.929,
+    "d": 2.2,
+    "small": "10:34",
+    "big": "SAMPAI!",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t07",
+    "t": 100.292,
+    "d": 2.2,
+    "small": "10:39",
+    "big": "BERBALOI TAK?",
+    "y": 0.1354,
+    "size": 0.85
+   }
+  ],
+  "subs": [
+   {
+    "id": "s01",
+    "t": 26.297,
+    "d": 2.0,
+    "text": "Linda! Linda!"
+   }
+  ],
+  "subY": 0.76,
+  "grade": "default",
+  "music": {
+   "id": "on-and-on",
+   "start": 0.0,
+   "vol": 0.85
+  }
+ },
+ "total": 106.961,
+ "status": null,
+ "sentAt": null,
+ "draft": null,
+ "feedback": [],
+ "changes": [],
+ "rev": 0,
+ "card": "97ma5fdlhlyhzb87zjwh-r01",
+ "claudeNote": "Reel 01 · Perjalanan masuk ke Strata. Teaser air terjun penuh, kemudian ikut jam: 08:24 mula jalan di jalan raya, 09:33 batu sungai + jambatan kayu, 09:35 posing atas jeram, 09:37 lintas sungai ('Linda! Linda!'), 10:01 rehat geng, masuk hutan, air terjun mula nampak celah pokok, 10:34 sampai, 10:39 berdiri depan air terjun (tamat). Lagu On & On (NCS). Bunyi asal 45% bawah lagu, gambar masuk dengan kilat putih.",
+ "updatedAt": 1798191044903,
+ "via": "chat"
+}
