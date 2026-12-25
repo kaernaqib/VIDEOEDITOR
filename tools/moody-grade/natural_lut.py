@@ -12,10 +12,12 @@ def ss(x, a, b):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
 
-def look(x, gain=1.0):
+def look(x, gain=1.0, k=1.0):
+    """k = kekuatan lengkung tona: 1 untuk HLG (flat), .55 untuk SDR yang phone dah bagi kontras"""
+    cy = np.array(CX) + (np.array(CY) - np.array(CX)) * k
     x = np.clip(x * gain, 0, 1)
-    L = x @ LW; L2 = np.interp(L, CX, CY)
-    y = np.interp(x, CX, CY) * .5 + x * (L2 / np.maximum(L, 1e-4))[:, None] * .5
+    L = x @ LW; L2 = np.interp(L, CX, cy)
+    y = np.interp(x, CX, cy) * .5 + x * (L2 / np.maximum(L, 1e-4))[:, None] * .5
     mx, mn = x.max(1), x.min(1); d = mx - mn; s = d / np.maximum(mx, 1e-6)
     r, g, b = x.T; dd = np.maximum(d, 1e-6)
     h = 60 * np.where(mx == r, ((g - b) / dd) % 6, np.where(mx == g, (b - r) / dd + 2, (r - g) / dd + 4))
@@ -43,7 +45,7 @@ def cube(src, t0, dur, out, n=33):
                           "-of", "csv=p=0", src], capture_output=True, text=True).stdout
     g = analyse(src, t0, dur, "b67" in trc)
     v = np.linspace(0, 1, n); b, gg, r = np.meshgrid(v, v, v, indexing="ij")
-    o = look(np.stack([r, gg, b], -1).reshape(-1, 3), g)
+    o = look(np.stack([r, gg, b], -1).reshape(-1, 3), g, 1.0 if "b67" in trc else .55)
     open(out, "w").write(f"LUT_3D_SIZE {n}\n" + "".join("%.5f %.5f %.5f\n" % tuple(p) for p in o))
     return out
 

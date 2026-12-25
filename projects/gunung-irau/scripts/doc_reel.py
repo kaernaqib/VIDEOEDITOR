@@ -305,6 +305,14 @@ def grade(path, t0, dur, out_fmt="yuv420p"):
     return cine_grade.PRE_HDR if cine_grade.is_hdr(path) else "", f",{cine_grade.chain(lut, W, H)},format={out_fmt}"
 
 
+def lift(opt):
+    """"lift": saat -> cerahkan bayang/mid (muka lawan cahaya) dari mula klip, pudar 0.4 s selepas saat itu"""
+    if not opt.get("lift"):
+        return ""
+    return (",format=yuva444p,split[lf0][lf1];[lf1]format=gbrap,curves=all='0/0 0.12/0.14 0.3/0.42 0.5/0.61 0.72/0.75 1/1',"
+            f"format=yuva444p,fade=t=out:st={float(opt['lift']):.2f}:d=0.4:alpha=1[lf2];[lf0][lf2]overlay=format=auto")
+
+
 def plain(look, path, t0, dur, out):
     """rantai warna untuk look none / natural (tiada mask)"""
     return "," + natural_lut.chain(natural_lut.cube(path, t0, dur, out + ".cube")) if look == "natural" else ""
@@ -330,7 +338,7 @@ def render_clip(src, name, t0, t1, nf, opt, out):
     vin, vsrc = [], "0:v"
     look = opt.get("look", "cine")
     if look in ("none", "natural"):
-        vf = f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1{plain(look, path, t0, t1 - t0, out)},format=yuv420p" + (
+        vf = f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1{plain(look, path, t0, t1 - t0, out)}{lift(opt)},format=yuv420p" + (
             ",fade=t=in:st=0:d=0.15:color=white" if opt.get("flash") else "") + ",tpad=stop_mode=clone:stop_duration=30"
     elif look != "cine":
         tmp = out + ".moody.mp4"
