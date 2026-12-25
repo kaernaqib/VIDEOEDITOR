@@ -24,3 +24,6 @@ Sesi cloud (footage dari Drive, tiada D:): arahan ambil data, lagu dan render ad
 
 Reel montaj lama → format ni: `render_edit.py from-montage plan.json lib.json songs.json SONG_ID START out.json --key <key>`.
 Teks `utama` lain (split screen, dll.) belum disokong. Contoh pertama: `lata-perangin-r02`, kerja di `D:\CLAUDE\kerja\lata-perangin\editor\`.
+
+## Timeline di phone (25 Dis 2026)
+Jari: leret = skrol, cubit = zum, tekan = pilih, tekan lama = alih, tepi klip yang DIPILIH = trim, pembaris / garis cursor = gerakkan masa (skrin ikut bila sampai tepi). Mouse kekal macam biasa. Semua seretan lalu `press()` / `startDrag()` dalam `index.html`; `renderTimeline` dan `renderLanes` guna semula nod yang sama. Jangan tukar balik ke `innerHTML` penuh: nod yang tengah dipegang hilang dan seretan putus.
