@@ -32,8 +32,8 @@ function SCENES(){
   s.text('<span class=k>PREBIOTIC</span> = FIBER',1045,68,W('prebiotic'));s.text('<span class=k>PROBIOTIC</span> = BAKTERIA BAIK',1165,51,p)});
  scene(s6,s7,s=>{const f=W('mixed'),p=W('probiotic',f),m=W('satu',p),n=W('satu',m+.2);
   s.text('KAT AMWAY',150,66,W('amway')-.1,{css:'opacity:.95'});s.text('<span class=k>ADA DUA NI</span>',240,96,W('ada',s6));
-  const e=s.pic(420,[{d:'M382 250L474 250M448 224L476 250L448 276',sw:7},...mangkuk(95,560,.75,1),{text:'PREBIOTIC',x:255,y:592,size:36},...bakteria(530,582,.5,'lapar'),{text:'PROBIOTIC',x:710,y:592,size:36}],s6+.3,4.2,650);
-  for(const[src,x,t]of[['fiber.png',55,f],['probiotic.png',495,p]]){const i=$(`<img src="${src}" style="position:absolute;left:${x}px;top:42px;width:310px;height:451px;border-radius:6px;box-shadow:0 10px 26px rgba(0,30,10,.35)">`);e.append(i);pop(i,t-.1,{y:50});sfx.push({t:t-.1,k:'pop'})}
+  const e=s.pic(420,[{d:'M346 230L444 230M418 204L446 230L418 256',sw:7},...mangkuk(95,560,.75,1),{text:'PREBIOTIC',x:255,y:592,size:36},...bakteria(530,582,.5,'lapar'),{text:'PROBIOTIC',x:710,y:592,size:36}],s6+.3,4.2,650);
+  for(const[src,x,t]of[['fiber.png',24,f],['probiotic.png',466,p]]){const i=$(`<img src="${src}" style="position:absolute;left:${x}px;top:36px;width:384px;height:443px;mix-blend-mode:multiply">`);e.append(i);pop(i,t-.1,{y:50});sfx.push({t:t-.1,k:'pop'})}
   s.text('SATU <span class=k>BAGI MAKAN</span>',1105,66,m);s.text('SATU LAGI <span class=k>YANG MAKAN</span>',1215,66,n)});
  scene(s7,s8,s=>{s.text('DIA <span class=k>PELENGKAP</span> JE',170,82,W('pelengkap')-.15);s.text('SAYUR TETAP KENA MAKAN',300,58,W('sayur',s7));
   s.pic(430,[...badan(230,640,1.5,'happy',1),...T(0,0,1,[{d:'M470 60L800 60Q826 60 826 90L826 230Q826 260 800 260L560 260L480 310L500 260L470 260Q444 260 444 230L444 90Q444 60 470 60Z',fill:'white',sw:4.4}]),{text:'BOS, SAYUR',x:636,y:148,size:50,col:'#0f7a3f'},{text:'LEBIH!',x:636,y:216,size:58,col:'#0f7a3f'},...daun(560,450,.78),...daun(745,450,.78)],s7+.25,3.2);
