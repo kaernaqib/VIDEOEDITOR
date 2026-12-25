@@ -1,0 +1,466 @@
+{
+ "of": 5,
+ "series": "GUNUNG PUPUK",
+ "voice": "A25nd4FfvMM8RUpuDPmV",
+ "model": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.12
+ },
+ "part": 5,
+ "title": "Part 5: Dua puncak, satu hari",
+ "hook": [
+  "2 PUNCAK",
+  "1 HARI",
+  "KASUT LUMPUR"
+ ],
+ "hook_end": 5.5,
+ "music": {
+  "gain": 0.22,
+  "vo_duck": 0.18,
+  "speech_duck": 0.14,
+  "file": "$PUPUK_MUSIC",
+  "cues": "auto",
+  "drop_at": 61.78,
+  "drops": [
+   0,
+   8,
+   12
+  ]
+ },
+ "beats": [
+  {
+   "vo": "Dua puncak. Satu hari. Dan kasut yang... dah tak ingat, warna *asal* dia.",
+   "clips": [
+    [
+     "G063",
+     5.5,
+     null
+    ],
+    [
+     "G079",
+     5.0,
+     null
+    ],
+    [
+     "G102",
+     0.5,
+     null
+    ]
+   ]
+  },
+  {
+   "vo": "Part akhir ni, kita undur ke tahun *{2022|dua ribu dua puluh dua}*. Pagi-pagi, lalu tepi tasik, terus ke The *Gap*, kaki Bukit Fraser.",
+   "clips": [
+    [
+     "G001",
+     1.0,
+     null
+    ],
+    [
+     "G006",
+     3.0,
+     null
+    ],
+    [
+     "G007",
+     1.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G013",
+     3.0,
+     5.4,
+     {
+      "vol": 1.16
+     }
+    ],
+    [
+     "G013",
+     7.7,
+     10.7,
+     {
+      "punch": [
+       9.6
+      ],
+      "vol": 0.91
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Trek dia, *akar*. Lepas tu, tanah. Lepas tu... *akar* lagi.",
+   "clips": [
+    [
+     "G030",
+     5.0,
+     null
+    ],
+    [
+     "G031",
+     1.0,
+     null
+    ],
+    [
+     "G032",
+     5.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G051",
+     2.5,
+     13.9,
+     {
+      "sfx": [
+       [
+        10.1,
+        "boing"
+       ]
+      ],
+      "vol": 0.76
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G052",
+     7.6,
+     12.5,
+     {
+      "vol": 2.09
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "*GUS* tu nama pendek dia je. Nama penuh, Gunung *Ulu Semangkok*. Dan nak sampai sana... *lumpur* dulu.",
+   "clips": [
+    [
+     "G053",
+     1.0,
+     null
+    ],
+    [
+     "G056",
+     0.5,
+     null
+    ],
+    [
+     "G057",
+     14.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G061",
+     0,
+     5.0,
+     {
+      "sfx": [
+       [
+        4.0,
+        "boing"
+       ]
+      ],
+      "vol": 2.21
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G079",
+     0,
+     7.3,
+     {
+      "kw": [
+       [
+        0.2,
+        "1,394 METER"
+       ]
+      ],
+      "vol": 0.89
+     }
+    ],
+    [
+     "G094",
+     1.0,
+     5.5,
+     {
+      "vol": 0.12
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Korang perasan tak, makin tinggi kita naik, hutan dia *berubah*? Di Semenanjung, bawah *{300 meter|tiga ratus meter}*, ni hutan *pamah*. Naik lagi, sampai *{750|tujuh ratus lima puluh}*, dah jadi hutan *bukit*. Pupuk dan Bubu, duduk kat sini. Lepas *{1,200 meter|seribu dua ratus meter}*, masuk hutan *gunung*. Udara lebih sejuk, pokok lebih rendah, lumut makin banyak. Ulu Semangkok? Dah masuk *zon* tu.",
+   "clips": [
+    [
+     "G063",
+     0.5,
+     null
+    ],
+    [
+     "G094",
+     3.0,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Di",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "HUTAN IKUT KETINGGIAN"
+      ],
+      [
+       "zones",
+       0
+      ],
+      [
+       "src",
+       "Sumber: FAO (sempadan zon anggaran, berbeza ikut banjaran)"
+      ]
+     ],
+     "end": "Naik"
+    },
+    {
+     "at": "Naik",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "HUTAN IKUT KETINGGIAN"
+      ],
+      [
+       "zones",
+       1
+      ],
+      [
+       "src",
+       "Sumber: FAO (sempadan zon anggaran, berbeza ikut banjaran)"
+      ]
+     ],
+     "end": "Lepas"
+    },
+    {
+     "at": "Lepas",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "HUTAN IKUT KETINGGIAN"
+      ],
+      [
+       "zones",
+       2
+      ],
+      [
+       "src",
+       "Sumber: FAO (sempadan zon anggaran, berbeza ikut banjaran)"
+      ]
+     ]
+    }
+   ],
+   "pad": 1.0
+  },
+  {
+   "vo": "Naik dah settle. Sekarang, *turun*. Dan soalan paling bahaya dalam dunia hiking... lama *lagi* ke?",
+   "clips": [
+    [
+     "G100",
+     0.5,
+     null
+    ],
+    [
+     "G101",
+     11.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G101",
+     17.6,
+     20.6,
+     {
+      "punch": [
+       18.5
+      ],
+      "sfx": [
+       [
+        18.5,
+        "boing"
+       ]
+      ],
+      "vol": 0.66
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G102",
+     0,
+     3.5,
+     {
+      "vol": 0.12,
+      "kw": [
+       [
+        0.2,
+        "WARNA ASAL: ???"
+       ]
+      ]
+     }
+    ],
+    [
+     "G105",
+     0.5,
+     4.0,
+     {
+      "vol": 0.12
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Jadi, itulah siri ni. *Empat* gunung. Tak ada satu pun, yang paling tinggi di Malaysia. Tapi setiap satu, ajar benda lain. Pupuk ajar *sabar*. Bubu ajar, alam tak ikut jadual kita. Dan Semangkok ajar... bawa kasut *spare*.",
+   "clips": [
+    [
+     "P017",
+     9.0,
+     null
+    ],
+    [
+     "P084",
+     3.0,
+     null
+    ],
+    [
+     "G091",
+     2.0,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Empat",
+     "y": 0.36,
+     "rows": [
+      [
+       "pill",
+       "4 GUNUNG DALAM SIRI NI"
+      ],
+      [
+       "bars",
+       [
+        [
+         "Pupuk",
+         400
+        ],
+        [
+         "Bubu",
+         619
+        ],
+        [
+         "Gap",
+         1183
+        ],
+        [
+         "Ulu Semangkok",
+         1394
+        ]
+       ],
+       "m"
+      ],
+      [
+       "src",
+       "Papan tanda puncak dalam video; Gap ikut Gunung Bagging"
+      ]
+     ]
+    }
+   ],
+   "pad": 0.8
+  },
+  {
+   "vo": "Satu je pesanan. Apa yang kita bawa naik... bawa *turun* balik. Biar orang lepas ni, dapat tengok benda yang sama.",
+   "clips": [
+    [
+     "P019",
+     0,
+     null
+    ],
+    [
+     "P021",
+     6.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "G106",
+     0,
+     2.8,
+     {
+      "vol": 0.44
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Gunung mana lepas ni? *Komen* kat bawah.",
+   "clips": [
+    [
+     "G106",
+     7.0,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Komen",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "SIRI TAMAT"
+      ],
+      [
+       "title",
+       "GUNUNG MANA LEPAS NI?"
+      ],
+      [
+       "text",
+       "Komen kat bawah"
+      ]
+     ]
+    }
+   ],
+   "pad": 2.2
+  }
+ ]
+}

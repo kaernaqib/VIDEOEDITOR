@@ -263,11 +263,30 @@ def eleven_music(cfg, bstarts, dur, work):
     return m * g[:len(m), None]
 
 
+def auto_cues(cfg, bstarts, dur):
+    """cfg["drops"] = beat yang kena drop. Selepas setiap drop (paling lama 44 s) lagu balik ke bahagian tenang
+    yang dikira supaya drop seterusnya jatuh tepat; selepas drop akhir, balik ke bahagian tenang kalau perlu."""
+    at = cfg["drop_at"]; full = 44.0; out = []
+    dr = cfg["drops"]
+    for i, b in enumerate(dr):
+        out.append([b, at, 1.0]); T = bstarts[b]
+        if i + 1 < len(dr):
+            Tn = bstarts[dr[i + 1]]
+            ks = [j for j in range(b + 1, dr[i + 1]) if bstarts[j] - T <= full and Tn - bstarts[j] <= at - 0.4]
+            if not ks: raise SystemExit(f"tiada tempat tukar lagu antara drop beat {b} ({T:.0f}s) dan {dr[i + 1]} ({Tn:.0f}s): tambah drop")
+            out.append([ks[0], at - (Tn - bstarts[ks[0]]), 1.0])
+        elif dur - T > full:
+            j = [j for j in range(b + 1, len(bstarts)) if bstarts[j] - T <= full][-1]
+            out.append([j, 8.0, 1.0])
+    print("  lagu:", [(round(bstarts[b], 1), round(a, 1)) for b, a, _ in out])
+    return out
+
+
 def cue_music(cfg, bstarts, dur):
     """Lagu sedia ada ikut cue: [[beat, saat dalam lagu, gain], ...]. "drop" = {"beat": b, "at": saat}:
     cue yang masa lagunya null dikira supaya drop lagu jatuh tepat pada mula beat tu."""
     src = decode(os.path.expandvars(cfg["file"])); out = np.zeros((int((dur + 1) * SR), 2), np.float32)
-    k = int(0.35 * SR); cues = cfg["cues"]
+    k = int(0.35 * SR); cues = auto_cues(cfg, bstarts, dur) if cfg["cues"] == "auto" else cfg["cues"]
     for i, (b, at, g) in enumerate(cues):
         t0 = bstarts[b]; t1 = bstarts[cues[i + 1][0]] if i + 1 < len(cues) else dur + 0.6
         if at is None:
@@ -389,6 +408,7 @@ def main(spec_p, src, work, out):
             cards.append({"png": png, "t0": t0, "t1": t1, "y": cd.get("y", 0.40)})
             sfx.append(("whoosh", max(0, t0 - 0.1)))
     dur = t
+    print("  mula beat:", [round(x, 1) for x in bstarts])
     print(f"panjang: {dur:.1f} s, {len(segs)} segmen, {len(vo_place)} VO, {len(cards)} kad", flush=True)
 
     # video asas

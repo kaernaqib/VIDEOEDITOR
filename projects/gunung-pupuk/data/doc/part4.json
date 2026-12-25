@@ -1,0 +1,350 @@
+{
+ "of": 5,
+ "series": "GUNUNG PUPUK",
+ "voice": "A25nd4FfvMM8RUpuDPmV",
+ "model": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.5,
+  "use_speaker_boost": true,
+  "speed": 1.12
+ },
+ "part": 4,
+ "title": "Part 4: Hutan yang tak boleh dipijak",
+ "hook": [
+  "JANGAN PIJAK",
+  "BENDA HIJAU",
+  "NI!"
+ ],
+ "hook_end": 5.5,
+ "music": {
+  "gain": 0.22,
+  "vo_duck": 0.18,
+  "speech_duck": 0.14,
+  "file": "$PUPUK_MUSIC",
+  "cues": "auto",
+  "drop_at": 61.78,
+  "drops": [
+   0,
+   5,
+   8
+  ]
+ },
+ "beats": [
+  {
+   "vo": "Dalam hutan ni, ada satu benda yang korang *tak boleh pijak*. Nampak macam karpet. Tapi sebenarnya... dia *hidup*.",
+   "clips": [
+    [
+     "P070",
+     4.0,
+     null
+    ],
+    [
+     "P086",
+     0,
+     null
+    ],
+    [
+     "P084",
+     3.0,
+     null
+    ]
+   ]
+  },
+  {
+   "vo": "Ni Gunung *Bubu*, di Gerik. Pukul lapan setengah pagi, kitorang mula turun. Tapi biasalah, nak masuk *frame* dulu.",
+   "clips": [
+    [
+     "P060",
+     1.0,
+     null
+    ],
+    [
+     "P061",
+     10.0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "P061",
+     29.8,
+     35.8,
+     {
+      "sfx": [
+       [
+        33.4,
+        "boing"
+       ]
+      ],
+      "vol": 1.08
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Malam tadi, kitorang dah lalu sini. Masa tu *gelap*, dan papan tanda dia, dah bagi *amaran*.",
+   "clips": [
+    [
+     "P048",
+     3.0,
+     null,
+     {
+      "eq": "brightness=0.03:gamma=1.3:saturation=1.05"
+     }
+    ],
+    [
+     "P048",
+     9.0,
+     null,
+     {
+      "eq": "brightness=0.03:gamma=1.3:saturation=1.05"
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "P048",
+     0,
+     2.8,
+     {
+      "eq": "brightness=0.03:gamma=1.3:saturation=1.05",
+      "punch": [
+       1.1
+      ],
+      "vol": 3.55
+     }
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "P069",
+     0.5,
+     5.0,
+     {
+      "vol": 0.12,
+      "kw": [
+       [
+        0.7,
+        "HUTAN LUMUT"
+       ]
+      ]
+     }
+    ],
+    [
+     "P071",
+     3.0,
+     7.5,
+     {
+      "vol": 0.12
+     }
+    ],
+    [
+     "P084",
+     4.0,
+     8.4,
+     {
+      "vol": 0.12
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Lumut ni, tumbuhan yang cukup *ringkas*. Dia tak ada akar macam pokok. Jadi dia serap air, terus melalui *daun*. Kajian jumpa, sesetengah lumut boleh pegang air, *tiga sampai tujuh* kali ganda berat kering dia. Bila hujan, dia simpan. Bila kering, dia lepaskan balik, perlahan-lahan. Macam *span*... untuk hutan.",
+   "clips": [
+    [
+     "P065",
+     0,
+     null
+    ],
+    [
+     "P070",
+     10.0,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Dia",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "TAHU TAK?"
+      ],
+      [
+       "title",
+       "LUMUT TAK ADA AKAR SEBENAR"
+      ],
+      [
+       "text",
+       "Dia serap air terus melalui daun."
+      ]
+     ],
+     "end": "Kajian"
+    },
+    {
+     "at": "Kajian",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "SPAN HUTAN"
+      ],
+      [
+       "big",
+       "3-7X",
+       "#f6d34a"
+      ],
+      [
+       "text",
+       "berat air yang sesetengah lumut boleh pegang, banding berat kering dia"
+      ],
+      [
+       "src",
+       "Sumber: Water-Holding Capacity, Ion Release, and Saturation Dynamics of Mosses (2025), PMC12430300"
+      ]
+     ]
+    }
+   ],
+   "pad": 0.8
+  },
+  {
+   "vo": "Sebab tu, kawasan ni *dijaga*. Dan sebab tu juga... sesi bergambar pun, kena ada disiplin.",
+   "clips": [
+    [
+     "P082",
+     0.5,
+     null
+    ],
+    [
+     "P077",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "clips": [
+    [
+     "P086",
+     3.7,
+     9.0,
+     {
+      "vol": 1.62
+     }
+    ],
+    [
+     "P087",
+     4.0,
+     5.8,
+     {
+      "vol": 3.55
+     }
+    ],
+    [
+     "P087",
+     9.2,
+     11.2,
+     {
+      "vol": 3.55
+     }
+    ]
+   ]
+  },
+  {
+   "vo": "Kalau korang datang, ingat *tiga* benda. Kekal atas denai. Jangan pijak, jangan cabut. Dan ambil gambar, dari *tepi* je. Sebab lumut yang rosak, bukan sehari dua nak tumbuh balik.",
+   "clips": [
+    [
+     "P085",
+     0,
+     null
+    ],
+    [
+     "P065",
+     1.0,
+     "freeze"
+    ]
+   ],
+   "cards": [
+    {
+     "at": "ingat",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "SIMPAN VIDEO NI"
+      ],
+      [
+       "title",
+       "MASUK HUTAN LUMUT?"
+      ],
+      [
+       "check",
+       [
+        "Kekal atas denai",
+        "Jangan pijak, jangan cabut",
+        "Bergambar dari tepi"
+       ]
+      ]
+     ]
+    }
+   ],
+   "pad": 0.9
+  },
+  {
+   "vo": "Sampai bawah. Dua hari, dua gunung... *selesai*.",
+   "clips": [
+    [
+     "P089",
+     9.0,
+     null
+    ],
+    [
+     "P092",
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "vo": "Tapi geng ni, bukan baru semalam mendaki. Dua tahun *sebelum* ni, ada satu trip, yang buat semua kasut tukar *warna*. Tengok *{Part 5|part five}*.",
+   "clips": [
+    [
+     "G105",
+     0,
+     null
+    ],
+    [
+     "G102",
+     0.5,
+     null
+    ]
+   ],
+   "cards": [
+    {
+     "at": "Tengok",
+     "y": 0.38,
+     "rows": [
+      [
+       "pill",
+       "PART AKHIR"
+      ],
+      [
+       "title",
+       "TENGOK PART 5 LEPAS NI →"
+      ]
+     ]
+    }
+   ],
+   "pad": 1.8
+  }
+ ]
+}

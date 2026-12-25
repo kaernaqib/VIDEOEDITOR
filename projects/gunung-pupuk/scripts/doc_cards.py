@@ -112,6 +112,38 @@ def valley(im, x0, y0, w, step):
     return h
 
 
+def zones(im, x0, y0, w, step):
+    """step 0 pamah, 1 bukit, 2 gunung: zon yang sedang diceritakan diterangkan; penanda gunung ikut step."""
+    h, top = 600, 1600
+    Y = lambda m: int(h - 14 - (h - 40) * m / top)
+    a = Image.new("RGBA", (w, h), (24, 34, 58, 255)); d = ImageDraw.Draw(a)
+    bands = [(0, 300, (64, 130, 74), "HUTAN PAMAH", "bawah 300 m"), (300, 750, (44, 104, 70), "HUTAN BUKIT", "300 - 750 m"),
+             (750, 1200, (36, 82, 74), "BUKIT ATAS", "750 - 1,200 m"), (1200, 1500, (74, 92, 120), "HUTAN GUNUNG", "atas 1,200 m")]
+    lit = {0: [0], 1: [1], 2: [3], 3: [0, 1, 2, 3]}[step]
+    half = lambda m: (w * 0.5) * (1 - m / 1500) ** 0.75
+    cx = w * 0.52
+    fh, fs, fp = F(ANTON, 34), F(INTER_B, 25), F(INTER_XB, 26)
+    for i, (m0, m1, col, n, t) in enumerate(bands):
+        c = col if i in lit else tuple(int(v * .5) for v in col)
+        ys = range(Y(m1), Y(m0) + 1); inv = lambda yy: min(1500, max(0, (h - 14 - yy) * top / (h - 40)))
+        poly = [(cx - half(inv(yy)), yy) for yy in ys] + [(cx + half(inv(yy)), yy) for yy in reversed(ys)]
+        d.polygon(poly, fill=c)
+        if i: d.line([0, Y(m0), w, Y(m0)], fill=(255, 255, 255, 60), width=2)
+        tc = WHITE if i in lit else (150, 156, 166)
+        yy = (Y(m0) + Y(m1)) // 2
+        d.text((18, yy - 22), n, font=fh, fill=YEL if (i in lit and step < 3) else tc, anchor="lm", stroke_width=3, stroke_fill=(12, 18, 32))
+        d.text((18, yy + 16), t, font=fs, fill=tc, anchor="lm", stroke_width=2, stroke_fill=(12, 18, 32))
+    pk = ([("Pupuk 400 m", 400), ("Bubu 619 m", 619)] if step >= 1 else []) + ([("Ulu Semangkok 1,394 m", 1394)] if step >= 2 else [])
+    for n, m in pk:
+        px = w - 26; tw = d.textlength(n, font=fp)
+        d.rounded_rectangle([px - tw - 28, Y(m) - 23, px, Y(m) + 23], 14, fill=YEL)
+        d.text((px - 14, Y(m)), n, font=fp, fill=(12, 12, 14), anchor="rm")
+        d.ellipse([px - tw - 52, Y(m) - 8, px - tw - 36, Y(m) + 8], fill=YEL)
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w, h], 22, fill=255)
+    im.paste(a, (x0, y0), m)
+    return h
+
+
 def render(card, out):
     if card.get("style") == "sticker":
         return sticker(card, out)
@@ -189,6 +221,8 @@ def render(card, out):
             y += 6
         elif k == "valley":  # rajah lautan awan: langkah 1 haba lepas, 2 udara sejuk turun, 3 kabus di lembah
             y += valley(tmp, pad, y, inner, r[1]) + 18
+        elif k == "zones":  # zon hutan ikut ketinggian + penanda gunung
+            y += zones(tmp, pad, y, inner, r[1]) + 18
         elif k == "gap":
             y += r[1]
     h = y + pad
