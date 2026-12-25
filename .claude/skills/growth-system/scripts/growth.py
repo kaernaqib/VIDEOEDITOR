@@ -223,6 +223,14 @@ def cmd_normalize(a):
             old = []
         keys = {(o["platform"], o["id"]) for o in out}
         out = [o for o in old if (o["platform"], o["id"]) not in keys] + out
+    # nama sama di dua platform = dua channel berbeza (purata views lain): "nama (IG)", "nama (YT)"
+    pf = defaultdict(set)
+    for o in out:
+        pf[re.sub(r" \((IG|YT)\)$", "", o["handle"] or "")].add(o["platform"])
+    for o in out:
+        tag = {"ig": " (IG)", "yt": " (YT)"}.get(o["platform"])
+        if tag and o["handle"] and not o["handle"].endswith(tag) and len(pf[o["handle"]]) > 1:
+            o["handle"] += tag
     dump(out, a.out)
     by = Counter(o["handle"] for o in out)
     print(f"{len(out)} video -> {a.out}")

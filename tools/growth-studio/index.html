@@ -53,6 +53,7 @@ main.wrap{padding-top:28px;padding-bottom:96px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border-radius:14px;overflow:hidden;margin:16px 0}
 .fig{background:var(--sf);padding:14px 16px}.fig b{display:block;font:800 28px/1.15 var(--d)}.fig small{display:block}
 .tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--sf2);margin:2px 4px 2px 0}.tag.ac{background:var(--ac-bg);color:var(--ac)}.rf{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--rule);padding:10px 0}.rf>div{flex:1;min-width:0}#hg-ref{border-radius:12px;padding:6px 12px}
+#nn-p{border:0;padding:0;margin:0;min-width:0}#nn-p legend{padding:0;color:var(--mu);font-size:.9rem}
 .filt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0}.filt .w{grid-column:span 2}
 @media(max-width:420px){.filt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* video card */
@@ -130,6 +131,7 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 14px;margin:0}dt
       <label>Outlier minimum<select id="f-o"><option value="0">Semua</option><option value="1">1x</option><option value="2">2x</option><option value="5">5x</option><option value="10">10x</option></select></label>
       <label>Tempoh<select id="f-d"><option value="0">Semua</option><option value="14">14 hari terakhir</option><option value="30">30 hari terakhir</option><option value="90">90 hari terakhir</option></select></label>
       <label>Panjang<select id="f-l"><option value="">Semua</option><option value="0">Slideshow</option><option value="1-30">Bawah 30 s</option><option value="31-60">31-60 s</option><option value="61-9999">Lebih 60 s</option></select></label>
+      <label id="f-wl" hidden>Platform<select id="f-w"></select></label>
       <label>Bucket<select id="f-b"></select></label>
       <label>Format<select id="f-f"></select></label>
     </div>
@@ -230,7 +232,8 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 14px;margin:0}dt
   <label>Niche apa<input id="nn-n" required maxlength="80" placeholder="contoh: skincare, kereta terpakai, resipi 15 minit"></label>
   <label>Kata kunci atau hashtag (pilihan)<input id="nn-k" placeholder="contoh: jerawat, sunscreen, #skincaremalaysia"></label>
   <label>Channel yang kau dah tahu (pilihan)<textarea id="nn-c" rows="3" placeholder="link atau @handle, satu baris satu"></textarea></label>
-  <div class="filt"><label>Pasaran<select id="nn-m"><option>Malaysia</option><option>Indonesia</option><option>Global (English)</option><option>Malaysia dan global</option></select></label><label>Platform<select id="nn-p"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option></select></label><label>Bilangan channel<select id="nn-z"><option>10</option><option selected>20</option><option>30</option></select></label></div>
+  <div class="filt"><label>Pasaran<select id="nn-m"><option>Malaysia</option><option>Indonesia</option><option>Global (English)</option><option>Malaysia dan global</option></select></label><label>Channel setiap platform<select id="nn-z"><option>10</option><option selected>20</option><option>30</option></select></label></div>
+  <fieldset id="nn-p"><legend>Platform (boleh pilih lebih dari satu)</legend><div class="row"><label class="ck"><input type="checkbox" value="TikTok" checked>TikTok</label><label class="ck"><input type="checkbox" value="Instagram Reels">Instagram Reels</label><label class="ck"><input type="checkbox" value="YouTube Shorts">YouTube Shorts</label></div><small id="nn-t" aria-live="polite"></small></fieldset>
   <button class="pri">Prepare request</button><p class="mu">Claude cari channel, tarik video dan kira outlier guna kredit Apify kau. Dia bagi anggaran kos dulu sebelum tarik.</p></form></dialog>
 <dialog id="db" aria-labelledby="db-h"><div class="dh"><b id="db-h"></b><button type="button" data-close>Close</button></div><form class="in stack" id="nb-f">
   <div class="card stack"><label>Terangkan bisnes kau macam bercakap<textarea id="nb-x" rows="4" placeholder="Apa kau jual, siapa beli, apa masalah dorang, apa yang buat kau lain, siapa yang bercakap dalam video"></textarea></label><div class="row"><button type="button" id="nb-ai">Fill with Claude</button><small id="nb-s"></small></div></div>
@@ -274,6 +277,7 @@ const PARTS=["feed","tx","an","hk","chan","disc","hooks"],SPARTS=["profile","pos
 let db=null,ai=null,slug=null,NL=[],BL0=[],B=null,FD0={},S={},P={},V=[],by={},T={},A={},picks={},likes={},saved=[],cols=[],inbox=[],queue=[],shown=36,hshown=40,csort="m",refs=[],adding=false,hgRef="",openCol=null,un=[];const cache={};
 let tT;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,3500)}
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast("Disalin"),()=>toast("Tak dapat salin di sini"));
+const pfm=v=>/instagram\.com/.test(v.u||"")?"Reels":/youtu\.?be/.test(v.u||"")?"Shorts":"TikTok";
 const url=v=>/^https:\/\//.test(v.u||"")?v.u:`https://www.tiktok.com/@${encodeURIComponent(v.h)}/video/${encodeURIComponent(v.i)}`;
 const own=()=>B?.own||"\u0000",isOwn=v=>v.h===own(),nName=n=>NL.find(x=>x.id===n)?.name||n,nLabel=()=>slug==="*"?"semua niche":nName(slug),bName=()=>B?.name||"bisnes aku",bid=()=>B?.id||"none";
 const tier=h=>P.chan?.rows?.find(c=>c.h===h)?.t;
@@ -296,7 +300,7 @@ function thumb(v,big){const f=FD0[v.n]||{};if(v.p==null||!f.covers||!/^covers-[a
   const c=f.cols,r=Math.ceil(f.coverN/c),x=v.p%c,y=Math.floor(v.p/c);
   return `<span class="th" style="background-image:url(${f.covers});background-size:${c*100}% ${r*100}%;background-position:${c>1?x/(c-1)*100:0}% ${r>1?y/(r-1)*100:0}%"></span>`}
 const pkB=id=>`<button type="button" class="pk1" data-pick="${esc(id)}" aria-pressed="${!!picks["v"+id]}">${picks["v"+id]?"✓ Picked":"+ Pick"}</button>`;
-const card=v=>`<div class="vid"><button type="button" class="vm" data-v="${esc(v.i)}">${thumb(v)}<span><span class="row sp"><small>@${esc(v.h)}${slug==="*"?", "+esc(nName(v.n)):""}</small><span class="ox ${(v.o||0)<2?"lo":""}">${ox(v.o)}</span></span><span class="cap">${esc(hookOf(v)||v.t||"(tiada caption)")}</span><small>${num(v.v)} views, ${(eng(v)*100).toFixed(1)}% eng, ${esc(day(v.d))}</small></span></button><div class="vf"><span>${A[v.i]?.bucket?`<span class="tag">${esc(A[v.i].bucket)}</span>`:""}${A[v.i]?.hook_type?'<span class="tag">Breakdown</span>':""}</span>${by[v.i]?pkB(v.i):""}</div></div>`;
+const card=v=>`<div class="vid"><button type="button" class="vm" data-v="${esc(v.i)}">${thumb(v)}<span><span class="row sp"><small>@${esc(v.h)}${slug==="*"?", "+esc(nName(v.n)):""}${pfm(v)==="TikTok"?"":", "+pfm(v)}</small><span class="ox ${(v.o||0)<2?"lo":""}">${ox(v.o)}</span></span><span class="cap">${esc(hookOf(v)||v.t||"(tiada caption)")}</span><small>${num(v.v)} views, ${(eng(v)*100).toFixed(1)}% eng, ${esc(day(v.d))}</small></span></button><div class="vf"><span>${A[v.i]?.bucket?`<span class="tag">${esc(A[v.i].bucket)}</span>`:""}${A[v.i]?.hook_type?'<span class="tag">Breakdown</span>':""}</span>${by[v.i]?pkB(v.i):""}</div></div>`;
 function bars(el,rows,f=num){const m=Math.max(1e-9,...rows.map(r=>r.v||0));el.innerHTML=rows.map(r=>`<div class="bar ${r.v<m*.25?"lo":""}"><span>${esc(r.k)} <small>(${esc(r.n)})</small></span><i style="width:${Math.max(1,100*(r.v||0)/m)}%"></i><b>${esc(f(r.v))}</b></div>`).join("")||'<p class="mu">Belum cukup data.</p>'}
 const spark=z=>{if(!z?.length)return"";const l=z.map(x=>Math.log10(x+10)),a=Math.min(...l),b=Math.max(...l)||1;return `<svg width="96" height="28" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--up)" stroke-width="2" points="${l.map((y,i)=>`${(2+i*116/Math.max(1,z.length-1)).toFixed(1)},${(25-22*(y-a)/((b-a)||1)).toFixed(1)}`).join(" ")}"/></svg>`};
 
@@ -378,15 +382,15 @@ function chart(){const s=$("#d-chart"),o=ownV();if(!o.length||!s.clientWidth)ret
 const ro=new ResizeObserver(chart);ro.observe($("#d-chart"));
 
 /* ---------- video feed ---------- */
-function query(){const q=$("#f-q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),h=$("#f-h").value,o=+$("#f-o").value,dd=+$("#f-d").value,cut=dd?ago(dd):"",l=$("#f-l").value,b=$("#f-b").value,f=$("#f-f").value,s=$("#f-s").value;
+function query(){const q=$("#f-q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),h=$("#f-h").value,o=+$("#f-o").value,dd=+$("#f-d").value,cut=dd?ago(dd):"",l=$("#f-l").value,b=$("#f-b").value,f=$("#f-f").value,s=$("#f-s").value,pw=$("#f-w").value;
   const r=V.filter(v=>{const a=A[v.i]||{};if(h==="A"||h==="B"){if(tier(v.h)!==h)return false}else if(h==="_"){if(isOwn(v))return false}else if(h&&v.h!==h)return false;
     if(o&&(v.o||0)<o||cut&&v.d<cut)return false;if(l){const n=v.l||0;if(l==="0"){if(n)return false}else{const[x,y]=l.split("-").map(Number);if(n<x||n>y)return false}}
-    if(b&&a.bucket!==b)return false;if(f){const[x,y]=f.split("|");if(x&&a.structure!==x||y&&a.visual!==y)return false}
+    if(b&&a.bucket!==b||pw&&pfm(v)!==pw)return false;if(f){const[x,y]=f.split("|");if(x&&a.structure!==x||y&&a.visual!==y)return false}
     if($("#f-t").checked&&!isTr(v)||$("#f-a").checked&&!a.hook_type||$("#f-x").checked&&!T[v.i]||$("#f-p").checked&&!picks["v"+v.i])return false;
     if(q.length){const t=(v.t+" "+v.h+" "+hookOf(v)+" "+(a.topic||"")+" "+(T[v.i]?.t||"")).toLowerCase();if(!q.every(w=>t.includes(w)))return false}return true});
   const k={o:v=>v.o||0,v:v=>v.v,d:v=>Date.parse(v.d+"Z"),e:eng,sh:v=>v.v?v.s/v.v:0}[s];return r.sort((a,c)=>k(c)-k(a))}
 function rFeed(){const r=query();$("#f-count").textContent=`${r.length} daripada ${V.length} video`;$("#f-list").innerHTML=r.slice(0,shown).map(card).join("")||'<p class="empty">Takde video yang padan. Longgarkan penapis.</p>';$("#f-more").hidden=r.length<=shown}
-const FD={"f-q":"","f-h":"_","f-s":"o","f-o":"0","f-d":"0","f-l":"","f-b":"","f-f":""};
+const FD={"f-q":"","f-h":"_","f-s":"o","f-o":"0","f-d":"0","f-l":"","f-b":"","f-f":"","f-w":""};
 function resetF(o={}){if("f-h"in o)o["f-h"]=[...$("#f-h").options].some(x=>x.value===o["f-h"])?o["f-h"]:"_";for(const[k,x]of Object.entries({...FD,...o}))$("#"+k).value=x;for(const k of["f-a","f-x","f-p"])$("#"+k).checked=false;$("#f-t").checked=!("f-h"in o);shown=36;rFeed()}
 for(const id of[...Object.keys(FD),"f-t","f-a","f-x","f-p"])$("#"+id).addEventListener("input",()=>{shown=36;rFeed()});
 $("#f-r").onclick=()=>resetF();$("#f-more").onclick=()=>{shown+=36;rFeed()};
@@ -652,7 +656,10 @@ $("#niche").onchange=e=>load(e.target.value);$("#biz").onchange=e=>setBiz(e.targ
 function rUrus(){$("#u-n").innerHTML=NL.map(n=>`<div class="ln"><div><b>${esc(n.name)}</b>${n.id===slug?' <span class="tag ac">Dibuka</span>':""}<br><small>${esc([n.market,n.platform,n.count?num(n.count)+" video":"",n.updated?"setakat "+n.updated:""].filter(Boolean).join(", "))}</small></div><div class="row"><button type="button" data-nopen="${esc(n.id)}">Open</button></div></div>`).join("")||'<p class="empty">Belum ada niche.</p>';
   $("#u-b").innerHTML=BL0.map(b=>`<div class="ln"><div><b>${esc(b.name)}</b>${b.id===B?.id?' <span class="tag ac">Dipakai</span>':""}<br><small>${esc((b.brand||"").slice(0,140))}</small></div><div class="row"><button type="button" data-bopen="${esc(b.id)}">Use</button><button type="button" data-bedit="${esc(b.id)}">Edit</button></div></div>`).join("")||'<p class="empty">Belum ada bisnes. Tambah satu supaya hook dan script ikut suara kau.</p>'}
 $("#nn-open").onclick=()=>$("#dn").showModal();
-$("#nn-f").onsubmit=e=>{e.preventDefault();const v=i=>$("#nn-"+i).value.trim();$("#dn").close();openQ(`Tambah niche baru: ${v("n")}\nPasaran: ${v("m")}. Platform: ${v("p")}. Bilangan channel: ${v("z")}.\nKata kunci: ${v("k")||"Claude cadangkan"}\nChannel yang aku tahu:\n${v("c")||"tiada"}\nBagi anggaran kos dulu sebelum tarik data.`)};
+const nnP=()=>[...document.querySelectorAll("#nn-p input:checked")].map(x=>x.value);
+const nnT=()=>{const n=nnP().length,z=+$("#nn-z").value;$("#nn-t").textContent=!n?"Pilih sekurang-kurangnya satu platform.":n===1?`Sampai ${z} channel.`:`${n} platform x ${z}, jadi sampai ${n*z} channel. Lagi banyak channel, lagi tinggi kos.`};
+$("#nn-p").addEventListener("change",nnT);$("#nn-z").addEventListener("change",nnT);nnT();
+$("#nn-f").onsubmit=e=>{e.preventDefault();const v=i=>$("#nn-"+i).value.trim(),pf=nnP();if(!pf.length){nnT();$("#nn-p input").focus();return}$("#dn").close();openQ(`Tambah niche baru: ${v("n")}\nPasaran: ${v("m")}. Platform: ${pf.join(", ")}. Channel setiap platform: ${v("z")}${pf.length>1?` (jumlah sampai ${pf.length*v("z")})`:""}.\nKata kunci: ${v("k")||"Claude cadangkan"}\nChannel yang aku tahu:\n${v("c")||"tiada"}\nBagi anggaran kos dulu sebelum tarik data.`)};
 let eb=null;const BF=["name","brand","avatar","lane","own","style","cta","rules","disclaimer"];
 const spF=s=>{const f=document.createElement("fieldset");f.className="card stack";f.style.border=0;f.dataset.id=s.id||uid();f.innerHTML=`<label>Nama<input data-f="name" maxlength="60" value="${esc(s.name)}"></label><label>Cara dia bercakap<textarea data-f="how" rows="2">${esc(s.how)}</textarea></label><label>Fakta sebenar pasal dia (satu baris satu)<textarea data-f="facts" rows="4">${esc((s.facts||[]).join("\n"))}</textarea></label><button type="button" class="txt" data-spdel>Remove person</button>`;$("#b-sp").append(f)};
 function fillB(b){for(const k of BF)$("#b-"+k).value=b[k]||"";$("#b-examples").value=(b.examples||[]).join("\n");$("#b-sp").textContent="";(b.speakers?.length?b.speakers:[{name:"",how:"",facts:[]}]).forEach(spF)}
@@ -679,6 +686,7 @@ const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
 function fill(){const ch=[...(P.chan?.rows||[])].sort((a,b)=>a.h<b.h?-1:1);
   $("#f-h").innerHTML=opt("_","Semua pesaing")+opt("A","Tier A sahaja")+opt("B","Tier B sahaja")+opt("","Semua channel")+ch.map(c=>opt(c.h,"@"+c.h)).join("");
   const u=k=>[...new Set(Object.values(A).map(a=>a[k]).filter(Boolean))].sort();
+  const pw=[...new Set(V.map(pfm))].sort();$("#f-w").innerHTML=opt("","Semua")+pw.map(x=>opt(x,x)).join("");$("#f-wl").hidden=pw.length<2;
   $("#f-b").innerHTML=opt("","Semua")+u("bucket").map(b=>opt(b,b)).join("");
   const fx=new Set(Object.values(A).filter(a=>a.structure).map(a=>a.structure+"|"+a.visual));$("#f-f").innerHTML=opt("","Semua")+u("structure").map(s=>opt(s+"|",s)).join("")+u("visual").map(s=>opt("|"+s,s)).join("")+[...fx].sort().map(s=>opt(s,s.replace("|"," + "))).join("");
   $("#hl-y").innerHTML=opt("","Semua")+u("hook_type").map(s=>opt(s,s)).join("");
