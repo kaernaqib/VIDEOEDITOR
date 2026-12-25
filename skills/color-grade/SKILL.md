@@ -1,6 +1,6 @@
 ---
 name: color-grade
-description: Colour grading video ikut aliran kerja colorist (5 video YouTube, senarai dalam references/teori.md) - betulkan warna dahulu (white balance, exposure, hitam / putih, samakan shot), kemudian beri look (natural, clean, teal-orange, warm-film, moody, golden, forest, dense-film, bw, atau LUT sendiri) pada kekuatan 25-50%, jaga warna kulit, tambah glow / grain / vignette, dan semak dengan scope (RGB parade + vectorscope). Terima Rec.709, HDR iPhone (HLG) dan LOG (S-Log3, Apple Log, V-Log, atau LUT rasmi kamera). Keluar MP4 dan fail .cube untuk CapCut / DaVinci / Premiere. Guna bila orang tu kata "colour grading", "color grade", "grade video", "betulkan warna", "warna pucat / kuning / biru", "bagi nampak cinematic", "teal and orange", "samakan warna klip", "tukar warna baju", "satu warna je menyerlah", "film look", "LUT", "S-Log", "D-Log", "/color-grade", atau bila footage dari beberapa kamera nampak tak sama.
+description: Colour grading video ikut aliran kerja colorist (5 video YouTube, senarai dalam references/teori.md) - betulkan warna dahulu (white balance, exposure, hitam / putih, samakan shot), kemudian beri look (natural, clean, teal-orange, warm-film, moody, golden, forest, dense-film, bw, atau LUT sendiri) pada kekuatan 25-50%, jaga warna kulit, tambah glow / grain / vignette, dan semak dengan scope (RGB parade + vectorscope). Terima Rec.709, HDR iPhone (HLG) dan LOG (S-Log3, Apple Log, V-Log, atau LUT rasmi kamera). Keluar MP4 dan fail .cube untuk CapCut / DaVinci / Premiere. Guna bila orang tu kata "colour grading", "color grade", "grade video", "betulkan warna", "warna pucat / kuning / biru", "bagi nampak cinematic", "teal and orange", "samakan warna klip", "tukar warna baju", "satu warna je menyerlah", "film look", "tiru warna video ni", "buat macam reference ni", "LUT", "S-Log", "D-Log", "/color-grade", atau bila footage dari beberapa kamera nampak tak sama.
 ---
 
 # color-grade
@@ -40,6 +40,20 @@ Output pergi ke folder kerja (`D:\CLAUDE\kerja\<projek>\`). Skrip enggan tindih 
 | Ayat reflektif | `bw` | sentiasa hitam putih penuh, kekuatan cuma ubah kontras |
 
 Kekuatan asal 0.4. **Kekal 0.25-0.5**: silap biasa ialah look terlalu kuat.
+
+## Tiru warna video rujukan
+
+1. Dapatkan rujukan sebagai fail (Drive, muat naik) atau screenshot. Beberapa rujukan gaya sama boleh sekali: lebih tepat.
+2. `PY scripts/grade.py learn RUJUKAN --name bali-senja --for KLIP_DIA --out DIR` (tambah `--shots` kalau klip dah siap potong, `--skin x,y,w,h` kalau ada muka).
+3. **Tengok** `bali-senja_tiru.jpg` (rujukan, asal, hasil). Hantar pada dia.
+4. Dia OK: `run ... --look bali-senja`. Kekuatan asal 0.85, sebab ini ukuran sebenar rujukan; turunkan ke 0.5-0.7 kalau berat.
+
+- Look disimpan dalam `looks/<nama>.json` dan boleh dipakai pada semua video dia. Commit bila dia dah lulus. Tala tangan terus dalam JSON kalau perlu; `--replace` untuk belajar semula.
+- **Sentiasa guna `--for`** kalau ada footage. Tanpanya skrip bandingkan dengan footage "biasa" rekaan, dan ralat lebih besar.
+- Ditiru: hitam / putih, lengkung cerah (separuh di midtone), warna bayang / tengah / highlight, tepu, hue daun dan langit. **Tak ditiru**: glow, grain, vignette (tambah sendiri dengan mata), lampu, lokasi.
+- Skrip tak boleh bezakan grade dengan warna babak: rujukan berdinding oren akan bagi rasa oren. Pilih rujukan yang babaknya dekat dengan footage dia, dan buang shot yang pelik.
+- `jarak_selepas` patut jauh lebih kecil dari `jarak_sebelum`, tapi mata yang menentukan. Baca `amaran`.
+- Bukan `--match`: tu untuk samakan dua kamera dalam babak yang sama.
 
 ## Pelarasan
 

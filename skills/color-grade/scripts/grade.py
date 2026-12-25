@@ -5,10 +5,12 @@ usage:
   PY grade.py looks CLIP [--at SAAT] [--out DIR]          satu gambar: asal, dibetulkan, dan semua look
   PY grade.py run   CLIP... --look NAMA --out DIR         render video + simpan LUT .cube
   PY grade.py lut   CLIP --look NAMA --out DIR            .cube sahaja (CapCut / DaVinci / Premiere / ffmpeg lut3d)
+  PY grade.py learn REF... --name NAMA [--for KLIP] --out DIR   tiru warna video / gambar rujukan, simpan jadi look NAMA
+                                                          (--for = footage dia sendiri: jauh lebih tepat, dan buat gambar banding)
 
 pilihan:
   --look      natural | clean | teal-orange | warm-film | moody | golden | forest | dense-film | bw | none  (asal: natural)
-  --strength  0-1, kekuatan look (asal 0.4; julat elok 0.25-0.5)
+  --strength  0-1, kekuatan look (asal 0.4, julat elok 0.25-0.5; look dari `learn` asal 0.85)
   --input     auto | rec709 | hlg | pq | slog3 | applelog | vlog     (auto kenal HLG / PQ sahaja, LOG mesti diberitahu)
   --input-lut FAIL.cube    LUT rasmi kamera -> Rec.709 (cth. D-Log M), dipakai sebelum semua langkah lain
   --look-lut  FAIL.cube    LUT kreatif Rec.709 sendiri / beli, ganti --look (ikut --strength juga)
@@ -27,7 +29,7 @@ pilihan:
   --glow / --grain / --vignette   tindih nilai look (0 = tutup); --grain-size 1-4 (asal 1.5)
   --ss S --t T     render sebahagian (sampel)      --keep-name   nama fail sama macam asal (folder lain)
 """
-import argparse, json, math, os, subprocess, sys, tempfile
+import argparse, glob, json, math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -68,6 +70,17 @@ LOOKS = {
                         bands={230: (35, -20, .7, -.05), 355: (40, -12, .8, -.03)}, finish=(.10, 6, .25)),
     "bw":          dict(curve=[(0, .02), (.25, .16), (.5, .5), (.75, .84), (1, .98)], sat=0, finish=(.08, 6, .3)),
 }
+
+
+LEARNED = os.path.join(HERE, "..", "looks")                            # look yang ditiru dari rujukan
+
+
+def load_learned():
+    for p in sorted(glob.glob(os.path.join(LEARNED, "*.json"))):
+        d = json.load(open(p, encoding="utf-8"))
+        L = d["look"]
+        L["bands"] = {float(k): tuple(v) for k, v in L.get("bands", {}).items()}
+        LOOKS[os.path.splitext(os.path.basename(p))[0]] = dict(L, learned=True)
 
 
 HUES = {"merah": (103, 14), "oren": (123, 14), "kuning": (172, 24), "hijau": (228, 32), "cyan": (283, 26), "biru": (350, 32), "ungu": (50, 28)}
@@ -485,6 +498,110 @@ def solve_light(lin, kind, o, ref=None, box=None):
     return dict(c, pre=[float(v) for v in pre], light_ev=ev)
 
 
+# ---------- tiru rujukan ----------
+Q = [.5, 2, 10, 25, 50, 75, 90, 98, 99.5]
+ZONES = {"sh": (.04, .30), "mid": (.30, .60), "hi": (.60, .96)}
+SECTORS = {215.: (160, 258, 42), 320.: (258, 385, 48)}                 # daun (kuning-hijau-cyan), langit / biru: (dari, hingga, lebar band)
+
+
+def typical(n=24000):
+    """footage biasa yang neutral, dipakai bila tiada --for"""
+    g = np.random.default_rng(7)
+    y = np.interp(g.random(n) * 100, [0] + Q + [100], [0, .02, .05, .14, .26, .42, .62, .80, .92, .95, 1])
+    t = g.random(n)
+    h = np.where(t < .28, g.normal(120, 14, n), np.where(t < .50, g.normal(205, 18, n), g.normal(340, 22, n)))
+    c = np.where(t < .60, g.gamma(3, .022, n), g.gamma(2, .006, n)) * np.minimum(1, y * 4) * np.minimum(1, (1 - y) * 5)
+    return np.clip(join(y, c * np.cos(np.radians(h)), c * np.sin(np.radians(h))), 0, 1)
+
+
+def peak(cb, cr):
+    """warna paling kerap berhampiran kelabu = warna yang diberi pada benda neutral"""
+    H, ex, ey = np.histogram2d(cb, cr, bins=48, range=[[-.15, .15]] * 2)
+    for _ in range(3):
+        P = np.pad(H, 1, mode="edge")
+        H = (P[:-2, 1:-1] + 2 * P[1:-1, 1:-1] + P[2:, 1:-1]); P = np.pad(H, 1, mode="edge")
+        H = (P[1:-1, :-2] + 2 * P[1:-1, 1:-1] + P[1:-1, 2:]) / 16
+    m = (ex[:-1] + ex[1:]) / 2
+    H = H * np.exp(-(m[:, None] ** 2 + m[None] ** 2) / (2 * .07 ** 2))
+    i, j = np.unravel_index(H.argmax(), H.shape)
+    w = np.hypot(cb - m[i], cr - m[j]) < .02
+    return np.array([cb[w].mean(), cr[w].mean()]) if w.any() else np.array([m[i], m[j]])
+
+
+def feature(px):
+    y, cb, cr = split(px)
+    f = dict(q=np.percentile(y, Q), tint={}, sat={}, sec={})
+    for n, (a, b) in ZONES.items():
+        k = (y > a) & (y < b)
+        if k.mean() < .02 or k.sum() < 150:
+            continue
+        t = peak(cb[k], cr[k])
+        f["tint"][n], f["sat"][n] = t, float(np.hypot(cb[k] - t[0], cr[k] - t[1]).mean())
+    f["chroma"] = float(np.hypot(cb, cr).mean())
+    h, c = hue(cb, cr), np.hypot(cb, cr)
+    for n, (a, b, _) in SECTORS.items():
+        k = ((h - a) % 360 < b - a) & (c > .045) & (y > .08) & (y < .9)
+        if k.mean() > .015 and k.sum() > 150:
+            f["sec"][n] = (float(a + np.average((h[k] - a) % 360, weights=c[k])), float(c[k].mean()), float(k.mean()))
+    return f
+
+
+def gap(a, b):
+    """jarak rasa warna antara dua set (0 = sama)"""
+    d = [np.abs(a["q"] - b["q"]).mean() * 2]
+    d += [np.hypot(*(a["tint"][n] - b["tint"][n])) * 4 for n in ZONES if n in a["tint"] and n in b["tint"]]
+    d += [abs(a["sat"][n] - b["sat"][n]) * 4 for n in ZONES if n in a["sat"] and n in b["sat"]]
+    return float(np.mean(d))
+
+
+def learn(ref, base, face=False):
+    """cari nilai look supaya footage neutral `base` dapat rasa warna `ref`. Pulang (look, jarak sebelum, jarak selepas)"""
+    R, B = feature(ref), feature(base)
+    mono = R["chroma"] < .008
+    # lengkung: hitam dan putih diikut penuh, midtone separuh sahaja (cerah midtone banyak datang dari babak, bukan grade)
+    kx = np.array([0, .25, .5, .75, 1.])
+    bq, rq = np.maximum.accumulate(B["q"] + np.arange(len(Q)) * 1e-4), R["q"]
+    d = np.interp(kx, bq, rq - bq)
+    y = kx + np.clip(d * [1, .6, .6, .6, 1], [0] + ([-.02] * 3 if face else [-.10, -.12, -.12]) + [-.25], [.14, .10, .12, .10, 0])
+    y[1:] = np.maximum(y[1:], y[:-1] + .08)
+    L = dict(curve=[(float(a), float(min(b, 1))) for a, b in zip(kx, y)], sat=1., ls=(1., 1.), sh=(0, 0, 0), mid=(0, 0, 0), hi=(0, 0, 0),
+             bands={}, finish=(0, 0, 0))
+    if mono:
+        L["sat"] = 0
+    tint = {n: np.zeros(2) for n in ZONES}
+    sat, zs = 1., {n: 1. for n in ZONES}
+    best = (1e9, None)
+    for it in range(9):
+        L.update({n: tuple(float(v) for v in join(np.zeros(1), t[:1], t[1:])[0]) for n, t in tint.items()})
+        LOOKS["_cuba"] = L
+        F = feature(look(base, "_cuba", 1.))
+        g = gap(F, R)
+        if g < best[0]:
+            best = (g, json.loads(json.dumps({k: v for k, v in L.items() if k != "bands"})) | {"bands": dict(L["bands"])})
+        if mono:
+            break
+        for n in ZONES:
+            if n in R["tint"] and n in F["tint"]:
+                t = tint[n] + .8 * (R["tint"][n] - F["tint"][n]) * {"sh": 1.6, "mid": 1.2, "hi": 1.2}[n]
+                m = {"sh": .16, "mid": .10, "hi": .14}[n]
+                tint[n] = t * min(1, m / max(np.hypot(*t), 1e-6))
+        both = [n for n in ZONES if n in R["sat"] and n in F["sat"]]
+        if both:
+            k = np.mean([R["sat"][n] for n in both]) / max(np.mean([F["sat"][n] for n in both]), .004)
+            sat = float(np.clip(sat * np.clip(k, .6, 1.6) ** .6, .25, 1.6)); L["sat"] = sat
+            rel = {n: (R["sat"][n] / max(F["sat"][n], .004)) / max(k, .1) for n in both}
+            zs = {n: float(np.clip(zs[n] * rel.get(n, 1) ** .4, .4, 1.)) for n in ZONES}
+            L["ls"] = (zs["sh"], zs["hi"])
+        for n, (_, _, w) in SECTORS.items():
+            if n in R["sec"] and n in F["sec"]:
+                o = L["bands"].get(n, (w, 0., 1., 0.))
+                L["bands"][n] = (w, float(np.clip(o[1] + .6 * (R["sec"][n][0] - F["sec"][n][0]), *((-35, 35) if n < 300 else (-25, 8)))),   # langit tak boleh jadi ungu
+                                
+                                 float(np.clip(o[2] * (R["sec"][n][1] / F["sec"][n][1]) ** .4, .4, 1.4)), 0.)
+    LOOKS.pop("_cuba", None)
+    return best[1], gap(B, R), best[0], R
+
+
 # ---------- satu klip ----------
 def kind_of(i, o):
     if o.input != "auto":
@@ -618,6 +735,67 @@ def looks_sheet(cl, path, at=None):
     sh.save(path, quality=90)
 
 
+def learn_sheet(cl, refs, path, at=None):
+    """rujukan | asal | hasil tiru, dengan scope"""
+    t = at if at is not None else cl.i["dur"] / 2
+    k = next((n for n, (a, b) in enumerate(cl.spans) if a <= t < b), 0)
+    f = frame(cl.p, cl.i, t, 640 if cl.i["w"] > cl.i["h"] else 400)
+    ims = [("Rujukan", refs)] + [("Asal", cl.base(f)), (f"Tiru {cl.o.strength:.0%}", cl.full(f, cl.parts[k]["c"]))]
+    H = max(x.shape[0] for _, x in ims); cw = max(630, *(x.shape[1] for _, x in ims))
+    sh = Image.new("RGB", (cw * 3 + 40, H + 260), (18, 18, 18)); d = ImageDraw.Draw(sh)
+    for n, (t, x) in enumerate(ims):
+        X = 10 + n * (cw + 10)
+        d.text((X, 8), t, font=font(24), fill="white")
+        sh.paste(pic(x), (X + (cw - x.shape[1]) // 2, 44)); sh.paste(scope(x), (X, H + 54))
+    sh.save(path, quality=90)
+
+
+def cmd_learn(o):
+    if not o.name or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", o.name):
+        sys.exit("--name perlu huruf kecil, nombor dan sengkang, cth. --name bali-senja")
+    dst = os.path.join(LEARNED, o.name + ".json")
+    if o.name in LOOKS and not (LOOKS[o.name].get("learned") and o.replace):
+        sys.exit(f"look '{o.name}' dah ada: guna nama lain" + (", atau --replace" if LOOKS[o.name].get("learned") else ""))
+    px, shown = [], None
+    for p in o.clips:
+        i = probe(p)
+        kind = {"arib-std-b67": "hlg", "smpte2084": "pq"}.get(i["trc"])
+        f = frames(p, i, n=24)
+        x = pixels(f)
+        px.append((np.clip(to_709(x, kind), 0, 1) if kind else x)[::max(1, len(x) // 60000)])
+        if shown is None:
+            g = frame(p, i, o.ref_at if o.ref_at is not None else i["dur"] / 2, 640 if i["w"] > i["h"] else 400)
+            shown = np.clip(to_709(g.reshape(-1, 3), kind), 0, 1).reshape(g.shape) if kind else g
+    ref = np.concatenate(px)
+    cl = None
+    if o.target:
+        o.look = "none"
+        cl = Clip(o.target, o)
+        base = np.concatenate([cl.full(P["raw"], P["c"], "none") for P in cl.parts])
+        base = base[::max(1, len(base) // 60000)]
+    else:
+        base = typical()
+    L, before, after, R = learn(ref, base, bool(o.skin))
+    w = []
+    if before > .02 and after > before * .6:
+        w.append("babak rujukan terlalu lain dari footage: warna cuma dekat, tengok dengan mata")
+    if R["q"][4] < .2:
+        w.append("rujukan gelap (malam?): footage siang tak akan jadi malam, cerah midtone cuma diikut separuh")
+    if 215. not in R["sec"]:
+        w.append("sikit sangat hijau dalam rujukan: warna daun tak dapat ditiru")
+    if 320. not in R["sec"]:
+        w.append("sikit sangat biru dalam rujukan: warna langit tak dapat ditiru")
+    os.makedirs(LEARNED, exist_ok=True)
+    json.dump(dict(dari=[os.path.basename(p) for p in o.clips], untuk=o.target and os.path.basename(o.target), look=L), open(dst, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    res = dict(look=o.name, fail=os.path.normpath(dst), jarak_sebelum=round(before, 4), jarak_selepas=round(after, 4), nilai=L, amaran=w)
+    if cl:
+        LOOKS[o.name] = L; o.look = o.name
+        res["gambar"] = os.path.join(o.out, o.name + "_tiru.jpg")
+        learn_sheet(cl, shown, res["gambar"], o.at)
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+
+
 # ---------- render ----------
 def render(cl, out, tmp):
     o, i = cl.o, cl.i
@@ -670,22 +848,26 @@ def parse_slice(t):
 
 
 def main():
+    load_learned()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "looks", "run", "lut"]); ap.add_argument("clips", nargs="+")
+    ap.add_argument("cmd", choices=["check", "looks", "run", "lut", "learn"]); ap.add_argument("clips", nargs="+")
     ap.add_argument("--out", default="."); ap.add_argument("--look", default="natural", choices=list(LOOKS))
-    ap.add_argument("--strength", type=float, default=.4); ap.add_argument("--wb", type=float, default=.7)
+    ap.add_argument("--strength", type=float); ap.add_argument("--wb", type=float, default=.7)
     ap.add_argument("--input", default="auto", choices=["auto", "rec709", *GAMUT]); ap.add_argument("--input-lut")
     ap.add_argument("--match"); ap.add_argument("--skin", type=lambda s: [float(v) for v in s.split(",")])
+    ap.add_argument("--name"); ap.add_argument("--for", dest="target"); ap.add_argument("--ref-at", type=float)
     ap.add_argument("--look-lut"); ap.add_argument("--slice", action="append", type=parse_slice, default=[])
     ap.add_argument("--pop", choices=list(HUES)); ap.add_argument("--grain-size", type=float, default=1.5)
     for n in ("temp", "tint", "exposure", "contrast", "sat", "highlights", "shadows", "vibrance"):
         ap.add_argument("--" + n, type=float, default=0.)
     for n in ("glow", "grain", "vignette", "at", "ss", "t"):
         ap.add_argument("--" + n, type=float)
-    for n in ("shots", "no-correct", "keep-name"):
+    for n in ("shots", "no-correct", "keep-name", "replace"):
         ap.add_argument("--" + n, action="store_true")
     ap.add_argument("--crf", type=int, default=16); ap.add_argument("--preset", default="fast")
     o = ap.parse_args()
+    if o.strength is None:
+        o.strength = .85 if o.cmd == "learn" or LOOKS[o.look].get("learned") else .4
     if not 0 <= o.strength <= 1:
         sys.exit("--strength mesti 0 hingga 1")
     if o.skin and len(o.skin) != 4:
@@ -699,6 +881,8 @@ def main():
     if o.shots and o.cmd == "lut":
         sys.exit("lut: satu .cube untuk satu shot, jangan guna --shots")
     os.makedirs(o.out, exist_ok=True)
+    if o.cmd == "learn":
+        return cmd_learn(o)
     ref = None
     if o.match:
         ri = probe(o.match)
