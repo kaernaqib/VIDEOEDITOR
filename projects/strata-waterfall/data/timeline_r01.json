@@ -131,7 +131,7 @@
    "id": "k14",
    "clip": "c075",
    "in": 0.6,
-   "out": 16.2818,
+   "out": 12.8727,
    "fx": [
     "fast"
    ],
@@ -139,6 +139,14 @@
   },
   {
    "id": "k15",
+   "clip": "c080",
+   "in": 0.0,
+   "out": 3.4091,
+   "fx": [],
+   "vol": 0.45
+  },
+  {
+   "id": "k16",
    "clip": "c081",
    "in": 6.0,
    "out": 8.7273,
@@ -148,15 +156,15 @@
    "vol": 0.45
   },
   {
-   "id": "k16",
+   "id": "k17",
    "clip": "c080",
-   "in": 0.0,
-   "out": 2.7273,
+   "in": 3.5,
+   "out": 5.5455,
    "fx": [],
    "vol": 0.45
   },
   {
-   "id": "k17",
+   "id": "k18",
    "clip": "c085",
    "in": 0,
    "out": 1.3636,
@@ -167,7 +175,7 @@
    "vol": 0
   },
   {
-   "id": "k18",
+   "id": "k19",
    "clip": "c081",
    "in": 0.0,
    "out": 2.7273,
@@ -177,8 +185,8 @@
    "vol": 0.45
   },
   {
-   "id": "k19",
-   "clip": "c088",
+   "id": "k20",
+   "clip": "c006",
    "in": 0,
    "out": 1.3636,
    "fx": [
@@ -188,7 +196,7 @@
    "vol": 0
   },
   {
-   "id": "k20",
+   "id": "k21",
    "clip": "c083",
    "in": 0.0,
    "out": 2.7273,
@@ -198,8 +206,8 @@
    "vol": 0.45
   },
   {
-   "id": "k21",
-   "clip": "c091",
+   "id": "k22",
+   "clip": "c009",
    "in": 0,
    "out": 1.3636,
    "fx": [
@@ -209,16 +217,16 @@
    "vol": 0
   },
   {
-   "id": "k22",
+   "id": "k23",
    "clip": "c080",
-   "in": 5.0,
-   "out": 7.7273,
+   "in": 6.6,
+   "out": 8.6455,
    "fx": [],
    "vol": 0.45
   },
   {
-   "id": "k23",
-   "clip": "c094",
+   "id": "k24",
+   "clip": "c015",
    "in": 0,
    "out": 1.3636,
    "fx": [
@@ -228,7 +236,7 @@
    "vol": 0
   },
   {
-   "id": "k24",
+   "id": "k25",
    "clip": "c101",
    "in": 0.0,
    "out": 2.7273,
@@ -238,8 +246,8 @@
    "vol": 0.45
   },
   {
-   "id": "k25",
-   "clip": "c096",
+   "id": "k26",
+   "clip": "c014",
    "in": 0,
    "out": 0.6818,
    "fx": [
@@ -249,7 +257,18 @@
    "vol": 0
   },
   {
-   "id": "k26",
+   "id": "k27",
+   "clip": "c098",
+   "in": 0,
+   "out": 1.3636,
+   "fx": [
+    "punch",
+    "flash"
+   ],
+   "vol": 0
+  },
+  {
+   "id": "k28",
    "clip": "c081",
    "in": 8.8,
    "out": 11.5273,
@@ -257,15 +276,15 @@
    "vol": 0.5
   },
   {
-   "id": "k27",
+   "id": "k29",
    "clip": "c080",
-   "in": 9.0,
-   "out": 13.7727,
+   "in": 10.0,
+   "out": 13.4091,
    "fx": [],
    "vol": 0.5
   },
   {
-   "id": "k28",
+   "id": "k30",
    "clip": "c083",
    "in": 3.0,
    "out": 5.7273,
@@ -273,8 +292,8 @@
    "vol": 0.5
   },
   {
-   "id": "k29",
-   "clip": "c098",
+   "id": "k31",
+   "clip": "c011",
    "in": 0,
    "out": 3.4091,
    "fx": [
@@ -349,6 +368,15 @@
   },
   {
    "id": "t07",
+   "t": 51.833,
+   "d": 2.2,
+   "small": "",
+   "big": "HAMPIR SAMPAI",
+   "y": 0.1354,
+   "size": 0.85
+  },
+  {
+   "id": "t08",
    "t": 55.242,
    "d": 2.2,
    "small": "10:34",
@@ -357,8 +385,8 @@
    "size": 0.85
   },
   {
-   "id": "t08",
-   "t": 87.97,
+   "id": "t09",
+   "t": 86.606,
    "d": 2.2,
    "small": "10:39",
    "big": "BERBALOI TAK?",
@@ -509,7 +537,7 @@
     "id": "k14",
     "clip": "c075",
     "in": 0.6,
-    "out": 16.2818,
+    "out": 12.8727,
     "fx": [
      "fast"
     ],
@@ -517,6 +545,14 @@
    },
    {
     "id": "k15",
+    "clip": "c080",
+    "in": 0.0,
+    "out": 3.4091,
+    "fx": [],
+    "vol": 0.45
+   },
+   {
+    "id": "k16",
     "clip": "c081",
     "in": 6.0,
     "out": 8.7273,
@@ -526,15 +562,15 @@
     "vol": 0.45
    },
    {
-    "id": "k16",
+    "id": "k17",
     "clip": "c080",
-    "in": 0.0,
-    "out": 2.7273,
+    "in": 3.5,
+    "out": 5.5455,
     "fx": [],
     "vol": 0.45
    },
    {
-    "id": "k17",
+    "id": "k18",
     "clip": "c085",
     "in": 0,
     "out": 1.3636,
@@ -545,7 +581,7 @@
     "vol": 0
    },
    {
-    "id": "k18",
+    "id": "k19",
     "clip": "c081",
     "in": 0.0,
     "out": 2.7273,
@@ -555,8 +591,8 @@
     "vol": 0.45
    },
    {
-    "id": "k19",
-    "clip": "c088",
+    "id": "k20",
+    "clip": "c006",
     "in": 0,
     "out": 1.3636,
     "fx": [
@@ -566,7 +602,7 @@
     "vol": 0
    },
    {
-    "id": "k20",
+    "id": "k21",
     "clip": "c083",
     "in": 0.0,
     "out": 2.7273,
@@ -576,8 +612,8 @@
     "vol": 0.45
    },
    {
-    "id": "k21",
-    "clip": "c091",
+    "id": "k22",
+    "clip": "c009",
     "in": 0,
     "out": 1.3636,
     "fx": [
@@ -587,16 +623,16 @@
     "vol": 0
    },
    {
-    "id": "k22",
+    "id": "k23",
     "clip": "c080",
-    "in": 5.0,
-    "out": 7.7273,
+    "in": 6.6,
+    "out": 8.6455,
     "fx": [],
     "vol": 0.45
    },
    {
-    "id": "k23",
-    "clip": "c094",
+    "id": "k24",
+    "clip": "c015",
     "in": 0,
     "out": 1.3636,
     "fx": [
@@ -606,7 +642,7 @@
     "vol": 0
    },
    {
-    "id": "k24",
+    "id": "k25",
     "clip": "c101",
     "in": 0.0,
     "out": 2.7273,
@@ -616,8 +652,8 @@
     "vol": 0.45
    },
    {
-    "id": "k25",
-    "clip": "c096",
+    "id": "k26",
+    "clip": "c014",
     "in": 0,
     "out": 0.6818,
     "fx": [
@@ -627,7 +663,18 @@
     "vol": 0
    },
    {
-    "id": "k26",
+    "id": "k27",
+    "clip": "c098",
+    "in": 0,
+    "out": 1.3636,
+    "fx": [
+     "punch",
+     "flash"
+    ],
+    "vol": 0
+   },
+   {
+    "id": "k28",
     "clip": "c081",
     "in": 8.8,
     "out": 11.5273,
@@ -635,15 +682,15 @@
     "vol": 0.5
    },
    {
-    "id": "k27",
+    "id": "k29",
     "clip": "c080",
-    "in": 9.0,
-    "out": 13.7727,
+    "in": 10.0,
+    "out": 13.4091,
     "fx": [],
     "vol": 0.5
    },
    {
-    "id": "k28",
+    "id": "k30",
     "clip": "c083",
     "in": 3.0,
     "out": 5.7273,
@@ -651,8 +698,8 @@
     "vol": 0.5
    },
    {
-    "id": "k29",
-    "clip": "c098",
+    "id": "k31",
+    "clip": "c011",
     "in": 0,
     "out": 3.4091,
     "fx": [
@@ -727,6 +774,15 @@
    },
    {
     "id": "t07",
+    "t": 51.833,
+    "d": 2.2,
+    "small": "",
+    "big": "HAMPIR SAMPAI",
+    "y": 0.1354,
+    "size": 0.85
+   },
+   {
+    "id": "t08",
     "t": 55.242,
     "d": 2.2,
     "small": "10:34",
@@ -735,8 +791,8 @@
     "size": 0.85
    },
    {
-    "id": "t08",
-    "t": 87.97,
+    "id": "t09",
+    "t": 86.606,
     "d": 2.2,
     "small": "10:39",
     "big": "BERBALOI TAK?",
@@ -760,15 +816,20 @@
    "vol": 0.85
   }
  },
- "total": 91.279,
+ "total": 89.915,
  "status": null,
  "sentAt": null,
- "draft": null,
+ "draft": {
+  "url": "/_blob/63ba0a7f95f9a57c6077d6bb748affe0",
+  "label": "Sampel v3 720p",
+  "at": 1798194591871,
+  "v": 3
+ },
  "feedback": [],
  "changes": [],
- "rev": 1,
+ "rev": 2,
  "card": "97ma5fdlhlyhzb87zjwh-r01",
- "claudeNote": "Reel 01 v2. Jalan hutan dilajukan masa build-up lagu, drop On & On (55.1 s) jatuh tepat atas air terjun SAMPAI!, kemudian potong laju ikut beat sampai 77.6 s, lepas tu tenang dan tutup BERBALOI TAK?. Nama: Winda.",
- "updatedAt": 1798193149132,
+ "claudeNote": "Reel 01 v2. Jalan hutan dilajukan masa build-up lagu, drop On & On (55.1 s) jatuh tepat atas air terjun SAMPAI!, kemudian potong laju ikut beat sampai 77.6 s, lepas tu tenang dan tutup BERBALOI TAK?. Nama: Winda. v3: sebelum drop guna IMG_9584 (geng sampai kaki air terjun, HAMPIR SAMPAI); gambar masa drop pose lain-lain; penutup gambar duduk tengok air terjun.",
+ "updatedAt": 1798194591871,
  "via": "chat"
 }

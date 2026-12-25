@@ -17,24 +17,26 @@ S=[("IMG_9585.MOV",12.0,None,[],0.45,None,None,None),   # teaser sampai beat 4
    ("IMG_1717.HEIC",0,2,["flash"],0,None,None,None),
    ("IMG_1719.HEIC",0,2,["flash"],0,None,None,None),
    ("IMG_1720.HEIC",0,3,["flash"],0,None,None,None),
-   ("IMG_9443.MP4",0.6,23,["fast"],0.3,None,"MASUK HUTAN",None),   # build-up, tamat 55.14
+   ("IMG_9443.MP4",0.6,18,["fast"],0.3,None,"MASUK HUTAN",None),   # build-up
+   ("IMG_9584.MOV",0.0,5,[],0.45,None,"HAMPIR SAMPAI",None),   # tamat 55.14
    # DROP
    ("IMG_9585.MOV",6.0,4,["punch"],0.45,"10:34","SAMPAI!",None),
-   ("IMG_9584.MOV",0.0,4,[],0.45,None,None,None),
+   ("IMG_9584.MOV",3.5,3,[],0.45,None,None,None),
    ("IMG_9587.JPG",0,2,["punch","flash"],0,None,None,None),
    ("IMG_9585.MOV",0.0,4,["zin"],0.45,None,None,None),
-   ("IMG_9590.JPG",0,2,["punch","flash"],0,None,None,None),
+   ("76f95c04-2d0b-4e86-8602-7726812189ec.JPG",0,2,["punch","flash"],0,None,None,None),
    ("IMG_9586.MOV",0.0,4,["zin"],0.45,None,None,None),
-   ("IMG_9593.JPG",0,2,["punch","flash"],0,None,None,None),
-   ("IMG_9584.MOV",5.0,4,[],0.45,None,None,None),
-   ("IMG_9596.JPG",0,2,["punch","flash"],0,None,None,None),
+   ("9be9ac71-bd66-434e-a37e-4cb2b9d95813.JPG",0,2,["punch","flash"],0,None,None,None),
+   ("IMG_9584.MOV",6.6,3,[],0.45,None,None,None),
+   ("ed67ba4a-7c93-4bca-866a-728fb52f2f37.JPG",0,2,["punch","flash"],0,None,None,None),
    ("IMG_9945.MP4",0.0,4,["zout"],0.45,None,None,None),
-   ("IMG_9598.JPG",0,1,["punch","flash"],0,None,None,None),
+   ("de6fc677-a284-4fec-9655-6d0c1922b113.JPG",0,1,["punch","flash"],0,None,None,None),
+   ("IMG_9600.JPG",0,2,["punch","flash"],0,None,None,None),
    # lepas drop, tenang
    ("IMG_9585.MOV",8.8,4,[],0.5,None,None,None),
-   ("IMG_9584.MOV",9.0,7,[],0.5,None,None,None),
+   ("IMG_9584.MOV",10.0,5,[],0.5,None,None,None),
    ("IMG_9586.MOV",3.0,4,[],0.5,None,None,None),
-   ("IMG_9600.JPG",0,5,["flash"],0,"10:39","BERBALOI TAK?",None)]
+   ("a988874f-fd7a-4111-b5a6-917aa10fc3bf.JPG",0,5,["flash"],0,"10:39","BERBALOI TAK?",None)]
 items,texts,subs=[],[],[]
 beat=0  # cut positions in beats; first cut at beat 4 => t = 4B+P
 t=0.0
