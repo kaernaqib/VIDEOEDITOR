@@ -58,7 +58,8 @@ Jangan guna bahasa ads dalam script Amway (contoh: "Shop Now", "klik link untuk 
    - Organic → Edu Tips, Myth vs Fact, Storytime, POV, Day-in-the-life, Listicle, Reply-to-comment, Series
    - Viral → format dalam playbook viral (`formats.md` bahagian 8, dan `amway/README.md` untuk Amway)
 6. **Tulis** ikut `templates/script-output.md`: 3 hook alternatif + script penuh (jadual masa / visual / VO / teks skrin) + caption + hashtag.
-7. **Compliance check** → jalankan checklist. Tulis semula mana-mana ayat yang gagal.
+7. **Humanizer** → jalankan skill `humanizer` pada setiap script (buang ayat kaku, peraturan yang bocor jadi dialog, hook yang tak ditunaikan).
+   **Compliance check** → jalankan checklist. Tulis semula mana-mana ayat yang gagal.
    Pengecualian: level 🔴 HIGH ads forex tidak terikat polisi Meta — cuma garis merah (bahagian 11 house style) dan tag risiko wajib.
 8. **Label** setiap script di atas: `[NICHE] › [SUB-KATEGORI] › [ADS/ORGANIC/VIRAL] › [PLATFORM] › [DURASI] › [FUNNEL]`.
 
