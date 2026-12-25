@@ -39,3 +39,4 @@ Lagu mesti ~15 dB bawah suara bila narator ATAU orang dalam video bercakap: `vo_
 - Elak: klip orang bersandar atas lumut (bercanggah dengan mesej Part 4), P046 9-19 s (skrin hampir gelap), freeze lebih ~6 s.
 - Sumber tambahan: makan lepas hiking = ISSN nutrient timing 2017 (PMC5596471).
 - **Warna (dia minta 25 Dis: hijau cantik, nampak premium):** `"grade": 1.0` dalam spesifikasi guna `scripts/grade_lut.py`. Sebahagian klip ialah HDR HLG (kebanyakannya Part 5) dan perlu LUT `hlg`; sebelum ini tak ditukar, jadi nampak pudar. Sampel = Part 4, tunggu kelulusan sebelum render part lain (termasuk Part 1 semula).
+- **Transition + footage (dia minta 25 Dis):** klip guna `"tr": ["fade", 0.7]` (jenis xfade ffmpeg, saat); klip sebelum terus bergerak masa bertukar. Jangan guna shot yang nampak sama dua kali: P085/P086/P087 ialah 3 take shot yang sama, begitu juga P069/P070/P071 (lumut), P082/P084 (pokok condong), P066-P068, P072-P081.

@@ -53,7 +53,7 @@ def has_audio(p):
 
 def seg_filter(sg):
     d = sg["out"] - sg["in"]
-    z = ["1+0.08*max(0\\,1-t/0.3)"]
+    z = ["1" if sg.get("nopop") else "1+0.08*max(0\\,1-t/0.3)"]
     for p in sg.get("punch", []):
         lt = p - sg["in"]
         z.append(f"1+0.25*min(1\\,max(0\\,(t-{lt:.2f})/0.15))*lt(t\\,{lt + 1.25:.2f})")

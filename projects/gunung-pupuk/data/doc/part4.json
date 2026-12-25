@@ -38,18 +38,30 @@
    "clips": [
     [
      "P070",
-     4.0,
+     10.3,
      null
     ],
     [
-     "P084",
-     3.0,
-     null
+     "P065",
+     0,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ],
     [
      "P086",
      0,
-     null
+     null,
+     {
+      "tr": [
+       "zoomin",
+       0.35
+      ]
+     }
     ]
    ]
   },
@@ -59,12 +71,24 @@
     [
      "P060",
      1.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.4
+      ]
+     }
     ],
     [
-     "P061",
-     10.0,
-     null
+     "P062",
+     0.6,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ]
   },
@@ -75,6 +99,10 @@
      29.8,
      35.8,
      {
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "sfx": [
        [
         33.4,
@@ -90,19 +118,27 @@
    "vo": "Malam tadi, kitorang dah lalu sini. Masa tu *gelap*, dan papan tanda dia, dah bagi *amaran*.",
    "clips": [
     [
-     "P048",
-     3.0,
+     "P047",
+     2.5,
      null,
      {
-      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
+      "eq": "contrast=1.08:gamma=1.75:brightness=0.0:saturation=1.05",
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
      }
     ],
     [
      "P048",
-     9.0,
+     3.2,
      null,
      {
-      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "fade",
+       0.5
+      ]
      }
     ]
    ]
@@ -126,33 +162,21 @@
   {
    "clips": [
     [
-     "P069",
-     0.5,
-     5.0,
+     "P070",
+     0.3,
+     8.2,
      {
       "vol": 0.12,
       "kw": [
        [
-        0.7,
+        1.1,
         "HUTAN LUMUT"
        ]
+      ],
+      "tr": [
+       "fade",
+       0.9
       ]
-     }
-    ],
-    [
-     "P071",
-     3.0,
-     7.5,
-     {
-      "vol": 0.12
-     }
-    ],
-    [
-     "P084",
-     4.0,
-     8.4,
-     {
-      "vol": 0.12
      }
     ]
    ]
@@ -161,23 +185,41 @@
    "vo": "Lumut ni, tumbuhan yang cukup *ringkas*. Dia tak ada akar macam pokok. Jadi dia serap air, terus melalui *daun*. Kajian jumpa, sesetengah lumut boleh pegang air, *tiga sampai tujuh* kali ganda berat kering dia. Bila hujan, dia simpan. Bila kering, dia lepaskan balik, perlahan-lahan. Macam *span*... untuk hutan.",
    "clips": [
     [
-     "P070",
-     4.0,
-     null
+     "P084",
+     3.4,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "P069",
-     6.0,
-     null
+     "P083",
+     0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.6
+      ]
+     }
     ],
     [
-     "P071",
-     7.4,
-     null
+     "P064",
+     10.8,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "P070",
-     12.0,
+     "P064",
+     16.2,
      "freeze"
     ]
    ],
@@ -231,14 +273,26 @@
    "vo": "Sebab tu, kawasan ni *dijaga*. Dan sebab tu juga... sesi bergambar pun, kena ada disiplin.",
    "clips": [
     [
-     "P082",
+     "P064",
      0.5,
-     null
+     null,
+     {
+      "tr": [
+       "smoothleft",
+       0.5
+      ]
+     }
     ],
     [
-     "P087",
-     15.5,
-     null
+     "P067",
+     0,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ]
   },
@@ -247,25 +301,13 @@
     [
      "P086",
      3.7,
-     9.0,
-     {
-      "vol": 1.62
-     }
-    ],
-    [
-     "P087",
-     4.0,
-     5.8,
-     {
-      "vol": 3.55
-     }
-    ],
-    [
-     "P087",
      9.2,
-     11.2,
      {
-      "vol": 3.55
+      "tr": [
+       "smoothup",
+       0.6
+      ],
+      "vol": 1.62
      }
     ]
    ]
@@ -274,19 +316,37 @@
    "vo": "Kalau korang datang, ingat *tiga* benda. Kekal atas denai. Jangan pijak, jangan cabut. Dan ambil gambar, dari *tepi* je. Sebab lumut yang rosak, bukan sehari dua nak tumbuh balik.",
    "clips": [
     [
-     "P085",
-     0,
-     null
+     "P064",
+     20.2,
+     null,
+     {
+      "tr": [
+       "smoothleft",
+       0.5
+      ]
+     }
     ],
     [
-     "P083",
+     "P088",
      0,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ],
     [
-     "P065",
-     1.0,
-     "freeze"
+     "P082",
+     1.9,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ],
    "cards": [
@@ -321,12 +381,24 @@
     [
      "P089",
      9.0,
-     null
+     null,
+     {
+      "tr": [
+       "fadewhite",
+       0.5
+      ]
+     }
     ],
     [
-     "P092",
+     "P094",
      0,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ]
   },
@@ -336,12 +408,24 @@
     [
      "G105",
      0,
-     null
+     null,
+     {
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
+     }
     ],
     [
      "G102",
      0.5,
-     null
+     null,
+     {
+      "tr": [
+       "zoomin",
+       0.4
+      ]
+     }
     ]
    ],
    "cards": [

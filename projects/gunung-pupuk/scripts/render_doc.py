@@ -205,6 +205,28 @@ def render_seg(sg, src, work):
     return p
 
 
+def join_tr(prev, sg, f_prev, f, src, work):
+    """Transition masuk ke sg (ex "tr": [jenis xfade, saat]). Klip sebelum terus bergerak (sambungan footage selepas out)
+    sepanjang transition, dan panjang segmen tak berubah, jadi masa VO / caption / lagu kekal."""
+    kind, D = sg["tr"]; D = min(D, seglen(sg) * 0.6)
+    p = os.path.join(work, "seg", h("tr1", f_prev, f, kind, D) + ".mp4")
+    if os.path.exists(p): return p
+    left = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(src, prev["src"])], capture_output=True, text=True).stdout) - prev["out"] - 0.05 if prev.get("freeze") is None and prev.get("speed", 1.0) == 1.0 else 0
+    if left > 0.15:
+        tail = {k: v for k, v in prev.items() if k not in ("punch", "flash", "tr")}
+        tail.update({"in": prev["out"], "out": round(prev["out"] + min(D + 0.1, left), 2), "nopop": True, "mute": True})
+        a = ["-i", render_seg(tail, src, work)]
+    else:  # tiada sambungan: tahan bingkai akhir
+        a = ["-sseof", "-0.12", "-i", f_prev]
+    tmp = p[:-4] + ".tmp.mp4"
+    R.run(["ffmpeg", "-v", "error", "-y", *a, "-i", f, "-filter_complex",
+           f"[0:v]setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,fps={FPS},trim=0:{D:.3f},settb=AVTB,format=yuv420p[a];"
+           f"[1:v]fps={FPS},settb=AVTB,format=yuv420p[b];[a][b]xfade=transition={kind}:duration={D:.3f}:offset=0,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]",
+           "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "copy", tmp])
+    os.replace(tmp, p)
+    return p
+
+
 def make_meme_sfx(d):
     """SFX meme dijana kod: vine_boom (dentum dalam), trombone (wah-wah gagal), rewind (pita diundur), splash."""
     rng = np.random.default_rng(7)
@@ -382,6 +404,9 @@ def main(spec_p, src, work, out):
             if p["w"] > p["h"]: sg["fit"] = True
             for k in ("eq", "punch", "flash", "speed", "reverse", "mute", "shake", "zoom", "zoom_cy"):
                 if k in c["ex"]: sg[k] = c["ex"][k]
+            if c["ex"].get("tr") and segs:
+                sg["tr"] = c["ex"]["tr"]; sg["nopop"] = True
+                if sg["tr"][0] not in ("fade", "fadeblack", "fadewhite"): sfx.append(("whoosh", max(0, t - 0.08)))
             segs.append(sg)
             g = (lambda tt, _t=t, _i=sg["in"]: _t + tt - _i) if sg.get("freeze") is None and not c["ex"].get("rel") else (lambda tt, _t=t: _t + tt)
             if c["ex"].get("music_cut"): duck.append((t + 0.2, t + seglen(sg) - 0.2, 0.05))
@@ -427,6 +452,7 @@ def main(spec_p, src, work, out):
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(2) as ex:
         files = list(ex.map(lambda sg: render_seg(sg, src, work), segs))
+        files = list(ex.map(lambda i: join_tr(segs[i - 1], segs[i], files[i - 1], files[i], src, work) if segs[i].get("tr") else files[i], range(len(segs))))
     lst = os.path.join(work, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in files))
     body = os.path.join(work, "body.mp4")
     R.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", body])
