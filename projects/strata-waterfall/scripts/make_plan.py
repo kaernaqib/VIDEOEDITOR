@@ -46,7 +46,7 @@ parts = [
     "clips": [c("IMG_6522", 0.0, 2.6), ph("6573", 1.3, flash=True), ph("6519", 1.3, flash=True), ph("6574", 1.3, flash=True)]},
    {"nat": c("IMG_6522", 3.0, 8.0, vol=1.2, speed=1.25)},
    {"vo": "Tapi ingat. Air yang jatuh boleh bawa batu dengan kayu. Bawah dia pulak ada arus. Tak yakin? Mandi kat tepi je.",
-    "hl": ["ingat.", "batu", "arus.", "tepi"], "card_at": 1.2,
+    "hl": ["ingat.", "batu", "arus.", "tepi"], "card_at": 0.5, "card_end": 4.75,
     "clips": [c("IMG_6522", 11.5, 14.5), ph("6570", 2.0), ph("9477", 2.6)],
     "card": {"type": "note", "kicker": "Keselamatan", "title": "Bawah air terjun", "lines": ["Air boleh bawa batu & kayu", "Ada arus kat bawah", "Tak yakin? Mandi kat tepi"]}},
    {"vo": "Dah puas, lepak atas batu. Tengok air turun. Ni la terapi sebenar.", "hl": ["lepak", "terapi"],

@@ -535,7 +535,7 @@ def main():
                 clips = b["clips"]
                 if b.get("card"):
                     cp = os.path.join(work, f"card{i}.png"); make_card(b["card"], cp)
-                    cards.append((cp, t + float(b.get("card_at", 0.3)), t + nf_total / FPS - 0.15))
+                    cards.append((cp, t + float(b.get("card_at", 0.3)), t + float(b.get("card_end", nf_total / FPS - 0.15))))
                     events.append(("whoosh", t + float(b.get("card_at", 0.3)), 0.3))
                 lens = [(c[2] - c[1]) / float((c[3] if len(c) > 3 else {}).get("speed", 1.0)) for c in clips]
                 L = sum(lens)
