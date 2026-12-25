@@ -610,14 +610,14 @@ def kind_of(i, o):
 
 
 class Clip:
-    def __init__(s, p, o, ref=None):
+    def __init__(s, p, o, ref=None, span=None):                         # span = (dari, hingga) saat: ukur bahagian yang dipakai sahaja
         s.p, s.o, s.i = p, o, probe(p)
         s.kind = kind_of(s.i, o)
         s.cube = read_cube(o.input_lut) if o.input_lut else None
         if o.shots and not s.i["img"]:
             s.spans, small = shots(p, s.i)
         else:
-            s.spans, small = [(0, s.i["dur"])], [frames(p, s.i)]
+            s.spans, small = [(0, s.i["dur"])], [frames(p, s.i, *(span or ()))]
         s.parts = []
         for f in small:
             raw, box = pixels(f), crop(f, o.skin)
@@ -797,11 +797,34 @@ def cmd_learn(o):
 
 
 # ---------- render ----------
-def render(cl, out, tmp):
-    o, i = cl.o, cl.i
+def finish(o, w, h):
+    """glow, vignette, grain ikut look, untuk video saiz w x h. Masuk RGB / YUV, keluar yuv420p bt709 tv."""
     fin = [v if u is None else u for u, v in zip((o.glow, o.grain, o.vignette), LOOKS[o.look].get("finish", (0, 0, 0)))]
     scale = 1. if o.strength <= 0 else min(1., o.strength / .4)
     glow, grain, vig = [v if u is not None else v * scale for u, v in zip((o.glow, o.grain, o.vignette), fin)]
+    fc = "null"
+    if glow > 0:
+        q = max(2, round(min(w, h) / 40))                               # glow dikira pada saiz 1/4, jimat masa
+        fc = (f"format=gbrp10le,split[cga][cgb];[cgb]scale=iw/4:ih/4,curves=all='0/0 0.6/0 1/1',gblur=sigma={q / 2:.1f},scale={w}:{h}:flags=bilinear,format=gbrp10le[cgg];"
+              f"[cga][cgg]blend=all_mode=screen:all_opacity={min(1, glow * 2):.3f}")
+    fc += "," + TO_YUV
+    if vig > 0:
+        fc += f",vignette=angle={vig:.3f}"
+    if grain > 0:                                                      # penuh di bayang dan highlight, 30% di midtone (kulit kekal bersih)
+        gs = max(1., o.grain_size * min(w, h) / 1080)
+        gw, gh = max(2, round(w / gs / 2) * 2), max(2, round(h / gs / 2) * 2)
+        fc += (f",split=3[cgc][cgn][cgm];[cgn]scale={gw}:{gh}:flags=fast_bilinear,lutyuv=y=128:u=128:v=128,"
+               f"noise=c0s={max(1, round(grain * 1.6))}:c0f=t,scale={w}:{h}:flags=bicubic[cgn1];[cgc]split[cgc1][cgc2];"
+               "[cgc1][cgn1]blend=c0_mode=grainmerge:c1_mode=normal:c1_opacity=1:c2_mode=normal:c2_opacity=1[cgr];"
+               "[cgm]lutyuv=y='255*(0.3+0.7*min(1,pow(abs(val-120)/85,2)))':u=0:v=0[cgk];[cgc2][cgr][cgk]maskedmerge")
+    return fc + ",setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709"
+
+
+TO_YUV = "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
+
+
+def render(cl, out, tmp):
+    o, i = cl.o, cl.i
     luts, off = [], o.ss or 0
     for k, (a, b) in enumerate(cl.spans):
         if b <= off or (o.t and a >= off + o.t):
@@ -810,22 +833,7 @@ def render(cl, out, tmp):
         e = .5 / i["fps"]
         en = f":enable='gte(t,{a - off - e:.4f})*lt(t,{b - off - e:.4f})'" if len(cl.spans) > 1 else ""
         luts.append(f"lut3d=s{k}.cube:interp=tetrahedral{en}")
-    fc = f"[0:v:0]{in_rgb(i, 'gbrp10le')},{','.join(luts)}"
-    if glow > 0:
-        q = max(2, round(min(i["w"], i["h"]) / 40))                     # glow dikira pada saiz 1/4, jimat masa
-        fc += (f",split[a][b];[b]scale=iw/4:ih/4,curves=all='0/0 0.6/0 1/1',gblur=sigma={q / 2:.1f},scale={i['w']}:{i['h']}:flags=bilinear,format=gbrp10le[g];"
-               f"[a][g]blend=all_mode=screen:all_opacity={min(1, glow * 2):.3f}")
-    fc += ",scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
-    if vig > 0:
-        fc += f",vignette=angle={vig:.3f}"
-    if grain > 0:                                                      # penuh di bayang dan highlight, 30% di midtone (kulit kekal bersih)
-        gs = max(1., o.grain_size * min(i["w"], i["h"]) / 1080)
-        gw, gh = max(2, round(i["w"] / gs / 2) * 2), max(2, round(i["h"] / gs / 2) * 2)
-        fc += (f",split=3[c][n][m];[n]scale={gw}:{gh}:flags=fast_bilinear,lutyuv=y=128:u=128:v=128,"
-               f"noise=c0s={max(1, round(grain * 1.6))}:c0f=t,scale={i['w']}:{i['h']}:flags=bicubic[n1];[c]split[c1][c2];"
-               "[c1][n1]blend=c0_mode=grainmerge:c1_mode=normal:c1_opacity=1:c2_mode=normal:c2_opacity=1[gr];"
-               "[m]lutyuv=y='255*(0.3+0.7*min(1,pow(abs(val-120)/85,2)))':u=0:v=0[mk];[c2][gr][mk]maskedmerge")
-    fc += ",setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]"
+    fc = f"[0:v:0]{in_rgb(i, 'gbrp10le')},{','.join(luts)},{finish(o, i['w'], i['h'])}[v]"
     seek = (["-ss", str(o.ss)] if o.ss else []) + (["-t", str(o.t)] if o.t else [])
     au = ["-c:a", "copy"] if i["audio"] in ("aac", "mp3", "ac3") and not seek else ["-c:a", "aac", "-b:a", "256k"]
     part = out + ".part" + os.path.splitext(out)[1]
@@ -847,7 +855,8 @@ def parse_slice(t):
     return n, v
 
 
-def main():
+def options(argv=None):
+    """baca pilihan. Skrip lain (render_edit.py) guna options(["lut", klip, "--look", nama])"""
     load_learned()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["check", "looks", "run", "lut", "learn"]); ap.add_argument("clips", nargs="+")
@@ -865,7 +874,7 @@ def main():
     for n in ("shots", "no-correct", "keep-name", "replace"):
         ap.add_argument("--" + n, action="store_true")
     ap.add_argument("--crf", type=int, default=16); ap.add_argument("--preset", default="fast")
-    o = ap.parse_args()
+    o = ap.parse_args(argv)
     if o.strength is None:
         o.strength = .85 if o.cmd == "learn" or LOOKS[o.look].get("learned") else .4
     if not 0 <= o.strength <= 1:
@@ -880,6 +889,11 @@ def main():
             sys.exit(f"--{n} mesti -1 hingga 1")
     if o.shots and o.cmd == "lut":
         sys.exit("lut: satu .cube untuk satu shot, jangan guna --shots")
+    return o
+
+
+def main():
+    o = options()
     os.makedirs(o.out, exist_ok=True)
     if o.cmd == "learn":
         return cmd_learn(o)

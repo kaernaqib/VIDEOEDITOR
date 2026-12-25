@@ -1,7 +1,7 @@
 """Editor Susun Klip (doc timelines/<key> dengan "edit": 1): penukar pelan, semakan dan render.
 
 usage:
-  PY render_edit.py from-montage plan.json library.json songs.json SONG_ID SONG_START out_doc.json [--key KEY] [--note TEKS]
+  PY render_edit.py from-montage plan.json library.json songs.json SONG_ID SONG_START out_doc.json [--key KEY] [--note TEKS] [--grade forest]
   PY render_edit.py check  doc.json library.json
   PY render_edit.py render doc.json library.json songs.json out.mp4 [--folder DIR] [--song FAIL] [--draft]
   (semua JSON boleh terus dari db_get / db_list as_file; --song = fail lagu, cth asset yang diambil dengan read_asset)
@@ -11,7 +11,9 @@ doc (satu format untuk semua gaya; dia ubah dalam editor, renderer baca terus):
   texts [{id, t, d, small, big, y 0-1 (atas blok teks), size 0.5-1.6}]       teks besar kuning + baris kecil putih
   subs  [{id, t, d, text}], subY 0-1                                         subtitle putih di bawah muka
   music {id, start, vol} atau null                                           lagu dari koleksi db music/<id>
-  grade "default" | "cinematic" | "none"
+  grade "default" | "cinematic" | "none" (lama, satu tetapan untuk semua klip)
+        atau nama look skill color-grade ("forest", "clean", look dari `learn`; "forest@0.6" = kekuatan):
+        setiap klip dibetulkan sendiri dulu, baru look. Teks dan subtitle tak terusik.
   base  {items, texts, subs, subY, music, grade}                             versi terakhir yang Claude render
 songs.json: {"<id>": {"title", "file" (laluan penuh), "gid" (id Drive, pilihan), "bpm", "phase"}}
 
@@ -60,6 +62,42 @@ def speed(it):
     return 1.6 if "fast" in (it.get("fx") or []) else 1.0
 
 
+def color_grade(name):
+    """(modul grade, look, kekuatan) untuk look skill color-grade, None untuk tiga grade lama"""
+    if (name or "default") in GRADES:
+        return None
+    d = next((x for x in (os.path.join(HERE, "..", "..", "skills", "color-grade", "scripts"),
+                          os.path.expanduser("~/.claude/skills/color-grade/scripts")) if os.path.exists(os.path.join(x, "grade.py"))), None)
+    if not d:
+        sys.exit("skill color-grade tak jumpa")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import grade as cg
+    cg.load_learned()
+    look, _, k = name.partition("@")
+    if look not in cg.LOOKS:
+        sys.exit(f"warna '{name}' tak dikenali. Ada: {', '.join([*GRADES, *cg.LOOKS])}")
+    return cg, look, k
+
+
+def ranges(items):
+    """julat footage untuk diukur bagi setiap item. Potongan bersambung dari klip sama kongsi julat, supaya warna tak melompat bila klip dipotong dua."""
+    R, by = {}, {}
+    for i, it in enumerate(items):
+        by.setdefault(it["clip"], []).append((it["in"], it["in"] + seg(it) * speed(it), i))
+    for L in by.values():
+        L.sort(); g, end = [], -9
+        for a, b, i in L + [(1e9, 1e9, None)]:
+            if a > end + 1 and g:
+                for j in g:
+                    R[j] = (start, end)
+                g = []
+            if not g:
+                start, end = a, b
+            g.append(i); end = max(end, b)
+    return R
+
+
 def full_range(src):
     r = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_range", "-of", "csv=p=0", src])
     return r.stdout.strip().strip(",").startswith("pc")
@@ -79,7 +117,7 @@ def from_montage(a):
               "y": round(t.get("y", 300) / 1920, 4), "size": 1} for i, t in enumerate(P.get("texts", []))]
     if a.song not in songs:
         sys.exit("lagu tiada dalam songs.json")
-    core = {"items": items, "texts": texts, "subs": [], "subY": 0.76, "grade": P.get("grade", "default"),
+    core = {"items": items, "texts": texts, "subs": [], "subY": 0.76, "grade": a.grade or P.get("grade", "default"),
             "music": {"id": a.song, "start": float(a.start), "vol": P.get("music_vol", 0.9)}}
     doc = {"project": a.key, "edit": 1, "style": "beat-montage", "opts": {}, "note": "", **core, "base": json.loads(json.dumps(core)),
            "total": round(sum(map(seg, items)), 3), "status": None, "sentAt": None, "draft": None, "feedback": [], "claudeNote": a.note, "changes": []}
@@ -133,7 +171,9 @@ def render(doc, lib, songs, out, folder=None, draft=False):
     out = os.path.abspath(out)
     work = os.path.splitext(out)[0] + "_work"
     os.makedirs(work, exist_ok=True)
-    grade = GRADES[doc.get("grade") or "default"]
+    cg = color_grade(doc.get("grade"))
+    grade = GRADES["none" if cg else doc.get("grade") or "default"]
+    span = ranges(doc["items"])
     # bingkai tepat: potongan dibundarkan dari jumlah terkumpul, jadi kekal atas beat
     jobs, t = [], 0.0
     for i, it in enumerate(doc["items"]):
@@ -155,27 +195,37 @@ def render(doc, lib, songs, out, folder=None, draft=False):
         z = {"zin": f"1+0.10*on/{nf}", "zout": f"1.10-0.10*on/{nf}", "punch": "if(lt(on,4),1.18-0.045*on,1.0)"}.get(zoom)
         # klip julat warna penuh (WhatsApp, gambar): tukar ke julat video, kalau tak ia jadi lebih kontras
         full = "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p," if photo or full_range(src) else ""
-        vf = f"setpts=(PTS-STARTPTS)/{speed(it)},fps={FPS},{full}{base}"
-        if z:
-            vf += f",zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
-        # tag warna mesti sama pada semua potongan, kalau tak ffmpeg mula semula graf cantuman dan teks hilang
-        vf += f",setsar=1,{grade},format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709,tpad=stop_mode=clone:stop_duration=3"
-        if "flash" in fx:
-            vf += ",fade=t=in:st=0:d=0.16:color=white"
+        lut = ""
         if photo:
             sys.path.insert(0, HERE)
             from prep_footage import open_photo
             jpg = f"{work}/photo{i:03d}.jpg"
             im = open_photo(src); im.thumbnail((3840, 3840)); im.save(jpg, quality=92)
-            vin = ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.3:.3f}", "-i", jpg]
+        if cg:                                     # betulkan klip ni + look, terus pada footage asal (sebelum blur, zoom dan teks)
+            G, name, strength = cg
+            o = G.options(["lut", jpg if photo else src, "--look", name] + (["--strength", strength] if strength else []))
+            C = G.Clip(o.clips[0], o, span=None if photo else (span[i][0], min(span[i][1], c["dur"])))
+            C.lut(f"{work}/g{i:03d}.cube", C.parts[0]["c"])
+            full, lut = "", f"{G.in_rgb(C.i, 'gbrp10le')},lut3d=g{i:03d}.cube:interp=tetrahedral,{G.TO_YUV},"
+        vf = f"setpts=(PTS-STARTPTS)/{speed(it)},fps={FPS},{full}{lut}{base}"
+        if z:
+            vf += f",zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
+        if cg:
+            vf += "," + G.finish(o, W, H)
+        # tag warna mesti sama pada semua potongan, kalau tak ffmpeg mula semula graf cantuman dan teks hilang
+        vf += f",setsar=1,{grade},format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709,tpad=stop_mode=clone:stop_duration=3"
+        if "flash" in fx:
+            vf += ",fade=t=in:st=0:d=0.16:color=white"
+        if photo:
+            vin = ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.3:.3f}", "-i", os.path.abspath(jpg)]
         else:
-            vin = ["-ss", f"{it['in']:.4f}", "-t", f"{d * speed(it) + 0.3:.3f}", "-i", src]
+            vin = ["-ss", f"{it['in']:.4f}", "-t", f"{d * speed(it) + 0.3:.3f}", "-i", os.path.abspath(src)]
         vol = float(it.get("vol") or 0)
         au = f"[0:a]atempo={speed(it)},volume={vol},aresample=48000,aformat=channel_layouts=stereo[a0];[a0][1:a]amix=inputs=2:duration=longest:normalize=0[a]" if vol and c.get("audio") and not photo else "[1:a]anull[a]"
         p = f"{work}/p{i:03d}.mov"                # PCM: tiada sela priming AAC pada setiap potongan
         run(["ffmpeg", "-v", "error", "-y", "-threads", "4"] + vin + ["-f", "lavfi", "-t", f"{d + 0.3:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
              "-filter_complex", f"[0:v]{vf}[v];{au}", "-map", "[v]", "-map", "[a]", "-frames:v", str(nf), "-t", f"{d:.5f}",
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-threads", "4", "-c:a", "pcm_s16le", p])
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-threads", "4", "-c:a", "pcm_s16le", os.path.abspath(p)], cwd=work)
         return p
 
     with ThreadPoolExecutor(3) as ex:
@@ -290,7 +340,7 @@ if __name__ == "__main__":
     p = sp.add_parser("from-montage")
     for x in ("plan", "lib", "songs", "song", "start", "out"):
         p.add_argument(x)
-    p.add_argument("--key", default=""); p.add_argument("--note", default="")
+    p.add_argument("--key", default=""); p.add_argument("--note", default=""); p.add_argument("--grade", help="cth. forest")
     p = sp.add_parser("check"); p.add_argument("doc"); p.add_argument("lib"); p.add_argument("songs", nargs="?")
     p = sp.add_parser("render")
     for x in ("doc", "lib", "songs", "out"):
