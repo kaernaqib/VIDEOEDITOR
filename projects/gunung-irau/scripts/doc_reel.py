@@ -8,7 +8,7 @@ Plan (doc_plan.json):
   beat VO:  {"vo": "teks", "clips": [[IMG, in, out, {speed, zoom, vol, fit}] ...], "hl": [kata], "post": 0.35,
              "freeze": [IMG, t] , "card": {...}}   (freeze -> gambar beku + kad, ganti clips)
   parts[].look = "moody": warna tools/moody-grade. Setiap klip/freeze boleh pilih "look": "near" (orang dekat, latar kabur) |
-             "wide" (default) | "cine" (warna lama, contoh makanan) | "none" (footage asal, tiada grade; boleh juga untuk seluruh part). parts[].level = "terang" | "normal"
+             "wide" (default) | "cine" (warna lama, contoh makanan) | "natural" (warna asal, langit & tanah dibetulkan) | "none" (footage asal, tiada grade; boleh juga untuk seluruh part). parts[].level = "terang" | "normal"
   beat NAT: {"nat": [IMG, in, out, {vol, speed}], "subs": [[in, out, teks, hl]]}  (bunyi asal, tiada VO)
 
 - Masa setiap beat VO = panjang suara + jeda; klip dibahagi ikut nisbah panjang, klip terakhir dibeku kalau tak cukup.
@@ -29,6 +29,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools", "moody-grade"))
 import cine_grade  # noqa: E402
 import moody_grade  # noqa: E402
+import natural_lut  # noqa: E402
 import sfx  # noqa: E402
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -304,6 +305,11 @@ def grade(path, t0, dur, out_fmt="yuv420p"):
     return cine_grade.PRE_HDR if cine_grade.is_hdr(path) else "", f",{cine_grade.chain(lut, W, H)},format={out_fmt}"
 
 
+def plain(look, path, t0, dur, out):
+    """rantai warna untuk look none / natural (tiada mask)"""
+    return "," + natural_lut.chain(natural_lut.cube(path, t0, dur, out + ".cube")) if look == "natural" else ""
+
+
 def render_clip(src, name, t0, t1, nf, opt, out):
     path = find(src, name)
     sp = float(opt.get("speed", 1.0))
@@ -323,8 +329,8 @@ def render_clip(src, name, t0, t1, nf, opt, out):
           + f",volume={vol},apad,atrim=end_sample={ns},asetpts=N/SR/TB")
     vin, vsrc = [], "0:v"
     look = opt.get("look", "cine")
-    if look == "none":
-        vf = f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1,format=yuv420p" + (
+    if look in ("none", "natural"):
+        vf = f"{g0}{base},setpts=PTS/{sp},fps={FPS},setsar=1{plain(look, path, t0, t1 - t0, out)},format=yuv420p" + (
             ",fade=t=in:st=0:d=0.15:color=white" if opt.get("flash") else "") + ",tpad=stop_mode=clone:stop_duration=30"
     elif look != "cine":
         tmp = out + ".moody.mp4"
@@ -342,15 +348,15 @@ def render_freeze(src, name, t, nf, card_png, out, work, dy=0, look="cine", leve
     fr = os.path.join(work, f"fr_{name}_{t}.png")
     fit = is_landscape(path)
     g0, g1 = grade(path, max(0, t - 0.75), 1.5, "rgb24")
-    if look == "none":
-        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", g0 + vf_for(path, 1.0, fit) + ",format=rgb24", fr])
+    if look in ("none", "natural"):
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", g0 + vf_for(path, 1.0, fit) + plain(look, path, max(0, t - 0.75), 1.5, fr) + ",format=rgb24", fr])
     elif look != "cine":
         run([sys.executable, moody_grade.__file__, path, str(t), "1", fr, "--mode", look, "--level", level, "--frame"])
     else:
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", g0 + vf_for(path, 1.0, fit) + g1, fr])
     ns = round(nf / FPS * SR)
     z = f"zoompan=z='1+0.06*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
-    fc = (f"[0:v]{z},{'' if look == 'none' else 'eq=saturation=0.85:brightness=-0.05,'}format=yuv420p,"
+    fc = (f"[0:v]{z},{'' if look in ('none', 'natural') else 'eq=saturation=0.85:brightness=-0.05,'}format=yuv420p,"
           f"fade=t=in:st=0:d=0.18:color=white[bgv]")
     inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{nf / FPS + 0.5:.3f}", "-i", fr]
     if card_png:
@@ -375,7 +381,7 @@ def run_jobs(jobs):
         out = next(x for x in args if isinstance(x, str) and x.endswith(".mkv"))
         f = sys.modules[fn.__module__].__file__
         src.setdefault(f, open(f).read())
-        body = src[f] if fn.__name__ == "render_map" else "".join(inspect.getsource(x) for x in (fn, vf_for, grade)) + open(cine_grade.__file__).read() + open(moody_grade.__file__).read()
+        body = src[f] if fn.__name__ == "render_map" else "".join(inspect.getsource(x) for x in (fn, vf_for, grade)) + open(cine_grade.__file__).read() + open(moody_grade.__file__).read() + open(natural_lut.__file__).read()
         extra = "".join(hashlib.md5(open(x, "rb").read()).hexdigest() for x in args if isinstance(x, str) and x.endswith(".png"))
         key = hashlib.md5((body + json.dumps(args, default=str) + extra).encode()).hexdigest()
         kf = out + ".key"
@@ -425,7 +431,7 @@ def main():
     t = 0.0
     parts, caps, vo_place, events = [], [], [], []
     k = 0
-    dlook, level = {"moody": "wide", "none": "none"}.get(part.get("look"), "cine"), part.get("level", "terang")
+    dlook, level = {"moody": "wide", "none": "none", "natural": "natural"}.get(part.get("look"), "cine"), part.get("level", "terang")
 
     def add_map(spec, nf, at):
         nonlocal k
