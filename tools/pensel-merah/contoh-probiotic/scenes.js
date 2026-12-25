@@ -13,7 +13,7 @@ const mangkuk=(x,y,s,f)=>T(x,y,s,[...(f?[{d:'M-54 0Q-50 -34 -22 -30Q-6 -54 16 -3
 const badan=(x,y,s,mood,angkat)=>T(x,y,s,[{d:'M-24 -274Q-84 -266 -90 -210L-84 -90L84 -90L90 -210Q84 -266 24 -274L0 -254Z',fill:'dark',gap:8},...kepala(mood),...(angkat?[{d:'M62 -256L104 -330L132 -318L92 -210Z',fill:'dark',gap:7},{d:O(122,-338,16),fill:'white'}]:[])]);
 const LK='text-align:left;left:130px';
 function SCENES(){
- const s2=W('timun')-.3,s3=W('pagi')-.25,s4=W('masalah')-.28,s5=W('padahal')-.28,s6=W('yang',W('sendiri'))-.28,s7=W('tapi')-.3,s8=W('nak',W('lebih!'))-.28;
+ const s2=W('timun')-.3,s3=W('pagi')-.25,s4=W('masalah')-.28,s5=W('padahal')-.28,s6=W('kat',W('sendiri'))-.28,s7=W('tapi',W('sendiri'))-.3,s8=W('nak',W('lebih!'))-.28;
  scene(0,s2,s=>{s.text('HARI-HARI MAMAK?',170,76,-1,{css:'opacity:.92'});s.text('LAST MAKAN',285,92,-1);s.text('<span class=k>SAYUR BILA?</span>',400,112,-1);
   s.pic(610,[...badan(400,560,1.3,'sedih'),{d:'M30 470L830 470L830 545L30 545Z',fill:'white',sw:4},{d:'M60 520L800 520',sw:2.4},...T(215,425,.72,roti.map(o=>({...o}))),...T(610,335,1.05,teh),{d:'M640 130Q640 70 700 72Q756 78 748 132Q738 170 700 180L700 214',sw:11},{d:O(700,250,9),fill:'dark',gap:3,sw:4}],-1.5,3.6,570)});
  scene(s2,s3,s=>{s.text('TIMUN DALAM',180,84,W('timun')-.1);s.text('NASI LEMAK',285,96,W('nasi',s2));
@@ -30,10 +30,11 @@ function SCENES(){
   s.text('BAKTERIA BAIK',150,86,W('bakteria',s5));s.text('PUN NAK <span class=k>MAKAN</span>',262,86,W('nak',s5));
   s.pic(420,[...bakteria(230,130,1.05,'lapar'),...bakteria(610,150,1.05,'lapar'),...bakteria(420,300,1.05,'x'),...mangkuk(190,420,1.15,1),...mangkuk(430,450,1.15,1),...mangkuk(670,420,1.15,1)],s5+.3,4.6,560);
   s.text('<span class=k>PREBIOTIC</span> = FIBER',1045,68,W('prebiotic'));s.text('<span class=k>PROBIOTIC</span> = BAKTERIA BAIK',1165,51,p)});
- scene(s6,s7,s=>{s.text('NUTRILITE',150,70,W('nutrilite')-.05,{css:'opacity:.95'});s.text('SATU STICK,',240,88,W('satu',s6));s.text('<span class=k>DUA-DUA ADA</span>',350,96,W('dua-dua'));
-  s.pic(520,[...T(190,60,1,[{d:'M0 0l13 14l13 -14l13 14l13 -14l13 14l13 -14l13 14l13 -14L104 400l-13 -12l-13 12l-13 -12l-13 12l-13 -12l-13 12l-13 -12L0 400Z',fill:'white',sw:4},{d:'M3 90L101 90L101 300L3 300Z',fill:'red',gap:7},{text:'PRE',x:52,y:150,size:36,col:'#fff'},{text:'+',x:52,y:200,size:40,col:'#fff'},{text:'PRO',x:52,y:250,size:36,col:'#fff'}]),
-   {d:'M330 250L440 250M412 224L442 250L412 276',sw:7},{d:'M500 130L760 130L730 460L530 460Z',fill:'white',sw:4.4},{d:'M510 230Q570 214 630 232T752 228L731 458L531 458Z',fill:'gray',gap:16,sw:2.6},...bakteria(620,300,.5,'x'),...bakteria(590,390,.5,'x'),...bakteria(672,370,.42,'x')],s6+.25,2.7,520);
-  s.text(tick+'6.3 BILION BAKTERIA BAIK',1080,54,W('6.3'),{css:LK});s.text(tick+'FIBER AKAR CHICORY',1180,54,W('fiber',s6),{css:LK})});
+ scene(s6,s7,s=>{const f=W('mixed'),p=W('probiotic',f),m=W('satu',p),n=W('satu',m+.2);
+  s.text('KAT AMWAY',150,66,W('amway')-.1,{css:'opacity:.95'});s.text('<span class=k>ADA DUA NI</span>',240,96,W('ada',s6));
+  const e=s.pic(420,[{d:'M382 250L474 250M448 224L476 250L448 276',sw:7},...mangkuk(95,560,.75,1),{text:'PREBIOTIC',x:255,y:592,size:36},...bakteria(530,582,.5,'lapar'),{text:'PROBIOTIC',x:710,y:592,size:36}],s6+.3,4.2,650);
+  for(const[src,x,t]of[['fiber.png',55,f],['probiotic.png',495,p]]){const i=$(`<img src="${src}" style="position:absolute;left:${x}px;top:42px;width:310px;height:451px;border-radius:6px;box-shadow:0 10px 26px rgba(0,30,10,.35)">`);e.append(i);pop(i,t-.1,{y:50});sfx.push({t:t-.1,k:'pop'})}
+  s.text('SATU <span class=k>BAGI MAKAN</span>',1105,66,m);s.text('SATU LAGI <span class=k>YANG MAKAN</span>',1215,66,n)});
  scene(s7,s8,s=>{s.text('DIA <span class=k>PELENGKAP</span> JE',170,82,W('pelengkap')-.15);s.text('SAYUR TETAP KENA MAKAN',300,58,W('sayur',s7));
   s.pic(430,[...badan(230,640,1.5,'happy',1),...T(0,0,1,[{d:'M470 60L800 60Q826 60 826 90L826 230Q826 260 800 260L560 260L480 310L500 260L470 260Q444 260 444 230L444 90Q444 60 470 60Z',fill:'white',sw:4.4}]),{text:'BOS, SAYUR',x:636,y:148,size:50,col:'#0f7a3f'},{text:'LEBIH!',x:636,y:216,size:58,col:'#0f7a3f'},...daun(560,450,.78),...daun(745,450,.78)],s7+.25,3.2);
   s.text('KEDAI SAMA. <span class=k>ORDER SAMA.</span>',1130,58,W('lepas',s7))});
