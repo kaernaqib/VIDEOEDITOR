@@ -29,6 +29,18 @@ Akaun: Zernio 2 (API zernio.com): IG @kaernaqib + TikTok @ceocarbo. Caption A (h
 | 4 | 25 Dis 14:00 | 6b2a00ae9b61259330a3beca |
 | 5 | 26 Dis 10:00 | 6b2a00b39b61259330a3bee1 |
 
+## Status post (26 Dis)
+
+Kelima-lima part dah keluar di IG @kaernaqib dan TikTok @ceocarbo ikut jadual. Kad Agent Studio p1-p5 ada stage `posted`, `postedAt` dan url setiap platform. Fail penuh dah disalin ke folder Drive FINAL oleh sesi PC.
+
+| Part | Instagram | TikTok |
+|---|---|---|
+| 1 | https://www.instagram.com/reel/DhUFNq5hPZH/ | https://www.tiktok.com/@ceocarbo/video/7722684714355559732 |
+| 2 | https://www.instagram.com/reel/DhUgwraRoSn/ | https://www.tiktok.com/@ceocarbo/video/7722746733058641158 |
+| 3 | https://www.instagram.com/reel/DhWqFakN6Nv/ | https://www.tiktok.com/@ceocarbo/video/7723055808505810194 |
+| 4 | https://www.instagram.com/reel/DhXFnJZTDEm/ | https://www.tiktok.com/@ceocarbo/video/7723117749123222802 |
+| 5 | https://www.instagram.com/reel/DhZO55VBTKi/ | https://www.tiktok.com/@ceocarbo/video/7723426911229119764 |
+
 ## Pelan
 
 | Part | Tajuk | Footage | Ilmu (kad / freeze) |
