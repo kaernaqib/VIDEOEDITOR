@@ -193,8 +193,8 @@ json.dump(P1, open(os.path.join(D, "part1.json"), "w"), ensure_ascii=False, inde
 b = PARTS[2][3][3]["clips"][0]; b[2] = 9.5  # tarian puncak dipendekkan, sebab klip sebelum pun atas puncak yang sama
 PARTS[3][3][9]["clips"][0][1:3] = [10.0, 15.0]; PARTS[3][3][9]["clips"][0][3]["kw"] = [[10.2, "TAPI TETAP CANTIK"]]
 for n in (2, 3, 5): recut(n, PARTS[n][3])
-# lumut teduh dipadankan dengan lumut kena matahari (grade_lut.lumut); kekuatan ikut klip, >0.8 jadi neon
-LUMUT = {("P070", 10.3): .72, ("P070", 0.3): .25, "P065": .85, "P086": .25, "P084": .5, "P083": .6, "P064": .4, "P067": .4, "P082": .55, "P070": .55}
+# lumut teduh dipadankan dengan lumut kena matahari (grade_lut.lumut); kekuatan ikut klip, klip ada orang rendah (~.25)
+LUMUT = {("P070", 10.3): .85, ("P070", 0.3): .2, "P065": .9, "P086": .2, "P084": .4, "P083": .5, "P064": .25, "P067": .25, "P082": .5, "P070": .5}
 for n in (3, 4):
     for b in PARTS[n][3]:
         for c in b["clips"]:

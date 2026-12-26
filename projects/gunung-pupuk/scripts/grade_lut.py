@@ -42,11 +42,11 @@ def lumut(lin, s):
     Hijau sejuk -> hijau kekuningan, lebih pekat dan cerah; tanah, kulit dan langit hampir tak berubah."""
     lab = np.cbrt(np.clip(lin, 0, None) @ M1.T) @ M2.T
     L, a, b = lab.T; C = np.hypot(a, b); h = np.degrees(np.arctan2(b, a)) % 360
-    g = sm(88, 108, h) * (1 - sm(155, 180, h)) * sm(.018, .055, C)
+    g = sm(88, 108, h) * (1 - sm(155, 180, h)) * sm(.012, .036, C)
     h = np.where(h > 114, h + s * g * (114 - h) * .62, h)
-    C = C * (1 + s * g * (.75 - .45 * sm(.09, .16, C)))
+    C = C * (1 + s * g * (1.25 - .95 * sm(.06, .16, C)))                 # yang pucat dinaikkan paling banyak
     kn = .19; C = np.where(C > kn, kn + (C - kn) * .4, C)
-    L = L + s * g * .075 * sm(.35, .6, L) * (1 - sm(.84, .97, L))
+    L = L + s * g * (.05 * sm(.35, .55, L) * (1 - sm(.68, .82, L)) - .07 * sm(.74, .92, L))  # tengah cerah, pucat diturunkan
     L = L + s * .04 * np.sin(2 * np.pi * (L - .5) / .9) * sm(.0, .2, L) * (1 - sm(.9, 1, L))  # kontras: bayang dalam, lumut timbul
     r = np.radians(h); a, b = C * np.cos(r), C * np.sin(r)
     b = b + s * .007 * sm(.25, .6, L) * (1 - sm(.88, .98, L))                                  # hangat sikit, macam cahaya pagi
@@ -67,7 +67,7 @@ def build(out, s=1.0):
 
 
 def moss_cube(d, s):
-    p = os.path.join(d, f"lumut_{round(s * 100):03d}.cube")
+    p = os.path.join(d, f"lumut2_{round(s * 100):03d}.cube")
     if not os.path.exists(p):
         t = f"{p}.{threading.get_ident()}"; write(t, lambda x: lumut(x ** 2.2, s)); os.replace(t, p)
     return p
