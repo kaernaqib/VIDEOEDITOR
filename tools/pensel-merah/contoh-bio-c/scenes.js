@@ -1,0 +1,41 @@
+const T=(tx,ty,s,a)=>a.map(o=>({...o,tx:tx+(o.tx||0)*s,ty:ty+(o.ty||0)*s,s:s*(o.s||1)}));
+const foto=(e,src,x,y,w,h,t,o={})=>{const i=$(`<img src="${src}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover;object-position:${o.pos||'50% 50%'};border-radius:${o.r??22}px">`);e.prepend(i);if(t!=null){pop(i,t,{y:40});sfx.push({t:Math.max(0,t),k:'pop'})}return i};
+// buah sitrus separuh
+const sitrus=(x,y,s)=>T(x,y,s,[{d:O(0,0,90),fill:'red',gap:7,sw:4},{d:O(0,0,70),fill:'white',sw:3},...[0,60,120,180,240,300].map(a=>{const p=(r,d)=>`${(r*Math.cos((a+d)*Math.PI/180)).toFixed(1)} ${(r*Math.sin((a+d)*Math.PI/180)).toFixed(1)}`;return{d:`M${p(12,0)}L${p(58,-22)}Q${p(68,0)} ${p(58,22)}Z`,fill:'red',gap:6,sw:2.6}})]);
+const biji=(x,y,s,f='red')=>T(x,y,s,[{d:O(0,0,46,28),fill:f,gap:6,sw:4}]);
+const tandas=(x,y,s)=>T(x,y,s,[{d:R(40,-230,110,190,14),fill:'white',sw:4.4},{d:'M78 -196L112 -196',sw:6},{d:'M-120 -40L150 -40Q150 40 70 76L84 150L-34 150L-24 78Q-112 48 -120 -40Z',fill:'gray',gap:11,sw:4.4},{d:'M-134 -62L156 -62L156 -40L-134 -40Z',fill:'white',sw:4.4}]);
+const anak=(x1,y1,x2,y2)=>({d:`M${x1} ${y1}L${x2} ${y2}M${x2-28} ${y2-24}L${x2} ${y2}L${x2-28} ${y2+24}`,sw:7});
+const putih=(s,y,h)=>{const e=$(`<div class=pic style="top:${y}px;height:${h}px;overflow:hidden"></div>`);s.el.append(e);return e};
+const no=(s,n,t)=>s.text(`<span class=k style="padding:4px 34px 8px">SEBAB ${n}</span>`,135,62,t);
+function SCENES(){
+ const a1=W('sebab'),a2=W('sebab',a1+1),a3=W('sebab',a2+1),s2=a1-.28,s3=W('bio',a1)-.28,s4=a2-.28,s5=a3-.28,s6=W('tapi')-.28,s7=W('and',s6)-.28,wi=JOB.words.findIndex(w=>w.w=='Amway.'),s8=JOB.words[wi-3].s-.28;
+ scene(0,s2,s=>{s.text('VITAMIN C BERLAMBAK',165,72,-1,{css:'opacity:.95'});s.text('KENAPA PILIH',275,96,-1);s.text('<span class=k>BIO C?</span>',395,124,-1);
+  const e=putih(s,620,740);foto(e,'botol.jpg',70,10,720,720,null);});
+ scene(s2,s3,s=>{no(s,1,a1);s.text('LEPAS SLOW-SLOW',250,92,W('lepas',a1));
+  const y=W('telan',a1),z=W('tandas');
+  s.pic(430,[...biji(110,170,.95),...biji(200,235,.95),...biji(90,290,.95),...biji(205,345,.95),...biji(115,410,.95),{text:'BANYAK SEKALI GUS',x:215,y:520,size:36},anak(320,290,480,290),...tandas(650,330,1.15),{text:'KELUAR BALIK',x:668,y:560,size:36}],W('badan',a1)-.1,z-W('badan',a1)-.2,610);
+  s.text('BADAN TAK SIMPAN <span class=k>VITAMIN C</span>',1100,54,W('simpan'));s.stamp('MASUK TANDAS JE',150,1215,z-.1,-4,80)});
+ scene(s3,s4,s=>{no(s,1,-9);s.text('LEPAS SLOW-SLOW',250,92,-9);
+  const j=W('sikit-sikit'),x=k=>95+k*84,sh=[...biji(430,115,1.7),{text:'500 MG',x:640,y:130,size:48,col:'#c2540a'},{d:'M60 440L810 440M784 416L812 440L784 464',sw:6}];
+  for(let k=0;k<8;k++)sh.push({d:O(x(k)+10,350,24),fill:'red',gap:6,sw:3.6},{d:`M${x(k)+10} 428L${x(k)+10} 452`,sw:5},{text:String(k+1),x:x(k)+10,y:505,size:38});
+  sh.push({text:'JAM',x:430,y:562,size:34});
+  s.pic(430,sh,s3+.2,W('lapan')-s3,600);
+  s.text('SIKIT-SIKIT, <span class=k>8 JAM</span>',1110,78,j)});
+ scene(s4,s5,s=>{no(s,2,a2);s.text('SEHARI <span class=k>SEBIJI JE</span>',250,96,W('sehari')-.05);
+  const e=putih(s,440,570);foto(e,'tablet.png',-70,-15,1000,600,s4+.25,{r:0});
+  s.text('LEPAS MAKAN. TELAN. SETTLE.',1085,58,W('makan',a2))});
+ scene(s5,s6,s=>{no(s,3,a3);s.text('ADA ACEROLA',250,100,W('acerola')-.1);
+  const e=putih(s,440,580);foto(e,'acerola.jpg',0,0,860,580,null,{r:44});
+  const b=W('bioflavonoid');s.pic(1065,[...sitrus(150,130,1.05),{text:'+ OREN, LEMON',x:530,y:118,size:54,col:'#c2540a'},{text:'BIOFLAVONOID',x:530,y:182,size:40}],b-.1,2.2,260)});
+ scene(s6,s7,s=>{const p=W('acerola',s6),q=W('ascorbic');s.text('TAPI <span class=k>JUJUR EH</span>',165,100,W('tapi'));s.text('BUKAN SEMUA DARI BUAH',310,66,W('bukan',s6));
+  const e=s.pic(450,[{text:'SEBIJI = 500 MG',x:430,y:92,size:50},{d:R(50,150,760,130,16),fill:'gray',gap:12,sw:5},{d:R(50,150,46,130,8),fill:'red',gap:4,sw:5},{d:'M73 292L73 350L120 350',sw:5},{text:'ACEROLA: 30 MG',x:345,y:367,size:48,col:'#c2540a'},{d:'M640 292L640 420L600 420',sw:5},{text:'ASCORBIC ACID BIASA',x:330,y:436,size:42}],W('bukan',s6)-.3,4.4,500);
+  });
+ scene(s7,s8,s=>{s.text('DAH CUKUP',160,84,W('cukup',s7)-.1);s.text('<span class=k>BUAH + SAYUR?</span>',265,96,W('buah',s7));
+  const e=s.pic(450,[...sitrus(220,190,1.35),...sitrus(180,400,.95),...T(320,415,1,[{d:'M-60 10Q-70 -50 -10 -44Q0 -36 10 -44Q70 -50 60 10Q44 74 0 66Q-44 74 -60 10Z',fill:'red',gap:7,sw:4},{d:'M0 -40Q-2 -70 20 -84',sw:5}])],s7+.2,2.6,560);foto(e,'f_sawi.jpg',450,60,360,440,W('sayur',s7));
+  s.stamp('MAYBE TAK PERLU',130,1110,W('maybe',s7)+.3,-5,82)});
+ scene(s8,JOB.dur,s=>{s.text('TANYA DULU, <span class=k>BARU BELI</span>',250,60,W('tanya',s8)-.05);s.text('I MEMANG JUAL AMWAY',150,50,s8+.28,{css:'opacity:.95'});
+  const wajah=JOB.photo?`<img src="${JOB.photo}">`:'<div style="width:250px;height:323px;margin:56px 30px 34px;border-radius:24px;border:5px solid #fff;background:#f4f6f3;color:#c2540a;font-size:190px;line-height:300px;letter-spacing:0">K</div>';
+  const c=$(`<div id=card><div class=l>${wajah}<span style="font-size:27px;letter-spacing:1px">YOUR TRUSTED<br>BUDDY</span></div><div class=r><div style="font-weight:900;font-size:76px;line-height:1">KAER NAQIB</div><div style="width:100px;height:8px;border-radius:8px;background:#e07b12;margin:22px 0 28px"></div><div style="font-weight:600;font-size:33px;color:#666;white-space:nowrap">Nutrilite Bio C Plus</div><div style="font-weight:900;font-size:58px;margin:44px 0 18px;white-space:nowrap"><svg width=58 height=58 viewBox="0 0 58 58" style="vertical-align:-9px;margin-right:14px"><circle cx=29 cy=29 r=29 fill=#22c25e /><path d="M20 15C15 18 16 26 24 34C32 42 40 43 43 38L36 31L32 34C29 33 25 29 24 26L27 22Z" fill=#fff /></svg>01X-XXX XXXX</div><div style="font-weight:600;font-size:31px;color:#666">WhatsApp, tanya dulu pun boleh</div></div></div>`);s.el.append(c);
+  const ca=s8+.12;anims.push(t=>{const p=ease((t-ca)/.7),w=C((t-ca-.7)/.6);c.style.opacity=C((t-ca)*8);c.style.transform=`perspective(1700px) translateX(${900*(1-p)}px) rotateY(${-75*(1-p)+w*5*Math.sin((t-ca)*1.6)}deg) rotateX(${w*2*Math.sin(t*1.1)}deg)`});
+  const b=$('<div id=btn>WhatsApp Kaer →</div>');s.el.append(b);const wa=W('whatsapp');sfx.push({t:wa,k:'pop'});anims.push(t=>{const p=(t-wa)/.32;b.style.opacity=C(p*2);b.style.transform=`scale(${(.8+.2*back(p))*(1+.025*Math.sin(Math.max(0,t-wa)*5))})`})});
+}
