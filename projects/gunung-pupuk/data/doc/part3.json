@@ -43,16 +43,27 @@
      null
     ],
     [
-     "P051",
-     5.0,
-     null
-    ],
-    [
-     "P045",
-     9.0,
+     "P047",
+     4.0,
      null,
      {
-      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
+      "eq": "contrast=1.08:gamma=1.75:brightness=0.0:saturation=1.05",
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
+     }
+    ],
+    [
+     "P044",
+     7.5,
+     null,
+     {
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ]
    ]
@@ -70,6 +81,10 @@
         "2:22 PAGI"
        ]
       ],
+      "tr": [
+       "fadeblack",
+       0.7
+      ],
       "vol": 1.12
      }
     ],
@@ -81,6 +96,10 @@
       "punch": [
        18.0
       ],
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 1.74
      }
     ]
@@ -91,18 +110,26 @@
    "clips": [
     [
      "P044",
-     0,
+     0.0,
      null,
      {
-      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ],
     [
      "P043",
-     0,
+     0.0,
      null,
      {
-      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ]
    ]
@@ -121,6 +148,10 @@
         "boing"
        ]
       ],
+      "tr": [
+       "fade",
+       0.7
+      ],
       "vol": 1.52
      }
     ]
@@ -134,6 +165,10 @@
      21.4,
      {
       "eq": "contrast=1.15:gamma=1.4:brightness=-0.01:saturation=1.05",
+      "tr": [
+       "fadeblack",
+       0.7
+      ],
       "vol": 2.34
      }
     ],
@@ -148,6 +183,10 @@
         33.2,
         "boing"
        ]
+      ],
+      "tr": [
+       "fade",
+       0.7
       ],
       "vol": 1.11
      }
@@ -168,6 +207,10 @@
         "PUNCAK 4:50 PAGI"
        ]
       ],
+      "tr": [
+       "zoomin",
+       0.35
+      ],
       "vol": 2.43
      }
     ]
@@ -181,13 +224,23 @@
      5.0,
      null,
      {
+      "tr": [
+       "fade",
+       0.7
+      ],
       "eq": "contrast=1.15:gamma=1.4:brightness=-0.01:saturation=1.05"
      }
     ],
     [
      "P050",
      8.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -198,6 +251,10 @@
      1.2,
      3.4,
      {
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 0.65
      }
     ],
@@ -206,6 +263,10 @@
      7.8,
      15.6,
      {
+      "tr": [
+       "fade",
+       0.7
+      ],
       "vol": 1.97
      }
     ]
@@ -217,21 +278,28 @@
     [
      "P052",
      1.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "P054",
-     8.0,
-     null
+     "P053",
+     1.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "P052",
-     8.0,
-     null
-    ],
-    [
-     "P054",
-     20.0,
+     "P050",
+     17.0,
      "freeze"
     ]
    ],
@@ -270,15 +338,19 @@
    "clips": [
     [
      "P054",
-     0.5,
-     5.5,
+     10.0,
+     15.0,
      {
       "vol": 0.12,
       "kw": [
        [
-        0.7,
+        10.2,
         "TAPI TETAP CANTIK"
        ]
+      ],
+      "tr": [
+       "fade",
+       0.7
       ]
      }
     ],
@@ -287,7 +359,11 @@
      8.0,
      14.0,
      {
-      "vol": 0.12
+      "vol": 0.12,
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ]
    ]
@@ -298,12 +374,24 @@
     [
      "P055",
      3.9,
-     5.78
+     5.78,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ],
     [
-     "P057",
-     8.0,
-     null
+     "P051",
+     17.3,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -311,22 +399,37 @@
    "vo": "Jadi sebelum naik gunung, buat *tiga* benda ni. Semak ramalan hujan. Semak angin. Dan bawa baju hujan dengan lampu kepala. Kalau awan tak jadi, tak apa. Gunung tu, tak lari ke mana.",
    "clips": [
     [
-     "P053",
-     1.0,
-     null
-    ],
-    [
-     "P045",
-     9.0,
+     "P050",
+     0.0,
      null,
      {
-      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1"
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ],
     [
-     "P052",
-     14.0,
-     "freeze"
+     "P054",
+     19.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
+    ],
+    [
+     "P042",
+     0.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ],
    "cards": [
@@ -360,13 +463,25 @@
    "clips": [
     [
      "P060",
-     0,
-     null
+     0.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
      "P070",
      5.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ],
    "cards": [

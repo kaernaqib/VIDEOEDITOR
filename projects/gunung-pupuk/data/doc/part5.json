@@ -42,14 +42,26 @@
      null
     ],
     [
-     "G079",
-     5.0,
-     null
+     "G080",
+     0.0,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ],
     [
-     "G102",
-     0.5,
-     null
+     "G054",
+     0.0,
+     null,
+     {
+      "tr": [
+       "zoomin",
+       0.35
+      ]
+     }
     ]
    ]
   },
@@ -59,17 +71,36 @@
     [
      "G001",
      1.0,
-     null
+     null,
+     {
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
+     }
     ],
     [
-     "G006",
-     3.0,
-     null
+     "G002",
+     3.5,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "G007",
-     1.0,
-     null
+     "G010",
+     0.0,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ],
+      "fit": false
+     }
     ]
    ]
   },
@@ -80,6 +111,10 @@
      3.0,
      5.4,
      {
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 1.16
      }
     ],
@@ -91,6 +126,10 @@
       "punch": [
        9.6
       ],
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 0.91
      }
     ]
@@ -100,19 +139,37 @@
    "vo": "Trek dia, *akar*. Lepas tu, tanah. Lepas tu... *akar* lagi.",
    "clips": [
     [
-     "G030",
-     5.0,
-     null
-    ],
-    [
      "G031",
      1.0,
-     null
+     null,
+     {
+      "tr": [
+       "smoothleft",
+       0.5
+      ]
+     }
     ],
     [
-     "G032",
+     "G033",
      5.0,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
+    ],
+    [
+     "G056",
+     0.0,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ]
   },
@@ -129,6 +186,10 @@
         "boing"
        ]
       ],
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 0.76
      }
     ]
@@ -141,6 +202,10 @@
      7.6,
      12.5,
      {
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 2.09
      }
     ]
@@ -152,17 +217,35 @@
     [
      "G053",
      1.0,
-     null
+     null,
+     {
+      "tr": [
+       "smoothleft",
+       0.5
+      ]
+     }
     ],
     [
      "G056",
-     0.5,
-     null
+     3.0,
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ],
     [
      "G057",
-     14.0,
-     null
+     17.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -178,6 +261,10 @@
         4.0,
         "boing"
        ]
+      ],
+      "tr": [
+       "hblur",
+       0.3
       ],
       "vol": 2.21
      }
@@ -197,6 +284,10 @@
         "1,394 METER"
        ]
       ],
+      "tr": [
+       "zoomin",
+       0.35
+      ],
       "vol": 0.89
      }
     ],
@@ -205,7 +296,11 @@
      1.0,
      5.5,
      {
-      "vol": 0.12
+      "vol": 0.12,
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ]
    ]
@@ -214,23 +309,52 @@
    "vo": "Korang perasan tak, makin tinggi kita naik, hutan dia *berubah*? Di Semenanjung, bawah *{300 meter|tiga ratus meter}*, ni hutan *pamah*. Naik lagi, sampai *{750|tujuh ratus lima puluh}*, dah jadi hutan *bukit*. Pupuk dan Bubu, duduk kat sini. Lepas *{1,200 meter|seribu dua ratus meter}*, masuk hutan *gunung*. Udara lebih sejuk, pokok lebih rendah, lumut makin banyak. Ulu Semangkok? Dah masuk *zon* tu.",
    "clips": [
     [
-     "G030",
-     0,
-     null
+     "G032",
+     4.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "G034",
-     0.5,
-     null
+     "G061",
+     8.2,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
+    ],
+    [
+     "G035",
+     2.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
      "G090",
-     2.0,
-     null
+     1.5,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "G094",
-     3.0,
+     "G091",
+     5.0,
      "freeze"
     ]
    ],
@@ -300,12 +424,24 @@
     [
      "G100",
      0.5,
-     null
+     null,
+     {
+      "tr": [
+       "smoothleft",
+       0.5
+      ]
+     }
     ],
     [
      "G101",
      11.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -325,6 +461,10 @@
         "boing"
        ]
       ],
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 0.66
      }
     ]
@@ -343,6 +483,10 @@
         0.2,
         "WARNA ASAL: ???"
        ]
+      ],
+      "tr": [
+       "smoothup",
+       0.5
       ]
      }
     ],
@@ -351,7 +495,11 @@
      0.5,
      4.0,
      {
-      "vol": 0.12
+      "vol": 0.12,
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ]
    ]
@@ -362,16 +510,28 @@
     [
      "P017",
      9.0,
-     null
+     null,
+     {
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
+     }
     ],
     [
-     "P084",
+     "P052",
      3.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "G091",
-     2.0,
+     "G092",
+     0.5,
      "freeze"
     ]
    ],
@@ -419,14 +579,26 @@
    "vo": "Satu je pesanan. Apa yang kita bawa naik... bawa *turun* balik. Biar orang lepas ni, dapat tengok benda yang sama.",
    "clips": [
     [
-     "P019",
-     0,
-     null
-    ],
-    [
      "P021",
      6.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
+    ],
+    [
+     "G063",
+     10.5,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -437,6 +609,10 @@
      0,
      2.8,
      {
+      "tr": [
+       "hblur",
+       0.3
+      ],
       "vol": 0.44
      }
     ]
@@ -448,7 +624,13 @@
     [
      "G106",
      7.0,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ],
    "cards": [

@@ -136,6 +136,65 @@ PARTS = {
 }
 
 
+# ---------- potongan v3 (26 Dis): setiap shot sekali sahaja + transition ----------
+TRS = {"f": ["fade", 0.7], "h": ["hblur", 0.3], "s": ["smoothleft", 0.5], "u": ["smoothup", 0.5], "b": ["fadeblack", 0.7], "z": ["zoomin", 0.35]}
+DIM = "contrast=1.08:gamma=1.75:brightness=0.0:saturation=1.05"
+
+
+def K(txt):
+    """"P022@8 f | P036@1 h | P029@4! f" -> klip. ! = freeze, @a-b = keluar tetap, huruf = transition masuk, N / D = cerah malam."""
+    out = []
+    for t in txt.split("|"):
+        w = t.split(); cid, a = w[0].split("@"); ex = {}
+        o = "freeze" if a.endswith("!") else None; a = a.rstrip("!")
+        if "-" in a: a, o = a.split("-"); o = float(o)
+        for m in w[1:]:
+            if m in TRS: ex["tr"] = TRS[m]
+            elif m == "N": ex["eq"] = N
+            elif m == "D": ex["eq"] = DIM
+            elif m == "penuh": ex["fit"] = False
+        out.append([cid, float(a), o] + ([ex] if ex else []))
+    return out
+
+
+VO_CLIPS = {
+ 1: {0: "P017@19.5 | P011@0.3 h | P022@3 z", 1: "P001@2.6 N b | P003@3 h", 3: "P004@12.4-15 N h | P005@8.5 N f", 5: "P002@0 N f | P008@1 f", 7: "P006@21 D f | P009@3 f",
+     9: "P018@2 f | P021@3 f | P021@15!", 10: "P015@0 f | P009@27 f", 12: "P020@0 s | P010@9!", 13: "P017@1 f | P025@3 h"},
+ 2: {0: "P022@8 | P036@1 h | P030@6 h", 1: "P020@5 f | P016@0.2 f", 4: "P028@0 s | P029@0.5 f", 6: "P030@10 f | P027@1-12 f | P029@4!",
+     8: "P031@0.5 f", 10: "P032@8.4 h | P033@0.2 h | P034@0 h", 12: "P037@0 s | P039@10.2 h", 14: "P038@1 f | P037@10 f | P040@0.5!", 15: "P039@6 f | P043@0 N b"},
+ 3: {0: "P054@6 | P047@4 D b | P044@7.5 N h", 2: "P044@0 N h | P043@0 N h", 6: "P049@5 DK f | P050@8 f", 8: "P052@1 f | P053@1 f | P050@17!",
+     10: "P055@3.9-5.78 h | P051@17.3 f", 11: "P050@0 f | P054@19 f | P042@0 f", 12: "P060@0 f | P070@5 f"},
+ 5: {0: "G063@5.5 | G080@0 h | G054@0 z", 1: "G001@1 b | G002@3.5 f | G010@0 h penuh", 3: "G031@1 s | G033@5 h | G056@0 h", 6: "G053@1 s | G056@3 h | G057@17 f",
+     9: "G032@4 f | G061@8.2 f | G035@2 f | G090@1.5 f | G091@5!", 10: "G100@0.5 s | G101@11 f", 13: "P017@9 b | P052@3 f | G092@0.5!", 14: "P021@6 f | G063@10.5 f", 16: "G106@7 h"},
+}
+NAT_TR = {1: {(2, 0): "h", (2, 1): "h", (4, 0): "f", (6, 0): "b", (8, 0): "f", (8, 1): "f", (8, 2): "f", (11, 0): "f"},
+          2: {(2, 0): "h", (3, 0): "h", (5, 0): "h", (7, 0): "s", (9, 0): "h", (11, 0): "z", (13, 0): "h", (13, 1): "h", (13, 2): "h"},
+          3: {(1, 0): "b", (1, 1): "h", (3, 0): "f", (4, 0): "b", (4, 1): "f", (5, 0): "z", (7, 0): "h", (7, 1): "f", (9, 0): "f", (9, 1): "h"},
+          5: {(2, 0): "h", (2, 1): "h", (4, 0): "h", (5, 0): "h", (7, 0): "h", (8, 0): "z", (8, 1): "f", (11, 0): "h", (12, 0): "u", (12, 1): "h", (15, 0): "h"}}
+
+
+def recut(n, beats):
+    for i, t in VO_CLIPS.get(n, {}).items():
+        assert beats[i].get("vo"), (n, i)
+        beats[i]["clips"] = K(t)
+        if "DK" in t: beats[i]["clips"][0][3]["eq"] = DARK
+    for (i, j), t in NAT_TR.get(n, {}).items():
+        c = beats[i]["clips"][j]
+        if len(c) < 4: c.append({})
+        c[3]["tr"] = TRS[t]
+
+
+b8 = P1["beats"][8]["clips"]; b8[2] = ["P016", 0.2, 3.7, {"vol": 0.12}]
+for b in P1["beats"]:
+    for c in b["clips"]:
+        if len(c) > 3 and c[3].get("eq"): c[3]["eq"] = N
+recut(1, P1["beats"]); P1["grade"] = 1.0
+json.dump(P1, open(os.path.join(D, "part1.json"), "w"), ensure_ascii=False, indent=1)
+b = PARTS[2][3][3]["clips"][0]; b[2] = 9.5  # tarian puncak dipendekkan, sebab klip sebelum pun atas puncak yang sama
+PARTS[3][3][9]["clips"][0][1:3] = [10.0, 15.0]; PARTS[3][3][9]["clips"][0][3]["kw"] = [[10.2, "TAPI TETAP CANTIK"]]
+for n in (2, 3, 5): recut(n, PARTS[n][3])
+
+
 def loud(cid, segs):
     a = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", os.path.join(FT, CL[cid]["path"]), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
     return 20 * np.log10(np.sqrt(np.mean(np.concatenate([a[int(s * 16000):int(e * 16000)] for s, e in segs]) ** 2)) + 1e-9)

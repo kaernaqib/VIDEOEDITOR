@@ -401,7 +401,7 @@ def main(spec_p, src, work, out):
             if c.get("freeze") is not None:
                 sg["freeze"] = c["freeze"]; sg["in"], sg["out"] = 0.0, round(c["out"] - c["in"], 2)
                 if not c["ex"].get("no_shutter"): sfx.append(("shutter", t + 0.02))
-            if p["w"] > p["h"]: sg["fit"] = True
+            if p["w"] > p["h"] and c["ex"].get("fit", True): sg["fit"] = True  # {"fit": false} = potong penuh
             for k in ("eq", "punch", "flash", "speed", "reverse", "mute", "shake", "zoom", "zoom_cy"):
                 if k in c["ex"]: sg[k] = c["ex"][k]
             if c["ex"].get("tr") and segs:
@@ -447,6 +447,18 @@ def main(spec_p, src, work, out):
     dur = t
     print("  mula beat:", [round(x, 1) for x in bstarts])
     print(f"panjang: {dur:.1f} s, {len(segs)} segmen, {len(vo_place)} VO, {len(cards)} kad", flush=True)
+
+    if os.environ.get("KIRA"):  # kira masa sahaja, tiada render: amaran bila klip tak cukup panjang untuk VO
+        ends = bstarts[1:] + [dur]
+        json.dump({"segs": segs, "mula": bstarts}, open(os.path.join(work, "kira.json"), "w"))
+        for at, f in vo_place:
+            i = max(k for k, x in enumerate(bstarts) if x <= at); e = at + len(f) / SR
+            if e > ends[i] + 0.05: print(f"  AMARAN beat {i}: VO lebih {e - ends[i]:.2f} s dari klip")
+        tt = 0
+        for sg in segs:
+            if seglen(sg) < 1.0: print(f"  AMARAN {tt:.1f}s: {sg['src'][-24:]} cuma {seglen(sg):.2f} s")
+            tt += seglen(sg)
+        return
 
     # video asas
     from concurrent.futures import ThreadPoolExecutor

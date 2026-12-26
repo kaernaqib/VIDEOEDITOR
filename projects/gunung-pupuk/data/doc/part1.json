@@ -57,12 +57,24 @@
     [
      "P011",
      0.3,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ],
     [
-     "P021",
-     5,
-     null
+     "P022",
+     3.0,
+     null,
+     {
+      "tr": [
+       "zoomin",
+       0.35
+      ]
+     }
     ]
    ]
   },
@@ -74,13 +86,23 @@
      2.6,
      null,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
      }
     ],
     [
      "P003",
      3.0,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ]
   },
@@ -91,14 +113,18 @@
      0,
      6.3,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05",
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
       "kw": [
        [
         0.4,
         "2:43 PAGI"
        ]
       ],
-      "vol": 1.22
+      "vol": 1.22,
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ],
     [
@@ -106,7 +132,7 @@
      7.2,
      10.4,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05",
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
       "sfx": [
        [
         8.8,
@@ -116,7 +142,11 @@
       "punch": [
        8.8
       ],
-      "vol": 2.46
+      "vol": 2.46,
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ]
    ]
@@ -129,7 +159,11 @@
      12.4,
      15.0,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "hblur",
+       0.3
+      ]
      }
     ],
     [
@@ -137,7 +171,11 @@
      8.5,
      null,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ]
    ]
@@ -149,8 +187,12 @@
      0,
      7.4,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05",
-      "vol": 3.55
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "vol": 3.55,
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ]
    ]
@@ -159,11 +201,26 @@
    "vo": "Kejap. Betul ke ni bukan *gunung*? Sebenarnya, takrif gunung ni pun, orang tak pernah sepakat. Dulu, British pernah letak had *{1,000 kaki|seribu kaki}*. Lebih kurang, *{305 meter|tiga ratus lima meter}*. Jadi kalau ikut syarat lama tu... Pupuk *lulus*.",
    "clips": [
     [
-     "P012",
-     1.0,
-     "freeze",
+     "P002",
+     0.0,
+     null,
      {
-      "eq": "brightness=0.08:gamma=1.5"
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
+    ],
+    [
+     "P008",
+     1.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ]
    ],
@@ -229,14 +286,18 @@
      0,
      13.0,
      {
-      "eq": "brightness=0.03:gamma=1.3:saturation=1.05",
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
       "kw": [
        [
         0.5,
         "4:58 PAGI"
        ]
       ],
-      "vol": 0.85
+      "vol": 0.85,
+      "tr": [
+       "fadeblack",
+       0.7
+      ]
      }
     ]
    ]
@@ -245,22 +306,27 @@
    "vo": "Masih gelap. Apa pun tak nampak. Jadi, kitorang buat satu je kerja. *Tunggu*.",
    "clips": [
     [
-     "P007",
-     2.0,
+     "P006",
+     21.0,
      null,
      {
-      "eq": "gamma=1.15"
+      "eq": "contrast=1.08:gamma=1.75:brightness=0.0:saturation=1.05",
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ],
     [
-     "P008",
-     1.0,
-     null
-    ],
-    [
-     "P010",
+     "P009",
      3.0,
-     null
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ],
    "pad": 0.8
@@ -277,6 +343,10 @@
         9.0,
         "LAUTAN AWAN"
        ]
+      ],
+      "tr": [
+       "fade",
+       0.7
       ]
      }
     ],
@@ -285,14 +355,25 @@
      0,
      4.3,
      {
-      "eq": "gamma=1.25",
-      "vol": 2.89
+      "eq": "contrast=1.14:gamma=1.22:brightness=-0.02:saturation=1.1",
+      "vol": 2.89,
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ],
     [
-     "P021",
-     0.5,
-     4.0
+     "P016",
+     0.2,
+     3.7,
+     {
+      "vol": 0.12,
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -300,9 +381,26 @@
    "vo": "Nampak macam laut, kan? Sebenarnya, ni *kabus*. Waktu malam, tanah di lereng lepaskan *haba*. Udara jadi sejuk dan berat, lalu mengalir *turun*, berkumpul dalam lembah. Bila cukup sejuk, wap air bertukar jadi titisan halus. Dan jadilah... *lautan awan*.",
    "clips": [
     [
+     "P018",
+     2.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
+    ],
+    [
      "P021",
-     8.0,
-     null
+     3.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
      "P021",
@@ -386,14 +484,26 @@
    "vo": "Tapi dia tak lama. Bila matahari panaskan tanah, kabus ni *hilang*.",
    "clips": [
     [
-     "P022",
-     1.0,
-     null
+     "P015",
+     0.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
-     "P017",
-     16.0,
-     null
+     "P009",
+     27.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ]
    ]
   },
@@ -410,7 +520,11 @@
         "boing"
        ]
       ],
-      "vol": 1.84
+      "vol": 1.84,
+      "tr": [
+       "fade",
+       0.7
+      ]
      }
     ]
    ]
@@ -420,12 +534,18 @@
    "clips": [
     [
      "P020",
-     0,
-     null
+     0.0,
+     null,
+     {
+      "tr": [
+       "smoothleft",
+       0.5
+      ]
+     }
     ],
     [
-     "P019",
-     0,
+     "P010",
+     9.0,
      "freeze"
     ]
    ],
@@ -464,13 +584,25 @@
    "clips": [
     [
      "P017",
-     19.0,
-     null
+     1.0,
+     null,
+     {
+      "tr": [
+       "fade",
+       0.7
+      ]
+     }
     ],
     [
      "P025",
      3.0,
-     null
+     null,
+     {
+      "tr": [
+       "hblur",
+       0.3
+      ]
+     }
     ]
    ],
    "cards": [
@@ -491,5 +623,6 @@
    ],
    "pad": 1.8
   }
- ]
+ ],
+ "grade": 1.0
 }
