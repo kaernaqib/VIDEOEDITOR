@@ -1,7 +1,7 @@
 """Grade "hijau premium": bina 2 LUT 3D (.cube). sdr = klip bt709 biasa, hlg = klip HDR iPhone (HLG bt2020 -> bt709).
 Hijau kekuningan ditolak ke hijau hutan yang dalam, kulit dan papan tanda kuning dilindungi, highlight hangat, bayang sejuk.
 python grade_lut.py <folder keluar> [kekuatan 0-1]"""
-import json, os, subprocess, sys
+import json, os, subprocess, sys, threading
 import numpy as np
 
 M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
@@ -37,6 +37,22 @@ def grade(lin, s):
     return (np.stack([L, a, b], 1) @ np.linalg.inv(M2).T) ** 3 @ np.linalg.inv(M1).T
 
 
+def lumut(lin, s):
+    """Lapisan kedua untuk klip lumut dalam teduh: padankan dengan lumut kena matahari (P070 0-4 s).
+    Hijau sejuk -> hijau kekuningan, lebih pekat dan cerah; tanah, kulit dan langit hampir tak berubah."""
+    lab = np.cbrt(np.clip(lin, 0, None) @ M1.T) @ M2.T
+    L, a, b = lab.T; C = np.hypot(a, b); h = np.degrees(np.arctan2(b, a)) % 360
+    g = sm(88, 108, h) * (1 - sm(155, 180, h)) * sm(.018, .055, C)
+    h = np.where(h > 114, h + s * g * (114 - h) * .62, h)
+    C = C * (1 + s * g * (.75 - .45 * sm(.09, .16, C)))
+    kn = .19; C = np.where(C > kn, kn + (C - kn) * .4, C)
+    L = L + s * g * .075 * sm(.35, .6, L) * (1 - sm(.84, .97, L))
+    L = L + s * .04 * np.sin(2 * np.pi * (L - .5) / .9) * sm(.0, .2, L) * (1 - sm(.9, 1, L))  # kontras: bayang dalam, lumut timbul
+    r = np.radians(h); a, b = C * np.cos(r), C * np.sin(r)
+    b = b + s * .007 * sm(.25, .6, L) * (1 - sm(.88, .98, L))                                  # hangat sikit, macam cahaya pagi
+    return (np.stack([L, a, b], 1) @ np.linalg.inv(M2).T) ** 3 @ np.linalg.inv(M1).T
+
+
 def write(p, f, n=33):
     v = np.linspace(0, 1, n); B, G, R = np.meshgrid(v, v, v, indexing="ij")
     o = np.clip(f(np.stack([R.ravel(), G.ravel(), B.ravel()], 1)), 0, 1) ** (1 / 2.2)
@@ -50,6 +66,13 @@ def build(out, s=1.0):
     write(os.path.join(out, "hlg.cube"), lambda x: grade(np.clip(hlg(x), 0, 1), s))
 
 
+def moss_cube(d, s):
+    p = os.path.join(d, f"lumut_{round(s * 100):03d}.cube")
+    if not os.path.exists(p):
+        t = f"{p}.{threading.get_ident()}"; write(t, lambda x: lumut(x ** 2.2, s)); os.replace(t, p)
+    return p
+
+
 TO709 = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709"
 
 
@@ -59,16 +82,16 @@ def meta(path):
     return {"trc": q.get("color_transfer"), "space": q.get("color_space"), "range": q.get("color_range")}
 
 
-def rgb(lut_dir, m, size=""):
+def rgb(lut_dir, m, size="", moss=0):
     """YUV klip -> RGB (matriks betul) -> LUT. size: cth "1080:1920:force_original_aspect_ratio=increase"."""
     h = m.get("trc") == "arib-std-b67"
     mt = "bt2020" if h else ("smpte170m" if m.get("space") in ("smpte170m", "bt470bg") else "bt709")
     return (f"scale={size + ':' if size else ''}in_color_matrix={mt}:in_range={'pc' if m.get('range') == 'pc' else 'tv'}:out_range=pc,format=gbrp10le,"
-            f"lut3d={os.path.join(lut_dir, 'hlg' if h else 'sdr')}.cube:interp=tetrahedral")
+            f"lut3d={os.path.join(lut_dir, 'hlg' if h else 'sdr')}.cube:interp=tetrahedral" + (f",lut3d={moss_cube(lut_dir, moss)}:interp=tetrahedral" if moss else ""))
 
 
-def vf(lut_dir, m, size=""):
-    return rgb(lut_dir, m, size) + "," + TO709
+def vf(lut_dir, m, size="", moss=0):
+    return rgb(lut_dir, m, size, moss) + "," + TO709
 
 
 if __name__ == "__main__":

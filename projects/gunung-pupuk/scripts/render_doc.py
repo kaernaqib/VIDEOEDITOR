@@ -175,15 +175,15 @@ def render_seg(sg, src, work):
     if extra: vf = vf + "," + ",".join(extra)
     if GRADE:
         vf = (grade_lut.TO709 if sg.get("freeze") is not None else
-              grade_lut.vf(GRADE, gm, "" if sg.get("fit") else f"{W}:{H}:force_original_aspect_ratio=increase")) + "," + vf
-    p = os.path.join(work, "seg", h(sg["src"], sg["in"], sg["out"], sg.get("freeze"), vf, sg.get("vol", 1), sg.get("mute")) + ".mp4")
+              grade_lut.vf(GRADE, gm, "" if sg.get("fit") else f"{W}:{H}:force_original_aspect_ratio=increase", sg.get("lumut", 0))) + "," + vf
+    p = os.path.join(work, "seg", h(sg["src"], sg["in"], sg["out"], sg.get("freeze"), vf, sg.get("vol", 1), sg.get("mute"), *([sg["lumut"]] if sg.get("lumut") else [])) + ".mp4")
     if os.path.exists(p):
         return p
     os.makedirs(os.path.dirname(p), exist_ok=True)
     inp = os.path.join(src, sg["src"])
     if sg.get("freeze") is not None:
         png = p[:-4] + ".png"
-        R.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, *(["-vf", grade_lut.rgb(GRADE, gm) + ",format=rgb24"] if GRADE else []), "-frames:v", "1", png])
+        R.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sg["freeze"]), "-i", inp, *(["-vf", grade_lut.rgb(GRADE, gm, "", sg.get("lumut", 0)) + ",format=rgb24"] if GRADE else []), "-frames:v", "1", png])
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", png,
                "-f", "lavfi", "-t", f"{d:.3f}", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
                "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", f"{d:.3f}", p]
@@ -402,7 +402,7 @@ def main(spec_p, src, work, out):
                 sg["freeze"] = c["freeze"]; sg["in"], sg["out"] = 0.0, round(c["out"] - c["in"], 2)
                 if not c["ex"].get("no_shutter"): sfx.append(("shutter", t + 0.02))
             if p["w"] > p["h"] and c["ex"].get("fit", True): sg["fit"] = True  # {"fit": false} = potong penuh
-            for k in ("eq", "punch", "flash", "speed", "reverse", "mute", "shake", "zoom", "zoom_cy"):
+            for k in ("eq", "punch", "flash", "speed", "reverse", "mute", "shake", "zoom", "zoom_cy", "lumut"):
                 if k in c["ex"]: sg[k] = c["ex"][k]
             if c["ex"].get("tr") and segs:
                 sg["tr"] = c["ex"]["tr"]; sg["nopop"] = True
