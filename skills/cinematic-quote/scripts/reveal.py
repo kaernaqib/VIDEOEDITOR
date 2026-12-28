@@ -1,7 +1,7 @@
 """Reel "reveal" gaya giuliogroebert: mula tunduk (tanah / kaki), kamera naik perlahan, nampak pemandangan + langit dramatik.
 Satu shot, teks kecil, 10-15 s. usage: reveal.py plan.json <id> <footage> <out.mp4> [--still 0.1,0.5,0.95 out.png]
 plan: {"<id>": {file,s,e,step,horizon,z0,z1,tilt,text,text_t,frames,slow(1=regang optical flow | pan=homografi),intro:{file,s,e,x,horizon,mode:whip|dissolve},sky,music (preset | fail audio),seed}}  step = ambil setiap frame ke-n (60fps, step 1 = 0.5x)."""
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -97,10 +97,17 @@ def grade(f, hz, sky):
 
 
 def text_layer(txt):
-    im = Image.new("RGBA", (W, 160)); d = ImageDraw.Draw(im); f = ImageFont.truetype(f"{FONTS}/Montserrat-VF.ttf", 43); f.set_variation_by_axes([500])
-    w = d.textlength(txt, font=f); d.text(((W - w) / 2, 80), txt, font=f, fill=(255, 255, 255, 255), anchor="lm")
-    a = np.asarray(im).astype(np.float32) / 255; sh = cv2.GaussianBlur(a[..., 3], (0, 0), 9) * .75; sh = np.clip(sh + cv2.GaussianBlur(a[..., 3], (0, 0), 26) * .9, 0, .62)
-    return a[..., 3], sh
+    """teks kecil putih; emoji di hujung (jika ada) dilukis warna guna Noto Color Emoji"""
+    m = re.match(r"^(.*?)\s*([\u2600-\u27bf\U0001f000-\U0001faff][\ufe0f\u200d\u2600-\u27bf\U0001f000-\U0001faff]*)?$", txt); t, emo = m.group(1), m.group(2)
+    im = Image.new("RGBA", (W, 160), (255, 255, 255, 0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(f"{FONTS}/Montserrat-VF.ttf", 46); f.set_variation_by_axes([500])
+    w = d.textlength(t, font=f); e = None
+    if emo:
+        g = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109); e = Image.new("RGBA", (400, 180)); ImageDraw.Draw(e).text((20, 20), emo, font=g, embedded_color=True)
+        e = e.crop(e.getbbox()); e = e.resize((round(e.width * 50 / e.height), 50), Image.LANCZOS)
+    x = (W - w - (e.width + 16 if e else 0)) / 2; d.text((x, 80), t, font=f, fill=(255, 255, 255, 255), anchor="lm")
+    if e: im.alpha_composite(e, (round(x + w + 16), 56))
+    a = np.asarray(im).astype(np.float32) / 255; al = a[..., 3]; sh = np.clip(cv2.GaussianBlur(al, (0, 0), 9) * .75 + cv2.GaussianBlur(al, (0, 0), 26) * .9, 0, .62)
+    return a[..., :3], al, sh
 
 
 def work(a):
@@ -121,7 +128,7 @@ def work(a):
     else: o = o + (o - cv2.GaussianBlur(o, (0, 0), 1.4)) * (.30 if mode else 0)
     o = np.clip(o, 0, 1) * vig
     if ta > 0:
-        t, sh = lay; r = slice(int(.182 * H) - 80, int(.182 * H) + 80); o[r] *= 1 - (sh * ta)[..., None]; o[r] = o[r] * (1 - (t * ta)[..., None]) + (t * ta)[..., None]
+        col, t, sh = lay; r = slice(int(.182 * H) - 80, int(.182 * H) + 80); o[r] *= 1 - (sh * ta)[..., None]; o[r] = o[r] * (1 - (t * ta)[..., None]) + col * (t * ta)[..., None]
     return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)
 
 
@@ -137,7 +144,9 @@ def main():
         if P.get("slow"): A = slowmo(A, n, _midH if P["slow"] == "pan" else _mid)
         n = min(n or len(A), len(A)); A = A[:n]; off = stab(A, hz)
     z0, z1 = P.get("z0", 1.6), P.get("z1", 1.10); T = P.get("tilt", 5.0) * FPS
-    I = read(f"{src}/{P['intro']['file']}", P["intro"]["s"], P["intro"]["e"], P["intro"].get("x", .5), "fps=30,")[:80] if P.get("intro") else A[:0]; ni = len(I); Q = P.get('intro', {}); dis = Q.get('mode') == 'dissolve'; X = 24 if dis else 0; N = ni + n - X
+    I = read(f"{src}/{P['intro']['file']}", P["intro"]["s"], P["intro"]["e"], P["intro"].get("x", .5), "fps=30,")[:80] if P.get("intro") else []
+    if P.get("intro", {}).get("frames"): I = slowmo(I, P["intro"]["frames"])
+    ni = len(I); Q = P.get('intro', {}); dis = Q.get('mode') == 'dissolve'; X = 24 if dis else 0; N = ni + n - X
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .20 * ss(np.hypot((xx - W / 2) / W, (yy - H / 2) / H), .42, .80))[..., None]
     lay = text_layer(P["text"]); tt = P.get("text_t", 1.6) * FPS
     def arg(j):

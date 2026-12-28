@@ -15,55 +15,65 @@
    "horizon": 0.44,
    "mode": "dissolve"
   },
-  "text": "sunyi yang kita cari",
+  "text": "Cameron Highlands 🍃",
   "text_t": 3.4,
   "music": "projects/gunung-irau/music/chasing_daylight.mp3",
   "seed": 11,
   "frames": 322
  },
  "r2": {
-  "file": "7452.mov",
-  "s": 0,
-  "e": 4.7,
-  "frames": 322,
+  "file": "7355.mov",
+  "s": 2.5,
+  "e": 5.25,
   "horizon": 0.4,
-  "sky": 0,
+  "sky": [
+   0.9,
+   0
+  ],
+  "intro": {
+   "file": "7614.mov",
+   "s": 0,
+   "e": 1.87,
+   "frames": 80,
+   "horizon": 0.44,
+   "mode": "dissolve",
+   "x": 0.5,
+   "sky": 1
+  },
+  "frames": 322,
+  "slow": 1,
   "z0": 1.9,
   "z1": 1.08,
-  "text": "jalan pelan-pelan, sampai juga",
-  "intro": {
-   "file": "7452.mov",
-   "s": 9.4,
-   "e": 12.06,
-   "horizon": 0.4,
-   "mode": "dissolve",
-   "z": 1.45,
-   "cy": 0.5
-  },
-  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
   "text_t": 3.4,
-  "tilt": 6,
-  "slow": 1
+  "tilt": 4.8,
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "text": "hijau sejauh mata memandang 🌿"
  },
  "r3": {
-  "file": "7698.jpg",
-  "frames": 322,
-  "horizon": 0.4,
-  "sky": 0,
-  "z0": 2.1,
-  "z1": 1.06,
-  "x": 0.45,
-  "text": "hutan ni pandai tenangkan orang",
+  "file": "7451.mov",
+  "s": 18.2,
+  "e": 20.6,
+  "horizon": 0.5,
+  "sky": 1,
   "intro": {
-   "file": "7440.mov",
-   "s": 3.3,
-   "e": 5.96,
-   "horizon": 0.4,
+   "file": "7451.mov",
+   "s": 35.75,
+   "e": 38.41,
+   "horizon": 0.3,
+   "sky": [
+    0.4,
+    0
+   ],
    "mode": "dissolve"
   },
-  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "frames": 322,
+  "slow": 1,
+  "z0": 1.9,
+  "z1": 1.08,
   "text_t": 3.4,
-  "tilt": 8
+  "tilt": 4.8,
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "text": "view dari atas 4x4 ⛰️"
  },
  "r4": {
   "file": "7374.mov",
@@ -75,7 +85,7 @@
   "sky": 0.38,
   "z0": 1.9,
   "z1": 1.16,
-  "text": "kat sini, tak payah cakap apa-apa",
+  "text": "dalam kabus ☁️",
   "intro": {
    "file": "7365.mov",
    "s": 0.9,
@@ -100,7 +110,7 @@
   ],
   "z0": 1.9,
   "z1": 1.08,
-  "text": "balik nanti, ini yang kita rindu",
+  "text": "tanah tinggi Malaysia 🌄",
   "intro": {
    "file": "7355.mov",
    "s": 8.9,
