@@ -480,11 +480,11 @@
      ]
     },
     {
-     "vo": "Sungai ni boleh kena kepala air tau. Kalau air tiba-tiba keruh, ranting hanyut, dengar bunyi gemuruh? Naik terus.",
+     "vo": "Sungai ni boleh kena kepala air tau. Kalau air tiba-tiba keruh, ranting hanyut, dengar bunyi guruh? Naik terus.",
      "hl": [
       "kepala",
       "keruh,",
-      "gemuruh",
+      "guruh",
       "Naik"
      ],
      "card_at": 1.8,
@@ -512,7 +512,7 @@
       "lines": [
        "Air tiba-tiba keruh",
        "Banyak ranting hanyut",
-       "Bunyi gemuruh dari hulu"
+       "Bunyi guruh dari hulu"
       ]
      }
     },
@@ -841,11 +841,11 @@
      ]
     },
     {
-     "vo": "Kalau korang nak pergi, minta kebenaran dulu. Gerak awal pagi. Pacat pun kena standby.",
+     "vo": "Kalau korang nak pergi, minta kebenaran dulu. Gerak awal pagi. Pacak pun kena standby.",
      "hl": [
       "kebenaran",
       "awal",
-      "pacat."
+      "pacak."
      ],
      "card_at": 1.2,
      "clips": [
@@ -867,7 +867,7 @@
       "lines": [
        "Minta kebenaran dulu",
        "Gerak awal pagi",
-       "Standby untuk pacat"
+       "Standby untuk pacak"
       ]
      }
     },
