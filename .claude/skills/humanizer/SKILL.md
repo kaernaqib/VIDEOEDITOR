@@ -42,6 +42,18 @@ Selalunya bukan sebab perkataan, tapi sebab **tak ada apa-apa berlaku**. Betulka
 | "[TEKS: [SAHKAN DENGAN LABEL]]" | Tanda kerja jadi teks skrin | Tanda duduk di tempat nombor sahaja, paling banyak satu |
 | oleh itu, merupakan, selain itu, justeru, adalah penting | Karangan | tapi, sebab tu, lepas tu, dah la, pulak |
 
+## Dari contoh bahasa Inggeris, dan script ads (28 Dis 2026: dia tolak, "terlalu AI, macam direct translate")
+
+Script tu purata 5 perkataan satu ayat, jurucakap kenalkan diri macam iklan, dan tawaran tercelah. Betulkan:
+- Jangan terjemah contoh. Tutup contoh, ingat idea dia je, cerita semula dari kosong guna situasi kat sini.
+- Kebanyakan ayat 8 hingga 18 perkataan. Isi tak muat? Buang isi, jangan pendekkan ayat. Purata bawah 6 = tulis semula (`chop` dalam Growth Studio).
+- Ads pun satu cerita yang bersambung, bukan senarai semak. Tawaran masuk sebagai sambungan cerita.
+
+| Ditolak | Ganti (gaya Abang G, menunggu dia sahkan) |
+|---|---|
+| "Kenapa sauk? Nak cover balik. Kenapa nak cover?" | "Padahal kalau kita tanya balik, kenapa nak masuk lagi? Bukan sebab nampak setup pun. Sebab kita tak boleh terima yang harini kita kalah." |
+| "Saya Big G, sembilan tahun trade gold." | "Saya dulu memang macam tu. Setup pertama loss, setup kedua loss, masuk yang ketiga tu dah bukan trade dah, memang revenge." |
+
 ## Bunyi orang betul
 
 - Suara hati dalam petikan: "Alah, esok la."
