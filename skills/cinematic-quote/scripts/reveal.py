@@ -1,0 +1,117 @@
+"""Reel "reveal" gaya giuliogroebert: mula tunduk (tanah / kaki), kamera naik perlahan, nampak pemandangan + langit dramatik.
+Satu shot, teks kecil, 10-15 s. usage: reveal.py plan.json <id> <footage> <out.mp4> [--still 0.1,0.5,0.95 out.png]
+plan: {"<id>": {file,s,e,step,horizon,z0,z1,tilt,text,text_t,intro:{file,s,e},sky,music,seed}}  step = ambil setiap frame ke-n (60fps, step 1 = 0.5x)."""
+import json, os, subprocess, sys, tempfile
+from concurrent.futures import ProcessPoolExecutor
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+FONTS = os.path.join(HERE, "../../../assets/fonts")
+W, H, FPS = 1080, 1920, 30
+LW = np.array([.2126, .7152, .0722], np.float32)
+cv2.setNumThreads(1)
+ss = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+
+
+def read(src, s, e):
+    trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer", "-of", "csv=p=0", src], capture_output=True, text=True).stdout
+    pre = "scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=yuv420p," if "b67" in trc else ""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s), "-t", str(e - s), "-i", src, "-an", "-vf",
+                        pre + f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    return np.frombuffer(p, np.uint8).reshape(-1, H, W, 3)
+
+
+def stab(fr, horizon, sig=22):
+    """gegaran sahaja (y + putaran, x sikit): ikut titik jauh di sekitar kaki langit, gerakan perlahan dikekalkan"""
+    k = 3; g = [cv2.resize(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY), (W // k, H // k), interpolation=cv2.INTER_AREA) for f in fr]
+    m = np.zeros_like(g[0]); h = int(horizon * H / k); m[max(0, h - 60):h + 60] = 255; path = [np.zeros(3)]
+    for a, b in zip(g, g[1:]):
+        p = cv2.goodFeaturesToTrack(a, 250, .01, 6, mask=m); d = np.zeros(3)
+        if p is not None and len(p) > 12:
+            q, st, _ = cv2.calcOpticalFlowPyrLK(a, b, p, None, winSize=(21, 21)); ok = st.ravel() == 1
+            M, _ = cv2.estimateAffinePartial2D(p[ok], q[ok], ransacReprojThreshold=1.5) if ok.sum() > 10 else (None, 0)
+            if M is not None:
+                c = M @ np.array([W / k / 2, h, 1]); d = np.array([(c[0] - W / k / 2) * k, (c[1] - h) * k, np.arctan2(M[1, 0], M[0, 0])])
+        path.append(path[-1] + d)
+    path = np.array(path); n = len(path); x = np.arange(-3 * sig, 3 * sig + 1); w = np.exp(-x ** 2 / 2 / sig ** 2); w /= w.sum()
+    P = np.pad(path, ((3 * sig, 3 * sig), (0, 0)), mode="reflect", reflect_type="odd")
+    off = np.stack([np.convolve(P[:, i], w, "valid") for i in range(3)], 1)[:n] - path
+    return np.clip(off, [-15, -60, -.025], [15, 60, .025])
+
+
+def grade(f, hz, sky):
+    x = f.astype(np.float32) / 255; L = x @ LW; mx, mn = x.max(2), x.min(2); s = (mx - mn) / np.maximum(mx, 1e-3)
+    yy = (np.arange(H, dtype=np.float32) / H)[:, None]
+    m = ss(L, .50, .72) * (1 - ss(s, .16, .34)) * (1 - ss(yy, hz - .01, hz + .05))
+    sm = cv2.resize(L * m, (W // 8, H // 8), interpolation=cv2.INTER_AREA); ms = cv2.resize(m, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
+    base = cv2.GaussianBlur(sm, (0, 0), 16) / np.maximum(cv2.GaussianBlur(ms, (0, 0), 16), 1e-3); base = cv2.resize(base, (W, H))
+    det = np.clip(L - base, -.22, .22); t = np.clip(yy / hz, 0, 1)
+    S = np.clip((.46 + .38 * t ** 1.8) + det * 2.4, .16, .98) * sky + L * (1 - sky)
+    tint = np.stack([.80 + .20 * t ** 2 + 0 * L, .96 + .04 * t ** 2 + 0 * L, 1.15 - .13 * t ** 2 + 0 * L], 2)
+    hi = ss(S, .62, .92)[..., None]; skyc = S[..., None] * (tint * (1 - hi) + np.array([1.01, 1, .985], np.float32) * hi)
+    # tanah: kontras, hijau ke kuning keemasan pada bahagian terang, bayang sejuk
+    G = np.interp(L, [0, .1, .25, .45, .65, .85, 1], [0, .055, .185, .42, .67, .86, .97]).astype(np.float32)
+    y = x * (G / np.maximum(L, 1e-3))[..., None]; Y = (y @ LW)[..., None]; y = Y + (y - Y) * 1.03
+    y = y * (1 - .62 * (1 - ss(yy, hz - .16, hz - .03)) * ss(L, .10, .30) * (1 - ss(s, .30, .5)))[..., None]   # daun/dahan depan langit jadi siluet
+    gr = (ss(x[..., 1] - np.maximum(x[..., 0], x[..., 2]), .0, .07))[..., None]; w = ss(L, .30, .60)[..., None]
+    y = y * (1 + gr * (w * np.array([.07, -.03, -.08], np.float32) + (1 - w) * np.array([-.05, -.05, .02], np.float32)))
+    y = y * (1 + (1 - ss(L, .05, .30))[..., None] * np.array([-.05, 0, .06], np.float32))
+    m3 = cv2.GaussianBlur(m, (0, 0), 1.0)[..., None]
+    return np.clip(y * (1 - m3) + skyc * m3, 0, 1)
+
+
+def text_layer(txt):
+    im = Image.new("RGBA", (W, 160)); d = ImageDraw.Draw(im); f = ImageFont.truetype(f"{FONTS}/Montserrat-VF.ttf", 43); f.set_variation_by_axes([500])
+    w = d.textlength(txt, font=f); d.text(((W - w) / 2, 80), txt, font=f, fill=(255, 255, 255, 255), anchor="lm")
+    a = np.asarray(im).astype(np.float32) / 255; sh = cv2.GaussianBlur(a[..., 3], (0, 0), 9) * .75
+    return a[..., 3], sh
+
+
+def work(a):
+    f, mode, z, cy, off, hz, sky, ta, lay, blur, vig = a
+    x = grade(f, hz, sky)
+    ch = H / z; cw = W / z; k = z
+    M = np.array([[k, 0, W / 2 - k * W / 2], [0, k, H / 2 - k * cy]], np.float32)
+    if off is not None:
+        c, s = np.cos(off[2]), np.sin(off[2]); A = np.eye(3); A[:2] = [[c, -s, W / 2 - c * W / 2 + s * hz * H + off[0]], [s, c, hz * H - s * W / 2 - c * hz * H + off[1]]]
+        M = (np.vstack([M, [0, 0, 1]]) @ A)[:2]
+    o = cv2.warpAffine(x, M.astype(np.float32), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    if blur > 2: o = cv2.blur(o, (1, int(blur) | 1))
+    else: o = o + (o - cv2.GaussianBlur(o, (0, 0), 1.4)) * (.30 if mode else 0)
+    o = np.clip(o, 0, 1) * vig
+    if ta > 0:
+        t, sh = lay; r = slice(int(.182 * H) - 80, int(.182 * H) + 80); o[r] *= 1 - (sh * ta)[..., None]; o[r] = o[r] * (1 - (t * ta)[..., None]) + (t * ta)[..., None]
+    return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)
+
+
+def main():
+    plan, i, src, out = sys.argv[1:5]; P = json.load(open(plan))[i]; still = sys.argv[sys.argv.index("--still") + 1] if "--still" in sys.argv else None
+    A = read(f"{src}/{P['file']}", P["s"], P["e"])[::P.get("step", 1)]; n = len(A); hz = P["horizon"]
+    off = stab(A, hz); z0, z1 = P.get("z0", 1.6), P.get("z1", 1.10); T = P.get("tilt", 5.0) * FPS
+    I = read(f"{src}/{P['intro']['file']}", P["intro"]["s"], P["intro"]["e"]) if P.get("intro") else A[:0]; ni = len(I); N = ni + n
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .20 * ss(np.hypot((xx - W / 2) / W, (yy - H / 2) / H), .42, .80))[..., None]
+    lay = text_layer(P["text"]); tt = P.get("text_t", 1.6) * FPS
+    def arg(j):
+        ta = float(ss(j, tt, tt + 18))
+        if j < ni:
+            r = ss(j, ni - 9, ni); return (I[j], 0, 1.04, H / 2, None, .001, 0, ta, lay, 130 * r, vig)
+        q = j - ni; u = min(1, q / T); u = 1 - (1 - u) ** 1.9 if ni else ss(u, 0, 1)      # lepas whip: laju dulu, mendarat perlahan
+        z = z0 + (z1 - z0) * u; lo = H - H / z / 2 - 14; hi = H / 2; cy = lo + (hi - lo) * u
+        return (A[q], 1, z, cy, off[q], hz, P.get("sky", 1.0), ta, lay, 130 * (1 - ss(q, 0, 8)) if ni else 0, vig)
+    if still:
+        ims = [work(arg(min(N - 1, int(float(t) * N)))) for t in still.split(",")]
+        cv2.imwrite(out, cv2.cvtColor(np.hstack([cv2.resize(x, (450, 800), interpolation=cv2.INTER_AREA) for x in ims]), cv2.COLOR_RGB2BGR)); print(N, N / FPS, "goyang maks", np.abs(off).max(0)); return
+    import cinematic_quote as cq
+    d = N / FPS; tmp = tempfile.mkdtemp(); mus = f"{tmp}/m.wav"; cq.make_music(P.get("music", "piano"), d + 1, mus, P.get("seed", 11))
+    af = (f"[1:a]volume=1[m];anoisesrc=color=pink:d={d}:a=0.5:seed=4:r=48000,lowpass=f=520,highpass=f=90,tremolo=f=0.13:d=0.6,volume=0.16[w];"
+          f"[m][w]amix=2:normalize=0,afade=t=in:d=0.25,afade=t=out:st={d - 1:.2f}:d=1,loudnorm=I=-14:TP=-2:LRA=9,aresample=48000[a]")
+    e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", mus, "-filter_complex", af,
+                          "-map", "0:v", "-map", "[a]", "-t", f"{d:.3f}", "-vf", "scale=out_color_matrix=bt709:out_range=tv,noise=alls=3:allf=t,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    with ProcessPoolExecutor(4) as ex:
+        for k in range(0, N, 24):
+            for r in ex.map(work, [arg(j) for j in range(k, min(N, k + 24))]): e.stdin.write(r.tobytes())
+    e.stdin.close(); e.wait(); print("siap", out, d)
+
+
+if __name__ == "__main__": main()
