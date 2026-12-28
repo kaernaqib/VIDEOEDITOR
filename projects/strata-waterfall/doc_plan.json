@@ -13,9 +13,11 @@
  "sources": [
   "https://waterfallsofmalaysia.com/102strata.php",
   "https://www.stuif.com/strata.html",
+  "https://www.wikiloc.com/hiking-trails/strata-waterfall-tanjung-malim-35709751",
+  "https://www.tiktok.com/@shortyfir/video/7484183382885141768",
   "https://chingnengbin.blogspot.com/2017/08/2017-strata-waterfalls-of-gunung-behrang.html"
  ],
- "notes": "Jam ikut metadata footage 21 Jul 2024. Gambar geng posing beramai-ramai tak dipakai (dia minta). Gambar = klip P<kunci>.mp4 dari photo2clip.py.",
+ "notes": "IMG_9945 = air terjun LAIN (23 Jun 2024, 3.407,101.647), jangan guna. Jam ikut metadata footage 21 Jul 2024. Gambar geng posing beramai-ramai tak dipakai (dia minta). Gambar = klip P<kunci>.mp4 dari photo2clip.py.",
  "parts": [
   {
    "id": "1",
@@ -52,9 +54,9 @@
        1.5
       ],
       [
-       "IMG_9945",
-       2.5,
-       4.5
+       "IMG_9586",
+       0.0,
+       2.0
       ],
       [
        "IMG_9443",
@@ -344,28 +346,78 @@
    ],
    "music": {
     "file": "on-and-on-inst.wav",
-    "start": 49.63,
+    "start": 42.24,
     "under": 17,
     "gap": 8
    },
    "beats": [
     {
-     "vo": "Orang kata jangan duduk betul-betul bawah air terjun. Kitorang? Terus masuk.",
+     "vo": "Air terjun ni, dulu orang cari pun tak jumpa.",
      "hl": [
-      "jangan",
-      "Terus"
+      "cari",
+      "jumpa."
      ],
      "whoosh": true,
      "clips": [
       [
+       "IMG_9584",
+       5.0,
+       7.0
+      ],
+      [
        "IMG_6522",
        0.0,
-       2.6
+       2.0
+      ]
+     ]
+    },
+    {
+     "vo": "{2005|Dua ribu lima}, nama dia baru timbul kat forum. Ada yang pergi cari, hampir sesat. Kena datang balik beberapa kali.",
+     "hl": [
+      "2005,",
+      "sesat.",
+      "beberapa"
+     ],
+     "card_at": 0.6,
+     "card_end": 5.0,
+     "clips": [
+      [
+       "IMG_9443",
+       8.0,
+       10.8
       ],
+      [
+       "IMG_9443",
+       18.6,
+       21.0
+      ],
+      [
+       "IMG_9584",
+       7.0,
+       9.0
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Tahu tak?",
+      "title": "Air terjun misteri",
+      "lines": [
+       "2005: baru disebut di forum",
+       "Pencari awal hampir sesat"
+      ]
+     }
+    },
+    {
+     "vo": "Kitorang? Dah jumpa, terus terjun.",
+     "hl": [
+      "terus",
+      "terjun."
+     ],
+     "clips": [
       [
        "P6573",
        0.0,
-       1.3,
+       1.0,
        {
         "flash": true
        }
@@ -373,7 +425,7 @@
       [
        "P6519",
        0.0,
-       1.3,
+       1.0,
        {
         "flash": true
        }
@@ -381,7 +433,7 @@
       [
        "P6574",
        0.0,
-       1.3,
+       1.0,
        {
         "flash": true
        }
@@ -392,7 +444,7 @@
      "nat": [
       "IMG_6522",
       3.0,
-      8.0,
+      7.5,
       {
        "vol": 1.2,
        "speed": 1.25
@@ -400,140 +452,42 @@
      ]
     },
     {
-     "vo": "Tapi ingat. Air yang jatuh boleh bawa batu dengan kayu. Bawah dia pulak ada arus. Tak yakin? Mandi kat tepi je.",
+     "vo": "Tapi kau perasan tak balak besar ni? Kemungkinan besar, bukan orang letak. Air bah yang hanyutkan.",
      "hl": [
-      "ingat.",
-      "batu",
-      "arus.",
-      "tepi"
-     ],
-     "card_at": 0.5,
-     "card_end": 4.75,
-     "clips": [
-      [
-       "IMG_6522",
-       11.5,
-       14.5
-      ],
-      [
-       "P6570",
-       0.0,
-       2.0
-      ],
-      [
-       "P9477",
-       0.0,
-       2.6
-      ]
-     ],
-     "card": {
-      "type": "note",
-      "kicker": "Keselamatan",
-      "title": "Bawah air terjun",
-      "lines": [
-       "Air boleh bawa batu & kayu",
-       "Ada arus kat bawah",
-       "Tak yakin? Mandi kat tepi"
-      ]
-     }
-    },
-    {
-     "vo": "Dah puas, lepak atas batu. Tengok air turun. Ni la terapi sebenar.",
-     "hl": [
-      "lepak",
-      "terapi"
+      "balak",
+      "bukan",
+      "bah"
      ],
      "clips": [
       [
-       "P76f95c04",
-       0.0,
-       1.4
+       "IMG_9582",
+       3.6,
+       6.4
       ],
       [
-       "P6552",
+       "P309b82c1",
        0.0,
-       1.4
+       1.6,
+       {
+        "flash": true
+       }
       ],
       [
-       "P6554",
-       0.0,
-       1.4
-      ],
-      [
-       "Pa988874f",
-       0.0,
-       1.6
+       "IMG_9583",
+       9.0,
+       11.0
       ]
      ]
     },
     {
-     "vo": "Lapar? Nasi lemak ayam goreng, tepi air terjun. Ni yang tak boleh lawan.",
-     "hl": [
-      "Nasi",
-      "lawan."
-     ],
-     "clips": [
-      [
-       "7bb6e72f",
-       0.0,
-       3.4
-      ],
-      [
-       "7e6597f9",
-       6.5,
-       9.6
-      ]
-     ]
-    },
-    {
-     "nat": [
-      "7bb6e72f",
-      11.0,
-      16.0,
-      {
-       "vol": 1.3
-      }
-     ]
-    },
-    {
-     "vo": "{12:15|Dua belas lima belas} tengah hari. Semua dah dalam lubuk. Tak nak naik dah.",
-     "hl": [
-      "12:15",
-      "lubuk.",
-      "naik"
-     ],
-     "clips": [
-      [
-       "IMG_6643",
-       2.0,
-       4.5
-      ],
-      [
-       "IMG_6644",
-       0.0,
-       3.5
-      ]
-     ]
-    },
-    {
-     "nat": [
-      "IMG_6644",
-      9.0,
-      13.4,
-      {
-       "vol": 1.3
-      }
-     ]
-    },
-    {
-     "vo": "Tapi sungai macam ni boleh kena kepala air. Air tiba-tiba keruh, banyak ranting hanyut, atau bunyi gemuruh dari hulu? Naik terus.",
+     "vo": "Sebab sungai ni memang boleh kena kepala air. Air tiba-tiba keruh, ranting hanyut, atau bunyi gemuruh? Naik terus.",
      "hl": [
       "kepala",
       "keruh,",
       "gemuruh",
       "Naik"
      ],
-     "card_at": 2.2,
+     "card_at": 1.8,
      "clips": [
       [
        "IMG_6643",
@@ -546,9 +500,9 @@
        4.6
       ],
       [
-       "IMG_9945",
-       4.6,
-       8.4
+       "IMG_9583",
+       12.6,
+       14.8
       ]
      ],
      "card": {
@@ -563,24 +517,118 @@
      }
     },
     {
-     "vo": "Part tiga, balik naik belakang pickup. Follow dulu.",
+     "vo": "Lurah ni pun, air yang ukir. Hakis batu sikit-sikit, zaman-berzaman, sampai jadi dinding tinggi macam ni.",
      "hl": [
-      "pickup.",
+      "ukir.",
+      "zaman-berzaman,",
+      "dinding"
+     ],
+     "clips": [
+      [
+       "IMG_9585",
+       2.6,
+       5.0
+      ],
+      [
+       "IMG_6645",
+       0.0,
+       2.2,
+       {
+        "zoom": 1.4
+       }
+      ],
+      [
+       "P1804",
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    {
+     "vo": "Kitorang sampai {10:34|sepuluh tiga puluh empat}. {12:20|Dua belas dua puluh}, masih dalam air.",
+     "hl": [
+      "10:34.",
+      "12:20,",
+      "masih"
+     ],
+     "clips": [
+      [
+       "P9600",
+       0.0,
+       1.6
+      ],
+      [
+       "IMG_6648",
+       0.0,
+       2.6
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_6644",
+      9.0,
+      13.4,
+      {
+       "vol": 1.3
+      }
+     ]
+    },
+    {
+     "vo": "Lapar? Nasi lemak ayam goreng, tepi air terjun. Restoran mana boleh lawan?",
+     "hl": [
+      "Nasi",
+      "lawan?"
+     ],
+     "clips": [
+      [
+       "7bb6e72f",
+       0.0,
+       3.4
+      ],
+      [
+       "7e6597f9",
+       7.6,
+       10.0
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "7bb6e72f",
+      12.4,
+      15.4,
+      {
+       "vol": 1.3
+      }
+     ]
+    },
+    {
+     "vo": "Part tiga, aku bagi jam demi jam. Berapa lama nak sampai, berapa tinggi kena naik. Follow dulu.",
+     "hl": [
+      "jam",
+      "lama",
+      "tinggi",
       "Follow"
      ],
      "clips": [
       [
+       "IMG_9581",
+       2.6,
+       5.2
+      ],
+      [
        "P6622",
        0.0,
-       1.4,
+       1.6,
        {
         "flash": true
        }
       ],
       [
-       "IMG_9601",
-       8.0,
-       10.2
+       "IMG_9586",
+       3.0,
+       5.5
       ]
      ]
     }
@@ -591,82 +639,237 @@
    "id": "3",
    "badge": "SIRI STRATA",
    "headline": [
-    "AIR TERJUN STRATA",
-    "PART 3: BALIK"
+    "NAK PERGI STRATA?",
+    "BERAPA LAMA NAK SAMPAI"
    ],
    "music": {
     "file": "on-and-on-inst.wav",
-    "start": 50.48,
+    "start": 29.31,
     "under": 17,
     "gap": 8
    },
    "beats": [
     {
-     "vo": "Masuk tadi, jalan kaki dua jam. Sampai luar? Naik belakang pickup pulak.",
+     "vo": "Berapa lama sebenarnya nak sampai Air Terjun Strata? Ni jam sebenar kitorang.",
      "hl": [
-      "dua",
-      "pickup"
+      "lama",
+      "Strata?",
+      "sebenar"
      ],
      "whoosh": true,
      "clips": [
       [
-       "IMG_9443",
-       14.0,
-       16.0
+       "IMG_9585",
+       8.0,
+       10.4
       ],
       [
-       "IMG_9601",
+       "IMG_9443",
+       10.6,
+       13.0
+      ]
+     ]
+    },
+    {
+     "vo": "Mula {08:24|lapan dua puluh empat} pagi. Ketinggian baru tujuh puluh meter.",
+     "hl": [
+      "08:24",
+      "tujuh"
+     ],
+     "clips": [
+      [
+       "IMG_9581",
        0.0,
-       1.6
+       2.6
+      ],
+      [
+       "GRAF1",
+       0.0,
+       3.0,
+       {
+        "look": "none"
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "Sejam lebih, baru jumpa sungai pertama. Masa ni dah naik hampir dua ratus meter.",
+     "hl": [
+      "Sejam",
+      "dua"
+     ],
+     "clips": [
+      [
+       "IMG_9582",
+       1.6,
+       4.4
+      ],
+      [
+       "GRAF2",
+       0.0,
+       3.2,
+       {
+        "look": "none"
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "Rehat setengah jam. Mandi, bergambar, isi tenaga.",
+     "hl": [
+      "Rehat",
+      "setengah"
+     ],
+     "clips": [
+      [
+       "IMG_9583",
+       0.0,
+       1.8
+      ],
+      [
+       "P6495",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "IMG_9583",
+       6.0,
+       8.0
+      ]
+     ]
+    },
+    {
+     "vo": "Lepas tu setengah jam lagi. Nampak pendek. Tapi ni la yang paling curam.",
+     "hl": [
+      "setengah",
+      "paling",
+      "curam."
+     ],
+     "clips": [
+      [
+       "IMG_9443",
+       1.0,
+       4.4
+      ],
+      [
+       "GRAF3",
+       0.0,
+       3.0,
+       {
+        "look": "none"
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "{10:34|Sepuluh tiga puluh empat}, sampai.",
+     "hl": [
+      "10:34,",
+      "sampai."
+     ],
+     "clips": [
+      [
+       "IMG_9584",
+       0.5,
+       3.4
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_9585",
+      3.0,
+      6.6,
+      {
+       "vol": 1.2,
+       "flash": true
+      }
+     ]
+    },
+    {
+     "vo": "Jumlah, dua jam sepuluh minit, campur rehat. Naik lebih kurang tiga ratus meter. Macam panjat tangga bangunan seratus tingkat.",
+     "hl": [
+      "dua",
+      "tiga",
+      "seratus"
+     ],
+     "clips": [
+      [
+       "GRAF4",
+       0.0,
+       5.4,
+       {
+        "look": "none"
+       }
+      ],
+      [
+       "IMG_9584",
+       10.8,
+       13.6
+      ]
+     ]
+    },
+    {
+     "vo": "Nak pergi? Minta kebenaran dulu. Gerak awal pagi. Dan standby untuk pacat.",
+     "hl": [
+      "kebenaran",
+      "awal",
+      "pacat."
+     ],
+     "card_at": 0.9,
+     "clips": [
+      [
+       "IMG_9443",
+       4.4,
+       7.8
+      ],
+      [
+       "IMG_9584",
+       4.6,
+       7.4
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Sebelum pergi",
+      "title": "Ingat 3 benda",
+      "lines": [
+       "Minta kebenaran dulu",
+       "Gerak awal pagi",
+       "Standby untuk pacat"
+      ]
+     }
+    },
+    {
+     "vo": "{2:50|Dua lima puluh} petang, kitorang dah kat bawah. Lepak belakang pickup.",
+     "hl": [
+      "2:50",
+      "pickup."
+     ],
+     "clips": [
+      [
+       "IMG_9601",
+       0.4,
+       2.0
       ],
       [
        "IMG_9601",
        4.0,
-       6.0
+       7.4
       ]
      ]
     },
     {
      "nat": [
       "IMG_9601",
-      6.0,
-      10.6,
+      9.0,
+      12.4,
       {
-       "vol": 1.3
+       "vol": 1.1
       }
-     ]
-    },
-    {
-     "vo": "Badan penat. Tapi tengok muka ni. Sengih tak habis-habis.",
-     "hl": [
-      "penat.",
-      "Sengih"
-     ],
-     "clips": [
-      [
-       "IMG_9601",
-       11.0,
-       13.4
-      ],
-      [
-       "IMG_9601",
-       16.0,
-       18.6
-      ]
-     ]
-    },
-    {
-     "vo": "Pukul empat petang. Perut dah berbunyi. Makan dulu.",
-     "hl": [
-      "empat",
-      "Makan"
-     ],
-     "clips": [
-      [
-       "IMG_9693",
-       6.0,
-       10.0
-      ]
      ]
     },
     {
@@ -688,78 +891,22 @@
      ]
     },
     {
-     "vo": "Kalau kau nak pergi, ingat tiga benda. Minta kebenaran dulu. Pakai kasut yang cengkam. Dan tengok cuaca, sebab sungai ni air dia boleh naik tiba-tiba.",
+     "vo": "Penat? Penat. Berbaloi? Sangat. Save video ni, dan tag geng yang kau nak ajak.",
      "hl": [
-      "tiga",
-      "kebenaran",
-      "cengkam.",
-      "cuaca,"
-     ],
-     "card_at": 1.8,
-     "clips": [
-      [
-       "IMG_9583",
-       11.0,
-       14.6
-      ],
-      [
-       "IMG_9584",
-       5.0,
-       7.6
-      ],
-      [
-       "IMG_9586",
-       6.2,
-       9.6
-      ]
-     ],
-     "card": {
-      "type": "note",
-      "kicker": "Sebelum pergi",
-      "title": "Ingat 3 benda",
-      "lines": [
-       "Minta kebenaran dulu",
-       "Kasut yang cengkam",
-       "Tengok cuaca, awas kepala air"
-      ]
-     }
-    },
-    {
-     "vo": "Sampah? Bawa balik. Biar tempat ni kekal cantik.",
-     "hl": [
-      "Sampah?",
-      "cantik."
+      "Berbaloi?",
+      "Save",
+      "tag"
      ],
      "clips": [
       [
-       "Pa4f72f05",
-       0.0,
-       1.6
+       "IMG_9693",
+       6.0,
+       8.6
       ],
       [
-       "P1804",
+       "P9598",
        0.0,
-       1.8
-      ]
-     ]
-    },
-    {
-     "vo": "Nak kitorang pergi air terjun mana lepas ni? Komen bawah. Follow untuk ekspedisi seterusnya.",
-     "hl": [
-      "mana",
-      "Komen",
-      "Follow"
-     ],
-     "clips": [
-      [
-       "P41e3b90e",
-       0.0,
-       1.8
-      ],
-      [
-       "P1806",
-       0.0,
-       1.5,
+       1.4,
        {
         "flash": true
        }
@@ -767,7 +914,7 @@
       [
        "IMG_9586",
        0.0,
-       3.0
+       2.6
       ]
      ]
     }
