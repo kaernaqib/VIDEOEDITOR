@@ -17,8 +17,99 @@
   },
   "text": "sunyi yang kita cari",
   "text_t": 3.4,
-  "music": "projects/gunung-irau/music/gitar_tenang.mp3",
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
   "seed": 11,
-  "wind": 0.05
+  "frames": 322
+ },
+ "r2": {
+  "file": "7452.mov",
+  "s": 0,
+  "e": 4.7,
+  "frames": 322,
+  "horizon": 0.4,
+  "sky": 0,
+  "z0": 1.9,
+  "z1": 1.08,
+  "text": "jalan pelan-pelan, sampai juga",
+  "intro": {
+   "file": "7452.mov",
+   "s": 9.4,
+   "e": 12.06,
+   "horizon": 0.4,
+   "mode": "dissolve",
+   "z": 1.45,
+   "cy": 0.5
+  },
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "text_t": 3.4,
+  "tilt": 6,
+  "slow": 1
+ },
+ "r3": {
+  "file": "7698.jpg",
+  "frames": 322,
+  "horizon": 0.4,
+  "sky": 0,
+  "z0": 2.1,
+  "z1": 1.06,
+  "x": 0.45,
+  "text": "hutan ni pandai tenangkan orang",
+  "intro": {
+   "file": "7440.mov",
+   "s": 3.3,
+   "e": 5.96,
+   "horizon": 0.4,
+   "mode": "dissolve"
+  },
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "text_t": 3.4,
+  "tilt": 8
+ },
+ "r4": {
+  "file": "7374.mov",
+  "s": 0.35,
+  "e": 2.65,
+  "slow": 1,
+  "frames": 322,
+  "horizon": 0.5,
+  "sky": 0.38,
+  "z0": 1.9,
+  "z1": 1.2,
+  "text": "kat sini, tak payah cakap apa-apa",
+  "intro": {
+   "file": "7365.mov",
+   "s": 0.9,
+   "e": 3.56,
+   "horizon": 0.5,
+   "mode": "dissolve"
+  },
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "text_t": 3.4,
+  "tilt": 6
+ },
+ "r5": {
+  "file": "7355.mov",
+  "s": 13.6,
+  "e": 16.6,
+  "slow": 1,
+  "frames": 322,
+  "horizon": 0.52,
+  "sky": [
+   0.75,
+   0
+  ],
+  "z0": 1.9,
+  "z1": 1.08,
+  "text": "balik nanti, ini yang kita rindu",
+  "intro": {
+   "file": "7355.mov",
+   "s": 8.9,
+   "e": 11.56,
+   "horizon": 0.5,
+   "mode": "dissolve"
+  },
+  "music": "projects/gunung-irau/music/chasing_daylight.mp3",
+  "text_t": 3.4,
+  "tilt": 4.8
  }
 }
