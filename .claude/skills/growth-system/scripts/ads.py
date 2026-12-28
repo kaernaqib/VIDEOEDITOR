@@ -35,7 +35,8 @@ def pick(a, D):
                 t = str((vs[0].get("body") or {}).get("text") if isinstance(vs[0].get("body"), dict) else vs[0].get("body") or "")
             if a.rel and not re.search(a.rel, t + " " + x["pageName"], re.I) or a.drop and re.search(a.drop, x["pageName"], re.I):
                 continue
-            G.setdefault((x["pageName"], re.sub(r"\W+", "", t)[:70]), {})[str(x["adArchiveID"])] = (x, s, vs[0], t)
+            key = (vs[0].get("videoPreviewImageUrl") or "").split("?")[0].split("/")[-1] if a.by_video else ""
+            G.setdefault((x["pageName"], key or re.sub(r"\W+", "", t)[:70]), {})[str(x["adArchiveID"])] = (x, s, vs[0], t)
     out = []
     for (h, _), m in G.items():       # copy sama = satu ads, simpan yang paling lama
         l = sorted(m.values(), key=lambda q: q[0]["startDateFormatted"]); x, s, v, t = l[0]
@@ -76,7 +77,7 @@ def tx(a, D):
         try:
             b = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-t", str(a.max), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
             if len(b) < 32000: W(o, {"t": "", "l": "", "s": 0}); continue      # tiada bunyi
-            s, i = m.transcribe(np.frombuffer(b, np.int16).astype(np.float32) / 32768, vad_filter=True, beam_size=1)
+            s, i = m.transcribe(np.frombuffer(b, np.int16).astype(np.float32) / 32768, vad_filter=True, beam_size=1, language=a.lang or None)
             W(o, {"t": " ".join(x.text.strip() for x in s), "l": i.language, "s": round(i.duration)}); print(os.path.basename(f), i.language, round(i.duration), flush=True)
         except Exception as e: print(f, "GAGAL", str(e)[:80], flush=True)
 
@@ -102,6 +103,7 @@ def build(a, D, slug):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("cmd", choices=["pick", "media", "tx", "build"]); p.add_argument("root"); p.add_argument("--rel"); p.add_argument("--drop")
-    p.add_argument("--part", default="0/1"); p.add_argument("--max", type=float, default=180); p.add_argument("--date", default="")
+    p.add_argument("--lang", default="", help="paksa bahasa tx (en / ms) bila whisper salah teka, cth. English loghat Singapura / Malaysia")
+    p.add_argument("--part", default="0/1"); p.add_argument("--max", type=float, default=180); p.add_argument("--date", default=""); p.add_argument("--by-video", action="store_true", help="satu page: copy sama tapi video lain dikira ads berasingan")
     a = p.parse_args(); r = os.path.abspath(a.root); D = r + "/data/"; g = os.path.basename(r)
     {"pick": lambda: pick(a, D), "media": lambda: media(a, D, g), "tx": lambda: tx(a, D), "build": lambda: build(a, D, g)}[a.cmd]()

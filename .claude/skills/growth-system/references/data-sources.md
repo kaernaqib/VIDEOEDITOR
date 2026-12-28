@@ -56,3 +56,11 @@ Satu imbasan penuh (satu platform + 50 transkrip) ≈ **USD 3-4**. Beritahu dia 
 ## Zernio → coach
 
 `analytics_get_analytics` untuk akaun dia (IG + TikTok @therollersmy di Zernio 1). Simpan JSON → `growth.py normalize --platform zernio --handle <akaun>` → `score` (dengan `--min-eng 0` dan `--days 365`, kerana ni channel sendiri) → isi `analysis.jsonl` (bucket, hook, format dari caption / script yang diluluskan) → `growth.py coach`.
+
+## Cari channel IG / Facebook (pengajaran 28 Dis, niche growing-with-gab)
+
+- IG: `apify/instagram-hashtag-scraper` (`resultsType: reels`, hashtag Malaysia) paling banyak bagi channel tempatan. `instagram-search-scraper` ikut kata kunci banyak bagi akaun mati / Indonesia. Handle TikTok jarang sama di IG: semak dengan `instagram-profile-scraper` (~$0.002 satu).
+- Facebook: `facebook-search-scraper` `pages` boleh cari page ikut nama orang, tapi page forex Malaysia hampir tiada video organik (post lama, atau page ads sahaja). Semak dulu dengan `resultsLimit` kecil, dan guna baki kos untuk IG + tab Ads.
+- `instagram-reel-scraper` bagi reel kolaborasi atas nama pemilik lain: tukar `handle` ikut `inputUrl` selepas `normalize`.
+- Transkrip IG percuma: muat turun `audioUrl` terus lepas tarik (link luput), faster-whisper small dengan `language` dipaksa, `temperature=0`, `condition_on_previous_text=False`; tanpa tu ia tersangkut pada video muzik. Tamil small tak boleh dipakai: buang.
+- Ads satu page: `ads.py pick --by-video` (copy sama, video lain), `tx --lang en` bila jurucakap Inggeris loghat Singapura / Malaysia.
