@@ -96,6 +96,12 @@ def grade(f, hz, sky):
     return np.clip(o, 0, 1)
 
 
+def still_photo(path, hz, sky, x):
+    from PIL import ImageOps
+    im = ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), (2 * W, 2 * H), Image.LANCZOS, centering=(x, .5))
+    fd = tempfile.mkdtemp() + "/s.npy"; np.save(fd, grade(np.asarray(im), hz, sky).astype(np.float32)); return fd
+
+
 def text_layer(txt):
     """teks kecil putih; emoji di hujung (jika ada) dilukis warna guna Noto Color Emoji"""
     m = re.match(r"^(.*?)\s*([\u2600-\u27bf\U0001f000-\U0001faff][\ufe0f\u200d\u2600-\u27bf\U0001f000-\U0001faff]*)?$", txt); t, emo = m.group(1), m.group(2)
@@ -136,16 +142,16 @@ def main():
     plan, i, src, out = sys.argv[1:5]; P = json.load(open(plan))[i]; still = sys.argv[sys.argv.index("--still") + 1] if "--still" in sys.argv else None
     hz = P["horizon"]; n = P.get("frames")
     if P["file"].endswith("jpg"):      # gambar: gred sekali pada 2x, kamera maya sahaja
-        from PIL import ImageOps
-        im = ImageOps.fit(ImageOps.exif_transpose(Image.open(f"{src}/{P['file']}")).convert("RGB"), (2 * W, 2 * H), Image.LANCZOS, centering=(P.get("x", .5), .5))
-        fd = tempfile.mkdtemp() + "/s.npy"; np.save(fd, grade(np.asarray(im), hz, P.get("sky", 1.0)).astype(np.float32)); A = [fd] * n; off = [None] * n
+        A = [still_photo(f"{src}/{P['file']}", hz, P.get("sky", 1.0), P.get("x", .5))] * n; off = [None] * n
     else:
         A = read(f"{src}/{P['file']}", P["s"], P["e"])[::P.get("step", 1)]
         if P.get("slow"): A = slowmo(A, n, _midH if P["slow"] == "pan" else _mid)
         n = min(n or len(A), len(A)); A = A[:n]; off = stab(A, hz)
     z0, z1 = P.get("z0", 1.6), P.get("z1", 1.10); T = P.get("tilt", 5.0) * FPS
-    I = read(f"{src}/{P['intro']['file']}", P["intro"]["s"], P["intro"]["e"], P["intro"].get("x", .5), "fps=30,")[:80] if P.get("intro") else []
-    if P.get("intro", {}).get("frames"): I = slowmo(I, P["intro"]["frames"])
+    if P.get("intro", {}).get("file", "").endswith("jpg"): q = P["intro"]; I = [still_photo(f"{src}/{q['file']}", q["horizon"], q.get("sky", 1.0), q.get("x", .5))] * q["frames"]
+    else:
+        I = read(f"{src}/{P['intro']['file']}", P["intro"]["s"], P["intro"]["e"], P["intro"].get("x", .5), "fps=30,")[:80] if P.get("intro") else []
+        if P.get("intro", {}).get("frames"): I = slowmo(I, P["intro"]["frames"])
     ni = len(I); Q = P.get('intro', {}); dis = Q.get('mode') == 'dissolve'; X = 24 if dis else 0; N = ni + n - X
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .20 * ss(np.hypot((xx - W / 2) / W, (yy - H / 2) / H), .42, .80))[..., None]
     lay = text_layer(P["text"]); tt = P.get("text_t", 1.6) * FPS
@@ -155,7 +161,7 @@ def main():
             p = (I[min(j, ni - 1)], 1, Q.get('z', 1.05) + .05 * j / ni, H * (Q.get('cy', .5) - .02 * j / ni), None, Q["horizon"], Q.get("sky", P.get("sky", 1.0)), ta, lay, 0, vig)
             if j < ni - X: return p
             q = j - ni + X; u = float(ss(q, 0, T)); z = z0 + (z1 - z0) * u; lo = H - H / z / 2 - 14
-            v = (A[q], 1, z, lo + (H / 2 - lo) * u, off[q], hz, P.get("sky", 1.0), ta, lay, 0, vig)
+            v = (A[q], 1, z, lo + (H * P.get('cy1', .5) - lo) * u, off[q], hz, P.get("sky", 1.0), ta, lay, 0, vig)
             return v if j >= ni else [p, v, float(ss(q, 0, X))]
         if j < ni:
             r = ss(j, ni - 9, ni); return (I[j], 0, 1.04, H / 2, None, .001, 0, ta, lay, 130 * r, vig)

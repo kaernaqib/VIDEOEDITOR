@@ -76,26 +76,32 @@
   "text": "view dari atas 4x4 ⛰️"
  },
  "r4": {
-  "file": "7374.mov",
-  "s": 0.78,
-  "e": 2.5,
-  "slow": "pan",
+  "file": "7587.jpg",
   "frames": 322,
-  "horizon": 0.5,
-  "sky": 0.38,
+  "horizon": 0.47,
+  "sky": [
+   0.6,
+   0
+  ],
+  "x": 0.66,
   "z0": 1.9,
-  "z1": 1.16,
-  "text": "dalam kabus ☁️",
-  "intro": {
-   "file": "7365.mov",
-   "s": 0.9,
-   "e": 3.56,
-   "horizon": 0.5,
-   "mode": "dissolve"
-  },
+  "z1": 1.3,
+  "cy1": 0.387,
+  "tilt": 7,
+  "text": "Puncak Gunung Irau, 2,110 m ⛰️",
+  "text_t": 3.6,
   "music": "projects/gunung-irau/music/chasing_daylight.mp3",
-  "text_t": 3.4,
-  "tilt": 6
+  "intro": {
+   "file": "7576.jpg",
+   "frames": 80,
+   "horizon": 0.52,
+   "sky": [
+    0.6,
+    0
+   ],
+   "x": 0.5,
+   "mode": "dissolve"
+  }
  },
  "r5": {
   "file": "7355.mov",
