@@ -1,0 +1,23 @@
+{
+ "out": "/tmp/claude-0/s/879275966547/scratchpad/gbp/quote/q1_matahari_tanpa_lagu.mp4",
+ "footage": "/tmp/claude-0/s/879275966547/scratchpad/gbp/raw",
+ "mode": "quote",
+ "shots": [
+  {
+   "file": "2022_06_12_07_17_IMG_4854.MOV",
+   "s": 0.5,
+   "d": 11.0,
+   "move": "pan_r",
+   "pan": 0.55,
+   "amount": 0.04
+  }
+ ],
+ "quote": {
+  "text": "Ramai tunggu masa yang sesuai untuk mula. Padahal pemandangan macam ni *cuma untuk yang sanggup bangun awal* — dan terus melangkah bila orang lain berhenti.",
+  "y": 0.4
+ },
+ "grade": "golden",
+ "music": "piano",
+ "seed": 21,
+ "music_vol": 0.0
+}
