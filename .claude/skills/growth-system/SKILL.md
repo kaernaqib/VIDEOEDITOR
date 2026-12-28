@@ -56,6 +56,7 @@ Artifact https://claude.ai/artifact/99KJySKXFbEv8F8G2GXbN7 (slug `41f257e2-cc81-
 | `st/<bizId>/p/videos` | `items` [{day, bucket, who, title, hook, doc, status}] | growth-video |
 | `st/<bizId>/p/coach` | `finding`, `sentence`, `types` [{t, n, med}], `more`, `less` | growth-coach |
 | `c/<bizId>`, `hk/<bizId>` | video yang dia Ambil {v<videoId>: true}; bingkai hook yang dia Suka {"<slug>:S1": true} | halaman |
+| `cta/<bizId>` | `l`: maksimum 8 CTA yang dia tulis sendiri. Item kalendar, `sv/` dan `mem` boleh ada `ad` {g tujuan, o tawaran, l low/mid/high} dan `cta` |
 | `cal/<bizId>` (kalendar pertama) + `cal/<bizId>/k/<id>` (kalendar seterusnya) | satu bisnes banyak kalendar: `name`, `formats` [{name, how, why, from}], `items` [{d, f, ref, topic, hook, text, goal, script, done}], `refs` (salinan video contoh), `doc` (link Google Doc), `len`, `spk`, `niche`, `at` | halaman |
 | `sv/<id>`, `co/<id>` | simpanan (script ikut `biz`; video dan hook dikongsi) dan koleksi | halaman |
 | `bd/<bizId>__<videoId>`, `rp/<bizId>__<handle>` | breakdown dan audit yang dijana dalam studio | halaman |
