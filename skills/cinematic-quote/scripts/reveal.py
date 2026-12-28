@@ -1,6 +1,6 @@
 """Reel "reveal" gaya giuliogroebert: mula tunduk (tanah / kaki), kamera naik perlahan, nampak pemandangan + langit dramatik.
 Satu shot, teks kecil, 10-15 s. usage: reveal.py plan.json <id> <footage> <out.mp4> [--still 0.1,0.5,0.95 out.png]
-plan: {"<id>": {file,s,e,step,horizon,z0,z1,tilt,text,text_t,frames,slow(1=regang optical flow),intro:{file,s,e,x,horizon,mode:whip|dissolve},sky,music (preset | fail audio),seed}}  step = ambil setiap frame ke-n (60fps, step 1 = 0.5x)."""
+plan: {"<id>": {file,s,e,step,horizon,z0,z1,tilt,text,text_t,frames,slow(1=regang optical flow | pan=homografi),intro:{file,s,e,x,horizon,mode:whip|dissolve},sky,music (preset | fail audio),seed}}  step = ambil setiap frame ke-n (60fps, step 1 = 0.5x)."""
 import json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np
@@ -33,11 +33,23 @@ def _mid(a):
     return o
 
 
-def slowmo(fr, n):
+def _midH(a):
+    """pan kamera sahaja: homografi, garis lurus (pagar, lantai) kekal lurus"""
+    A, B, ts = a; g = [cv2.cvtColor(x, cv2.COLOR_RGB2GRAY) for x in (A, B)]
+    p = cv2.goodFeaturesToTrack(g[0], 1200, .005, 14); q, st, _ = cv2.calcOpticalFlowPyrLK(g[0], g[1], p, None, winSize=(31, 31), maxLevel=5)
+    b, s2, _ = cv2.calcOpticalFlowPyrLK(g[1], g[0], q, None, winSize=(31, 31), maxLevel=5); ok = (st.ravel() == 1) & (np.abs(b - p).max((1, 2)) < 1)
+    M, _ = cv2.findHomography(p[ok], q[ok], cv2.RANSAC, 2.0); I3 = np.eye(3); o = []
+    for t in ts:
+        Mt = I3 + (M - I3) * t; k = dict(flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        o.append(cv2.addWeighted(cv2.warpPerspective(A, Mt, (W, H), **k), 1 - t, cv2.warpPerspective(B, Mt @ np.linalg.inv(M), (W, H), **k), t, 0))
+    return o
+
+
+def slowmo(fr, n, fn=_mid):
     """regangkan klip pendek jadi n frame (optical flow dua arah)"""
     p = np.linspace(0, len(fr) - 1.001, n); i = p.astype(int)
     J = [(fr[k], fr[k + 1], [float(x - k) for x in p[i == k]]) for k in range(len(fr) - 1) if (i == k).any()]
-    with ProcessPoolExecutor(4) as ex: return np.stack([x for c in ex.map(_mid, J) for x in c])
+    with ProcessPoolExecutor(4) as ex: return np.stack([x for c in ex.map(fn, J) for x in c])
 
 
 def stab(fr, horizon, sig=22):
@@ -122,7 +134,7 @@ def main():
         fd = tempfile.mkdtemp() + "/s.npy"; np.save(fd, grade(np.asarray(im), hz, P.get("sky", 1.0)).astype(np.float32)); A = [fd] * n; off = [None] * n
     else:
         A = read(f"{src}/{P['file']}", P["s"], P["e"])[::P.get("step", 1)]
-        if P.get("slow"): A = slowmo(A, n)
+        if P.get("slow"): A = slowmo(A, n, _midH if P["slow"] == "pan" else _mid)
         n = min(n or len(A), len(A)); A = A[:n]; off = stab(A, hz)
     z0, z1 = P.get("z0", 1.6), P.get("z1", 1.10); T = P.get("tilt", 5.0) * FPS
     I = read(f"{src}/{P['intro']['file']}", P["intro"]["s"], P["intro"]["e"], P["intro"].get("x", .5), "fps=30,")[:80] if P.get("intro") else A[:0]; ni = len(I); Q = P.get('intro', {}); dis = Q.get('mode') == 'dissolve'; X = 24 if dis else 0; N = ni + n - X

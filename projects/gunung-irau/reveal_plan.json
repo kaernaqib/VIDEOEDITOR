@@ -67,14 +67,14 @@
  },
  "r4": {
   "file": "7374.mov",
-  "s": 0.35,
-  "e": 2.65,
-  "slow": 1,
+  "s": 0.78,
+  "e": 2.5,
+  "slow": "pan",
   "frames": 322,
   "horizon": 0.5,
   "sky": 0.38,
   "z0": 1.9,
-  "z1": 1.2,
+  "z1": 1.16,
   "text": "kat sini, tak payah cakap apa-apa",
   "intro": {
    "file": "7365.mov",
