@@ -419,7 +419,7 @@ def _db(a):
     return 20 * math.log10(max(1e-6, float(np.sqrt(np.mean(a ** 2)))))
 
 
-def mix_voice_first(base, vow, mus, fxw, out, n, vo_place, under, gap):
+def mix_voice_first(base, vow, mus, fxw, out, n, vo_place, under, gap, quiet=()):
     """Suara di depan. Paras muzik diukur, bukan diagak: 'under' dB bawah suara masa VO, 'gap' dB bawah suara masa tiada VO.
     Muzik juga dikurangkan pada 1.2-4.5 kHz (kawasan sebutan) masa VO. Tiada loudnorm dinamik (dia yang naikkan muzik balik)."""
     vo = _load(vow, n, "highpass=f=85,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3300:t=q:w=0.9:g=3,"
@@ -430,8 +430,14 @@ def mix_voice_first(base, vow, mus, fxw, out, n, vo_place, under, gap):
     for at, au in vo_place:
         on[max(0, round((at - 0.25) * SR)): min(n, round(at * SR) + len(au) + round(0.15 * SR))] = 1
     k = round(0.3 * SR)
-    c = np.cumsum(np.concatenate([np.repeat(on[:1], k // 2), on, np.repeat(on[-1:], k - k // 2)]))
-    env = ((c[k:] - c[:-k]) / k)[:n, None]
+
+    def smooth(x):
+        c = np.cumsum(np.concatenate([np.repeat(x[:1], k // 2), x, np.repeat(x[-1:], k - k // 2)]))
+        return ((c[k:] - c[:-k]) / k)[:n, None]
+    onm = on.copy()
+    for q0, q1 in quiet:
+        onm[round(q0 * SR): min(n, round(q1 * SR))] = 1
+    env, envm = smooth(on), smooth(onm)
     speech = np.abs(vo).max(1) > 0.02
     ref = _db(vo[speech])
     act = on > 0
@@ -442,7 +448,7 @@ def mix_voice_first(base, vow, mus, fxw, out, n, vo_place, under, gap):
     rms = np.sqrt((p[hi] - p[lo]) / np.maximum(1, hi - lo))[:, None]
     rms = np.maximum(rms, 0.3 * float(np.sqrt(np.mean(m ** 2))))
     g_on, g_off = 10 ** ((ref - under) / 20) / rms, 10 ** ((ref - gap) / 20) / rms
-    music = m * (g_off * (1 - env)) + mcut * (g_on * env)
+    music = m * (g_off * (1 - envm)) + mcut * (g_on * envm)
     # bunyi asal: masa VO sekurang-kurangnya 22 dB bawah suara; masa NAT ikut asal, dihadkan 3 dB bawah suara
     ga = 1.0
     if act.any():
@@ -497,6 +503,7 @@ def main():
         jobs.append((fn, args))
     t = 0.0
     parts, caps, vo_place, events = [], [], [], []
+    quiet = []   # nat yang ada orang cakap ("voice": true): muzik turun macam masa VO
     cards = []   # kad atas klip bergerak: (png, mula, tamat)
     k = 0
     dlook, level = {"moody": "wide", "none": "none", "natural": "natural"}.get(part.get("look"), "cine"), part.get("level", "terang")
@@ -572,6 +579,8 @@ def main():
                 caps.append((t + (s[0] - t0) / sp, t + (s[1] - t0) / sp, s[2], [s[3]] if len(s) > 3 else None))
             for s in b.get("sfx", []):
                 events.append((s[0], t + (s[1] - t0) / sp, s[2]))
+            if b.get("voice"):
+                quiet.append((t, t + nf / FPS))
             t += nf / FPS
         if b.get("whoosh"):
             events.append(("whoosh", max(0, t - 0.2), 0.3))
@@ -606,7 +615,7 @@ def main():
     fxw = os.path.join(work, "sfx.wav")
     sfx.track(events, total, fxw)
     mix = os.path.join(work, "mix.wav")
-    mix_voice_first(base, vow, mus, fxw, mix, n, vo_place, float(mu.get("under", 17)), float(mu.get("gap", 8)))
+    mix_voice_first(base, vow, mus, fxw, mix, n, vo_place, float(mu.get("under", 17)), float(mu.get("gap", 8)), quiet)
 
     # 4) video + teks
     ass = os.path.join(work, "text.ass")
