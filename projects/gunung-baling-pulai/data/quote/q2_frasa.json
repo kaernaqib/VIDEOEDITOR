@@ -1,0 +1,91 @@
+{
+ "out": "/tmp/claude-0/s/879275966547/scratchpad/gbp/quote/q2_frasa.mp4",
+ "footage": "/tmp/claude-0/s/879275966547/scratchpad/gbp/raw",
+ "mode": "phrases",
+ "shots": [
+  {
+   "file": "2022_06_12_07_37_IMG_4797.MOV",
+   "s": 0.5,
+   "d": 2.0,
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "file": "2022_06_12_06_52_IMG_4867.MOV",
+   "s": 1.0,
+   "d": 1.8,
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "file": "2022_06_12_07_16_IMG_4876.MOV",
+   "s": 6.0,
+   "d": 2.0,
+   "move": "push",
+   "amount": 0.04
+  },
+  {
+   "file": "2022_06_12_07_15_IMG_4853.MOV",
+   "s": 0.5,
+   "d": 2.0,
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "file": "2022_06_12_06_57_IMG_4872.MOV",
+   "s": 3.0,
+   "d": 2.2,
+   "move": "pan_r",
+   "pan": 0.4,
+   "amount": 0.04
+  },
+  {
+   "file": "2022_06_12_08_00_IMG_4858.MOV",
+   "s": 5.0,
+   "d": 3.0,
+   "move": "push",
+   "amount": 0.05
+  }
+ ],
+ "phrases": [
+  {
+   "t0": 0.0,
+   "t1": 1.0,
+   "text": "tak semua orang..."
+  },
+  {
+   "t0": 1.0,
+   "t1": 2.6,
+   "text": "sanggup bangun jam 4 pagi..."
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.2,
+   "text": "redah gelap dan sejuk..."
+  },
+  {
+   "t0": 4.2,
+   "t1": 5.8,
+   "text": "tapi yang sanggup..."
+  },
+  {
+   "t0": 5.8,
+   "t1": 7.0,
+   "text": "akan berdiri..."
+  },
+  {
+   "t0": 7.0,
+   "t1": 9.0,
+   "text": "di tempat yang orang lain..."
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.0,
+   "text": "cuma tengok dalam gambar."
+  }
+ ],
+ "grade": "moody",
+ "music": "emotive",
+ "seed": 7,
+ "phrase_size": 50
+}

@@ -1,0 +1,99 @@
+{
+ "out": "/tmp/claude-0/s/879275966547/scratchpad/gbp/quote/q3_subuh_ke_awan.mp4",
+ "footage": "/tmp/claude-0/s/879275966547/scratchpad/gbp/raw",
+ "mode": "quote",
+ "xfade": 0.7,
+ "shots": [
+  {
+   "file": "2022_06_11_05_13_IMG_4617.MOV",
+   "s": 3.0,
+   "d": 4.5,
+   "move": "push",
+   "amount": 0.04,
+   "gamma": 1.5,
+   "bright": 0.04
+  },
+  {
+   "file": "2022_06_11_06_36_IMG_4624.MOV",
+   "s": 0.0,
+   "d": 4.0,
+   "move": "push",
+   "amount": 0.04,
+   "gamma": 1.3
+  },
+  {
+   "file": "2022_06_12_06_45_IMG_4848.MOV",
+   "s": 7.0,
+   "d": 5.5,
+   "move": "push",
+   "amount": 0.05,
+   "gamma": 1.15
+  },
+  {
+   "file": "2022_06_12_06_52_IMG_4867.MOV",
+   "s": 0.5,
+   "d": 5.0,
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "file": "2022_06_12_07_37_IMG_4797.MOV",
+   "s": 0.5,
+   "d": 5.5,
+   "move": "push",
+   "amount": 0.04
+  },
+  {
+   "file": "2022_06_12_07_15_IMG_4853.MOV",
+   "s": 0.0,
+   "d": 4.5,
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "file": "2022_06_12_07_16_IMG_4876.MOV",
+   "s": 6.0,
+   "d": 5.0,
+   "move": "push",
+   "amount": 0.04
+  },
+  {
+   "file": "2022_06_12_08_00_IMG_4858.MOV",
+   "s": 5.0,
+   "d": 5.0,
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "file": "2022_06_12_07_17_IMG_4854.MOV",
+   "s": 1.0,
+   "d": 6.5,
+   "move": "pan_r",
+   "pan": 0.5,
+   "amount": 0.04
+  }
+ ],
+ "quote": [
+  {
+   "t0": 0.3,
+   "t1": 11.6,
+   "y": 0.4,
+   "text": "Jam empat pagi, dunia masih tidur. Kau pula pilih untuk bangun dan melangkah dalam gelap. *Itu dah pun satu kemenangan* sebelum puncak kelihatan."
+  },
+  {
+   "t0": 12.2,
+   "t1": 24.5,
+   "y": 0.4,
+   "text": "Ada hari langkah terasa paling berat. Nafas pendek, kaki merayu berhenti. *Masa tu lah kau sedang berubah* — perlahan, tanpa sesiapa nampak."
+  },
+  {
+   "t0": 25.1,
+   "t1": 39.4,
+   "y": 0.22,
+   "text": "Bila akhirnya kau berdiri di atas awan, kau akan faham. *Setiap penat tu berbaloi* — dan kau bukan lagi orang yang sama yang mula mendaki subuh tadi."
+  }
+ ],
+ "grade": "cinematic",
+ "music": "piano",
+ "seed": 11
+}
