@@ -1,0 +1,948 @@
+{
+ "project": "strata-waterfall",
+ "brand": "dokumentari",
+ "format": "Siri dokumentari TikTok 3 part, VO ElevenLabs DakStone, kad info atas footage bergerak, lagu On & On (NCS)",
+ "sources": [
+  "https://waterfallsofmalaysia.com/102strata.php",
+  "https://www.stuif.com/strata.html",
+  "https://www.wikiloc.com/hiking-trails/strata-waterfall-tanjung-malim-35709751",
+  "https://www.tiktok.com/@shortyfir/video/7484183382885141768",
+  "https://chingnengbin.blogspot.com/2017/08/2017-strata-waterfalls-of-gunung-behrang.html"
+ ],
+ "notes": "IMG_9945 = air terjun LAIN (23 Jun 2024, 3.407,101.647), jangan guna. Jam ikut metadata footage 21 Jul 2024. Gambar geng posing beramai-ramai tak dipakai (dia minta). Gambar = klip P<kunci>.mp4 dari photo2clip.py.",
+ "parts": [
+  {
+   "id": "1",
+   "badge": "SIRI STRATA",
+   "headline": [
+    "AIR TERJUN STRATA",
+    "PART 1: 2 JAM MASUK HUTAN"
+   ],
+   "music": {
+    "file": "on-and-on-inst.wav",
+    "start": 12.73,
+    "under": 17,
+    "gap": 8
+   },
+   "beats": [
+    {
+     "vo": "Ramai orang Perak sendiri tak tahu air terjun ni wujud. Nak sampai sini, kena jalan dua jam masuk hutan.",
+     "hl": [
+      "tak",
+      "wujud.",
+      "dua",
+      "hutan."
+     ],
+     "whoosh": true,
+     "clips": [
+      [
+       "IMG_9585",
+       5.0,
+       7.2
+      ],
+      [
+       "P6516",
+       0.0,
+       1.5
+      ],
+      [
+       "IMG_9586",
+       0.0,
+       2.0
+      ],
+      [
+       "IMG_9443",
+       10.8,
+       13.0
+      ]
+     ]
+    },
+    {
+     "vo": "{08:24|Lapan dua puluh empat} pagi. Geng mula jalan. Masa ni semua tengah fresh lagi.",
+     "hl": [
+      "08:24",
+      "fresh"
+     ],
+     "clips": [
+      [
+       "IMG_9581",
+       0.0,
+       5.4
+      ]
+     ]
+    },
+    {
+     "vo": "Lepas sejam, jumpa sungai pertama. Ni Sungai Sekiah, utara Tanjung Malim. Nak masuk, kena minta kebenaran dulu.",
+     "hl": [
+      "sejam,",
+      "Sekiah,",
+      "kebenaran"
+     ],
+     "card_at": 2.4,
+     "clips": [
+      [
+       "IMG_9582",
+       0.0,
+       8.4
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Info lokasi",
+      "title": "Sungai Sekiah, Perak",
+      "lines": [
+       "Utara Tanjung Malim",
+       "Minta kebenaran sebelum masuk"
+      ]
+     }
+    },
+    {
+     "vo": "Ada yang panjat balak. Ada yang berdiri tengah jeram.",
+     "hl": [
+      "balak.",
+      "jeram."
+     ],
+     "clips": [
+      [
+       "P170bd937",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P5d9f806c",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P6493",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P6492",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_9583",
+      0.5,
+      5.6,
+      {
+       "vol": 1.3
+      }
+     ],
+     "subs": [
+      [
+       3.2,
+       5.2,
+       "Winda! Winda!",
+       "Winda!"
+      ]
+     ]
+    },
+    {
+     "vo": "Rehat kejap, isi tenaga. Sebab lepas ni, masuk hutan betul.",
+     "hl": [
+      "Rehat",
+      "hutan"
+     ],
+     "clips": [
+      [
+       "IMG_9583",
+       6.0,
+       11.0
+      ]
+     ]
+    },
+    {
+     "vo": "Laluan dia penuh akar dengan batu. Pakai kasut yang cengkam. Phone pulak, simpan dalam beg kalis air.",
+     "hl": [
+      "akar",
+      "cengkam.",
+      "kalis"
+     ],
+     "card_at": 2.0,
+     "clips": [
+      [
+       "IMG_9443",
+       0.8,
+       8.0
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Tips trek",
+      "title": "Sebelum masuk",
+      "lines": [
+       "Kasut yang cengkam batu basah",
+       "Phone dalam beg kalis air"
+      ]
+     }
+    },
+    {
+     "vo": "Dengar tak? Bunyi air makin kuat.",
+     "hl": [
+      "Dengar",
+      "kuat."
+     ],
+     "clips": [
+      [
+       "IMG_9443",
+       13.0,
+       18.5,
+       {
+        "speed": 1.3,
+        "vol": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "{10:34|Sepuluh tiga puluh empat} pagi. Akhirnya.",
+     "hl": [
+      "10:34",
+      "Akhirnya."
+     ],
+     "clips": [
+      [
+       "IMG_9584",
+       0.5,
+       5.0
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_9585",
+      2.0,
+      6.5,
+      {
+       "vol": 1.2,
+       "flash": true
+      }
+     ],
+     "id": "reveal"
+    },
+    {
+     "vo": "Air Terjun Strata. Dua tingkat, kolam hijau jernih.",
+     "hl": [
+      "Strata.",
+      "Dua",
+      "jernih."
+     ],
+     "clips": [
+      [
+       "IMG_9584",
+       9.0,
+       11.0
+      ],
+      [
+       "IMG_9585",
+       0.0,
+       2.5
+      ]
+     ]
+    },
+    {
+     "vo": "Strata tu maksudnya lapisan batu. Cuba tengok dinding dia. Berlapis-lapis.",
+     "hl": [
+      "lapisan",
+      "dinding",
+      "Berlapis-lapis."
+     ],
+     "clips": [
+      [
+       "IMG_9585",
+       8.0,
+       10.5,
+       {
+        "zoom": 1.7
+       }
+      ],
+      [
+       "IMG_6645",
+       0.0,
+       2.5,
+       {
+        "zoom": 1.4
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "Berbaloi tak dua jam? Tunggu part dua, kitorang terus terjun. Follow dulu.",
+     "hl": [
+      "Berbaloi",
+      "terjun.",
+      "Follow"
+     ],
+     "clips": [
+      [
+       "P9588",
+       0.0,
+       1.2,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P9598",
+       0.0,
+       1.2,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P6521",
+       0.0,
+       1.3,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P6569",
+       0.0,
+       1.5,
+       {
+        "flash": true
+       }
+      ]
+     ]
+    }
+   ],
+   "look": "natural"
+  },
+  {
+   "id": "2",
+   "badge": "SIRI STRATA",
+   "headline": [
+    "AIR TERJUN STRATA",
+    "PART 2: TERUS TERJUN"
+   ],
+   "music": {
+    "file": "on-and-on-inst.wav",
+    "start": 41.77,
+    "under": 17,
+    "gap": 8
+   },
+   "beats": [
+    {
+     "vo": "Air terjun ni, dulu orang cari pun tak jumpa.",
+     "hl": [
+      "cari",
+      "jumpa."
+     ],
+     "whoosh": true,
+     "clips": [
+      [
+       "IMG_9584",
+       5.0,
+       7.0
+      ],
+      [
+       "IMG_6522",
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    {
+     "vo": "{2005|Dua ribu lima}, baru ada orang sebut pasal dia kat forum. Ada yang pergi cari, hampir sesat. Kena datang balik beberapa kali.",
+     "hl": [
+      "2005,",
+      "sesat.",
+      "beberapa"
+     ],
+     "card_at": 0.6,
+     "card_end": 5.0,
+     "clips": [
+      [
+       "IMG_9443",
+       8.0,
+       10.8
+      ],
+      [
+       "IMG_9443",
+       18.6,
+       21.0
+      ],
+      [
+       "IMG_9584",
+       7.0,
+       9.8
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Tahu tak?",
+      "title": "Air terjun misteri",
+      "lines": [
+       "2005: baru disebut di forum",
+       "Pencari awal hampir sesat"
+      ]
+     }
+    },
+    {
+     "vo": "Kitorang? Dah jumpa, terus terjun.",
+     "hl": [
+      "terus",
+      "terjun."
+     ],
+     "clips": [
+      [
+       "P6573",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P6519",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "P6574",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_6522",
+      3.0,
+      7.5,
+      {
+       "vol": 1.2,
+       "speed": 1.25
+      }
+     ]
+    },
+    {
+     "vo": "Tapi korang perasan tak balak besar ni? Rasanya bukan orang letak. Ni air bah yang bawa turun.",
+     "hl": [
+      "balak",
+      "bukan",
+      "bah"
+     ],
+     "clips": [
+      [
+       "IMG_9582",
+       3.6,
+       6.4
+      ],
+      [
+       "P309b82c1",
+       0.0,
+       1.6,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "IMG_9583",
+       9.0,
+       11.0
+      ]
+     ]
+    },
+    {
+     "vo": "Sungai ni boleh kena kepala air tau. Kalau air tiba-tiba keruh, ranting hanyut, dengar bunyi guruh? Naik terus.",
+     "hl": [
+      "kepala",
+      "keruh,",
+      "guruh",
+      "Naik"
+     ],
+     "card_at": 1.8,
+     "clips": [
+      [
+       "IMG_6643",
+       10.0,
+       13.6
+      ],
+      [
+       "7e6597f9",
+       2.6,
+       4.6
+      ],
+      [
+       "IMG_9583",
+       12.6,
+       14.8
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Tanda kepala air",
+      "title": "Naik terus kalau",
+      "lines": [
+       "Air tiba-tiba keruh",
+       "Banyak ranting hanyut",
+       "Bunyi guruh dari hulu"
+      ]
+     }
+    },
+    {
+     "vo": "Dinding batu tinggi ni pun, air yang buat. Hari-hari dia hakis sikit, lama-lama jadi macam ni.",
+     "hl": [
+      "Dinding",
+      "hakis",
+      "lama-lama"
+     ],
+     "clips": [
+      [
+       "IMG_9585",
+       2.6,
+       5.0
+      ],
+      [
+       "IMG_6645",
+       0.0,
+       2.2,
+       {
+        "zoom": 1.4
+       }
+      ],
+      [
+       "P1804",
+       0.0,
+       2.0
+      ]
+     ]
+    },
+    {
+     "vo": "Sampai pukul {10:34|sepuluh tiga puluh empat}. Pukul {12:20|dua belas dua puluh}, tak nak naik lagi.",
+     "hl": [
+      "10:34.",
+      "12:20,",
+      "naik"
+     ],
+     "clips": [
+      [
+       "P9600",
+       0.0,
+       1.6
+      ],
+      [
+       "IMG_6648",
+       0.0,
+       3.6
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_6644",
+      9.0,
+      13.4,
+      {
+       "vol": 1.3
+      }
+     ]
+    },
+    {
+     "nat": [
+      "CARBO1",
+      0.0,
+      3.6,
+      {
+       "vol": 1.6
+      }
+     ],
+     "voice": true,
+     "subs": [
+      [
+       0.5,
+       3.0,
+       "Carbo loading dulu gaiss",
+       "Carbo"
+      ]
+     ]
+    },
+    {
+     "vo": "Nasi lemak ayam goreng, tepi air terjun. Restoran mana boleh lawan?",
+     "hl": [
+      "Nasi",
+      "lawan?"
+     ],
+     "clips": [
+      [
+       "7e6597f9",
+       0.0,
+       2.0,
+       {
+        "vol": 0.02
+       }
+      ],
+      [
+       "7e6597f9",
+       7.6,
+       10.0
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "7bb6e72f",
+      12.4,
+      15.4,
+      {
+       "vol": 1.3
+      }
+     ]
+    },
+    {
+     "vo": "Part tiga, korang teka. Berapa lama amik masa nak sampai sini? Follow dulu.",
+     "hl": [
+      "teka.",
+      "lama",
+      "Follow"
+     ],
+     "clips": [
+      [
+       "IMG_9581",
+       2.6,
+       5.2
+      ],
+      [
+       "P6622",
+       0.0,
+       1.6,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "IMG_9586",
+       3.0,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "look": "natural"
+  },
+  {
+   "id": "3",
+   "badge": "SIRI STRATA",
+   "headline": [
+    "CUBA TEKA",
+    "BERAPA JAM NAK SAMPAI?"
+   ],
+   "music": {
+    "file": "on-and-on-inst.wav",
+    "start": 25.93,
+    "under": 17,
+    "gap": 8
+   },
+   "beats": [
+    {
+     "vo": "Berapa lama amik masa nak sampai Air Terjun Strata ni? Korang agak-agak berapa jam? Cuba teka.",
+     "hl": [
+      "lama",
+      "Strata",
+      "jam?",
+      "teka."
+     ],
+     "whoosh": true,
+     "clips": [
+      [
+       "IMG_9585",
+       8.0,
+       10.4
+      ],
+      [
+       "IMG_9443",
+       10.6,
+       13.0
+      ],
+      [
+       "IMG_6522",
+       12.0,
+       14.2
+      ]
+     ]
+    },
+    {
+     "vo": "Kitorang start {08:24|lapan dua puluh empat} pagi. Masa ni kat bawah lagi, tujuh puluh meter je.",
+     "hl": [
+      "08:24",
+      "tujuh"
+     ],
+     "clips": [
+      [
+       "IMG_9581",
+       0.0,
+       2.6
+      ],
+      [
+       "GRAF1",
+       0.0,
+       3.4,
+       {
+        "look": "none"
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "Jalan punya jalan, sejam lebih baru jumpa sungai. Tu pun dah naik hampir dua ratus meter.",
+     "hl": [
+      "sejam",
+      "sungai.",
+      "dua"
+     ],
+     "clips": [
+      [
+       "IMG_9582",
+       1.6,
+       4.4
+      ],
+      [
+       "GRAF2",
+       0.0,
+       3.2,
+       {
+        "look": "none"
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "Lepak dulu dalam setengah jam. Mandi, ambik gambar, isi tenaga.",
+     "hl": [
+      "Lepak",
+      "setengah"
+     ],
+     "clips": [
+      [
+       "IMG_9583",
+       0.0,
+       1.8
+      ],
+      [
+       "P6495",
+       0.0,
+       1.0,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "IMG_9583",
+       6.0,
+       8.0
+      ]
+     ]
+    },
+    {
+     "vo": "Ingat dah dekat? Ada setengah jam lagi. Yang ni la paling mencanak.",
+     "hl": [
+      "dekat?",
+      "setengah",
+      "mencanak."
+     ],
+     "clips": [
+      [
+       "IMG_9443",
+       1.0,
+       4.4
+      ],
+      [
+       "GRAF3",
+       0.0,
+       3.0,
+       {
+        "look": "none"
+       }
+      ]
+     ]
+    },
+    {
+     "vo": "Pukul {10:34|sepuluh tiga puluh empat}. Sampai jugak!",
+     "hl": [
+      "10:34.",
+      "Sampai"
+     ],
+     "clips": [
+      [
+       "IMG_9584",
+       0.5,
+       3.4
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_9585",
+      3.0,
+      6.6,
+      {
+       "vol": 1.2,
+       "flash": true
+      }
+     ]
+    },
+    {
+     "vo": "So jawapan dia, dua jam sepuluh minit. Tu dah campur rehat. Naik dalam tiga ratus meter, macam panjat tangga bangunan seratus tingkat.",
+     "hl": [
+      "dua",
+      "tiga",
+      "seratus"
+     ],
+     "clips": [
+      [
+       "GRAF4",
+       0.0,
+       5.4,
+       {
+        "look": "none"
+       }
+      ],
+      [
+       "IMG_9584",
+       10.8,
+       13.6
+      ]
+     ]
+    },
+    {
+     "vo": "Kalau korang nak pergi, minta kebenaran dulu. Gerak awal pagi. Pacak pun kena standby.",
+     "hl": [
+      "kebenaran",
+      "awal",
+      "pacak."
+     ],
+     "card_at": 1.2,
+     "clips": [
+      [
+       "IMG_9443",
+       4.4,
+       7.8
+      ],
+      [
+       "IMG_9584",
+       4.6,
+       7.4
+      ]
+     ],
+     "card": {
+      "type": "note",
+      "kicker": "Sebelum pergi",
+      "title": "Ingat 3 benda",
+      "lines": [
+       "Minta kebenaran dulu",
+       "Gerak awal pagi",
+       "Standby untuk pacak"
+      ]
+     }
+    },
+    {
+     "vo": "{2:50|Dua lima puluh} petang, semua dah turun. Lepak belakang pickup.",
+     "hl": [
+      "2:50",
+      "pickup."
+     ],
+     "clips": [
+      [
+       "IMG_9601",
+       0.4,
+       2.0
+      ],
+      [
+       "IMG_9601",
+       4.0,
+       7.4
+      ]
+     ]
+    },
+    {
+     "nat": [
+      "IMG_9601",
+      9.0,
+      12.4,
+      {
+       "vol": 1.1
+      }
+     ]
+    },
+    {
+     "nat": [
+      "CARBO2",
+      0.0,
+      3.4,
+      {
+       "vol": 1.6
+      }
+     ],
+     "voice": true,
+     "subs": [
+      [
+       0.9,
+       3.1,
+       "Carbo loading dulu gaiss",
+       "Carbo"
+      ]
+     ]
+    },
+    {
+     "vo": "Penat memang penat, tapi berbaloi gila. Siapa teka betul tadi? Komen bawah. Save video ni, tag geng yang korang nak ajak.",
+     "hl": [
+      "berbaloi",
+      "betul",
+      "Komen",
+      "Save",
+      "tag"
+     ],
+     "clips": [
+      [
+       "IMG_9693",
+       6.0,
+       9.8
+      ],
+      [
+       "P9598",
+       0.0,
+       1.4,
+       {
+        "flash": true
+       }
+      ],
+      [
+       "IMG_9586",
+       0.0,
+       2.6
+      ]
+     ]
+    }
+   ],
+   "look": "natural"
+  }
+ ]
+}

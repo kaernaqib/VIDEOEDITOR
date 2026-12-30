@@ -22,10 +22,11 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 ## Skill ikut keperluan (`skills/`)
 
 - Orang bercakap: `poster-frame-reel` (default klip pendek), `motion-broll-reel` (New Era), `cinematic-text` (omgadrian), `caption` (word behind head), `video-effect` (51 effect).
-- Tanpa cakap: `beat-montage` (laju ikut beat), `cinematic-quote` (hiking tenang + quote).
+- Vlog + suara AI: `documentary-reel` (siri doku, peta 3D; brand `dokumentari`).
+- Tanpa cakap: `flash-cut-reel` (tajuk belakang objek, menyala ikut beat; brand `flash-cut`), `beat-montage` (laju ikut beat), `cinematic-quote` (hiking tenang + quote).
 - Tanpa muka, tanpa footage: `video-animasi` (lukisan pen + foto produk + suara AI; dalam `.claude/skills/`).
 - CapCut: `reel-editor`, `capcut-talking-head-edit`. After Effects 16:9: `voiceover-glass-reel`.
-- Warna: `color-grade` (colour grading, samakan kamera, LUT). Semak / gaya: `video-review`, `brand-style`. Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
+- Warna: `color-grade` (colour grading, samakan kamera, LUT). Semak / gaya: `video-review`, `brand-style` (brand terkunci dalam `skills/brand-style/brand/`: `utama`, `dokumentari`, `flash-cut`). Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
 - Pipeline dalam `tools/`: `weby-reel` (ffmpeg), `remotion-reel` (React), `susun-klip`, `agent-studio`, `clipper-studio`, `growth-studio`.
 - Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`, `humanizer` (jalankan untuk SETIAP script, hook dan caption). Data dan strategi: `growth-system` + langkah `growth-*`.
 - Skill yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo, salin ke situ juga (dan sebaliknya).
