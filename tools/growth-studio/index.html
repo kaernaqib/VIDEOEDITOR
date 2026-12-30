@@ -31,24 +31,42 @@ input,select,textarea{font-size:16px;background:var(--deep);border:1px solid var
 label{font-size:14px;color:var(--mu);display:block}label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
 label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink)}label.ck input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--ac)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,3vw)}
-header{background:var(--deep);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
-#ask-btn{gap:0}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}.brand{font:800 20px var(--d);margin-right:auto}
-.pk{display:flex;align-items:center;gap:8px;font-size:14px}.pk select{margin:0;width:auto;max-width:230px}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:var(--mu);text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent}
-nav a[aria-current]{border-color:var(--ac);color:var(--ink)}
-#sub{gap:6px;padding:8px 0}#sub a{padding:6px 14px;min-height:36px;border:0;border-radius:99px;font-size:15px}#sub a[aria-current]{background:var(--sf2)}
+/* shell: side menu from 760px, a drawer below that */
+#ask-btn{gap:0}.brand{font:800 20px var(--d)}
+#sb{background:var(--deep);z-index:12}#sbi{display:flex;flex-direction:column;gap:12px;padding:18px 12px;background:var(--deep);overflow-y:auto}#sbi .brand{padding:0 8px}
+.pk{font-size:13px;padding:0 4px}.pk select{min-height:40px;padding:6px 10px;margin-top:3px;font-size:15px}
+nav b{display:block;font:600 13px var(--t);color:var(--mu);padding:12px 10px 4px}
+nav a{display:flex;align-items:center;gap:8px;min-height:38px;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px;font-size:15px}nav a>span:first-child{flex:1}
+nav a:hover{background:var(--sf)}nav a[aria-current]{background:var(--sf2);font-weight:600}
+.ct{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mu)}.ct.on{background:var(--ac-bg);color:var(--ac);border-radius:99px;padding:0 8px}
+.hb{margin-top:auto;padding-top:10px;display:grid;gap:8px}.hb button{width:100%}
+.mb{display:none}
+@media(min-width:760px){body{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:start}#sb{position:sticky;top:0;height:100vh;height:100dvh;border-right:1px solid var(--rule)}#sbi{height:100%}}
+@media(min-width:1100px){body{grid-template-columns:236px minmax(0,1fr)}#sbi{padding:22px 16px}}
+@media(max-width:759px){#sb{position:sticky;top:0}.mb{display:flex;gap:10px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--deep)}.mb>div{flex:1;line-height:1.25}.mb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sbi{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);visibility:hidden;transform:translateX(-100%);transition:transform .18s,visibility .18s}#sb.open #sbi{visibility:visible;transform:none;box-shadow:0 0 0 100vmax oklch(0.08 0.02 165 / .7)}nav a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#sbi{transition:none!important}}
+#ph{margin-bottom:20px}#ph h1{font-size:clamp(26px,3vw,34px)}#ph p{margin:6px 0 0}
+/* options as buttons; the select stays the source of truth */
+.vh{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;opacity:0;pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.seg button{min-height:40px;padding:0 12px;font-size:15px;background:var(--deep)}.seg button[aria-pressed=true]{background:var(--ac-bg)}
+/* a finished form folds into one line */
+.bf{display:none}.side.fold{grid-template-columns:minmax(0,1fr)}.side.fold>.card{display:none}.side.fold>.bf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--sf);border-radius:14px;padding:10px 14px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}.pills button{flex:none;max-width:250px;min-height:40px;border-radius:99px;font-size:14px;justify-content:flex-start}.pills button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:18px}.sv p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}.sv small{display:block;margin-bottom:3px}.sv .hk{font:700 22px/1.3 var(--d);max-width:34ch}.sv .cue{color:var(--ac);font-size:14px;margin:0 0 6px}.sv mark{background:var(--ac-bg);color:var(--ac)}
+.sv aside>div{border-top:1px solid var(--rule);padding:12px 0}.sv aside p{font-size:15px;margin:0}#v-script .side>div:last-child{container-type:inline-size}@container(min-width:640px){.sv{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.ck8{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;font-size:15px}.ck8 li{margin:0;padding-left:24px;position:relative}.ck8 li::before{content:"✓";position:absolute;left:2px;color:var(--up);font-weight:700}.ck8 .no::before{content:"!";color:var(--ac)}.ck8 small{display:block}
+details.fm summary{cursor:pointer;color:var(--mu);padding:8px 0}
 .st{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:16px;border-bottom:1px solid var(--rule)}.st:last-child{border:0}.st>b{font:800 22px var(--d);color:var(--mu);text-align:center}.st h3{margin:0}.st p{margin:2px 0 0;color:var(--mu)}
 .st.ok>b{color:var(--up)}.st.nx{background:var(--ac-bg);border-radius:14px;border-color:transparent}.st.nx>b{color:var(--ac)}@media(max-width:560px){.st{grid-template-columns:26px minmax(0,1fr);padding:14px 10px}.st>button{grid-column:2;justify-self:start}}
-main.wrap{padding-top:28px;padding-bottom:96px}
-@media(min-width:561px) and (max-width:960px){#ask-btn .dk{display:none}.pk select{width:132px}.top button{padding:0 10px}}
-@media(max-width:560px){header{position:static}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pk{display:block;grid-row:2}.pk select{width:100%;max-width:none;margin-top:2px}.hb{justify-self:end;flex-wrap:nowrap;gap:6px}#gd-btn{padding:0 10px}#ask-btn{flex:none;padding:0 10px}#ask-btn .dk{display:none}}
+main.wrap{padding-top:28px;padding-bottom:96px;width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
 .card{background:var(--sf);border-radius:14px;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 #v-channel td .row{gap:6px}#v-channel td button{padding:0 10px}
 .side{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
-@media(max-width:860px){.two,.side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1060px){.two,.side{grid-template-columns:minmax(0,1fr)}}
 .stack>*+*{margin-top:12px}.mt{margin-top:28px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border-radius:14px;overflow:hidden;margin:16px 0}
 .fig{background:var(--sf);padding:14px 16px}.fig b{display:block;font:800 28px/1.15 var(--d)}.fig small{display:block}
@@ -65,9 +83,9 @@ main.wrap{padding-top:28px;padding-bottom:96px}
 .pbar{position:sticky;bottom:12px;z-index:4;margin-top:16px;background:var(--sf2);border:1px solid var(--rule);border-radius:14px;padding:10px 14px}
 #lay.gd{display:grid;grid-template-columns:minmax(0,1fr) 330px;max-width:1560px;margin:0 auto}
 #lay.gd>main{width:100%}
-#guide{border-left:1px solid var(--rule);padding:24px 20px 40px;position:sticky;top:var(--hh,130px);height:calc(100vh - var(--hh,130px));overflow-y:auto;align-self:start}
+#guide{border-left:1px solid var(--rule);padding:24px 20px 40px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;align-self:start}
 #guide ol{margin:0 0 20px;padding-left:22px}#guide li{margin:6px 0}#guide dl{display:block}#guide dt{color:var(--ac);font-weight:600;font-size:15px}#guide dd{margin:0 0 12px;font-size:15px;color:var(--ink)}
-@media(max-width:1099px){#lay.gd{display:block}#guide{position:fixed;inset:0 0 0 auto;width:min(350px,92vw);height:auto;z-index:30;background:var(--deep);box-shadow:0 0 0 100vmax oklch(0.08 0.02 165 / .6)}}
+@media(max-width:1299px){#lay.gd{display:block}#guide{position:fixed;inset:0 0 0 auto;width:min(350px,92vw);height:auto;z-index:30;background:var(--deep);box-shadow:0 0 0 100vmax oklch(0.08 0.02 165 / .6)}}
 #tip{position:fixed;inset:auto;margin:0;max-width:270px;background:var(--ink);color:var(--deep);border:0;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;pointer-events:none}
 details.lg summary{cursor:pointer;color:var(--mu);padding:6px 0}details.lg dl{margin-top:8px}details.lg dt{color:var(--ac)}
 .th{width:90px;aspect-ratio:3/4;border-radius:8px;background:var(--sf2) no-repeat;display:grid;place-items:center;font:800 15px var(--d);color:var(--mu);overflow:hidden}
@@ -93,16 +111,16 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top"><span class="brand">Growth Studio</span>
-    <label class="pk">Niche<select id="niche"><option>Memuatkan…</option></select></label><label class="pk">Untuk bisnes<select id="biz"><option value="">Memuatkan…</option></select></label>
-    <div class="row hb"><button id="gd-btn" type="button" aria-expanded="false" aria-controls="guide">Guide</button><button id="ask-btn" type="button" aria-label="Send to Claude">Send<span class="dk">&nbsp;to Claude</span><span id="q-n"></span></button></div></div>
-  <nav id="nav" aria-label="Langkah">
-    <a href="#urus" data-g="urus">Niche &amp; business</a><a href="#mula" data-g="mula">Start</a><a href="#video" data-g="cari">Find</a><a href="#kalendar" data-g="rancang">Plan</a><a href="#script" data-g="tulis">Write</a><a href="#report" data-g="semak">Review</a>
-  </nav>
-  <nav id="sub" aria-label="Dalam langkah ni"></nav></div></header>
+<header id="sb">
+  <div class="mb"><button type="button" id="mn-btn" aria-expanded="false" aria-controls="sbi">Menu</button><div><b id="mb-t">Growth Studio</b><small id="mb-s"></small></div></div>
+  <div id="sbi"><span class="brand">Growth Studio</span>
+    <button type="button" class="pri" id="ns-btn">New script</button>
+    <label class="pk">Niche yang distudi<select id="niche"><option>Memuatkan…</option></select></label><label class="pk">Untuk bisnes<select id="biz"><option value="">Memuatkan…</option></select></label>
+    <nav id="nav" aria-label="Menu"></nav>
+    <div class="hb"><button id="ask-btn" type="button">Send to Claude<span id="q-n"></span></button><button id="gd-btn" type="button" aria-expanded="false" aria-controls="guide">Guide</button></div></div></header>
 
 <div id="lay"><main class="wrap">
+  <div id="ph" hidden><h1 id="ph-t"></h1><p class="mu" id="ph-s"></p></div>
   <p id="loading" class="empty">Memuatkan data…</p>
 
   <section id="v-mula" hidden>
@@ -128,7 +146,7 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   </section>
 
   <section id="v-video" hidden>
-    <div class="row sp"><h2 style="margin:0">Video outlier</h2><small id="f-count" aria-live="polite"></small></div>
+    <small id="f-count" aria-live="polite"></small>
     <div class="filt">
       <label class="w">Cari caption, hook atau transkrip<input id="f-q" type="search" placeholder="satu atau dua perkataan"></label>
       <label>Channel<select id="f-h"></select></label>
@@ -148,8 +166,7 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   </section>
 
   <section id="v-ads" hidden>
-    <div class="row sp"><h2 style="margin:0">Ads pesaing</h2><small id="ad-count" aria-live="polite"></small></div>
-    <p class="mu">Ads Facebook dan Instagram yang dibayar. Meta tak tunjuk views atau bajet, jadi tengok berapa lama dia jalan. Lama biasanya petanda baik, tapi bukan bukti untung.</p>
+    <small id="ad-count" aria-live="polite"></small>
     <div class="filt">
       <label class="w">Cari ayat ads, hook atau transkrip<input id="ad-q" type="search" placeholder="satu atau dua perkataan"></label>
       <label>Page<select id="ad-h"></select></label>
@@ -163,7 +180,6 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   </section>
 
   <section id="v-channel" hidden>
-    <h2>Channel yang dipantau</h2>
     <div class="row"><input id="ch-url" placeholder="@handle atau link channel" style="flex:1 1 260px" aria-label="Handle atau link channel"><button id="ch-add" type="button">Track this channel</button></div>
     <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Channel</th><th>Tier</th><th><button class="txt" data-cs="f">Followers</button></th><th><button class="txt" data-cs="m">Median views</button></th><th><button class="txt" data-cs="w">Posts per week</button></th><th><button class="txt" data-cs="g">Hit 2x+</button></th><th><button class="txt" data-cs="x">Best outlier</button></th><th>30 video terakhir</th><th></th></tr></thead><tbody id="ch-rows"></tbody></table></div>
     <h2 class="mt">Cari channel baru</h2><p class="mu">Akaun yang muncul masa Claude cari niche ni, tapi belum dipantau.</p>
@@ -187,8 +203,8 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   </section>
 
   <section id="v-script" hidden>
-    <div class="side"><div class="card stack"><h2>Hook + script</h2>
-      <label>Jenis video<select id="sc-k"><option value="">Organic (post biasa)</option><option value="ads">Ads (berbayar, Facebook / Instagram)</option></select></label><small id="sc-kn" hidden></small>
+    <div class="side"><div class="bf"><div id="sc-bf"></div><button type="button" id="sc-ed">Edit brief</button></div><div class="card stack"><div class="row sp"><h2 style="margin:0">Brief</h2><button type="button" class="txt" id="sc-fd" hidden>Hide brief</button></div>
+      <label>Jenis video<select id="sc-k"><option value="" data-s="Organic">Organic (post biasa)</option><option value="ads" data-s="Ads">Ads (berbayar, Facebook / Instagram)</option></select></label><small id="sc-kn" hidden></small>
       <div id="sc-ad" class="stack" hidden>
         <label>Tujuan ads<select id="sa-g"><option value="mesej">Orang mesej atau join group</option><option value="daftar">Orang daftar kelas atau event</option><option value="jual">Orang beli terus</option><option value="kenal">Tarik balik orang yang dah kenal kita</option></select></label>
         <label>Apa yang ditawarkan<input id="sa-o" maxlength="300" placeholder="contoh: kelas online percuma 2 jam, malam Khamis"></label>
@@ -201,21 +217,24 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
       <label>Struktur<select id="sc-f"><option value="">Ikut video contoh, atau yang paling sesuai</option><option>masalah, apa aku buat, hasil</option><option>mitos dan kebenaran</option><option>dua orang, dua keputusan</option><option>satu kejadian dari mula sampai habis</option><option>senarai pendek</option><option>cerita sendiri</option></select></label>
       <label>Panjang<select id="sc-l"><option>30 saat</option><option selected>40 saat</option><option>60 saat</option><option>90 saat</option></select></label>
       <label>CTA (ajakan kat hujung video)<select id="sc-cs" data-cta="sc"></select></label><div class="row" id="sc-cw" hidden><textarea id="sc-ct" rows="3" maxlength="1500" placeholder="contoh: DM aku perkataan KELAS. Banyak CTA? Satu baris satu, script ni guna yang pertama." aria-label="Tulis CTA sendiri" style="flex:1 1 150px"></textarea><button type="button" class="txt" id="sc-cd" hidden>Delete CTA</button></div>
-      <div class="row"><button class="pri" id="sc-go" type="button">Write hook + script</button><button id="sc-x" type="button" hidden>Stop</button></div><p class="mu" id="sc-n"></p></div>
-      <div><div id="sc-hk"></div><p class="out" id="sc-out">Pilih sampai 3 video contoh, tekan "Write hook + script". Claude bagi 5 hook dan terus tulis script penuh. Tekan hook lain kalau nak script tukar ikut hook tu. Video contoh boleh dari niche mana-mana pun.</p>
-      <div class="row" id="sc-act" hidden style="margin-top:10px"><button id="sc-cal" type="button" class="pri">Add to calendar</button><button id="sc-save" type="button">Save</button><button id="sc-copy" type="button">Copy</button><button id="sc-doc" type="button">Create Google Doc</button></div>
-      <div class="row" id="sc-fix" hidden style="margin-top:10px"><input id="sc-ft" placeholder="contoh: bahagian tengah pendekkan" style="flex:1 1 260px" aria-label="Apa nak dibetulkan"><button id="sc-fg" type="button">Fix it</button><button id="sc-cc" type="button">Change CTA only</button></div>
-      <h2 class="mt">Script tersimpan</h2><div id="sc-list"></div></div></div>
+      <div class="row"><button class="pri" id="sc-go" type="button">Write hook + script</button><button id="sc-x" type="button" hidden>Stop</button></div>
+      <details class="fm" id="sc-rd"><summary id="sc-rs">Apa yang Claude baca</summary><div id="sc-rb"></div></details></div>
+      <div><div id="sc-list" class="pills" aria-label="Script tersimpan"></div><p class="mu" id="sc-n" role="status"></p>
+      <div id="sc-act" class="row" hidden><button id="sc-cal" type="button" class="pri">Add to calendar</button><button id="sc-doc" type="button">Create Google Doc</button><button id="sc-copy" type="button">Copy</button><button id="sc-save" type="button">Save</button><button id="sc-un" type="button" hidden>Undo fix</button><button id="sc-del" type="button" class="txt">Delete</button></div>
+      <div id="sc-chk" class="card" style="margin-top:14px" hidden></div>
+      <div id="sc-view" hidden></div><p class="out" id="sc-out">Pilih sampai 3 video contoh, tekan "Write hook + script". Claude bagi 5 hook dan terus tulis script penuh. Tekan hook lain kalau nak script tukar ikut hook tu. Video contoh boleh dari niche mana-mana pun.</p>
+      <div class="row" id="sc-fix" hidden style="margin-top:14px"><input id="sc-ft" placeholder="Nak ubah apa? Contoh: bahagian tengah pendekkan" style="flex:1 1 260px" aria-label="Apa nak dibetulkan"><button id="sc-fg" type="button">Fix it</button><button id="sc-cc" type="button">Change CTA only</button></div>
+      <div id="sc-hk" style="margin-top:24px"></div></div></div>
   </section>
 
   <section id="v-koleksi" hidden>
-    <h2>Koleksi kau</h2><div class="row"><input id="co-n" placeholder="Nama koleksi baru" style="flex:1 1 220px" aria-label="Nama koleksi baru"><button id="co-add" type="button">Create collection</button></div>
+    <div class="row"><input id="co-n" placeholder="Nama koleksi baru" style="flex:1 1 220px" aria-label="Nama koleksi baru"><button id="co-add" type="button">Create collection</button></div>
     <div id="co-mine" class="grid" style="margin-top:12px"></div><div id="co-open" class="mt"></div>
     <h2 class="mt">Library format</h2><p class="mu">Disusun sendiri dari breakdown video dalam niche yang dipilih.</p><div id="co-lib"></div>
   </section>
 
   <section id="v-report" hidden>
-    <div class="row sp"><h2 style="margin:0">Report channel</h2><div class="row"><select id="rp-h" aria-label="Channel" style="width:auto"></select><select id="rp-n" aria-label="Bilangan video" style="width:auto"><option value="10">10 video terakhir</option><option value="30" selected>30 video terakhir</option><option value="99">Semua</option></select></div></div>
+    <div class="row sp"><div class="row"><select id="rp-h" aria-label="Channel" style="width:auto"></select><select id="rp-n" aria-label="Bilangan video" style="width:auto"><option value="10">10 video terakhir</option><option value="30" selected>30 video terakhir</option><option value="99">Semua</option></select></div></div>
     <div class="figs" id="rp-figs"></div>
     <div class="two"><div class="card"><h3 id="rp-bt">Jenis content</h3><div id="rp-b"></div></div><div class="card"><h3>Panjang video</h3><div id="rp-l"></div><h3 style="margin-top:16px">Hari post</h3><div id="rp-w"></div></div></div>
     <div class="row sp mt"><h2 style="margin:0">Audit strategi</h2><div class="row"><button class="pri" id="rp-go" type="button">Audit this channel</button><button id="rp-x" type="button" hidden>Stop</button></div></div>
@@ -223,7 +242,7 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
     <h2 class="mt">Video terbaik channel ni</h2><div class="vids" id="rp-v"></div>
   </section>
 
-  <section id="v-tanya" hidden><h2>Tanya data kau</h2><p class="mu" id="ty-i">Claude cari sendiri dalam video, hook dan channel dalam studio ni sebelum jawab.</p>
+  <section id="v-tanya" hidden><p class="mu" id="ty-i">Claude cari sendiri dalam video, hook dan channel dalam studio ni sebelum jawab.</p>
     <div class="row" id="ty-sug"></div><div id="ty-log" aria-live="polite"></div>
     <form id="ty-f" class="row" style="margin-top:12px"><textarea id="ty-q" rows="2" placeholder="Tanya apa-apa pasal niche ni" style="flex:1 1 260px" aria-label="Soalan"></textarea><button class="pri" id="ty-go">Ask</button><button id="ty-x" type="button" hidden>Stop</button></form></section>
 
@@ -235,8 +254,8 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   </section>
 
   <section id="v-kalendar" hidden>
-    <div class="side"><div class="card stack"><h2 id="k-ti">Buat kalendar</h2>
-      <label>Contoh diambil dari<select id="k-src"><option value="top">Video paling naik dalam niche</option><option value="pick">Video yang aku pick (semua niche)</option><option value="ads">Ads yang aku pick, buat set ads</option></select></label>
+    <div class="side"><div class="card stack"><div class="row sp"><h2 id="k-ti" style="margin:0">Buat kalendar</h2><button type="button" class="txt" id="k-fd" hidden>Hide form</button></div>
+      <label>Contoh diambil dari<select id="k-src"><option value="top" data-s="Paling naik">Video paling naik dalam niche</option><option value="pick" data-s="Video pick">Video yang aku pick (semua niche)</option><option value="ads" data-s="Ads pick">Ads yang aku pick, buat set ads</option></select></label>
       <details id="k-det"><summary id="k-sum"></summary><div id="k-refs"></div></details>
       <label>Fokus (boleh kosong)<textarea id="k-t" rows="3" placeholder="contoh: minggu ni nak cerita pasal protein sarapan"></textarea></label>
       <div id="k-ad" class="stack" hidden><label>Berapa ads<select id="k-na"><option value="3">3 ads</option><option value="5" selected>5 ads</option><option value="8">8 ads</option><option value="12">12 ads</option></select></label>
@@ -248,9 +267,9 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
       <label>Siapa bercakap<select id="k-s" class="spk"></select></label>
       <label>Panjang script<select id="k-l"><option>30 saat</option><option selected>40 saat</option><option>60 saat</option><option>90 saat</option></select></label>
       <label>CTA (ajakan kat hujung video)<select id="k-cs" data-cta="k"></select></label><div class="row" id="k-cw" hidden><textarea id="k-ct" rows="3" maxlength="1500" placeholder="contoh: DM aku perkataan KELAS. Banyak CTA? Satu baris satu, script ni guna yang pertama." aria-label="Tulis CTA sendiri" style="flex:1 1 150px"></textarea><button type="button" class="txt" id="k-cd" hidden>Delete CTA</button></div>
-      <div class="row"><button class="pri" id="kl-go" type="button">Build calendar</button><button id="kl-x" type="button" hidden>Stop</button></div><p class="mu" id="k-msg" role="status"></p></div>
-      <div><div id="k-top" class="stack" style="margin-bottom:24px" hidden><div class="row" style="align-items:flex-end"><label style="flex:1 1 220px;min-width:0">Kalendar yang dibuka<select id="k-c"></select></label><button type="button" id="k-rn">Rename</button><button type="button" id="k-rm">Delete calendar</button></div><form id="k-rf" class="row" style="align-items:flex-end" hidden><label style="flex:1 1 220px;min-width:0">Nama kalendar<input id="k-nm" maxlength="60" required></label><button class="pri">Save name</button></form></div><div id="k-fmt"></div><div id="k-bar" class="row sp" hidden><h2 style="margin:0">Kalendar</h2><div class="row"><button class="pri" type="button" id="k-all">Write all scripts</button><a class="btn" id="k-dl" target="_blank" rel="noopener" hidden>Open Google Doc</a><button type="button" id="k-doc">Create Google Doc</button><button type="button" id="k-copy">Copy as table</button></div></div>
-      <label class="ck" id="k-allw" hidden><input type="checkbox" id="k-sa">Pilih semua</label><div id="k-list"></div>
+      <div class="row"><button class="pri" id="kl-go" type="button">Build calendar</button><button id="kl-x" type="button" hidden>Stop</button></div></div>
+      <div><div id="k-top" class="stack" style="margin-bottom:24px" hidden><div class="row" style="align-items:flex-end"><label style="flex:1 1 220px;min-width:0">Kalendar yang dibuka<select id="k-c"></select></label><button type="button" id="k-nw">New calendar</button><button type="button" id="k-rn">Rename</button><button type="button" id="k-rm">Delete calendar</button></div><form id="k-rf" class="row" style="align-items:flex-end" hidden><label style="flex:1 1 220px;min-width:0">Nama kalendar<input id="k-nm" maxlength="60" required></label><button class="pri">Save name</button></form></div><p class="mu" id="k-msg" role="status"></p><div id="k-bar" class="row sp" hidden><div class="seg" id="k-fl" role="group" aria-label="Tapis ikut status" style="margin:0"></div><div class="row"><button class="pri" type="button" id="k-all">Write all scripts</button><a class="btn" id="k-dl" target="_blank" rel="noopener" hidden>Open Google Doc</a><button type="button" id="k-doc">Create Google Doc</button><button type="button" id="k-copy">Copy as table</button></div></div>
+      <label class="ck" id="k-allw" hidden><input type="checkbox" id="k-sa">Pilih semua</label><div id="k-list"></div><details class="fm" id="k-fmt"></details>
       <div id="k-sel" class="stack" hidden><div class="row sp"><b id="ks-n" aria-live="polite"></b><button type="button" class="txt" id="ks-c">Clear</button></div>
         <input id="ks-t" placeholder="Nak ubah apa? Contoh: lagi pendek, kurang sebut produk (boleh kosong)" aria-label="Nak ubah apa">
         <div class="row"><button class="pri" type="button" id="ks-re">Rewrite selected</button><button type="button" id="ks-more">Make more like this</button><button type="button" id="ks-win">Mark as winner</button><button type="button" id="ks-ok">Mark as recorded</button><label class="ck"><input type="checkbox" id="ks-h">Tukar hook sekali</label></div></div></div></div>
@@ -258,7 +277,7 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   </section>
 
   <section id="v-memori" hidden>
-    <div class="row sp"><h2 style="margin:0">Script yang dah dibuat</h2><label>Tunjuk<select id="mm-f"><option value="">Semua</option><option value="win">Perform</option><option value="lose">Tak jalan</option></select></label></div>
+    <div class="row"><label>Tunjuk<select id="mm-f"><option value="">Semua</option><option value="win">Perform</option><option value="lose">Tak jalan</option></select></label></div>
     <p class="mu">Claude baca senarai ni setiap kali dia buat hook atau kalendar baru, supaya topik dan hook tak berulang.</p>
     <div id="mm-l"></div>
   </section>
@@ -299,7 +318,7 @@ body.jb{padding-bottom:170px}body.jb #toast{bottom:180px}
   <label>Tarikh<input type="date" id="dk-d"></label><label>Topik<textarea id="dk-t" rows="2"></textarea></label><label>Hook<textarea id="dk-k" rows="2"></textarea></label><label>Teks skrin<input id="dk-x"></label>
   <label>Script (boleh edit terus)<textarea id="dk-s" rows="16" placeholder="Belum ditulis. Tekan Write script."></textarea></label>
   <div class="row" style="align-items:flex-end"><label>Prestasi<select id="dk-p"><option value="">Belum tahu</option><option value="win">Perform</option><option value="lose">Tak jalan</option></select></label><label style="flex:1 1 220px">Nota<input id="dk-m" maxlength="200" placeholder="contoh: 20k views, ramai tanya pasal harga"></label></div>
-  <div class="row"><button class="pri" type="button" id="dk-go">Write script</button><button type="button" id="dk-un">Undo rewrite</button><button type="button" id="dk-more">Make more like this</button><button type="button" id="dk-save">Save</button><button type="button" id="dk-copy">Copy</button><button type="button" id="dk-ok">Mark as recorded</button><button type="button" id="dk-del">Remove this day</button></div><p class="mu" id="dk-n" role="status"></p><div id="dk-lg"></div></div></dialog>
+  <div class="row"><button class="pri" type="button" id="dk-go">Write script</button><button type="button" id="dk-un">Undo rewrite</button><button type="button" id="dk-more">Make more like this</button><button type="button" id="dk-save">Save</button><button type="button" id="dk-copy">Copy</button><button type="button" id="dk-ok">Mark as recorded</button><button type="button" id="dk-del">Remove this day</button></div><p class="mu" id="dk-n" role="status"></p><div id="dk-c" class="card" hidden></div><div id="dk-lg"></div></div></dialog>
 <dialog id="da" aria-labelledby="da-h"><div class="dh"><b id="da-h">Add to calendar</b><button type="button" data-close>Close</button></div><form class="in stack" id="da-f"><p id="da-k" style="margin:0"></p><small id="da-c"></small>
   <label>Tarikh<input type="date" id="da-d" required></label><p class="mu" id="da-m" role="status" style="margin:0"></p>
   <div class="row"><button class="pri" id="da-go">Add</button></div></form></dialog>
@@ -322,7 +341,9 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const day=s=>{const d=new Date(s+"Z");return isNaN(d)?s:d.toLocaleDateString("ms-MY",{day:"numeric",month:"short",timeZone:"Asia/Kuala_Lumpur"})};
 const RL={};
 const VIEWS=["mula","dashboard","video","ads","channel","hook","script","koleksi","report","tanya","strategi","kalendar","memori","urus"];
-const GR={mula:["mula"],cari:["video","ads","channel","koleksi"],rancang:["kalendar","memori","strategi"],tulis:["script","hook"],semak:["report","dashboard","tanya"],urus:["urus"]},VN={memori:"Script memory",video:"Videos",ads:"Ads",channel:"Channels",koleksi:"My saves",kalendar:"Calendar",strategi:"Strategy",script:"Hook + script",hook:"Hook library",report:"Channel report",dashboard:"Niche patterns",tanya:"Ask data"};
+/* menu groups, page names, and the one-line purpose under each title. Start, Niche patterns and Niche & business write their own title */
+const GR={"":["mula","urus"],Find:["video","ads","channel","koleksi"],Make:["kalendar","script","hook","strategi","memori"],Review:["report","dashboard","tanya"]},VN={mula:"Start",urus:"Niche & business",memori:"Script memory",video:"Videos",ads:"Ads",channel:"Channels",koleksi:"My saves",kalendar:"Calendar",strategi:"Strategy",script:"Hook + script",hook:"Hook library",report:"Channel report",dashboard:"Niche patterns",tanya:"Ask data"},
+PH={video:"Cari video yang naik luar biasa, tekan Pick, lepas tu susun jadi kalendar.",ads:"Ads berbayar pesaing. Meta tak tunjuk views atau bajet, jadi tengok berapa lama dia jalan. Lama petanda baik, tapi bukan bukti untung.",channel:"Channel yang dipantau, dan channel baru yang patut dipantau.",koleksi:"Video dan hook yang kau simpan untuk rujukan.",kalendar:"Susun video atau ads dari contoh yang jalan, lepas tu tulis semua script sekali.",script:"Isi brief, Claude bagi 5 hook dan satu script siap rakam.",hook:"Hook yang dah naik dalam niche ni, atau minta 10 hook baru.",strategi:"Positioning dan bucket untuk bisnes ni.",memori:"Script yang dah dibuat, supaya Claude tak ulang topik dan hook.",report:"Apa yang jalan dan tak jalan untuk satu channel.",tanya:"Tanya apa-apa, Claude jawab dari data dalam studio."};
 const OLD={batch:"kalendar",ringkasan:"dashboard",pesaing:"channel",positioning:"strategi",bullseye:"strategi",top50:"video",format:"strategi",coach:"report"};
 const PARTS=["ads","feed","tx","an","hk","chan","disc","hooks"],SPARTS=["profile","pos","bull","videos","coach"];
 let db=null,ai=null,slug=null,NL=[],BL0=[],B=null,FD0={},S={},P={},V=[],by={},T={},A={},picks={},likes={},saved=[],cols=[],inbox=[],queue=[],shown=36,hshown=40,csort="m",refs=[],adding=false,hgRef="",openCol=null,un=[];const cache={};
@@ -346,13 +367,34 @@ const relT=(n,t)=>!RL[n]||RL[n].test(t||"");const isTr=v=>A[v.i]?.hook_type||rel
 async function put(p,d){if(!db){toast("Buka di claude.ai untuk simpan");return false}try{await db.doc(p).set(d);return true}catch(_){toast("Tak dapat simpan");return false}}
 async function del(p){try{await db.doc(p).delete();return true}catch(_){toast("Tak dapat padam");return false}}
 
+/* ---------- menu ---------- */
+$("#nav").innerHTML=Object.keys(GR).map(g=>(g?`<b>${g}</b>`:"")+GR[g].map(x=>`<a href="#${x}"><span>${esc(VN[x])}</span><span class="ct" data-c="${x}"></span></a>`).join("")).join("");
+function menu(on){const e=$("#sb"),was=e.classList.contains("open");if(on===was)return;e.classList.toggle("open",on);$("#mn-btn").setAttribute("aria-expanded",on);if(on)$("#ns-btn").focus();else if(e.querySelector("#sbi").contains(document.activeElement))$("#mn-btn").focus()}
+$("#mn-btn").onclick=()=>menu(!$("#sb").classList.contains("open"));
+document.addEventListener("click",e=>{if(!e.target.closest("#sb"))menu(false)});addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+const mbS=()=>{$("#mb-s").textContent=slug==null?"":`${nLabel()} untuk ${bName()}`};
+/* orange = something you picked and have not used yet, or scripts still to write */
+function rCt(){const w=(cal?.items||[]).filter(x=>!x.script).length,o={video:[nPick(),1],ads:[nPick("a"),1],kalendar:[w,1],script:[saved.filter(x=>x.kind==="script"&&x.biz===bid()).length,0],memori:[mem.length,0],koleksi:[cols.length,0]},t={video:"dah di-pick",ads:"dah di-pick",kalendar:"belum ada script"};for(const k in o){const e=$(`#nav [data-c=${k}]`),[n,a]=o[k];e.textContent=n||"";e.classList.toggle("on",!!n&&!!a);e.title=n&&t[k]?`${n} ${t[k]}`:""}mbS()}
+
+/* ---------- options as buttons, and forms that fold ---------- */
+const SEG=["sc-k","sc-l","sc-s","k-src","k-n","k-na","k-l","k-s","hg-s"],segH={};
+function segs(){for(const id of SEG){const e=$("#"+id);let g=e.nextElementSibling;if(!g?.classList.contains("seg")){g=document.createElement("span");g.className="seg";g.setAttribute("role","group");g.setAttribute("aria-label",e.parentElement.firstChild.textContent);e.after(g);e.classList.add("vh");e.tabIndex=-1;e.setAttribute("aria-hidden","true");e.addEventListener("change",()=>segs())}
+  const h=[...e.options].map((o,i)=>`<button type="button" data-seg="${id}" data-i="${i}" aria-pressed="${o.selected}"${o.disabled?" disabled":""}>${esc(o.dataset.s||o.text)}</button>`).join("");if(segH[id]!==h)g.innerHTML=segH[id]=h}rRead()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-seg]");if(!b)return;e.preventDefault();const s=$("#"+b.dataset.seg),i=+b.dataset.i;if(s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event("change",{bubbles:true}));segs()}$(`[data-seg="${b.dataset.seg}"][data-i="${i}"]`)?.focus()});
+const oT=id=>{const o=$("#"+id).selectedOptions[0];return o?o.dataset.s||o.text:""};
+function fold(p,on){const e=$(p==="sc"?"#v-script .side":"#v-kalendar .side");e.classList.toggle("fold",on);if(p==="sc")$("#sc-bf").innerHTML=[oT("sc-k"),oT("sc-s"),oT("sc-l"),refs.length?`${refs.length} contoh`:"",cut(ctaV("sc")||"CTA ikut profil",40),cut($("#sc-t").value,50)].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}
+$("#sc-ed").onclick=()=>{fold("sc",false);$("#sc-t").focus()};$("#sc-fd").onclick=()=>fold("sc",true);$("#k-fd").onclick=()=>fold("k",true);
+/* what goes into the prompt, in plain words, so nothing is hidden */
+function rRead(){const s=spks().find(x=>x.id===$("#sc-s").value),f=(s?[s]:spks()).reduce((n,x)=>n+(x.facts||[]).length,0),lk=Object.values(likes).filter(Boolean).length,L=[[`Profil ${bName()}`,B?.avatar?"penonton, apa yang lain, larangan":"belum lengkap"],[`Gaya ${s?.name||"semua jurucakap"}`,`${f} fakta sebenar, ${(B?.examples||[]).length} contoh ayat`],["Peraturan bahasa","dari skill humanizer, supaya tak bunyi AI"],...(refs.length?[[`${refs.length} contoh`,refs.map(x=>x.v.h).join(", ")]]:[]),...(lk?[[`${lk} bingkai hook`,"yang kau tekan Like"]]:[]),[`${mem.length} script lama`,mem.length?"topik dan hook dia tak diulang":"belum ada, jadi takde yang perlu dielak"]];
+  $("#sc-rs").textContent=`Apa yang Claude baca (${L.length})`;$("#sc-rb").innerHTML=L.map(x=>`<div class="rf"><div>${esc(x[0])}<br><small>${esc(x[1])}</small></div></div>`).join("")+(mem.length?`<p class="mu" style="margin:10px 0 0">Hook yang dah guna: ${mem.slice(-5).map(m=>`"${esc(cut(m.h,70))}"`).join(", ")}</p>`:"")}
+
 /* ---------- routing ---------- */
 /* first visit opens on the niche page; after one niche was opened, the studio opens on Start */
 const seen=()=>{try{return!!localStorage.getItem("gs-start")}catch(_){return false}},saw=()=>{try{localStorage.setItem("gs-start","1")}catch(_){}};
 function route(){let h=location.hash.slice(1);h=OLD[h]||h;const v=VIEWS.includes(h)?h:seen()?"mula":"urus";
   for(const x of VIEWS)$("#v-"+x).hidden=x!==v||!(V.length||v==="urus");
-  const g=Object.keys(GR).find(k=>GR[k].includes(v)),l=GR[g];$("#sub").hidden=l.length<2;$("#sub").innerHTML=l.map(x=>`<a href="#${x}"${x===v?' aria-current="page"':""}>${esc(VN[x]||x)}</a>`).join("");
-  for(const a of $$("#nav a"))if(a.dataset.g===g){a.setAttribute("aria-current",a.hash==="#"+v?"page":"true");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current");
+  for(const a of $$("#nav a"))if(a.hash==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  $("#ph").hidden=!PH[v]||!V.length;$("#ph-t").textContent=VN[v];$("#ph-s").textContent=PH[v]||"";$("#mb-t").textContent=VN[v];mbS();menu(false);
   $("#loading").hidden=v==="urus"||!!V.length;if(v==="dashboard")chart()}
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 
@@ -367,6 +409,8 @@ const spark=z=>{if(!z?.length)return"";const l=z.map(x=>Math.log10(x+10)),a=Math
 
 /* ---------- button help: one source for hover tips and the Guide panel. "#id", "@data-attribute", "/view" ---------- */
 const TIP={
+"#ns-btn":["New script","Mula brief baru. Script lama tetap ada dalam senarai kat atas."],"#mn-btn":["Menu","Buka semua halaman, tukar niche dan bisnes."],"/ads":["Ads","Ads pesaing yang tengah jalan kat Facebook dan Instagram."],"/memori":["Script memory","Script yang dah dibuat, supaya tak berulang."],
+"#sc-ed":["Edit brief","Buka balik borang brief."],"#sc-fd":["Hide brief","Lipat brief supaya script nampak penuh."],"#k-fd":["Hide form","Lipat borang, tunjuk kalendar je."],"#k-nw":["New calendar","Buka borang untuk susun kalendar atau set ads baru. Yang lama tak diganti."],"#sc-un":["Undo fix","Ambil balik versi sebelum dibetulkan."],"#sc-del":["Delete","Buang script ni. Kena tekan dua kali."],"@cf":["Fix these","Claude baiki semakan yang belum lulus je."],"@kf":["Tapis status","Tunjuk yang belum ditulis, dah siap, dah rakam atau yang perform."],
 "/mula":["Start","Tunjuk kau dah sampai langkah mana."],"/video":["Find","Cari video yang naik untuk dijadikan contoh."],"/kalendar":["Plan","Susun kalendar content dari video contoh."],"/script":["Write","Tulis hook dan script untuk satu video."],"/report":["Review","Tengok apa yang jalan dan tak jalan."],"/urus":["Niche & business","Mula kat sini: tambah atau pilih niche dan bisnes."],
 "/channel":["Channels","Senarai channel yang dipantau, dan cari channel baru."],"/koleksi":["My saves","Semua video dan hook yang kau dah Save."],"/strategi":["Strategy","Positioning, bullseye dan bucket untuk bisnes ni."],"/hook":["Hook library","Cari hook yang dah naik, atau minta Claude tulis 10 hook baru."],"/dashboard":["Niche patterns","Corak hook, format dan views dalam niche ni."],"/tanya":["Ask data","Tanya soalan, Claude jawab dari data studio ni."],
 "#gd-btn":["Guide","Buka atau tutup panduan kat tepi."],"#ask-btn":["Send to Claude","Hantar arahan ke chat Claude Code, contohnya tarik data baru. Status arahan lama pun ada kat sini."],
@@ -374,7 +418,7 @@ const TIP={
 "@v":["Tekan kad video","Buka breakdown, transkrip dan nombor penuh video tu."],"#f-r":["Reset filters","Buang semua tapisan."],"#f-more":["Load more","Tunjuk lagi video."],"#pb-go":["Build calendar","Bawa semua video yang kau Pick, dari mana-mana niche, ke Plan untuk disusun jadi kalendar."],"#an-go":["Add to queue","Masukkan link ni dalam giliran. Lepas tu tekan Send to Claude supaya Claude tarik."],
 "#ch-add":["Track this channel","Masukkan channel ni dalam giliran untuk dipantau. Lepas tu tekan Send to Claude."],"@chv":["Video","Tunjuk semua video channel ni."],"@chr":["Report","Buka report channel ni."],"@cs":["Tajuk jadual","Susun jadual ikut lajur ni."],"@q":["Track / Request transcript","Masuk giliran. Lepas tu tekan Send to Claude."],
 "#hg-go":["Write 10 hooks","Claude tulis 10 hook untuk topik kau, ikut corak yang naik."],"@adapt":["Adapt hook","Claude tukar hook ni jadi versi bisnes kau."],"@use":["Use","Bawa hook ni ke Write untuk dijadikan script."],"@like":["Like","Claude akan utamakan bingkai hook ni bila menulis."],"#hl-more":["Load more","Tunjuk lagi hook."],
-"#sc-pick":["Choose example video","Pergi pilih video contoh. Boleh sampai 3."],"#sc-cc":["Change CTA only","Tukar ajakan je ikut kotak CTA kat tepi. Ayat lain tak diusik."],"#sc-cd":["Delete CTA","Buang CTA ni dari senarai simpanan."],"#k-cd":["Delete CTA","Buang CTA ni dari senarai simpanan."],"#sc-ua":["Use link","Guna video dari link yang kau tampal."],"#sc-go":["Write hook + script","Claude tulis 5 hook, lepas tu script penuh ikut hook pertama. Kalau pilih Ads, dia tulis headline dan butang Meta sekali."],"@hk":["Use","Tulis semula script guna hook ni."],"@noref":["Remove","Buang video contoh ni."],"#sc-cal":["Add to calendar","Masukkan script ni dalam kalendar kat Plan. Kau pilih tarikh dia."],"#sc-save":["Save","Simpan script ni kat halaman ni je. Tak masuk kalendar."],"#sc-copy":["Copy","Salin script."],"#sc-doc":["Create Google Doc","Masukkan script ni dalam Google Doc baru. Tak guna token Claude."],"#k-doc":["Create Google Doc","Masukkan semua script dalam satu Google Doc baru. Tak guna token Claude."],"#k-dl":["Open Google Doc","Buka Google Doc untuk kalendar ni. Apa yang kau edit kat Doc tak masuk balik ke studio."],"#sc-fg":["Fix it","Claude betulkan script ikut arahan yang kau taip."],"@os":["Open","Buka semula script ni."],"@rm":["Delete / Remove","Buang dari simpanan. Kena tekan dua kali."],
+"#sc-pick":["Choose example video","Pergi pilih video contoh. Boleh sampai 3."],"#sc-cc":["Change CTA only","Tukar ajakan je ikut CTA dalam brief. Ayat lain tak diusik."],"#sc-cd":["Delete CTA","Buang CTA ni dari senarai simpanan."],"#k-cd":["Delete CTA","Buang CTA ni dari senarai simpanan."],"#sc-ua":["Use link","Guna video dari link yang kau tampal."],"#sc-go":["Write hook + script","Claude tulis 5 hook, lepas tu script penuh ikut hook pertama. Kalau pilih Ads, dia tulis headline dan butang Meta sekali."],"@hk":["Use","Tulis semula script guna hook ni."],"@noref":["Remove","Buang video contoh ni."],"#sc-cal":["Add to calendar","Masukkan script ni dalam kalendar kat Plan. Kau pilih tarikh dia."],"#sc-save":["Save","Tukar draf jadi script simpanan. Claude ingat topik dan hook dia supaya tak ulang."],"#sc-copy":["Copy","Salin script."],"#sc-doc":["Create Google Doc","Masukkan script ni dalam Google Doc baru. Tak guna token Claude."],"#k-doc":["Create Google Doc","Masukkan semua script dalam satu Google Doc baru. Tak guna token Claude."],"#k-dl":["Open Google Doc","Buka Google Doc untuk kalendar ni. Apa yang kau edit kat Doc tak masuk balik ke studio."],"#sc-fg":["Fix it","Claude betulkan script ikut arahan yang kau taip."],"@os":["Senarai script","Buka script lama. Draf disimpan sendiri lepas Claude siap tulis."],"@rm":["Delete / Remove","Buang dari simpanan. Kena tekan dua kali."],
 "#co-add":["Create collection","Buat folder baru untuk simpanan kau."],"@co":["Open","Buka koleksi ni."],"@cd":["Delete","Padam koleksi dan semua isinya. Kena tekan dua kali."],"@cx":["Copy as table","Salin semua isi koleksi, boleh tampal dalam Google Sheets."],"@fl":["Butang format","Tunjuk semua video atau hook jenis ni."],
 "#rp-go":["Audit this channel","Claude baca semua video channel ni dan terangkan apa yang menang, apa yang kalah."],"#ty-go":["Ask","Hantar soalan kau."],"@sug":["Soalan siap","Tekan untuk terus tanya soalan tu."],
 "#s-req":["Request strategy","Minta Claude susun strategi untuk bisnes ni."],"@bk":["Video","Tunjuk video dalam bucket ni."],"@ff":["Petak format","Tunjuk video untuk gabungan struktur dan visual ni."],
@@ -384,36 +428,35 @@ const TIP={
 "#ds-go":["Create and save","Buat koleksi baru dan terus simpan ke situ."],"@sc":["Nama koleksi","Simpan ke koleksi ni."],"#dq-go":["Send","Hantar arahan dan semua giliran ke Claude."],"@qd":["Remove","Buang dari giliran."],"@mu":["Butang langkah","Bawa kau ke halaman untuk langkah tu. Yang oren tu langkah kau sekarang."]};
 for(const k of["hg","sc","rp","ty","kl"])TIP[`#${k}-x`]=["Stop","Hentikan Claude yang tengah menulis."];
 const HOW={ads:["Tengok yang paling lama jalan atau paling banyak versi dulu.","Tekan + Pick pada 3 hingga 8 ads, dari mana-mana niche pun boleh.","Tekan Write ads from picks kat bawah skrin.","Nak ikut satu ads je? Tekan kad dia, lepas tu Write hook + script."],mula:["Ikut langkah yang ada butang oren.","Tekan butang tu, buat kerja dia, lepas tu balik ke Start."],video:["Longgarkan tapisan sampai nampak video 2x ke atas.","Tekan + Pick pada 5 hingga 12 video.","Tekan Build calendar kat bawah skrin."],channel:["Tengok channel mana selalu kena 2x.","Tekan Report untuk tengok kenapa.","Jumpa channel baru? Tekan Track."],koleksi:["Buka satu koleksi.","Tekan Use pada hook untuk jadikan script."],
-kalendar:["Pilih contoh: video paling naik, atau yang kau Pick.","Pilih berapa hari, tekan Build calendar. Setiap kali build jadi kalendar baru, tukar kat Kalendar yang dibuka.","Buka satu hari dan baca hook dia.","Kalau okay, tekan Write all scripts. Lepas siap, Google Doc dibuat sekali.","Tak suka? Tick yang tu, tekan Rewrite selected.","Dah post dan perform? Tick, tekan Mark as winner, lepas tu Make more like this."],memori:["Tanda mana yang perform.","Tekan Make more like this untuk buat topik lain guna format sama."],strategi:["Tengok mana sesak, mana kosong.","Guna bucket untuk pilih topik."],script:["Pilih video contoh, atau tulis je apa kau nak cakap.","Pilih Organic atau Ads, dan CTA mana nak pakai. CTA yang kau tulis sendiri akan disimpan untuk lain kali.","Tekan Write hook + script.","Pilih hook lain kalau yang pertama tak kena.","Taip apa nak ubah, tekan Fix it."],hook:["Tulis topik, tekan Write 10 hooks.","Atau cari hook yang dah naik, tekan Adapt hook."],
+kalendar:["Pilih contoh: video paling naik, atau yang kau Pick.","Pilih berapa hari, tekan Build calendar. Setiap kali build jadi kalendar baru, tukar kat Kalendar yang dibuka.","Buka satu hari dan baca hook dia.","Kalau okay, tekan Write all scripts. Lepas siap, Google Doc dibuat sekali.","Tak suka? Tick yang tu, tekan Rewrite selected.","Dah post dan perform? Tick, tekan Mark as winner, lepas tu Make more like this."],memori:["Tanda mana yang perform.","Tekan Make more like this untuk buat topik lain guna format sama."],strategi:["Tengok mana sesak, mana kosong.","Guna bucket untuk pilih topik."],script:["Pilih video contoh, atau tulis je apa kau nak cakap.","Pilih Organic atau Ads, dan CTA mana nak pakai. CTA yang kau tulis sendiri akan disimpan untuk lain kali.","Tekan Write hook + script.","Tengok semakan. Yang belum lulus, tekan Fix these.","Pilih hook lain kalau yang pertama tak kena, atau taip apa nak ubah dan tekan Fix it.","Dah puas hati? Tekan Save atau Add to calendar."],hook:["Tulis topik, tekan Write 10 hooks.","Atau cari hook yang dah naik, tekan Adapt hook."],
 report:["Pilih channel.","Tekan Audit this channel."],dashboard:["Tengok hook dan format mana paling naik.","Tekan mana-mana video untuk buka."],tanya:["Taip soalan, atau tekan soalan siap.","Boleh tanya sambungan lepas dia jawab."],urus:["Tekan Add niche, atau Open pada niche yang dah ada.","Niche baru: tunggu anggaran kos dalam chat, jawab ok, baru data ditarik.","Pilih atau betulkan bisnes.","Tekan Go to Start."]};
 const tipK=e=>{if(e.id&&TIP["#"+e.id])return "#"+e.id;if(e.closest("nav"))return "/"+e.hash?.slice(1);for(const k in e.dataset)if(TIP["@"+k])return "@"+k;return""};
 const dls=ks=>`<dl>${ks.filter(k=>TIP[k]).map(k=>`<dt>${esc(TIP[k][0])}</dt><dd>${esc(TIP[k][1])}</dd>`).join("")}</dl>`,lgd=ks=>`<details class="lg"><summary>Apa fungsi butang ni?</summary>${dls(ks)}</details>`;
 $("#dk-lg").innerHTML=lgd(["#dk-go","#dk-un","#dk-more","#dk-save","#dk-copy","#dk-ok","#dk-del"]);
-let gOn=innerWidth>=1100,gH="",gT;try{const x=localStorage.getItem("gs-guide");if(x&&innerWidth>=1100)gOn=x==="1"}catch(_){}
+let gOn=false,gH="",gT;try{gOn=innerWidth>=1300&&localStorage.getItem("gs-guide2")==="1"}catch(_){}
 function rGuide(){const v=VIEWS.find(x=>!$("#v-"+x).hidden),on=gOn&&!!v,e=$("#guide");e.hidden=!on;$("#lay").classList.toggle("gd",on);$("#gd-btn").setAttribute("aria-expanded",on);$("#gd-btn").setAttribute("aria-pressed",on);if(!on)return;
   const ks=[...new Set([...$$(`#v-${v} button,#v-${v} #k-dl`)].filter(b=>b.checkVisibility?.({contentVisibilityAuto:true})??b.offsetParent).map(tipK).filter(Boolean))],h=`<div class="row sp"><h3 style="margin:0">Cara guna</h3><button type="button" class="txt" id="gd-x">Close</button></div><ol class="mt" style="margin-top:12px">${(HOW[v]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${ks.length?`<h3>Fungsi butang</h3>${dls(ks)}`:""}`;if(h!==gH)e.innerHTML=gH=h}
-const gSet=x=>{gOn=x;gH="";try{localStorage.setItem("gs-guide",x?"1":"0")}catch(_){}rGuide()};
+const gSet=x=>{gOn=x;gH="";try{localStorage.setItem("gs-guide2",x?"1":"0")}catch(_){}rGuide()};
 $("#gd-btn").onclick=()=>gSet(!gOn);$("#guide").onclick=e=>{if(e.target.id==="gd-x"){gSet(false);$("#gd-btn").focus()}};
-document.addEventListener("click",e=>{if(gOn&&innerWidth<1100&&!e.target.closest("#guide,#gd-btn"))gSet(false)});
+document.addEventListener("click",e=>{if(gOn&&innerWidth<1300&&!e.target.closest("#guide,#gd-btn"))gSet(false)});
 new MutationObserver(()=>{clearTimeout(gT);gT=setTimeout(rGuide,150)}).observe($("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
-new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",$("header").offsetHeight+"px")).observe($("header"));
 let tpT,tpE=null;const tipOff=()=>{clearTimeout(tpT);if(tpE){tpE.removeAttribute("aria-describedby");tpE=null;try{$("#tip").hidePopover()}catch(_){}}};
 function tipOn(b){const k=tipK(b);tipOff();if(!TIP[k])return;tpT=setTimeout(()=>{if(!b.isConnected||!b.offsetParent)return;const t=$("#tip");t.textContent=TIP[k][1];tpE=b;b.setAttribute("aria-describedby","tip");try{t.showPopover()}catch(_){return}
   const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";t.style.top=(r.bottom+h+12<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+"px"},300)}
 const tB=e=>e.target.closest?.("button,nav a,a[data-orig],#k-dl");
 document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const b=tB(e);if(!b)tipOff();else if(b!==tpE&&!b.contains(e.relatedTarget)&&b.dataset.v===undefined)tipOn(b)});
 document.addEventListener("focusin",e=>{const b=tB(e);if(b?.matches(":focus-visible"))tipOn(b);else tipOff()});
-document.addEventListener("pointerdown",tipOff);addEventListener("scroll",tipOff,true);addEventListener("keydown",e=>{if(e.key==="Escape"){tipOff();if(gOn&&innerWidth<1100&&!document.querySelector("dialog[open]"))gSet(false)}});
-matchMedia("(max-width:1099px)").onchange=e=>{if(e.matches&&gOn){gOn=false;gH="";rGuide()}};
+document.addEventListener("pointerdown",tipOff);addEventListener("scroll",tipOff,true);addEventListener("keydown",e=>{if(e.key==="Escape"){tipOff();if(gOn&&innerWidth<1300&&!document.querySelector("dialog[open]"))gSet(false)}});
+matchMedia("(max-width:1299px)").onchange=e=>{if(e.matches&&gOn){gOn=false;gH="";rGuide()}};
 const unPick=async l=>{const p={...picks};for(const i of l)delete p[pkK(i)];if(!await put("c/"+bid(),p))return false;picks=p;kOut.clear();for(const y of $$("[data-pick]"))if(!p[pkK(y.dataset.pick)]){y.setAttribute("aria-pressed",false);y.textContent="+ Pick"}if($("#f-p").checked)rFeed();if($("#ad-p").checked)rAds();rKset();rMula();return true};
 for(const[id,t]of[["#pb-x","v"],["#ab-x","a"]])$(id).onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Clear for sure?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear picks"},5000);return}if(await unPick(Object.keys(picks).filter(k=>k[0]===t).map(pkI)))toast("Semua pick dah dikosongkan")};
-$("#ab-go").onclick=()=>{if(noAds()){toast(`Profil ${bName()} tulis tiada ads. Tukar bisnes kat atas dulu.`);return}$("#k-src").value="ads";kSrc();location.hash="kalendar"};
-$("#pb-go").onclick=()=>{$("#k-src").value="pick";kSrc();location.hash="kalendar"};
+$("#ab-go").onclick=()=>{if(noAds()){toast(`Profil ${bName()} tulis tiada ads. Tukar bisnes kat menu dulu.`);return}$("#k-src").value="ads";kSrc();fold("k",false);location.hash="kalendar"};
+$("#pb-go").onclick=()=>{$("#k-src").value="pick";kSrc();fold("k",false);location.hash="kalendar"};
 
 /* ---------- start: the six steps, with live state ---------- */
 const nPick=(t="v")=>Object.keys(picks).filter(k=>k[0]===t&&picks[k]).length,isDraf=()=>!!B&&["brand","avatar","lane"].some(k=>/^\[DRAF/i.test(B[k]||""));
-function rMula(){rNic();const it=cal?.items||[],sc=it.filter(x=>x.script).length,dn=it.filter(x=>x.done).length,n=nPick(),o=ownV().length;$("#pbar").hidden=!n;{const m=nPick("a");$("#abar").hidden=!m;$("#ab-n").textContent=`${m} ads dah di-pick${m<3?". Elok ada 3 hingga 8":""}`}$("#pb-n").textContent=`${n} video dah di-pick${n<5?". Elok ada 5 hingga 12":""}`;
-  $("#m-who").textContent=`${nLabel()} untuk ${bName()}. Tukar kat atas bila-bila masa.`.replace(/^./,c=>c.toUpperCase());
+function rMula(){rCt();rNic();const it=cal?.items||[],sc=it.filter(x=>x.script).length,dn=it.filter(x=>x.done).length,n=nPick(),o=ownV().length;$("#pbar").hidden=!n;{const m=nPick("a");$("#abar").hidden=!m;$("#ab-n").textContent=`${m} ads dah di-pick${m<3?". Elok ada 3 hingga 8":""}`}$("#pb-n").textContent=`${n} video dah di-pick${n<5?". Elok ada 5 hingga 12":""}`;
+  $("#m-who").textContent=`${nLabel()} untuk ${bName()}. Tukar kat menu bila-bila masa.`.replace(/^./,c=>c.toUpperCase());
   const L=[
    [slug!=="*"&&V.length>0,"Pilih niche",slug==="*"?"Kau tengah buka semua niche sekali. Pilih satu dulu.":`${nLabel()}, ${num(V.length)} video dah ada.`,"nic","Change niche"],
    [!!B&&!isDraf(),isDraf()?"Betulkan profil bisnes":"Pilih bisnes",!B?"Belum ada profil bisnes. Claude perlu tahu siapa kau dan siapa penonton kau.":isDraf()?`Profil ${B.name} masih draf yang Claude teka. Betulkan dan simpan, supaya script bunyi macam kau.`:`${B.name} dah dipilih.`,!B||isDraf()?"biz":"nic",!B?"Add business":isDraf()?"Fix profile":"Change business"],
@@ -432,7 +475,7 @@ function rNic(){const q=inbox.find(i=>NRE.test(i.label||"")),wt=q&&!["siap","gag
    [!!B&&!isDraf(),"Pilih bisnes",!B?"Siapa yang akan guna content ni? Script ditulis ikut profil bisnes tu.":isDraf()?`${B.name} dipilih, tapi profil dia masih draf. Betulkan supaya script bunyi macam kau.`:`${B.name} dipilih. Script ditulis ikut profil dia.`,"biz",!B?"Add business":isDraf()?"Fix profile":"Edit"],
    [false,"Terus ke Start","Start tunjuk langkah seterusnya: cari video, susun kalendar, tulis script.","go","Go to Start"]];
   const nx=wt&&ok?3:L.findIndex(x=>!x[0]);$("#n-st").innerHTML=L.map((x,i)=>`<div class="st ${x[0]?"ok":i===nx?"nx":""}"><b>${i+1}</b><div><h3>${x[1]}${x[0]?' <span class="tag">Siap</span>':""}</h3><p>${esc(x[2])}</p></div>${x[4]?`<button type="button" class="${i===nx?"pri":""}" data-mu="${x[3]}"${x[3]==="go"&&!ok?" disabled":""}>${x[4]}</button>`:""}</div>`).join("")}
-const MU={biz:()=>openB(B),nic:()=>{location.hash="urus"},nn:()=>$("#dn").showModal(),st:()=>$("#ask-btn").click(),go:()=>{saw();location.hash="mula"},video:()=>{location.hash="video"},kal:()=>{if(!cal?.items?.length&&nPick()>=5){$("#k-src").value="pick";rKset()}location.hash="kalendar"},rep:()=>{$("#rp-h").value=own();rRep();loadAudit();location.hash="report"},own:()=>{if(!B?.own){toast("Isi username channel kau dulu dalam profil");openB(B);return}openQ(`Tarik channel aku @${B.own} (bisnes ${B.name}) dan bandingkan dengan niche ${nLabel()}. Cakap apa yang patut aku buat lebih dan buat kurang.`)}};
+const MU={biz:()=>openB(B),nic:()=>{location.hash="urus"},nn:()=>$("#dn").showModal(),st:()=>$("#ask-btn").click(),go:()=>{saw();location.hash="mula"},video:()=>{location.hash="video"},kal:()=>{if(!cal?.items?.length&&nPick()>=5){$("#k-src").value="pick";kSrc()}location.hash="kalendar"},rep:()=>{$("#rp-h").value=own();rRep();loadAudit();location.hash="report"},own:()=>{if(!B?.own){toast("Isi username channel kau dulu dalam profil");openB(B);return}openQ(`Tarik channel aku @${B.own} (bisnes ${B.name}) dan bandingkan dengan niche ${nLabel()}. Cakap apa yang patut aku buat lebih dan buat kurang.`)}};
 
 /* ---------- dashboard ---------- */
 const ownV=()=>V.filter(isOwn).sort((a,b)=>a.d<b.d?-1:1);
@@ -562,12 +605,47 @@ $("#hg-go").onclick=async()=>{const t=$("#hg-t").value.trim();if(!t&&!hgRef){toa
     const L=(Array.isArray(r)?r:[]).filter(x=>x&&x.hook);$("#hg-out").innerHTML=`<h2>Hook baru</h2>${L.map(x=>`<div class="ln"><div>${esc(x.hook)}<br><small>Teks skrin: ${esc(x.text)}. ${esc(x.type)}: ${esc(x.why)}</small></div><div class="row"><button type="button" data-use="${esc(x.hook)}">Use</button><button type="button" data-save="hook:${esc(x.hook)}">Save</button></div></div>`).join("")||'<p class="empty">Takde hasil. Cuba lagi.</p>'}<div class="mt"></div>`}
   catch(e){$("#hg-out").innerHTML=e.code==="cancelled"?"":`<p class="empty">${esc(why(e))}</p>`}finally{busy("hg",false)}};
 
+/* ---------- script on screen: read into parts, shown as a page, checked by code (no tokens) ---------- */
+const PT={HOOK:"Hook","TEKS SKRIN":"Teks skrin",SCRIPT:"Script",TUTUP:"Tutup",CAPTION:"Caption",HEADLINE:"Headline ads",BUTANG:"Butang ads","RISIKO META":"Risiko Meta"};
+const parts=t=>{const o={};let k="";for(const l of String(t||"").split("\n")){const m=/^\s*(HOOK|TEKS SKRIN|SCRIPT|TUTUP|CAPTION|HEADLINE|BUTANG|RISIKO META)\b[ :]*(?:\([^)]*\))?\s*$/.exec(l);if(m){k=m[1];o[k]??="";continue}if(k)o[k]+=l+"\n"}for(const i in o)o[i]=o[i].trim();return o};
+const tdE=t=>{let h="",i=0;for(const m of t.matchAll(TODO)){h+=esc(t.slice(i,m.index))+`<mark>${esc(m[0])}</mark>`;i=m.index+m[0].length}return h+esc(t.slice(i))};
+const JJ=/(?<!\b(?:tak|tidak|bukan|jangan|tiada|takde)\s)\b(?:dijamin|jamin|jaminan|pasti|confirm|guarantee[d]?)\b[^.!?\n]{0,25}\b(?:untung|profit|menang|kaya|sembuh|kurus)|win ?rate\s*\d|cepat kaya|\d+\s?%[^.!?\n]{0,20}\b(?:untung|profit)/i;
+function chk(t,o={}){const p=parts(t),say=((p.SCRIPT||"")+"\n"+(p.TUTUP||"")).replace(/\[[^\]]*\]/g," "),n=(say.match(/[\p{L}\p{N}][^\s]*/gu)||[]).length,sec=Math.round(n/2.5),mx=parseInt(o.len)||0,h=(p.HOOK||"").split("\n")[0].trim(),hn=h.split(/\s+/).filter(Boolean).length,ka=kaku(t),nm=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim(),td=String(t).match(TODO)||[],jj=JJ.exec(B?.disclaimer?t.replace(B.disclaimer,""):t);
+  if(!p.SCRIPT)return[];const L=[
+   [hn>0&&hn<=22,"Hook ringkas",hn?`${hn} perkataan`:"tiada hook","Pendekkan hook, bawah 22 perkataan."],
+   [!ka.length,"Bunyi orang bercakap",ka[0]||"takde ayat kaku yang dikesan",`Baiki yang ni: ${ka.join("; ")}`],
+   [!mx||sec<=mx*1.3&&sec>=mx*.6,"Panjang",`kira-kira ${sec} saat${mx?`, brief ${mx} saat`:""}`,sec>mx?`Pendekkan jadi ${mx} saat. Buang isi, jangan patahkan ayat.`:`Panjangkan jadi ${mx} saat dengan satu contoh harian.`],
+   [!!p.TUTUP,"Ada CTA",p.TUTUP?"ada ajakan kat hujung":"tiada bahagian Tutup","Tambah bahagian TUTUP dengan CTA."],
+   [!h||!mem.some(m=>m.id!==o.id&&nm(m.h)===nm(h)&&!(o.txt&&m.s===t)),"Hook baru","dibandingkan dengan script lama","Tukar hook, yang ni dah pernah guna."],
+   [!jj,"Takde janji hasil",jj?`"${jj[0].trim()}"`:"takde ayat janji untung atau hasil yang dikesan",`Buang ayat janji ni: "${jj?.[0]||""}"`],
+   [!td.length,"Takde tempat kosong",td.length?`${td.length} tempat kau kena isi sendiri`:"semua dah diisi",""]];
+  if(B?.disclaimer)L.push([t.includes(B.disclaimer),"Disclaimer",t.includes(B.disclaimer)?"ada dalam caption":"tak ada dalam caption",""]);
+  if(o.ad){const hl=(p.HEADLINE||"").length;L.push([hl>0&&hl<=40,"Headline ads",hl?`${hl} huruf, had 40`:"tiada","Tulis HEADLINE bawah 40 huruf."])}return L}
+const chH=(L,fix)=>{const b=L.filter(x=>!x[0]),f=b.map(x=>x[3]).filter(Boolean);return `<div class="row sp"><b>${b.length?`${L.length-b.length} daripada ${L.length} lulus`:`Semua ${L.length} semakan lulus`}</b>${fix&&f.length?`<button type="button" data-cf="${esc(f.join(" "))}">Fix these</button>`:""}</div><ul class="ck8">${L.map(x=>`<li class="${x[0]?"":"no"}">${esc(x[1])}<small>${esc(x[2])}</small></li>`).join("")}</ul><small>Semakan automatik. Tetap baca kuat sekali sebelum rakam.</small>`};
+const chT=x=>{const L=chk(x.script,{ad:x.ad,len:cal?.len,id:x.id}),b=L.filter(y=>!y[0]);return b.length?`<span class="tag" title="${esc(b.map(y=>y[1]+": "+y[2]).join(". "))}">${b.length} perlu semak</span>`:""};
+const dkC=()=>{const x=cal?.items[kOpen],t=$("#dk-s").value,L=x?chk(t,{ad:x.ad,len:cal.len,id:x.id}):[];$("#dk-c").hidden=!L.length;$("#dk-c").innerHTML=L.length?chH(L):""};
+$("#dk-s").addEventListener("input",dkC);
+let scLive=false,scId="",scLen="";
+function rOut(){const t=$("#sc-out").textContent,p=parts(t),on=!scLive&&!$("#sc-act").hidden&&!!p.SCRIPT,cu=x=>x.split("\n").map(l=>/^\s*\[(?!ISI|SAHKAN)[^\]]*\]\s*$/.test(l)?`</p><p class="cue">${tdE(l.trim().slice(1,-1))}</p><p>`:tdE(l)+"\n").join("");
+  $("#sc-view").hidden=$("#sc-chk").hidden=!on;$("#sc-out").hidden=on;$("#sc-fd").hidden=$("#sc-act").hidden;if(!on)return;
+  const b=(p.SCRIPT.startsWith(p.HOOK||"\0")?p.SCRIPT.slice(p.HOOK.length):p.SCRIPT).trim();
+  $("#sc-view").innerHTML=`<div class="sv"><div><small>Hook</small><p class="hk">${tdE(p.HOOK||"")}</p>${p["TEKS SKRIN"]?`<p class="cue">TEKS: ${tdE(p["TEKS SKRIN"])}</p>`:""}<p>${cu(b)}</p>${p.TUTUP?`<small>Tutup</small><p>${cu(p.TUTUP)}</p>`:""}</div><aside>${["CAPTION","HEADLINE","BUTANG","RISIKO META"].filter(k=>p[k]).map(k=>`<div><small>${PT[k]}</small><p>${tdE(p[k])}</p></div>`).join("")}</aside></div>`.replace(/<p>\s*<\/p>/g,"");
+  $("#sc-chk").innerHTML=chH(chk(t,{ad:scM.ad,len:scLen,id:scId,txt:true}),true);const d=saved.find(x=>x.id===scId);$("#sc-save").textContent=d&&!d.draft?"Saved":"Save";$("#sc-save").disabled=!!d&&!d.draft;$("#sc-un").hidden=!d?.prev;$("#sc-del").hidden=!d;delete $("#sc-del").dataset.sure;$("#sc-del").textContent="Delete"}
+/* every finished script is kept as a draft at once; Save turns the draft into a kept script that Claude remembers */
+const svT=t=>cut((/^HOOK\s*\n(.+)/m.exec(t)||[])[1]||t,90)||"Script";
+async function svDraft(t,m,k0,isNew){if(!db||!k0||k0==="none")return;const o=isNew?null:saved.find(x=>x.id===scId);if(!o)scId=uid();const i=scId,d={biz:k0,kind:"script",text:t,...m.ad?{ad:m.ad}:{},...m.cta?{cta:m.cta}:{},title:svT(t),col:o?.col||"",at:Date.now(),len:scLen,...(!o||o.draft?{draft:true}:{}),...(o?{prev:o.text}:{})};if(await put("sv/"+i,d)){saved=[{...d,id:i},...saved.filter(x=>x.id!==i)];rScripts();rCt();if(scId===i)rOut()}}
+function newS(){if(scLive)return false;scId="";scO=false;scR=null;turns=[];hks=null;scM={ad:null,cta:""};$("#sc-out").textContent=scP;$("#sc-hk").innerHTML="";$("#sc-n").textContent="";$("#sc-act").hidden=$("#sc-fix").hidden=true;rOut();rScripts();fold("sc",false);return true}
+const scP=$("#sc-out").textContent;
+$("#ns-btn").onclick=()=>{if($("#sc-go").disabled){toast("Tunggu script ni siap dulu");location.hash="script";return}refs=[];rRefs();$("#sc-t").value=$("#sc-h").value="";newS();segs();location.hash="script";menu(false)};
+$("#sc-un").onclick=async()=>{const o=saved.find(x=>x.id===scId);if(!o?.prev)return;const{id,prev,...d}=o,n={...d,text:prev,title:svT(prev),at:Date.now()};if(await put("sv/"+id,n)){saved=saved.map(x=>x.id===id?{...n,id}:x);$("#sc-out").textContent=prev;turns=[{role:"assistant",content:prev}];rScripts();rOut();toast("Dah balik ke versi sebelum tu")}};
+$("#sc-del").onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Delete for sure?";return}const i=scId;if(await del("sv/"+i)){saved=saved.filter(x=>x.id!==i);newS();rCt();toast("Script dibuang")}};
+
 /* ---------- script writer ---------- */
 let turns=[];
 const RMAX=3,perf=v=>v.ad!=null?`ads dah jalan ${v.ad} hari`:`outlier ${ox(v.o)}`;
 function rRefs(){$("#sc-ref").innerHTML=refs.length?`<small>Video contoh (${refs.length}/${RMAX}), hasil untuk ${esc(bName())}</small>`+refs.map((x,i)=>`<div class="rf"><div>${esc(x.hook||x.v.t.slice(0,110)||"(tiada caption)")}<br><small>@${esc(x.v.h)}, ${perf(x.v)}, ${esc(nName(x.v.n))}. ${x.tx?"Ada transkrip":"Caption sahaja, ikutan kurang tepat"}</small></div><button type="button" class="txt" data-noref="${i}">Remove</button></div>`).join(""):""}
 function addRef(id){const ad=id.startsWith("ad:")?aby[id.slice(3)]:null,v=ad?{i:id,h:ad.h,n:ad.n0,l:ad.l||0,t:ad.t,ad:adD(ad)}:by[id];if(!v){toast("Video ni dari niche lain. Pilih Semua niche dulu.");return false}
-  if(!adding)refs=[];adding=false;if(!refs.some(x=>x.v.i===id)){if(refs.length>=RMAX){toast("Maksimum 3 contoh. Buang satu dulu.");return true}refs.push(ad?{v,a:ad.a||{},tx:ad.x||"",hook:adH(ad)}:{v,a:A[id]||{},tx:T[id]?.t||"",hook:hookOf(v)})}if(ad){$("#sc-k").value="ads";rKind()}$("#sc-hk").innerHTML="";$("#sc-h").value="";rRefs();return true}
+  if(!adding)refs=[];adding=false;if(!refs.some(x=>x.v.i===id)){if(refs.length>=RMAX){toast("Maksimum 3 contoh. Buang satu dulu.");return true}refs.push(ad?{v,a:ad.a||{},tx:ad.x||"",hook:adH(ad)}:{v,a:A[id]||{},tx:T[id]?.t||"",hook:hookOf(v)})}if(ad){$("#sc-k").value="ads";rKind()}$("#sc-hk").innerHTML="";$("#sc-h").value="";rRefs();segs();fold("sc",false);return true}
 $("#sc-pick").onclick=()=>{adding=refs.length>0;toast("Tekan satu video, lepas tu tekan Write hook + script");location.hash="video"};
 $("#sc-ua").onclick=()=>{const u=$("#sc-u").value.trim();if(!/^https:\/\/\S+$/.test(u)){toast("Tampal link penuh yang bermula https://");return}const id=(u.match(/\/(?:video|photo|reel|reels|p)\/([\w-]+)/)||[])[1];$("#sc-u").value="";
   if(id&&by[id]){adding=refs.length>0;addRef(id);return}openQ(`Buat hook + script ikut video ni: ${u}\nUntuk bisnes: ${bName()}\nApa aku nak cakap: ${$("#sc-t").value.trim()||"ikut idea video tu"}\nPanjang: ${$("#sc-l").value}`)};
@@ -620,28 +698,28 @@ const ctaU=p=>{const v=$(`#${p}-cs`).value;$(`#${p}-cw`).hidden=!v;$(`#${p}-ct`)
 function rCta(){const c=cut(B?.cta,60);for(const p of["sc","k"]){const e=$(`#${p}-cs`),o=ctaV(p);e.innerHTML=opt("",c?`Ikut profil: ${c}`:"Claude pilih yang sesuai")+ctaL.map((x,i)=>opt("="+i,cut(x,70))).join("")+opt("+","Tulis CTA sendiri…");const i=ctaL.indexOf(o);e.value=i>=0?"="+i:o?"+":"";if(o&&i<0)$(`#${p}-ct`).value=o;ctaU(p)}}
 function ctaKeep(t,p="sc"){if(!t)return;const l=$(`#${p}-cs`).value==="+"?ctaS($(`#${p}-ct`).value):[],n=[...new Set([...(l.includes(t)?l:[t]),...ctaL])].slice(0,12);if(n.length===ctaL.length&&n.every(x=>ctaL.includes(x)))return;ctaL=n;put("cta/"+bid(),{l:ctaL});rCta()}
 for(const p of["sc","k"]){$(`#${p}-cs`).onchange=()=>{ctaU(p);if($(`#${p}-cs`).value==="+")$(`#${p}-ct`).focus()};$(`#${p}-cd`).onclick=async()=>{const t=ctaV(p),l=ctaL.filter(x=>x!==t);if(await put("cta/"+bid(),{l})){$(`#${p}-cs`).value="";ctaL=l;rCta();toast("CTA dibuang dari senarai")}}}
-function rKind(){const n=noAds(),e=$("#sc-k");e.options[1].disabled=n;if(n)e.value="";$("#sc-ad").hidden=e.value!=="ads";$("#sc-kn").hidden=!n;$("#sc-kn").textContent=n?`Profil ${bName()} tulis tiada ads, jadi pilihan Ads ditutup untuk bisnes ni.`:""}
-$("#sc-k").onchange=rKind;
+function rKind(){const n=noAds(),e=$("#sc-k");e.options[1].disabled=n;if(n)e.value="";$("#sc-ad").hidden=e.value!=="ads";segs();$("#sc-kn").hidden=!n;$("#sc-kn").textContent=n?`Profil ${bName()} tulis tiada ads, jadi pilihan Ads ditutup untuk bisnes ni.`:""}
+$("#sc-k").onchange=()=>{rKind();segs()};
 function writeS(hook,text){turns=[];$("#sc-n").textContent="";const m=scF();return runS([hook,text],scriptP(hook,text,{...m,s:$("#sc-s").value,t:$("#sc-t").value.trim(),refs,corak:hks?.corak,baiki:hks?.baiki,f:$("#sc-f").value,l:$("#sc-l").value}),m)}
-async function runS(hk,msg,m){const s=need();if(!s)return;ctl.sc=new AbortController();busy("sc",true);$("#sc-fg").disabled=true;const old=turns,k0=bid(),r0=refs[0]||null;turns=[{role:"user",content:msg}];const o=$("#sc-out");o.textContent="Claude sedang tulis…";
-  try{const{text:t0,truncated}=await s(turns,{signal:ctl.sc.signal,cache:false,modelTier:"complex",onText:({text})=>{o.textContent=text}});if(!truncated&&kaku(t0).length)$("#sc-n").textContent="Claude kemaskan baris yang masih kaku…";const[text]=truncated?[t0]:await poles([t0],ctl.sc.signal);const full=hk?asm(...hk,text):addD(text.trim());o.textContent=full;turns=[{role:"assistant",content:full}];if(hk){scR=r0;scO=false}scM=m;if(k0===bid())ctaKeep(m.cta);scB=k0;$("#sc-act").hidden=$("#sc-fix").hidden=false;$("#sc-n").textContent=truncated?"Script terpotong. Minta versi lebih pendek.":""}
-  catch(e){turns=old;o.textContent=e.text||(old.length?old[old.length-1].content:"");if(e.code!=="cancelled")$("#sc-n").textContent=why(e)}finally{busy("sc",false);$("#sc-fg").disabled=false}}
+async function runS(hk,msg,m){const s=need();if(!s)return;ctl.sc=new AbortController();busy("sc",true);scLive=true;if(hk)scLen=$("#sc-l").value;$("#sc-act").hidden=true;fold("sc",true);rOut();$("#sc-fg").disabled=true;const old=turns,k0=bid(),r0=refs[0]||null;turns=[{role:"user",content:msg}];const o=$("#sc-out");o.textContent="Claude sedang tulis…";
+  try{const{text:t0,truncated}=await s(turns,{signal:ctl.sc.signal,cache:false,modelTier:"complex",onText:({text})=>{o.textContent=text}});if(!truncated&&kaku(t0).length)$("#sc-n").textContent="Claude kemaskan baris yang masih kaku…";const[text]=truncated?[t0]:await poles([t0],ctl.sc.signal);const full=hk?asm(...hk,text):addD(text.trim());o.textContent=full;turns=[{role:"assistant",content:full}];if(hk){scR=r0;scO=false}scM=m;if(k0===bid())ctaKeep(m.cta);scB=k0;$("#sc-act").hidden=$("#sc-fix").hidden=false;$("#sc-n").textContent=truncated?"Script terpotong. Minta versi lebih pendek.":"";svDraft(full,m,k0,!!hk)}
+  catch(e){turns=old;o.textContent=e.text||(old.length?old[old.length-1].content:"");if(e.code!=="cancelled")$("#sc-n").textContent=why(e);if(!hk&&old.length){o.textContent=old[old.length-1].content;$("#sc-act").hidden=false}}finally{scLive=false;busy("sc",false);$("#sc-fg").disabled=false;rOut()}}
 $("#sc-go").onclick=async()=>{const t=$("#sc-t").value.trim(),h=$("#sc-h").value.trim();if(!t&&!h&&!refs.length){toast("Pilih video contoh, atau tulis apa yang kau nak cakap");return}
   if(h){hks=null;rHks();writeS(h);return}
-  const s=need();if(!s)return;ctl.sc=new AbortController();busy("sc",true);hks=null;$("#sc-n").textContent="";$("#sc-act").hidden=$("#sc-fix").hidden=true;$("#sc-out").textContent="";$("#sc-hk").innerHTML='<p class="empty">Claude sedang tulis 5 hook…</p>';$("#sc-hk").scrollIntoView({block:"nearest"});let ok=false;
+  const s=need();if(!s)return;ctl.sc=new AbortController();busy("sc",true);hks=null;$("#sc-n").textContent="";$("#sc-act").hidden=$("#sc-fix").hidden=true;$("#sc-out").textContent="";scId="";rOut();fold("sc",true);$("#sc-hk").innerHTML='<p class="empty">Claude sedang tulis 5 hook…</p>';$("#sc-hk").scrollIntoView({block:"nearest"});let ok=false;
   try{const r=await s.json(`Tulis 5 hook untuk SATU ${scF().ad?"ads video":"video pendek"}.\n${brief()}\n${memTxt()}Lima hook tu mesti untuk topik yang sama, setiap satu cara berbeza, yang paling kuat di atas. Faham dalam 2 saat, bunyi macam orang bercakap. ${HOOKC}${refs.length?" Nilai video contoh dengan jujur ikut apa yang ada je (kalau transkrip tiada, jangan teka isi dia): apa kelemahan dia, dan macam mana versi kita lebih baik. "+BETTER:""} Balas JSON sahaja: {${refs.length?`"lemah":["2-3 kelemahan video contoh, satu ayat pendek setiap satu"],"baiki":["cara versi kita baiki kelemahan tu, ikut urutan yang sama"],"tanya":["1-2 soalan untuk jurucakap; jawapan dia (cerita atau fakta sebenar) buat script ni lebih kuat dari video asal"],`:""}"corak":"${refs.length?"satu dua ayat: apa yang buat video contoh jalan, dan macam mana kita pinjam":"satu ayat: sudut yang kau pilih dan sebabnya"}","hooks":[{"hook":"ayat bercakap","text":"teks skrin, maksimum 7 perkataan","why":"satu ayat pendek"}]}`,{signal:ctl.sc.signal,cache:false,modelTier:"complex"});
     const l=(Array.isArray(r?.hooks)?r.hooks:[]).filter(x=>x&&x.hook).slice(0,5).map(x=>({hook:String(x.hook),text:String(x.text||""),why:String(x.why||"")}));if(l.length){hks={corak:String(r.corak||""),lemah:lst(r.lemah),baiki:lst(r.baiki),tanya:lst(r.tanya),l};rHks(0);ok=true}else $("#sc-hk").innerHTML='<p class="empty">Takde hasil. Cuba lagi.</p>'}
   catch(e){$("#sc-hk").innerHTML=e.code==="cancelled"?"":`<p class="empty">${esc(why(e))}</p>`}finally{busy("sc",false)}
   if(ok)writeS(hks.l[0].hook,hks.l[0].text)};
 function fixS(t,m){const c=$("#sc-out").textContent;runS(null,`Betulkan script ${m.ad?"ads video":"video pendek"} ni. PERMINTAAN: ${t}\nUbah bahagian yang diminta sahaja, kekalkan format dan tajuk bahagian. Bagi script penuh, tiada penerangan lain, jangan tulis disclaimer.\n${CRAFT}\n${voiceTxt($("#sc-s").value,m.cta)}\n${adP(m.ad)}\nSCRIPT SEKARANG:\n${B?.disclaimer?c.replace(B.disclaimer,"").trim():c}`,m)}
 $("#sc-fg").onclick=()=>{const t=$("#sc-ft").value.trim();if(!t){toast("Tulis apa yang nak dibetulkan");return}$("#sc-ft").value="";fixS(t,scM)};
-$("#sc-cc").onclick=()=>{const c=ctaV("sc")||B?.cta||"";if(!c){toast("Pilih atau tulis CTA dulu");$("#sc-cs").focus();return}fixS(`Tukar CTA sahaja jadi: ${c}. Ubah ayat CTA dalam TUTUP dan CAPTION${scM.ad?", dan BUTANG kalau dah tak padan":""}. Ayat lain kekal sebiji.`,{...scM,cta:ctaV("sc")})};
+$("#sc-cc").onclick=()=>{if($("#v-script .side").classList.contains("fold")){fold("sc",false);$("#sc-cs").focus();toast("Pilih CTA dalam brief, lepas tu tekan Change CTA only sekali lagi");return}const c=ctaV("sc")||B?.cta||"";if(!c){toast("Pilih atau tulis CTA dulu");$("#sc-cs").focus();return}fixS(`Tukar CTA sahaja jadi: ${c}. Ubah ayat CTA dalam TUTUP dan CAPTION${scM.ad?", dan BUTANG kalau dah tak padan":""}. Ayat lain kekal sebiji.`,{...scM,cta:ctaV("sc")})};
 $("#sc-copy").onclick=()=>copy($("#sc-out").textContent);
 /* one script from Write into the calendar in Plan. scR: the example it followed, scB: the business it was written for, scO: opened from the saved list */
 let scR=null,scB="",scO=false;
 const daM=()=>{const d=$("#da-d").value,n=(cal?.items||[]).filter(x=>x.d===d).length;$("#da-m").textContent=n?`Hari tu dah ada ${n} video. Boleh je tambah lagi satu.`:d?"Hari tu masih kosong.":""};
 $("#da-d").oninput=daM;
-$("#sc-cal").onclick=()=>{const t=$("#sc-out").textContent;if(scB&&scB!==bid()){toast("Script ni untuk bisnes lain. Tukar bisnes kat atas dulu.");return}const o=cals.flatMap(c=>c.items).find(x=>x.script===t);if(o){toast(`Script ni dah ada dalam kalendar, ${dlab(o.d)}`);return}
+$("#sc-cal").onclick=()=>{const t=$("#sc-out").textContent;if(scB&&scB!==bid()){toast("Script ni untuk bisnes lain. Tukar bisnes kat menu dulu.");return}const o=cals.flatMap(c=>c.items).find(x=>x.script===t);if(o){toast(`Script ni dah ada dalam kalendar, ${dlab(o.d)}`);return}
   const has=new Set((cal?.items||[]).map(x=>x.d));let d=plus(iso(new Date()),1);while(has.has(d))d=plus(d,1);$("#da-d").value=d;$("#da-k").textContent=cut((/^HOOK\s*\n(.+)/m.exec(t)||[])[1],200);$("#da-c").textContent=cal?`Masuk dalam: ${calN(cal)}. Nak kalendar lain, tukar kat Plan dulu.`:"Belum ada kalendar, jadi kalendar baru dibuat.";daM();$("#da").showModal()};
 $("#da-f").onsubmit=async e=>{e.preventDefault();const t=$("#sc-out").textContent,b=$("#da-go"),d=$("#da-d").value;if(!d||b.disabled)return;b.disabled=true;
   try{const c0=cal;cal||newCal({name:"Dari Write",len:$("#sc-l")?.value||"40 saat",spk:$("#sc-s").value});
@@ -652,9 +730,9 @@ $("#da-f").onsubmit=async e=>{e.preventDefault();const t=$("#sc-out").textConten
     if(await saveCal()){rCal();$("#da").close();toast(`Dah masuk kalendar, ${dlab(d)}`);$("#sc-n").innerHTML=`Dah masuk kalendar, ${esc(dlab(d))}. <a href="#kalendar">Open calendar</a>`}
     else{cal.items=cal.items.filter(y=>y!==x);if(!c0){cals=cals.filter(y=>y!==cal);cal=null}mem=mem.filter(m=>m.id!==x.id);rCal();$("#da-m").textContent="Tak dapat simpan. Cuba lagi."}}
   finally{b.disabled=false}};
-$("#sc-save").onclick=async()=>{const t=$("#sc-out").textContent,id=uid();if(await put("sv/"+id,{biz:bid(),kind:"script",text:t,...mode(scM),title:(t.split("\n").find(l=>l.trim()&&!/^(HOOK|TEKS)/.test(l))||"Script").slice(0,90),col:"",at:Date.now()})){const h=cut((/^HOOK\s*\n(.+)/m.exec(t)||[])[1],200);if(h&&!mem.some(m=>m.h===h)){mem.push({id,t:cut($("#sc-t").value,200),h,c:tutup(t),f:refs.length?"Ikut contoh @"+refs[0].v.h:"",how:"",p:"",note:"",at:Date.now(),s:t.slice(0,2500),...mode(scM)});rMem();saveMem()}toast("Script disimpan")}};
+$("#sc-save").onclick=async()=>{const t=$("#sc-out").textContent,o=saved.find(x=>x.id===scId),id=o?.id||uid(),{id:_,draft,...k}=o||{},d={col:"",...k,biz:o?.biz||scB||bid(),kind:"script",text:t,...mode(scM),title:svT(t),at:Date.now()};if(await put("sv/"+id,d)){scId=id;saved=[{...d,id},...saved.filter(x=>x.id!==id)];const h=cut((/^HOOK\s*\n(.+)/m.exec(t)||[])[1],200);if(h&&!mem.some(m=>m.h===h)){mem.push({id,t:cut($("#sc-t").value,200),h,c:tutup(t),f:refs.length?"Ikut contoh @"+refs[0].v.h:"",how:"",p:"",note:"",at:Date.now(),s:t.slice(0,2500),...mode(scM)});rMem();saveMem()}rScripts();rCt();rOut();toast("Script disimpan")}};
 $("#sc-doc").onclick=async()=>{const b=$("#sc-doc"),t=$("#sc-out").textContent,n=`Script ${bName()}: ${(t.split("\n").find(l=>l.trim()&&!/^(HOOK|TEKS)/.test(l))||"").slice(0,60)}`;b.disabled=true;$("#sc-n").textContent="Membuat Google Doc…";const u=await mkDoc(n,docX(n,[{script:t}]));b.disabled=false;$("#sc-n").innerHTML=u?`Siap. <a href="${esc(u)}" target="_blank" rel="noopener">Buka Google Doc</a>`:""};
-function rScripts(){const l=saved.filter(s=>s.kind==="script"&&s.biz===bid());$("#sc-list").innerHTML=l.map(s=>`<div class="ln"><div>${esc(s.title)}<br><small>${s.ad?"Ads, ":""}${new Date(s.at).toLocaleDateString("ms-MY",{day:"numeric",month:"short"})}</small></div><div class="row"><button type="button" data-os="${esc(s.id)}">Open</button><button type="button" data-rm="${esc(s.id)}">Delete</button></div></div>`).join("")||'<p class="mu">Belum ada script tersimpan.</p>'}
+function rScripts(){const l=saved.filter(s=>s.kind==="script"&&s.biz===bid());$("#sc-list").hidden=!l.length;$("#sc-list").innerHTML=l.map(s=>`<button type="button" data-os="${esc(s.id)}" aria-pressed="${s.id===scId}" title="${esc(s.title)}"><span>${s.draft?"Draf: ":""}${s.ad?"Ads: ":""}${esc(s.title)}</span></button>`).join("");rCt()}
 
 /* ---------- google doc: made by the page itself through the viewer's Drive connector, so it costs no Claude tokens ---------- */
 const TODO=/\[(?:ISI|SAHKAN)[^\]]*\]|SAHKAN DENGAN LABEL/g;
@@ -737,11 +815,11 @@ const why=e=>(jbErr=e,{not_granted:"Kau belum benarkan studio guna Claude. Muat 
 /* an ads set counts ads, a calendar counts days */
 const dL=(c,x)=>c.ads&&x.ad?`Ads ${c.items.filter(y=>y.ad).indexOf(x)+1}`:dlab(x.d);
 const calP=c=>"cal/"+bid()+(c.id==="main"?"":"/k/"+c.id),calN=c=>`${c.name||"Kalendar"}${c.items[0]&&!c.ads?`, ${dlab(c.items[0].d)}`:""} (${c.items.filter(x=>x.script).length}/${c.items.length} script)`;
-const setCur=c=>{cal=c;kOpen=-1;kSel.clear();if(c)try{localStorage.setItem("gs-cal-"+bid(),c.id)}catch(_){}};
+const setCur=c=>{cal=c;kFl="";kOpen=-1;kSel.clear();if(c)try{localStorage.setItem("gs-cal-"+bid(),c.id)}catch(_){}};
 const newCal=o=>{const c={id:uid(),at:Date.now(),niche:slug,len:$("#k-l").value,spk:$("#k-s").value,focus:"",formats:[],items:[],refs:[],...o};cals.unshift(c);setCur(c);return c};
 const inCal=i=>cals.find(c=>c.items.some(x=>x.id===i));
 async function getCals(k){const fx=(id,d)=>({formats:[],items:[],refs:[],...cp(d),id});try{const[a,b]=await Promise.all([db.doc("cal/"+k).get(),db.collection(`cal/${k}/k`).get()]);return[...(a.exists?[fx("main",a.data())]:[]),...b.docs.map(d=>fx(d.id,d.data()))].sort((x,y)=>(y.at||0)-(x.at||0))}catch(e){console.error(e);return null}}
-function rTop(){$("#k-top").hidden=!cals.length;$("#k-c").innerHTML=cals.map(c=>`<option value="${esc(c.id)}"${c===cal?" selected":""}>${esc(calN(c))}</option>`).join("");$("#k-rm").textContent="Delete calendar";delete $("#k-rm").dataset.sure}
+function rTop(){$("#k-top").hidden=$("#k-fd").hidden=!cals.length;if(!cals.length)fold("k",false);$("#k-c").innerHTML=cals.map(c=>`<option value="${esc(c.id)}"${c===cal?" selected":""}>${esc(calN(c))}</option>`).join("");$("#k-rm").textContent="Delete calendar";delete $("#k-rm").dataset.sure}
 const kLock=on=>{for(const i of["#k-c","#k-rn","#k-rm"])$(i).disabled=on};
 const kSt={};let cals=[],cal=null,kOut=new Set(),kOpen=-1,kSel=new Set(),mem=[],memOk=false,dmS=[];
 /* script memory: one row per script {id,t topic,h hook,c closing line,f format,how,p ""|win|lose,note,at,s script (winners only)} */
@@ -759,15 +837,17 @@ const kIs=()=>{const v=$("#k-src").value;return v==="top"?"":v==="ads"?"a":"v"};
 function kSet(){const t=kIs();if(t==="a")return [...new Map([...Object.values(XA),...AD].map(x=>[x.i,x])).values()].filter(x=>picks["a"+x.i]&&!kOut.has("ad:"+x.i)).map(adV).sort((a,b)=>b.nv-a.nv||b.ad-a.ad).slice(0,12);
   const c={},l=(t?[...V,...Object.values(XO).map(x=>x.v).filter(v=>!by[v.i])]:V).filter(v=>!kOut.has(v.i)&&(t?picks["v"+v.i]:!isOwn(v)&&isTr(v)&&(hookOf(v)||T[v.i])&&(v.o||0)>=1.5)).sort((a,b)=>(b.o||0)-(a.o||0));return (t?l:l.filter(v=>(c[v.h]=(c[v.h]||0)+1)<=2)).slice(0,t?20:12)}
 function rKset(){const l=kSet(),t=kIs(),w=t==="a"?"ads":"video",m=t&&V.length?xMiss().length:0,all=t?Object.keys(picks).filter(k=>k[0]===t&&picks[k]&&!kOut.has(pkI(k))&&!xBad.has(pkI(k))).length:0,ns=[...new Set(l.map(v=>v.n))];$("#k-sum").textContent=m?"Tengah ambil contoh dari niche lain…":`${l.length} ${w} contoh${t&&ns.length>1?` dari ${ns.length} niche`:""}${t&&all>l.length&&!m?`, ${t==="a"?"paling banyak versi":"outlier tertinggi"} daripada ${all} pick`:""}${l.length?", tekan untuk tengok":""}`;if(m)findPk().then(ok=>{if(ok)rKset();else $("#k-sum").textContent=`${kSet().length} ${w} contoh. Niche lain tak dapat dibaca, muat semula halaman`});$("#k-refs").innerHTML=l.map(v=>`<div class="rf"><div>${esc(hookOf(v)||v.t.slice(0,90))}<br><small>${v.ad!=null?"":"@"}${esc(v.h)}, ${pfS(v)}${ns.length>1?", "+esc(nName(v.n)):""}${tOf(v)?"":", caption sahaja"}</small></div><button type="button" class="txt" data-kx="${esc(v.i)}">Remove</button></div>`).join("")||`<p class="mu">Belum ada. Pergi Find, ${t==="a"?"Ads":"Videos"}, dan tekan Pick pada ${w} yang kau suka.</p>`}
-function kSrc(){const e=$("#k-src"),o=[...e.options].find(x=>x.value==="ads");o.disabled=noAds();if(o.disabled&&e.value==="ads")e.value="top";const a=e.value==="ads";$("#k-ad").hidden=!a;for(const i of["#k-n","#k-d"])$(i).parentElement.hidden=a;$("#k-ti").textContent=a?"Buat set ads":"Buat kalendar";$("#kl-go").textContent=a?"Build ads set":"Build calendar";rKset()}
+function kSrc(){const e=$("#k-src"),o=[...e.options].find(x=>x.value==="ads");o.disabled=noAds();if(o.disabled&&e.value==="ads")e.value="top";const a=e.value==="ads";$("#k-ad").hidden=!a;for(const i of["#k-n","#k-d"])$(i).parentElement.hidden=a;$("#k-ti").textContent=a?"Buat set ads":"Buat kalendar";segs();$("#kl-go").textContent=a?"Build ads set":"Build calendar";rKset()}
 $("#k-src").onchange=kSrc;
 const pTag=x=>x.p==="win"?'<span class="tag ac">Perform</span>':x.p==="lose"?'<span class="tag">Tak jalan</span>':"";
 const kPick=()=>(cal?.items||[]).filter(x=>kSel.has(x.id));
-function rSel(){const n=kPick().length,t=cal?.items?.length||0;$("#k-allw").hidden=!t;$("#k-sa").checked=!!n&&n===t;$("#k-sa").indeterminate=!!n&&n<t;$("#k-sel").hidden=!n||!!jb&&jb.st<3&&jb.k!=="inbox";$("#ks-n").textContent=`${n} dipilih`;$("#ks-re").textContent=`Rewrite ${n} script${n>1?"s":""}`}
+function rSel(){const n=kPick().length,t=(cal?.items||[]).filter(kVis).length;$("#k-allw").hidden=!t;$("#k-sa").checked=!!n&&n===t;$("#k-sa").indeterminate=!!n&&n<t;$("#k-sel").hidden=!n||!!jb&&jb.st<3&&jb.k!=="inbox";$("#ks-n").textContent=`${n} dipilih`;$("#ks-re").textContent=`Rewrite ${n} script${n>1?"s":""}`}
 function rMem(){const f=$("#mm-f").value,l=mem.filter(m=>!f||m.p===f).reverse();$("#mm-l").innerHTML=l.map(m=>`<div class="ln"><div>${esc(m.h)}<br><small>${esc([m.t,m.f].filter(Boolean).join(". "))}</small>${m.note?`<br><small>Nota: ${esc(m.note)}</small>`:""}${m.p?`<br>${pTag(m)}`:""}</div><div class="row"><button type="button" data-mw="${esc(m.id)}">${m.p==="win"?"Unmark winner":"Mark as winner"}</button><button type="button" data-mm="${esc(m.id)}">Make more like this</button><button type="button" class="txt" data-mx="${esc(m.id)}">Forget</button></div></div>`).join("")||`<p class="empty">${mem.length?"Takde script dalam tapisan ni.":"Belum ada. Setiap script yang ditulis akan masuk sini sendiri."}</p>`}
 $("#mm-f").onchange=rMem;
-function rCal(){syncMem();rMem();rSel();rTop();const c=cal;if(V.length)rMula();$("#k-bar").hidden=!c?.items?.length;$("#k-doc").hidden=!c?.items?.some(x=>x.script);const du=/^https:\/\/docs\.google\.com\//.test(c?.doc||"")?c.doc:"";$("#k-dl").hidden=!du;if(du)$("#k-dl").href=du;$("#k-doc").textContent=du?"New Google Doc":"Create Google Doc";$("#k-fmt").innerHTML=c?.formats?.length?`<h2>Format yang dipakai</h2><div class="grid" style="margin-bottom:28px">${c.formats.map(f=>`<div class="card"><h3 style="margin-top:0">${esc(f.name)}</h3><p>${esc(f.how)}</p><small>${esc(f.why)}${f.from?.length?" Dari "+esc([...new Set(f.from.map(n=>c.refs[n]?.v).filter(Boolean).map(v=>(v.ad!=null?"":"@")+v.h+" "+pfS(v)))].join(", "))+".":""}</small></div>`).join("")}</div>`:"";
-  $("#k-list").innerHTML=c?.items?.length?c.items.map((x,i)=>`${i%7===0&&c.items.length>7&&!c.ads?`<h3 class="mt">Minggu ${i/7+1}</h3>`:""}<div class="ln"><div class="kr"><input type="checkbox" data-ks="${esc(x.id)}" aria-label="Pilih ${esc(dL(c,x))}"${kSel.has(x.id)?" checked":""}><div><small>${esc(dL(c,x))}. ${esc(c.formats[x.f]?.name||"")}</small><br>${esc(x.hook)}<br><small>${esc(x.topic)}</small><br>${x.ad?'<span class="tag ac">Ads</span>':""}<span class="tag">${esc(x.goal)}</span>${x.done?'<span class="tag ac">Siap rakam</span>':x.script?'<span class="tag">Script siap</span>':""}${pTag(x)}${kSt[x.id]?`<span class="tag ac">${kSt[x.id]}</span>`:""}${x.note?`<br><small>Nota: ${esc(x.note)}</small>`:""}</div></div><div class="row"><button type="button" data-kd="${i}">${x.script?"Open script":"Open"}</button></div></div>`).join(""):'<p class="empty">Belum ada kalendar untuk bisnes ni. Tekan "Build calendar": Claude tengok video contoh, keluarkan format yang jalan, dan susun satu video sehari dengan hook. Lepas tu tekan "Write all scripts".</p>'}
+const KF=[["","All",()=>true],["todo","To write",x=>!x.script],["ready","Ready",x=>x.script&&!x.done],["done","Recorded",x=>x.done],["win","Winner",x=>x.p==="win"]];
+let kFl="";const kVis=x=>KF.find(f=>f[0]===kFl)[2](x);
+function rCal(){if(kFl&&!cal?.items.some(kVis))kFl="";syncMem();rMem();rSel();rTop();const c=cal;if(V.length)rMula();$("#k-bar").hidden=!c?.items?.length;$("#k-doc").hidden=!c?.items?.some(x=>x.script);{const f=!!c?.items?.length&&c.items.every(x=>x.script);$("#k-all").classList.toggle("pri",!f);$("#k-doc").classList.toggle("pri",f)}const du=/^https:\/\/docs\.google\.com\//.test(c?.doc||"")?c.doc:"";$("#k-dl").hidden=!du;if(du)$("#k-dl").href=du;$("#k-doc").textContent=du?"New Google Doc":"Create Google Doc";$("#k-fmt").hidden=!c?.formats?.length;$("#k-fl").innerHTML=c?KF.filter(([k,,f])=>!k||c.items.some(f)).map(([k,t,f])=>`<button type="button" data-kf="${k}" aria-pressed="${k===kFl}">${t} ${c.items.filter(f).length}</button>`).join(""):"";$("#k-fmt").innerHTML=c?.formats?.length?`<summary>Format yang dipakai (${c.formats.length})</summary><div class="grid" style="margin-top:8px">${c.formats.map(f=>`<div class="card"><h3 style="margin-top:0">${esc(f.name)}</h3><p>${esc(f.how)}</p><small>${esc(f.why)}${f.from?.length?" Dari "+esc([...new Set(f.from.map(n=>c.refs[n]?.v).filter(Boolean).map(v=>(v.ad!=null?"":"@")+v.h+" "+pfS(v)))].join(", "))+".":""}</small></div>`).join("")}</div>`:"";
+  $("#k-list").innerHTML=c?.items?.length?c.items.map((x,i)=>!kVis(x)?"":`${i%7===0&&c.items.length>7&&!c.ads&&!kFl?`<h3 class="mt">Minggu ${i/7+1}</h3>`:""}<div class="ln"><div class="kr"><input type="checkbox" data-ks="${esc(x.id)}" aria-label="Pilih ${esc(dL(c,x))}"${kSel.has(x.id)?" checked":""}><div><small>${esc(dL(c,x))}. ${esc(c.formats[x.f]?.name||"")}</small><br>${esc(x.hook)}<br><small>${esc(x.topic)}</small><br>${x.ad?'<span class="tag ac">Ads</span>':""}<span class="tag">${esc(x.goal)}</span>${x.done?'<span class="tag ac">Siap rakam</span>':x.script?'<span class="tag">Script siap</span>':""}${x.script?chT(x):""}${pTag(x)}${kSt[x.id]?`<span class="tag ac">${kSt[x.id]}</span>`:""}${x.note?`<br><small>Nota: ${esc(x.note)}</small>`:""}</div></div><div class="row"><button type="button" data-kd="${i}">${x.script?"Open script":"Open"}</button></div></div>`).join(""):'<p class="empty">Belum ada kalendar untuk bisnes ni. Tekan "Build calendar": Claude tengok video contoh, keluarkan format yang jalan, dan susun satu video sehari dengan hook. Lepas tu tekan "Write all scripts".</p>'}
 const saveCal=async()=>{syncMem();rMem();const ok=await put(calP(cal),cal);if(ok)await saveMem();return ok};
 const kMsg=t=>{$("#k-msg").textContent=t;if(jb?.k==="kl"&&jb.st<3){jb.d=t;jobDraw()}};
 const slim=v=>({v:{i:v.i,h:v.h,o:v.o??null,l:v.l||0,t:v.t.slice(0,600),n:v.n,d:v.d,v:v.v??null,u:url(v),...(v.ad!=null?{ad:v.ad,nv:v.nv}:{})},a:Object.fromEntries(["hook_type","structure","visual","angle","notes"].map(k=>[k,aOf(v)?.[k]||""])),tx:(tOf(v)?.t||"").slice(0,3000),hook:hookOf(v)});
@@ -785,7 +865,7 @@ $("#kl-go").onclick=async()=>{if(kIs()&&xMiss().length){const g=$("#kl-go"),b=bi
     kMsg("")}
   catch(e){kMsg(e.code==="cancelled"?"Dihentikan.":why(e))}
   finally{busy("kl",false);$("#k-all").disabled=false}
-  if(it.length){if(k!==bid()){toast("Bisnes dah ditukar, kalendar tu tak disimpan");return}newCal({...(ads?{ads:true}:{}),name:(ads?"Set ads: ":"")+(cut(fo,40)||[...new Set(R.map(x=>nName(x.v.n)))].join(" + ").slice(0,50)),spk,cta,focus:fo,formats:F,items:it,refs:R});rCal();ctaKeep(cta,"k");if(await saveCal()){toast(`${ads?"Set ads":"Kalendar baru"} siap, ${it.length} ${ads?"ads":"hari"}${it.length<n?` daripada ${n}`:""}. Tekan Write all scripts`);if(pk&&k===bid())unPick([...R.map(x=>x.v.i),...kOut,...xBad])}$("#k-fmt").scrollIntoView({block:"nearest"})}};
+  if(it.length){if(k!==bid()){toast("Bisnes dah ditukar, kalendar tu tak disimpan");return}fold("k",true);newCal({...(ads?{ads:true}:{}),name:(ads?"Set ads: ":"")+(cut(fo,40)||[...new Set(R.map(x=>nName(x.v.n)))].join(" + ").slice(0,50)),spk,cta,focus:fo,formats:F,items:it,refs:R});rCal();ctaKeep(cta,"k");if(await saveCal()){toast(`${ads?"Set ads":"Kalendar baru"} siap, ${it.length} ${ads?"ads":"hari"}${it.length<n?` daripada ${n}`:""}. Tekan Write all scripts`);if(pk&&k===bid())unPick([...R.map(x=>x.v.i),...kOut,...xBad])}scrollTo(0,0)}};
 const adG=g=>g[0]?.ad&&g.every(x=>JSON.stringify(x.ad)===JSON.stringify(g[0].ad))?g[0].ad:null;
 const itT=(x,g)=>`${x.cta?`\nCTA khas video ni: ${ctaT(x.cta)}`:""}${x.ad&&!adG(g)?`\nVIDEO NI ADS.\n${adP(x.ad)}`:""}`;
 const fmtG=(c,g)=>fmtS(adG(g),c.cta||g.some(x=>x.cta))+(!adG(g)&&g.some(x=>x.ad)?`\nUntuk video yang ditanda ADS sahaja, tambah lepas CAPTION:\n${adF}`:"");
@@ -805,7 +885,7 @@ async function kRun(c,l,prompt,verb,hk){const s=need();if(!s)return 0;if($("#kl-
 $("#k-all").onclick=async()=>{const c=cal;if(!c)return;const l=c.items.filter(x=>!x.script);if(!l.length){toast("Semua script dah siap. Tick yang kau nak tulis semula.");return}const n=await kRun(c,l,g=>kBatch(c,g),"Menulis");if(c===cal&&n&&n===l.length&&!c.doc)await kDoc()};
 $("#ks-re").onclick=async()=>{const c=cal,l=kPick(),note=$("#ks-t").value.trim(),hk=$("#ks-h").checked;if(!l.length)return;const n=await kRun(c,l,g=>kRe(c,g,note,hk),"Menulis semula",hk);if(n){toast(`${n} script ditulis semula`);if(n===l.length){$("#ks-t").value="";$("#ks-h").checked=false}if(c===cal&&c.doc)kMsg(`${n} script siap. Google Doc lama tak berubah, tekan New Google Doc kalau nak yang terbaru.`)}};
 $("#k-list").addEventListener("change",e=>{const i=e.target.dataset.ks;if(!i)return;e.target.checked?kSel.add(i):kSel.delete(i);rSel()});
-$("#k-sa").onchange=e=>{kSel=new Set(e.target.checked?cal.items.map(x=>x.id):[]);rCal()};
+$("#k-sa").onchange=e=>{kSel=new Set(e.target.checked?cal.items.filter(kVis).map(x=>x.id):[]);rCal()};
 $("#ks-c").onclick=()=>{kSel.clear();rCal()};
 const bulk=async(f,m)=>{const l=kPick();l.forEach(f);kSel.clear();rCal();if(await saveCal())toast(`${l.length} ${m}`)};
 $("#ks-win").onclick=()=>bulk(x=>{x.p="win"},"ditanda perform");$("#ks-ok").onclick=()=>bulk(x=>{x.done=true},"ditanda siap rakam");
@@ -824,11 +904,12 @@ $("#dm-go").onclick=async()=>{const s=need(),S0=dmS,k=bid(),n=+$("#dm-n").value,
 async function kDoc(){const c=cal,b=$("#k-doc");if(!c?.items.some(x=>x.script)||b.disabled)return;b.disabled=true;const m0=$("#k-msg").textContent;kMsg("Membuat Google Doc…");const p0=calP(c),u=await mkDoc(`Script ${bName()} ${c.items[0].d}${c.name?" "+c.name:""}`,calDoc(c));b.disabled=false;kMsg(u?"Google Doc siap. Tekan Open Google Doc.":m0);if(u&&cals.includes(c)){c.doc=u;if(c===cal)rCal();await put(p0,c)}}
 $("#k-doc").onclick=kDoc;
 $("#k-c").onchange=e=>{const c=cals.find(x=>x.id===e.target.value);if(!c)return;for(const i in kSt)delete kSt[i];$("#k-rf").hidden=true;kMsg("");setCur(c);rCal()};
+$("#k-nw").onclick=()=>{fold("k",false);$("#k-ti").scrollIntoView({block:"nearest"})};
 $("#k-rn").onclick=()=>{const f=$("#k-rf");f.hidden=!f.hidden;if(!f.hidden){$("#k-nm").value=cal?.name||"";$("#k-nm").focus()}};
 $("#k-rf").onsubmit=async e=>{e.preventDefault();const c=cal,o=c?.name,n=cut($("#k-nm").value,60);if(!c||!n)return;c.name=n;if(await put(calP(c),c)){$("#k-rf").hidden=true;toast("Nama disimpan")}else c.name=o;rTop()};
 $("#k-rm").onclick=async()=>{const b=$("#k-rm"),c=cal;if(!c)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Delete for sure?";return}kLock(true);const ok=await del(calP(c));kLock(false);if(!ok)return;cals=cals.filter(x=>x!==c);if(cal===c)setCur(cals[0]||null);$("#k-rf").hidden=true;kMsg("");rCal();toast("Kalendar dibuang")};
 $("#k-copy").onclick=()=>{const q=t=>'"'+String(t??"").replace(/"/g,'""')+'"';copy(["Tarikh\tFormat\tTujuan\tTopik\tHook\tTeks skrin\tScript\tContoh",...cal.items.map(x=>[x.d,cal.formats[x.f]?.name,x.goal,x.topic,x.hook,x.text,x.script,cal.refs[x.ref]?.v.u].map(q).join("\t"))].join("\n"))};
-function openK(i){const x=cal?.items[i];if(!x)return;kOpen=i;const rf=cal.refs[x.ref]?.v;$("#dk-h").textContent=`${dL(cal,x)}. ${cal.formats[x.f]?.name||""}`;$("#dk-i").innerHTML=`${esc(cal.formats[x.f]?.how||"")}${rf?` Contoh: <a href="${esc(rf.u)}" target="_blank" rel="noopener">${rf.ad!=null?"":"@"}${esc(rf.h)} (${pfS(rf)})</a>`:""}`;$("#dk-d").value=x.d;$("#dk-t").value=x.topic;$("#dk-k").value=x.hook;$("#dk-x").value=x.text;$("#dk-s").value=x.script;$("#dk-p").value=x.p||"";$("#dk-m").value=x.note||"";$("#dk-un").hidden=!x.prev;$("#dk-more").hidden=!x.script;$("#dk-go").textContent=x.script?"Rewrite script":"Write script";$("#dk-ok").textContent=x.done?"Unmark recorded":"Mark as recorded";$("#dk-del").textContent="Remove this day";delete $("#dk-del").dataset.sure;$("#dk-n").textContent="";$("#dk").showModal();$("#dk").scrollTop=0}
+function openK(i){const x=cal?.items[i];if(!x)return;kOpen=i;const rf=cal.refs[x.ref]?.v;$("#dk-h").textContent=`${dL(cal,x)}. ${cal.formats[x.f]?.name||""}`;$("#dk-i").innerHTML=`${esc(cal.formats[x.f]?.how||"")}${rf?` Contoh: <a href="${esc(rf.u)}" target="_blank" rel="noopener">${rf.ad!=null?"":"@"}${esc(rf.h)} (${pfS(rf)})</a>`:""}`;$("#dk-d").value=x.d;$("#dk-t").value=x.topic;$("#dk-k").value=x.hook;$("#dk-x").value=x.text;$("#dk-s").value=x.script;$("#dk-p").value=x.p||"";$("#dk-m").value=x.note||"";$("#dk-un").hidden=!x.prev;$("#dk-more").hidden=!x.script;$("#dk-go").textContent=x.script?"Rewrite script":"Write script";$("#dk-ok").textContent=x.done?"Unmark recorded":"Mark as recorded";$("#dk-del").textContent="Remove this day";delete $("#dk-del").dataset.sure;$("#dk-n").textContent="";dkC();$("#dk").showModal();$("#dk").scrollTop=0}
 const kRead=x=>{x.d=$("#dk-d").value||x.d;x.topic=$("#dk-t").value.trim();x.hook=$("#dk-k").value.trim();x.text=$("#dk-x").value.trim();x.script=$("#dk-s").value;x.p=$("#dk-p").value;x.note=$("#dk-m").value.trim()};
 const kSort=x=>{cal.items.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);kOpen=cal.items.indexOf(x);rCal()};
 $("#dk-save").onclick=async()=>{const x=cal?.items[kOpen];if(!x)return;kRead(x);kSort(x);if(await saveCal()){$("#dk").close();toast("Disimpan")}};
@@ -868,7 +949,7 @@ $("#dq-go").onclick=async()=>{const t=$("#dq-t").value.trim(),n=$("#dq-n"),b=$("
   const id="g"+uid(),label=(t||`${queue.length} permintaan data`).split("\n")[0].slice(0,110);let x=`[Growth Studio]\nNiche dibuka: ${slug}. Bisnes: ${bName()} (biz/${bid()})\nRef: inbox/${id} (tulis status "diterima" dulu, kemudian "siap" + note)\n${queue.length?"Giliran:\n"+queue.map(q=>"- "+q).join("\n")+"\n":""}${t}`;
   if(new TextEncoder().encode(x).length>3700){await put("long/"+id,{text:x});x=`[Growth Studio]\nRef: inbox/${id}\nArahan penuh panjang, baca db long/${id}.\n${t.slice(0,600)}`}
   b.disabled=true;n.textContent="Menghantar…";await put("inbox/"+id,{label,title:bName(),at:Date.now(),status:"dihantar"});
-  try{const a=await cm.anchorFor($("#nav"));try{await cm.sendToClaude({anchor:a,text:x})}catch(e){if(e?.code!=="invalid")throw e;await cm.sendToClaude({anchor:a,text:x.replace(/\n+/g," · ")})}
+  try{const a=await cm.anchorFor($("main"));try{await cm.sendToClaude({anchor:a,text:x})}catch(e){if(e?.code!=="invalid")throw e;await cm.sendToClaude({anchor:a,text:x.replace(/\n+/g," · ")})}
     if(queue.length){queue=[];await put("q/main",{items:[]})}$("#dq").close();n.textContent="";if(!jb||jb.st>2||jb.k==="inbox"){jobGo(label.slice(0,60),"inbox");jb.id=id;jobDraw()}else toast("Dihantar. Status ada dalam Send to Claude.")}
   catch(e){n.textContent={claude_unavailable:"Takde chat Claude Code yang memantau studio ni sekarang. Buka chat projek VIDEOEDITOR dulu, kemudian hantar lagi.",rate_limited:"Terlalu cepat. Tunggu sekejap.",consent_required:"Benarkan komen dulu, kemudian cuba lagi."}[e?.code]||"Tak berjaya hantar. Cuba lagi.";try{await db.doc("inbox/"+id).update({status:"gagal_hantar",note:n.textContent})}catch(_){}}finally{b.disabled=false;rQ()}};
 
@@ -880,9 +961,11 @@ document.addEventListener("click",async e=>{const g=k=>e.target.closest(`[data-$
   if(x=g("mw")){const i=x.dataset.mw,h=inCal(i),c=h?.items.find(y=>y.id===i),m=mem.find(y=>y.id===i);if(!m)return;const p=m.p==="win"?"":"win";if(c)c.p=p;if(c&&h===cal){rCal();saveCal()}else{m.p=p;rMem();saveMem();if(c)put(calP(h),h)}return}
   if(x=g("mm")){openM([x.dataset.mm]);return}
   if(x=g("mx")){const i=x.dataset.mx,h=inCal(i),c=h?.items.find(y=>y.id===i);mem=mem.filter(m=>m.id!==i);if(c)c.nomem=true;if(c&&h===cal){rCal();saveCal()}else{rMem();saveMem();if(c)put(calP(h),h)}toast("Dah dilupakan");return}
+  if(x=g("kf")){kFl=x.dataset.kf;kSel.clear();rCal();$(`[data-kf="${kFl}"]`)?.focus();return}
+  if(x=g("cf")){fixS(x.dataset.cf,scM);return}
   if(x=g("kd")){openK(+x.dataset.kd);return}
   if(x=g("kx")){kOut.add(x.dataset.kx);rKset();return}
-  if(x=g("noref")){refs.splice(+x.dataset.noref,1);rRefs();return}
+  if(x=g("noref")){refs.splice(+x.dataset.noref,1);rRefs();rRead();return}
   if(x=g("hk")){if($("#sc-go").disabled){toast("Tunggu script ni siap dulu, atau tekan Stop");return}const i=+x.dataset.hk,k=hks?.l[i];if(k){rHks(i);writeS(k.hook,k.text)}return}
   if(x=g("adapt")){setHg(x.dataset.adapt);$("#hg-t").scrollIntoView({block:"center"});$("#hg-t").focus({preventScroll:true});return}
   if(g("nohg")){setHg("");return}
@@ -898,7 +981,7 @@ document.addEventListener("click",async e=>{const g=k=>e.target.closest(`[data-$
   if(x=g("sc")){saveTo(x.dataset.sc);return}
   if(x=g("q")){addQ(x.dataset.q);return}
   if(x=g("qd")){queue=queue.filter((_,i)=>i!==+x.dataset.qd);rQ();put("q/main",{items:queue});return}
-  if(x=g("use")){$("#sc-h").value=x.dataset.use;location.hash="script";return}
+  if(x=g("use")){fold("sc",false);$("#sc-h").value=x.dataset.use;location.hash="script";return}
   if(x=g("like")){const k=x.dataset.like;likes={...likes,[k]:!likes[k]};x.setAttribute("aria-pressed",likes[k]);put("hk/"+bid(),likes);return}
   if(x=g("chv")){resetF({"f-h":x.dataset.chv});location.hash="video";return}
   if(x=g("chr")){$("#rp-h").value=x.dataset.chr;rRep();loadAudit();location.hash="report";return}
@@ -910,7 +993,7 @@ document.addEventListener("click",async e=>{const g=k=>e.target.closest(`[data-$
   if(x=g("cd")){if(x.dataset.sure){for(const s of byCol(x.dataset.cd))await del("sv/"+s.id);del("co/"+x.dataset.cd)}else{x.dataset.sure=1;x.textContent="Delete for sure?"}return}
   if(x=g("cx")){copy(["jenis\tchannel\toutlier\tviews\tteks\tlink",...byCol(x.dataset.cx).map(s=>{const v=by[s.ref]||s.snap;return v?`video\t@${v.h}\t${v.o}\t${v.v}\t${(hookOf(v)||v.t).replace(/\s+/g," ")}\t${url(v)}`:`hook\t\t\t\t${s.text}\t`})].join("\n"));return}
   if(x=g("rm")){if(x.dataset.sure)del("sv/"+x.dataset.rm);else{x.dataset.sure=1;x.textContent="Sure?"}return}
-  if(x=g("os")){const s=saved.find(y=>y.id===x.dataset.os);if(s){$("#sc-out").textContent=s.text;turns=[{role:"assistant",content:s.text}];scM={ad:s.ad||null,cta:s.cta||""};scO=true;scR=null;scB=s.biz;$("#sc-act").hidden=$("#sc-fix").hidden=false;$("#sc-out").scrollIntoView({block:"nearest"})}return}
+  if(x=g("os")){const s=saved.find(y=>y.id===x.dataset.os);if(s){if(scLive||$("#sc-go").disabled){toast("Tunggu script ni siap dulu");return}$("#sc-out").textContent=s.text;turns=[{role:"assistant",content:s.text}];scM={ad:s.ad||null,cta:s.cta||""};scO=true;scR=null;scB=s.biz;scId=s.id;scLen=s.len||"";hks=null;$("#sc-hk").innerHTML="";$("#sc-n").textContent="";$("#sc-act").hidden=$("#sc-fix").hidden=false;fold("sc",true);rOut();rScripts()}return}
   if(x=g("ask")){openQ(x.dataset.ask);return}
   if(x=g("sug")){ask(x.textContent);return}
   if(x=g("v")){openV(x.dataset.v)}});
@@ -945,7 +1028,7 @@ const cp=x=>x==null?x:JSON.parse(JSON.stringify(x));
 const gd=p=>db.doc(p).get().then(x=>x.exists?cp(x.data()):null).catch(()=>null);let bT=0;
 async function setBiz(id){const t=++bT;const b=BL0.find(x=>x.id===id)||null,k=b?.id||"none";const[c,h,ct,kc,mm,...st]=await Promise.all([gd("c/"+k),gd("hk/"+k),gd("cta/"+k),getCals(k),db.doc("mem/"+k).get().then(x=>({ok:true,rows:(x.exists&&cp(x.data().rows)||[]).filter(m=>m&&m.id)}),()=>({ok:false,rows:[]})),...SPARTS.map(p=>b?gd(`st/${k}/p/${p}`):null)]);if(t!==bT)return;
   ctl.kl?.abort();$("#dk").close();kMsg("");mem=[...mm.rows];memOk=mm.ok;kSel.clear();$("#dm").close();B=b;cals=kc||[];kLock(false);$("#k-rf").hidden=true;{let i="";try{i=localStorage.getItem("gs-cal-"+k)}catch(_){}setCur(cals.find(c=>c.id===i)||cals[0]||null)}if(!kc&&b)kMsg("Kalendar lama tak dapat dibaca sekarang. Muat semula halaman, dia tak hilang.");picks={...(c||{})};likes={...(h||{})};S={};SPARTS.forEach((p,i)=>{if(st[i])S[p]=st[i]});turns=[];hks=null;$("#sc-hk").innerHTML="";rRefs();chat=[];$("#ty-log").textContent="";try{localStorage.setItem("gs-biz",k)}catch(_){}
-  const sp=spks(),l=sp.map(x=>opt(x.id,x.name)).join("")+(sp.length>1?opt("_all",B?.mix?"Selang-seli":"Semua sekali"):"");for(const s of $$(".spk"))s.innerHTML=l;for(const p of["sc","k"]){$(`#${p}-cs`).value="";$(`#${p}-ct`).value=""}$("#sa-o").value=$("#ka-o").value="";ctaL=(ct?.l||[]).filter(x=>typeof x==="string"&&x);rCta();rKind();kSrc();rCal();rUrus();if(V.length)draw()}
+  const sp=spks(),l=sp.map(x=>opt(x.id,x.name)).join("")+(sp.length>1?opt("_all",B?.mix?"Selang-seli":"Semua sekali"):"");for(const s of $$(".spk"))s.innerHTML=l;for(const p of["sc","k"]){$(`#${p}-cs`).value="";$(`#${p}-ct`).value=""}$("#sa-o").value=$("#ka-o").value="";ctaL=(ct?.l||[]).filter(x=>typeof x==="string"&&x);rCta();rKind();kSrc();rCal();fold("k",!!cal);newS();rUrus();if(V.length)draw()}
 function draw(){fill();resetF();rDash();rChan();rDisc();rLib();rFrames();rFmtLib();rRep();loadAudit();rStrat();rScripts();rCols();rQ();rUrus();kOut.clear();rKset();rMula();for(const e of $$(".rl"))e.parentElement.hidden=!Object.keys(RL).some(n=>slug==="*"||n===slug)}
 
 
@@ -977,15 +1060,15 @@ async function boot(){const off="Data tak dapat dimuatkan dalam paparan ni. Buka
   try{NL=(await db.collection("n").get()).docs.map(d=>({...d.data(),id:d.id,name:d.data().name||d.id}))}catch(_){}
   for(const n of NL)if(n.rel)try{RL[n.id]=new RegExp(n.rel,"i")}catch(_){}
   await loadBiz();const ls=k=>{try{return localStorage.getItem(k)}catch(_){return null}},f=(l,x)=>l.find(y=>y.id===x)?.id||l[0]?.id||"";
-  live("sv",d=>{saved=d;rScripts();rCols()});live("co",d=>{cols=d;rCols()});live("inbox",d=>{inbox=d;rQ();rNic();const i=jb?.k==="inbox"&&jb.st<3&&d.find(x=>x.id===jb.id);if(i){jb.st={diterima:2,jalan:2,siap:3,gagal:4}[i.status]||1;jb.d=i.note||({diterima:"Claude dah terima.",jalan:"Claude tengah buat."}[i.status]||"");if(jb.st>2)clearInterval(jbT);jobDraw()}});queue=[...((await gd("q/main"))?.items||[])];rQ();
+  live("sv",d=>{saved=d;rScripts();rCols();if(!scLive)rOut()});live("co",d=>{cols=d;rCols();rCt()});live("inbox",d=>{inbox=d;rQ();rNic();const i=jb?.k==="inbox"&&jb.st<3&&d.find(x=>x.id===jb.id);if(i){jb.st={diterima:2,jalan:2,siap:3,gagal:4}[i.status]||1;jb.d=i.note||({diterima:"Claude dah terima.",jalan:"Claude tengah buat."}[i.status]||"");if(jb.st>2)clearInterval(jbT);jobDraw()}});queue=[...((await gd("q/main"))?.items||[])];rQ();
   const b=f(BL0,ls("gs-biz"));$("#biz").value=b;await setBiz(b);
   if(!NL.length){$("#loading").textContent="Belum ada niche. Buka tab Niche & business untuk tambah.";$("#niche").innerHTML=opt("","Belum ada");route();return}
   $("#niche").innerHTML=(NL.length>1?opt("*","Semua niche"):"")+NL.map(x=>opt(x.id,x.name)).join("");const p=ls("gs-niche"),n=p==="*"&&NL.length>1?"*":f(NL,p);$("#niche").value=n;load(n)}
 boot();
 addEventListener("claude:export",e=>e.detail.setRows("#f-list",query().map(v=>({Niche:nName(v.n),Channel:v.h,Outlier:v.o,Views:v.v,Tarikh:v.d.slice(0,10),Hook:hookOf(v),Caption:v.t,Link:url(v),Diambil:picks["v"+v.i]?"ya":""}))));
 /* typed text survives a new version of the page */
-const HF=["hg-t","sc-t","sc-h","dq-t","ty-q"];window.claude?.hot?.snapshot?.(()=>({m:scM,f:HF.map(i=>[i,$("#"+i).value]),s:$("#sc-out").textContent,t:turns}));
-window.claude?.hot?.ready?.(d=>{for(const[i,v]of d?.f||[])if(HF.includes(i)&&v)$("#"+i).value=v;if(d?.t?.length)setTimeout(()=>{turns=d.t;if(d.m)scM=d.m;$("#sc-out").textContent=d.s;$("#sc-act").hidden=$("#sc-fix").hidden=false},2500)});
+const HF=["hg-t","sc-t","sc-h","dq-t","ty-q"];window.claude?.hot?.snapshot?.(()=>({m:scM,i:scId,f:HF.map(i=>[i,$("#"+i).value]),s:$("#sc-out").textContent,t:turns}));
+window.claude?.hot?.ready?.(d=>{for(const[i,v]of d?.f||[])if(HF.includes(i)&&v)$("#"+i).value=v;if(d?.t?.length)setTimeout(()=>{turns=d.t;if(d.m)scM=d.m;$("#sc-out").textContent=d.s;$("#sc-act").hidden=$("#sc-fix").hidden=false;if(d.i)scId=d.i;fold("sc",true);rOut();rScripts()},2500)});
 }
 </script>
 </body>
