@@ -103,7 +103,7 @@ for k, (src, ss, beats, fx), t0 in jobs:          # bunyi asal: gelak atas picku
         inp += ["-ss", ss, "-t", beats * B, "-i", f"{SRC}/{src}"]
         fc += (f"[{m+n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={VOL[src]},afade=t=in:d=0.03,"
                f"afade=t=out:st={beats*B-.04:.3f}:d=0.04,adelay={int(t0*B*1000)}:all=1[o{n}];"); mix += f"[o{n}]"; n += 1
-fc += f"{mix}amix=inputs={n}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
+fc += f"{mix}amix=inputs={n}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,volume=-0.4dB,aresample=192000,alimiter=limit=0.82:level=false,aresample=48000[a]"
 ff(*inp, "-filter_complex", fc, "-map", last, "-map", "[a]", "-t", dur, "-r", FPS, "-c:v", "libx264", "-preset", "fast", "-crf", 18,
    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT)
 print("siap", OUT, len(SHOTS), "potongan", round(dur, 2), "s")
