@@ -47,13 +47,16 @@ while t0+k*bar<END:
             c=ch[(b*2+e)%len(ch)]+12; add(M,pluck(c,1.2,4 if hope else 7),q,.12 if hope else (.065 if e==0 else .04),.35 if e else -.35)
     k+=1
 M=rev(M,1.8,.22)
-# muzik mengecil masa pause supaya highlight terasa
-au=np.ones(n); tt=np.arange(n)/SR
-def dip(a,b,g):
-    global au; w=np.clip((tt-a+.05)/.10,0,1)*np.clip((b-tt)/.16,0,1); au=au*(1-(1-g)*w)
+def lubang(x):                                              # kosongkan jalur sebutan dalam muzik supaya suara duduk di depan
+    X=np.fft.rfft(x); f=np.maximum(np.fft.rfftfreq(len(x),1/SR),1); return np.fft.irfft(X*10**(-7*np.exp(-(np.log2(f/1500)/1.6)**2)/20),len(x))
+M=np.stack([lubang(M[:,c]) for c in (0,1)],1)
+# muzik RATA: dram dan pad ditekan perlahan supaya aras tak berombak; pause cuma lembut (maks -2.5 dB, landai 0.4 s)
+def licin(x,d): k=max(3,int(d*200)); h=np.hanning(k+2)[1:-1]; h/=h.sum(); y=np.convolve(np.pad(x[::240],(k,k),'edge'),h,'same')[k:-k]; return np.interp(np.arange(len(x)),np.arange(len(y))*240,y)
+tt=np.arange(n)/SR; e=np.sqrt(licin((M**2).mean(1),.5)+1e-9); r0=np.median(e); M*=((r0/np.maximum(e,r0*.2))**.75)[:,None]
+au=np.zeros(n)
 for q in T['segs']:
-    if q['mute'] and q['music']<1: dip(q['s'],q['e'],q['music'])
-au*=np.clip(tt/.25,0,1)*np.clip((END-tt)/1.3,0,1); M*=au[:,None]
+    if q['mute'] and q['music']<1: au[int(q['s']*SR):int(q['e']*SR)]=min(2.5,3*(1-q['music']))
+au=10**(-licin(au,.7)/20)*np.clip(tt/.4,0,1)*np.clip((END-tt)/1.5,0,1); M*=au[:,None]
 # ---- SFX
 S=np.zeros((n,2))
 def whoosh(d=.55,lo=300,hi=5000,pk=.5):
@@ -78,29 +81,30 @@ def heart(until,t):
             if t+j*.42+o<until: yield t+j*.42+o,g
 tj=C.get('tajuk',[]); tl2=[MS(t['l2'][1]) for t in tj]
 if C.get('sfx_auto',True):
-    for c in C.get('kilat',[]): add(S,whoosh(),MS(c)-.27,.30)
+    for c in C.get('kilat',[]): add(S,whoosh(.8,250,3500,.5),MS(c)-.40,.20)
     for t,l2 in zip(tj,tl2):
-        add(S,whoosh(.28,700,8000,.6),MS(t['l1'][1])-.17,.12); add(S,boom(),l2,t.get('hentak',.52))
+        add(S,whoosh(.45,400,4000,.55),MS(t['l1'][1])-.25,.07); add(S,boom(),l2,t.get('hentak',.52)*.6)
         if t.get('potong'): add(S,swipe(),MS(t['potong']),.34); add(S,boom(1.9,38),MS(t['potong'])+.07,.55)
     for z in C.get('zoom',[]):
         c=MS(z[0])
-        if min([abs(c-x) for x in tl2] or [9])>.15: add(S,whoosh(.26,500,6500,.6),c-.16,.15)
+        if min([abs(c-x) for x in tl2] or [9])>.15: add(S,whoosh(.45,300,3000,.55),c-.25,.05)
 FN=dict(whoosh=whoosh,boom=boom,riser=riser,pop=pop,down=down,shim=shim,swipe=swipe,glug=glug)
 for q in C.get('sfx',[]):                                  # [nama, masa, kuat, argumen...]
     k,t,g,*a=q; t=MS(t)
     if k=='heart':
         for x,h in heart(MS(a[0]),t): add(S,beat1(),x,g*h)
     else: add(S,FN[k](*a),t,g)
-S=rev(S,1.3,.16)
+S=rev(S,1.3,.22); S=np.stack([filt(S[:,c],35,7500) for c in (0,1)],1)
+e=np.sqrt(licin((S**2).mean(1),.12)+1e-12); top=10**(Z.get('sfx_had',-23)/20)/.62; S*=np.minimum(1,(top/np.maximum(e,1e-9))**.8)[:,None]   # siling SFX: tiada yang melonjak
 b=subprocess.run(['ffmpeg','-v','error','-i','base.mov','-vn','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout; V=np.frombuffer(b,np.float32).reshape(-1,2).astype(float); V=np.vstack([V,np.zeros((max(0,n-len(V)),2))])[:n]
-env=np.abs(V).max(1); w=int(.02*SR); env=np.sqrt(np.convolve(env**2,np.ones(w)/w,'same')); a=np.zeros(n); st=0
-blk=480
-for i in range(0,n,blk): x=env[i:i+blk].max(); st=x if x>st else st*.955; a[i:i+blk]=st
-duck=1-.52*np.clip(a/.10,0,1); duck=np.convolve(duck,np.ones(2400)/2400,'same')
+env=np.sqrt(licin((V**2).mean(1),.05)+1e-12); on=(env>.02)[::240]; q=np.flatnonzero(on)
+for a_,b_ in zip(q[:-1],q[1:]):                             # ducking SEKALI sepanjang orang bercakap (jeda < 2.5 s tak naikkan muzik)
+    if b_-a_<500: on[a_:b_]=True
+duck=10**(-Z.get('duck',5)*licin(np.repeat(on.astype(float),240)[:n] if len(on)*240>=n else np.resize(np.repeat(on.astype(float),240),n),.9)/20)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
-M*=10**((Z.get('aras',-21.5)-rms(M))/20); M*=duck[:,None]; S*=.62
+M*=10**((Z.get('aras',-29)-rms(M))/20); M*=duck[:,None]; S*=(.62*duck**(Z.get('sfx_duck',8)/Z.get('duck',5)))[:,None]   # SFX pun di bawah suara
 print('suara',round(rms(V[env>.02]),1),'muzik bawah suara',round(rms(M[env>.02]),1),'sfx',round(rms(S),1))
 def save(x,f):
     o=wave.open(f,'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes()); o.close()
 if Z.get('mati'): M*=0
-mix=V+M+S; pk=np.abs(mix).max(); print('puncak',pk); save(mix/max(1,pk/.98),'mix.wav')
+mix=V+M+S; [save(x,f) for x,f in ((V,'s_suara.wav'),(M,'s_muzik.wav'),(S,'s_sfx.wav'))]; pk=np.abs(mix).max(); print('puncak',pk); save(mix/max(1,pk/.98),'mix.wav')

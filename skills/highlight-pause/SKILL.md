@@ -13,14 +13,14 @@ Rujukan siap: `D:\Video\content-jadyn\amcell-kopi-petang.mp4`. Config sebenar: `
 
 | Elemen | Nilai |
 |---|---|
-| Pause highlight | 0.4-1.0 s, footage sebenar diperlahankan (v 0.3-0.8) + bunyi bilik asal; muzik jatuh ke 8-35% |
+| Pause highlight | 0.4-1.0 s, footage sebenar diperlahankan (v 0.3-0.8); bunyi bilik SATU aras sepanjang reel (desis klip dibersihkan); muzik turun maks 2.5 dB, landai |
 | Zoom point | 1.09-1.20, hentak 0.2 s dengan terlajak sikit, kemudian merangkak. Footage sahaja, tajuk tak ikut |
 | Tajuk | Montserrat 900, baris 1 putih (y 300), baris 2 emas (y 492), kabur→tajam 0.24 s pada masa disebut; potong merah untuk "STOP ..." |
 | Subtitle | Montserrat 700 66 px, y 1592, 2-4 perkataan terkumpul ikut sebutan, kata kunci emas |
 | Cahaya | tengah terang, atas dan tepi gelap, TETAP (tak ikut badan); `merah` untuk saat masalah |
 | Light leak | merah-oren 0.5 s, hanya pada pertukaran babak |
 | B-roll | hitam-emas, setiap 5-10 s, mula tepat pada perkataan berkaitan |
-| Bunyi | muzik 92 BPM, tegang → ceria pada `jatuh` (saat solusi keluar), turun bila suara ada; SFX pada tajuk, zoom, leak |
+| Bunyi | muzik 92 BPM, tegang → ceria pada `jatuh` (saat solusi keluar), RATA sepanjang orang bercakap (jangan naik turun di jeda: dia tolak 30 Dis); SFX lembut; suara mesti di depan: muzik ~17 dB dan SFX jelas di bawah suara pada setiap perkataan |
 
 ## Peraturan (dari pembetulan dia, jangan langgar)
 
@@ -55,14 +55,14 @@ Ubah satu bahagian sahaja: `reel.py broll`, `reel.py bunyi`, `reel.py render out
 |---|---|
 | `clips` | `{id: {path, muka:[x,y] 0-1, besar:1.06, grade:"filter ffmpeg"}}`. Sumber menegak 9:16 |
 | `segs` | `{clip, in, out}`: nombor (cari ±) atau julat `[a,b]` dalam jeda. `{pause:"nama", a, b, v, music}`: a-b = footage tanpa cakap, panjang = (b-a)/v |
-| `tajuk` | `{l1:[teks,masa], l2:[teks,masa], e:tamat, potong:masa garis merah, anak_panah:1 (CTA bio), hentak:0-1}` |
+| `tajuk` | `{l1:[teks,masa], l2:[teks,masa], e:tamat, potong:masa garis merah, anak_panah:1 (CTA bio), hentak:0-1, y:[300,492] (naikkan, cth. [225,395], kalau baris 2 kena rambut)}` |
 | `subtitle` | kumpulan dipisah `\|`; `*` = emas, `_` = perkataan yang bergabung dalam words.json, `~` = langkau satu perkataan (dah ada dalam tajuk). Mesti meliputi semua perkataan |
 | `zoom` | `[mula, tamat, besar, dari?]`; `dari` = zoom sedia ada kalau bersambung |
 | `kilat`, `merah` | masa light leak; `[mula, tamat]` rona merah |
 | `titik_zoom`, `cahaya`, `subtitle_y`, `subtitle_saiz` | `[640,600]`, `[.54,.60]`, 1592, 66 |
 | `broll` | `{n, s, e, babak, o}` atau `{n, s, e, fail, dari}` untuk klip sendiri. `e:"tamat"` + `penutup` (saat) = kad akhir selepas footage |
 | `gambar` | `{nama: path}` untuk babak produk / foto / penutup |
-| `muzik` | `{bpm, jatuh, aras:-21.5, mati:1}` |
+| `muzik` | `{bpm, jatuh, aras:-29, duck:5, sfx_had:-23, sfx_duck:8, mati:1}` |
 | `sfx` | tambahan: `[nama, masa, kuat, argumen...]`: whoosh(saat,lo,hi), boom(saat,hz), riser(saat), pop(hz), down, shim, swipe, glug, heart(tamat). SFX tajuk / zoom / kilat automatik (`sfx_auto:false` untuk tutup) |
 
 **Babak B-roll** (`o`): `banding` {l1,l2,label,bar1,bar2,nota}: cawan susut lawan bar kekal; `denyut` {l1,l2,t2}: jantung; `graf` {tajuk,l1,l2,jatuh,t2}: naik lalu jatuh; `produk` {l1,l2,gambar,potong,gambar2,potong2,dedah}: dedah produk, `dedah` = saat gelap sebelum keluar (mula B-roll `dedah` saat sebelum pause habis); `foto` {gambar} segi empat sama; `penutup` {teks,gambar}. Saiz teks `s1` / `s2`. Babak baru: tulis `S.nama=(t,d,o)=>{...}` dalam `broll/scenes.js` folder projek.

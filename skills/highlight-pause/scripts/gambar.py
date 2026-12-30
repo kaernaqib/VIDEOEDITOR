@@ -7,7 +7,7 @@ cv2.setNumThreads(1)
 C=cfg(); T=tl(); M=Masa(T); wd=T['words']; END=T['total']+C.get('penutup',0); N=round(END*FPS); F=font_file()
 def font(s,w): f=ImageFont.truetype(F,s); f.set_variation_by_axes([w]); return f
 B=[(b['n'],round(M(b['s'])*FPS),round((END if b['e']=='tamat' else M(b['e']))*FPS)) for b in C.get('broll',[])]
-TT=[((t['l1'][0],M(t['l1'][1])),(t['l2'][0],M(t['l2'][1])),M(t['e']),M(t['potong']) if t.get('potong') else 0,t.get('anak_panah',0)) for t in C.get('tajuk',[])]
+TT=[((t['l1'][0],M(t['l1'][1])),(t['l2'][0],M(t['l2'][1])),M(t['e']),M(t['potong']) if t.get('potong') else 0,t.get('anak_panah',0),t.get('y',[300,492])) for t in C.get('tajuk',[])]
 ZM=[(M(z[0]),M(z[1]),z[2],z[3] if len(z)>3 else 1.) for z in C.get('zoom',[])]
 MR=[(M(a),M(b)) for a,b in C.get('merah',[])]; LEAK=[M(x) for x in C.get('kilat',[])]; FX,FY=C.get('titik_zoom',[640,600]); SY=C.get('subtitle_y',1592)
 subs=[];k=0
@@ -22,7 +22,7 @@ for i,s in enumerate(subs):
     nx=subs[i+1]['s'] if i+1<len(subs) else 99
     for a,_ in SKIP:
         if a>=s['s']: nx=min(nx,a)
-    s['end']=min(nx,s['e']+.5)
+    s['end']=min(nx-.03,s['e']+.5)
 SF=font(C.get('subtitle_saiz',66),700); tmp=ImageDraw.Draw(Image.new('L',(4,4)))
 def layer(txt,f,col,sh=14,al=150):
     b=tmp.textbbox((0,0),txt,font=f); p=50; im=Image.new('L',(int(b[2]-b[0]+2*p),int(b[3]-b[1]+2*p)),0); ImageDraw.Draw(im).text((p-b[0],p-b[1]),txt,font=f,fill=255)
@@ -47,7 +47,7 @@ def fit(txt,mx=190,w=930):
     return s
 FS={t[i][0]:font(fit(t[i][0]),900) for t in TT for i in (0,1)}
 def titles(o,t):
-    for a,b,e,st,ap in TT:
+    for a,b,e,st,ap,ty in TT:
         if not a[1]-.05<=t<e: continue
         op=1-sm((t-e+.12)/.12)
         for j,(tx,s) in enumerate((a,b)):
@@ -57,7 +57,7 @@ def titles(o,t):
             if q<.995:
                 R=cv2.resize(rgb,None,fx=z,fy=z); A=cv2.resize(al,None,fx=z,fy=z); sg=(1-q)*16
                 if sg>.4: A2=cv2.GaussianBlur(A,(0,0),sg); R=cv2.GaussianBlur(R*A[...,None],(0,0),sg)/np.maximum(A2,1e-3)[...,None]; A=A2
-            cy=(300,492)[j]; dim=1
+            cy=ty[j]; dim=1
             if st and j and t>st: dim=1-.35*sm((t-st)/.25)
             paste(o,np.clip(R,0,1),A,540-A.shape[1]/2,cy-A.shape[0]/2,op*q*dim)
             if st and j and t>st:
