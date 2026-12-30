@@ -1,0 +1,5 @@
+{"dur": 7.5, "unit_title": "TITIK MULA KE AIR TERJUN PERTAMA", "profile": false,
+ "points": [
+  {"lat": 3.0249, "lon": 101.6614, "alt": 94, "label": "MULA", "sub": "07:52", "below": true},
+  {"lat": 3.0233, "lon": 101.6490, "alt": 96, "label": "AIR TERJUN 1", "sub": "08:51"}
+ ]}

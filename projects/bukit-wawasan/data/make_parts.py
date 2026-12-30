@@ -22,21 +22,21 @@ def V(at, text):
 
 
 P = {
- "p1": (["HUTAN RAHSIA", "TENGAH PUCHONG"], [
-    S("3626", 0, 4.6, 0.3, flash="bw", vo=[V(0.2, "Korang tahu tak... tengah-tengah Puchong ada hutan yang ramai orang tak tahu pun wujud?")]),
+ "p1": (["AIR TERJUN RAHSIA", "DALAM HUTAN"], [
+    S("3626", 0, 4.6, 0.3, flash="bw", vo=[V(0.2, "Ada satu air terjun tersorok dalam hutan ni... lokasi dia? Rahsia.")]),
     S("3610", 0, 6, 0.4, look="film", flash="film", text=[T(0.1, 2.5, "", "06:55 · PAGI")],
       vo=[V(1.0, "Pagi buta, belum pukul tujuh. Misi pertama? Isi perut dulu, bro.")]),
     S("3611", 0, 11.6, 1.0, subs=True, punch=[10.4], kw=[K(10.4, "3 JAM LAGI?!", 1.2)]),
-    {"c": "map", "anim": "anim/map_bw.mp4", "in": 0, "out": 7.5, "vol": 0,      # animasi peta (scripts/map_anim.py)
-     "vo": [V(0.5, "Okay, gerak! Tujuh belas kilometer je dari KL... Bukit Wawasan.")]},
-    S("3624", 2, 9, 0.3, vo=[V(0.2, "Fun fact: Hutan Simpan Ayer Hitam ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.")]),
-    S("3625", 0, 5, 0.4, vo=[V(0.3, "Baru lima belas minit jalan... dah dengar bunyi air. Fuhh.")]),
+    {"c": "map", "anim": "anim/route_p1.mp4", "in": 0, "out": 7.5, "vol": 0,    # peta laluan GPS tanpa nama tempat (scripts/route_anim.py)
+     "vo": [V(0.5, "Okay, gerak! Titik mula ke air terjun pertama... satu koma empat kilometer.")]},
+    S("3624", 2, 9, 0.3, vo=[V(0.2, "Makin dalam, makin redup... makin sejuk.")]),
+    S("3625", 0, 5, 0.4, vo=[V(0.3, "Hampir sejam jalan... akhirnya dengar bunyi air. Fuhh.")]),
     S("3638", 0, 4, 0.4, vo=[V(0.5, "Haa, ni dia! Air terjun pertama.")]),
     S("3641", 2, 6, 0.4, vo=[V(0.3, "Jernih gila, sampai nampak dasar.")]),
     S("3641", 9.5, 10.5, 0, freeze=True, dim=True,
-      info={"title": "HUTAN SIMPAN AYER HITAM", "big": "1,248", "unit": "HEKTAR",
-            "lines": ["Hutan research UPM sejak 1996", "Antara hutan terakhir di Lembah Klang"]},
-      vo=[V(0.5, "Hutan ni tinggal seribu dua ratus empat puluh lapan hektar je. Antara hutan last yang masih ada kat Lembah Klang. Rare gila weh.")]),
+      info={"title": "AIR TERJUN PERTAMA", "big": "1.4 KM", "unit": "DARI TITIK MULA",
+            "lines": ["Hampir 1 jam jalan kaki", "Kolam hijau jernih", "Nampak batu sampai ke dasar"]},
+      vo=[V(0.5, "Tengok kolam dia. Hijau jernih, batu kat dasar pun nampak. Bunyi air jatuh tak berhenti... memang macam dalam lukisan.")]),
     S("3640", 0.3, 4, 0.4, vo=[V(0.3, "Tapi cerita sebenar... baru nak start.")], endtext="PART 2: SALAH JALAN"),
  ]),
  "p2": (["SALAH JALAN", "TENGAH HUTAN"], [
@@ -46,9 +46,9 @@ P = {
     S("3643", 19.4, 24.2, 1.0, subs=True),
     S("3643", 30, 36.5, 1.0, subs=True),
     S("3643", 33, 34, 0, freeze=True, dim=True,
-      info={"title": "PENGAJARAN HARI NI", "big": "1 TRAIL", "unit": "JE YANG SAH",
-            "lines": ["Pintu A & B, puncak yang sama", "Ikut nombor & penanda warna", "Buka jalan baru: kompaun / mahkamah"]},
-      vo=[V(0.5, "Okay, pengajaran hari ni. Kat Bukit Wawasan, trail sah ada satu je. Masuk pintu A ke, pintu B ke, sampai puncak yang sama. Ikut nombor dengan penanda warna. Pandai-pandai buka jalan baru? Boleh kena kompaun, siap boleh naik mahkamah. Jangan buat hal.")]),
+      info={"title": "FUN FACT", "big": "±90 M", "unit": "AIR TERJUN 1 KE 2",
+            "lines": ["Ikut GPS telefon", "Kitorang? Sempat terlajak dulu"]},
+      vo=[V(0.5, "Fun fact: ikut GPS telefon, air terjun kedua ni lebih kurang sembilan puluh meter je dari yang pertama. Kitorang? Sempat terlajak dulu.")]),
     S("3644", 0, 13.5, 1.0, subs=True, kw=[K(6.6, "AIR TERJUN KEDUA!", 1.6)]),
     S("3648", 2, 7, 0.4, vo=[V(0.3, "Haa, air terjun kedua. Lagi tinggi, lagi power.")]),
     S("3645", 12, 18, 0.4, vo=[V(0.5, "Masuk bawah dia... urut percuma, takyah bayar.")]),
@@ -77,13 +77,9 @@ P = {
     S("3663", 0, 5, 0.35, vo=[V(0.3, "Hutan makin terang... macam dah nak sampai je.")]),
     S("3664", 9, 19.8, 1.0, subs=True, text=[T(0.3, 4, "Garisan penamat", "13:11")]),
     S("3664", 24.5, 35, 1.0, subs=True),
-    S("3664", 32, 33, 0, freeze=True, dim=True,
-      info={"title": "HUTAN SIMPAN AYER HITAM",
-            "bars": [{"label": "SEBELUM 1996", "val": 3500, "text": "±3,500 ha", "color": "#7FD36B"},
-                     {"label": "SEKARANG", "val": 1248, "text": "1,248 ha"}],
-            "lines": ["Hampir 2/3 dah lesap"]},
-      vo=[V(0.5, "Tapi ni yang buat kita terdiam. Sebelum tahun sembilan puluh enam, hutan ni besar lebih kurang tiga ribu lima ratus hektar. Sekarang? Seribu dua ratus empat puluh lapan je. Hampir dua pertiga dah lesap. Bandar makin lama makin dekat.")]),
-    S("3641", 15, 20, 0.4, vo=[V(0.3, "Jadi kalau korang datang sini, ikut trail, bawak balik sampah, jaga elok-elok. Sebab hutan ni, kalau dah hilang... takde restock.")],
+    {"c": "map", "anim": "anim/route_p4.mp4", "in": 0, "out": 9.0, "vol": 0,    # laluan penuh + graf elevation (GPS)
+     "vo": [V(0.5, "Kalau tengok balik... lebih kurang tiga koma enam kilometer, dua air terjun, satu bukit pacak. Titik paling tinggi, seratus tujuh puluh meter.")]},
+    S("3641", 15, 20, 0.4, vo=[V(0.3, "Penat, sesat, basah... tapi bila tengok air terjun ni, semua berbaloi. Jaga hutan elok-elok, sebab kalau dah hilang... takde restock.")],
       endtext="FOLLOW UNTUK TRIP SETERUSNYA"),
  ]),
 }

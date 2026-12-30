@@ -9,7 +9,7 @@ di PC set env ELEVENLABS_API_KEY.
 import base64, hashlib, json, os, subprocess, sys
 from pathlib import Path
 
-VOICE = "VbhRlZCHaUh9hxeUyRBD"          # Daud M Narrator (Melayu, dalam, gaya narrator), dipilih 24 Dis
+VOICE = "A25nd4FfvMM8RUpuDPmV"          # DakStone - Warm Malaysian Storyteller (dia pilih 30 Dis; dulu Daud M Narrator VbhRlZCHaUh9hxeUyRBD)
 MODEL = "eleven_multilingual_v2"
 SETTINGS = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.6, "use_speaker_boost": True}   # 24 Dis: lebih ekspresif, santai
 

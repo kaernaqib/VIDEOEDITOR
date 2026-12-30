@@ -2,8 +2,8 @@
  "id": "p1",
  "out": "renders/bukit_wawasan_part1.mp4",
  "headline": [
-  "HUTAN RAHSIA",
-  "TENGAH PUCHONG"
+  "AIR TERJUN RAHSIA",
+  "DALAM HUTAN"
  ],
  "tag": "PART 1/4",
  "hook_s": 3.0,
@@ -21,15 +21,15 @@
    "vo": [
     {
      "at": 0.2,
-     "text": "Korang tahu tak... tengah-tengah Puchong ada hutan yang ramai orang tak tahu pun wujud?",
-     "dur": 5.56
+     "text": "Ada satu air terjun tersorok dalam hutan ni... lokasi dia? Rahsia.",
+     "dur": 4.96
     }
    ]
   },
   {
    "c": "3610",
    "in": 0,
-   "out": 6.55,
+   "out": 6,
    "vol": 0.4,
    "look": "film",
    "flash": "film",
@@ -45,7 +45,7 @@
     {
      "at": 1.0,
      "text": "Pagi buta, belum pukul tujuh. Misi pertama? Isi perut dulu, bro.",
-     "dur": 5.2
+     "dur": 3.89
     }
    ]
   },
@@ -69,28 +69,28 @@
   },
   {
    "c": "map",
-   "anim": "anim/map_bw.mp4",
+   "anim": "anim/route_p1.mp4",
    "in": 0,
    "out": 7.5,
    "vol": 0,
    "vo": [
     {
      "at": 0.5,
-     "text": "Okay, gerak! Tujuh belas kilometer je dari KL... Bukit Wawasan.",
-     "dur": 4.49
+     "text": "Okay, gerak! Titik mula ke air terjun pertama... satu koma empat kilometer.",
+     "dur": 5.88
     }
    ]
   },
   {
    "c": "3624",
    "in": 2,
-   "out": 11.04,
+   "out": 9,
    "vol": 0.3,
    "vo": [
     {
      "at": 0.2,
-     "text": "Fun fact: Hutan Simpan Ayer Hitam ni bukan taman rekreasi tau. Ni hutan research UPM, dari tahun sembilan puluh enam lagi.",
-     "dur": 8.49
+     "text": "Makin dalam, makin redup... makin sejuk.",
+     "dur": 2.95
     }
    ]
   },
@@ -102,21 +102,21 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Baru lima belas minit jalan... dah dengar bunyi air. Fuhh.",
-     "dur": 4.0
+     "text": "Hampir sejam jalan... akhirnya dengar bunyi air. Fuhh.",
+     "dur": 4.08
     }
    ]
   },
   {
    "c": "3638",
    "in": 0,
-   "out": 4.14,
+   "out": 4,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.5,
      "text": "Haa, ni dia! Air terjun pertama.",
-     "dur": 3.29
+     "dur": 2.35
     }
    ]
   },
@@ -129,49 +129,50 @@
     {
      "at": 0.3,
      "text": "Jernih gila, sampai nampak dasar.",
-     "dur": 2.53
+     "dur": 2.27
     }
    ]
   },
   {
    "c": "3641",
    "in": 9.5,
-   "out": 19.73,
+   "out": 18.42,
    "vol": 0,
    "freeze": true,
    "dim": true,
    "info": {
-    "title": "HUTAN SIMPAN AYER HITAM",
-    "big": "1,248",
-    "unit": "HEKTAR",
+    "title": "AIR TERJUN PERTAMA",
+    "big": "1.4 KM",
+    "unit": "DARI TITIK MULA",
     "lines": [
-     "Hutan research UPM sejak 1996",
-     "Antara hutan terakhir di Lembah Klang"
+     "Hampir 1 jam jalan kaki",
+     "Kolam hijau jernih",
+     "Nampak batu sampai ke dasar"
     ]
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Hutan ni tinggal seribu dua ratus empat puluh lapan hektar je. Antara hutan last yang masih ada kat Lembah Klang. Rare gila weh.",
-     "dur": 9.38
+     "text": "Tengok kolam dia. Hijau jernih, batu kat dasar pun nampak. Bunyi air jatuh tak berhenti... memang macam dalam lukisan.",
+     "dur": 8.07
     }
    ]
   },
   {
    "c": "3640",
    "in": 0.3,
-   "out": 7.21,
+   "out": 6.79,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.3,
      "text": "Tapi cerita sebenar... baru nak start.",
-     "dur": 3.06
+     "dur": 2.64
     }
    ],
    "text": [
     {
-     "at": 3.71,
+     "at": 3.29,
      "dur": 3.0,
      "small": "",
      "big": "PART 2: SALAH JALAN"
