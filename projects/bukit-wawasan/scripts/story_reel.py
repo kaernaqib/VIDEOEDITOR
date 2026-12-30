@@ -226,9 +226,12 @@ def build_ass(E, segs, words, total, path, vo=()):
         speech.append((v["t"], v["t"] + v["dur"]))
         if not v.get("subs", True):
             continue
-        for grp in group_vo(v["words"]):
+        gs = group_vo(v["words"])
+        for gi, grp in enumerate(gs):
             a = v["t"] + grp[0]["s"]
             b = min(v["t"] + grp[-1]["e"] + 0.12, tail_end)
+            if gi + 1 < len(gs):                  # jangan bertindih dengan kumpulan seterusnya
+                b = min(b, v["t"] + gs[gi + 1][0]["s"] - 0.01)
             toks = [w["w"].strip(".,!?;:").upper() for w in grp]
             hi = max(range(len(toks)), key=lambda i: len(toks[i]))
             plain = " ".join(toks)
