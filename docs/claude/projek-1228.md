@@ -1,0 +1,8 @@
+# Projek 1228 (vlog Melbourne): status
+
+- Projek CapCut aktif: **1228** (vlog Melbourne 29 minit) dipecah jadi 15 reel. Subtitle dan hook dah dibetulkan. v2 (16 Nov): framing muka dikecilkan (latar blur) dan B-roll dibuang; preview v2 dalam `reels_v2/`. Dah dipasang ke CapCut sebagai "1228 Reel 01 - ..." hingga "1228 Reel 15 - ...". Poin 1 permintaan orang tu masih belum diketahui.
+- 19 Nov: gaya poster-frame diluluskan. Poster umum: `D:\CLAUDE\kerja\1228\work\poster_melbourne.jpg` (config `data/poster_melbourne.json`).
+- 20 Nov (v4): 15 reel pendek dianggap kurang konteks. Vlog dipecah semula jadi **10 reel panjang (70 hingga 140 saat)**, setiap satu satu situasi penuh, dipotong terus dari timeline 1228. Pelan dalam `projects/1228/scripts/data/long_plan.json` (julat masa timeline + headline), SFX ikut frasa (`"at"`) dalam `poster_hooks.json` di bawah kunci `L01`..`L10`. Render: `long_reels.py D:/CLAUDE/kerja/1228/work D:/CLAUDE/kerja/1228/preview/reels_long 01 ...`. Output: `D:\CLAUDE\kerja\1228\preview\reels_long\long_NN.mp4` (penuh) dan `long_NN_phone.mp4` (720p untuk telefon). **Pilihan dia: reel ambil konteks penuh, 60 hingga 120 saat, boleh lebih kalau perlu.** Reel poster-frame lama (`reels_poster/`) dan 15 projek CapCut lama dah tak dipakai.
+- Skrip 1228 dalam `projects/1228/scripts/`. Folder kerja penuh dan preview dalam `D:\CLAUDE\kerja\1228\` (dipindah 20 Nov). 10 reel panjang (versi penuh) disalin ke `D:\Video\1228\long_NN.mp4`.
+- Butiran penuh dan lokasi fail: `.claude/handoffs/2026-11-16-capcut-1228.md`.
+- Nota handoff terkini: lihat fail paling baru dalam `.claude/handoffs/`.

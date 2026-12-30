@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agent Studio</title>
+<meta name="claude:search" content="Dashboard pusat untuk kerja video dan content. Kad video bergerak dari footage ke semak, final dan post, dengan pilihan gaya dan warna, arahan untuk Claude, idea hook, pustaka audio dan jadual post. Gaya gelap, macam papan projek atau content studio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1917,8 +1918,25 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     if ((p.platforms || []).length) lines.push(`Lepas aku approve, sediakan caption post untuk ${p.platforms.map((k) => PLATFORMS[k]).join(", ")}.`);
     return lines.join("\n");
   }
+  // Warna: "" = auto. Looks come from skills/color-grade; saved ones (copied from a reference) from settings/main.looks = [{id, name}].
+  const WARNA = { natural: "Semula jadi", clean: "Bersih (orang bercakap)", forest: "Forest (hiking)", "dense-film": "Dense film", "warm-film": "Warm film", golden: "Golden", "teal-orange": "Teal orange", moody: "Moody", bw: "Hitam putih" };
+  const savedLooks = () => (Array.isArray(settings.looks) ? settings.looks : []).filter((x) => x && /^[a-z0-9][a-z0-9-]{1,40}$/.test(x.id || "") && !WARNA[x.id]);
+  function warnaField(d, dis) {
+    if (d.parent && /^[a-z0-9-]{1,60}$/.test(d.susun || "")) return "";          // reel cards: colour is changed in the Susun Klip editor
+    const w = d.warna || "", S = savedLooks(), o = (k, l) => `<option value="${esc(k)}" ${w === k ? "selected" : ""}>${esc(l)}</option>`;
+    return `<div class="field"><label for="f-warna">Warna</label><select class="select" id="f-warna" data-k="warna" ${dis}>${o("", "Auto (Claude pilih ikut footage)")}<optgroup label="Look siap">${Object.entries(WARNA).map(([k, l]) => o(k, l)).join("")}</optgroup>${S.length ? `<optgroup label="Look yang disimpan">${S.map((x) => o(x.id, x.name || x.id)).join("")}</optgroup>` : ""}<optgroup label="Lain">${o("ref", "Tiru video reference")}${o("asal", "Kekalkan warna asal")}</optgroup></select>
+      ${w === "ref" ? `<input class="input" id="f-warnaref" data-k="warnaRef" type="url" value="${esc(d.warnaRef)}" placeholder="Link Drive video atau screenshot reference" aria-label="Link reference warna" ${dis}><span class="note">Tukar sharing ke "Anyone with the link". Pilih reference yang suasananya dekat dengan footage kau.</span>` : `<span class="note">Setiap klip dibetulkan dulu, baru look dipasang. Warna teks tak berubah.</span>`}</div>`;
+  }
+  function warnaText(d) {
+    const w = d.warna || "", how = "guna skill color-grade ikut docs/claude/agent-studio.md";
+    if (w === "asal") return "Warna: kekalkan warna asal, jangan grade.";
+    if (w === "ref") return `Warna: tiru reference ${(d.warnaRef || "").trim() || "(link belum diisi, tanya aku)"} dengan color-grade learn, ${how}. Tunjuk gambar banding pada aku dulu.`;
+    return w ? `Warna: look ${w}, ${how}.` : `Warna: auto, ${how}.`;
+  }
+  // Cards already past the first render keep their colour unless a look was picked.
+  const withWarna = (p, s) => (!p.parent && !["final", "posted"].includes(p.stage) && (p.warna || ["footage", "pecah"].includes(p.stage)) ? `${s}\n${warnaText(p)}` : s);
   const taskPrompt = (t) => { const a = AGENTS[t.agent]; let s = a.prompt(t); if (t.notes) s += `\nNota: ${t.notes}`; return s; };
-  const promptFor = (d) => (d.kind === "video" ? videoPrompt(d) : taskPrompt(d));
+  const promptFor = (d) => (d.kind === "video" ? withWarna(d, videoPrompt(d)) : taskPrompt(d));
 
   // A video that has been sent to Claude for editing (or already has a result) opens folded: result + edit box only.
   // The detail fields stay in the page (hidden), and "Tunjuk butiran" brings them back. Choice is per video, this visit.
@@ -1944,6 +1962,7 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
         <div class="field"><span class="lbl">Format</span><div class="seg">${Object.entries(FORMATS).map(([k, v]) => `<button type="button" data-fmt="${k}" aria-pressed="${d.format === k}" ${dis}>${esc(v.name)}</button>`).join("")}</div></div>
         <div class="row2"><div class="field"><label for="f-capcut">Nama project CapCut</label><input class="input" id="f-capcut" data-k="capcut" value="${esc(d.capcut)}" placeholder="claude test" ${dis}></div>
           <div class="field"><label for="f-style">Style</label><div class="copy-line"><select class="select" id="f-style" data-k="style" style="flex:1;min-width:0" ${dis}>${Object.entries(STYLES).map(([k, st]) => `<option value="${k}" ${sd === k ? "selected" : ""}>${esc(st.name)}</option>`).join("")}</select><button class="btn small" type="button" data-preview="@f-style" aria-label="Preview style dipilih">${svg("eye", 14)} Preview</button></div></div></div>
+        ${warnaField(d, dis)}
         <div class="row2"><div class="field"><label for="f-series">Siri / projek</label><input class="input" id="f-series" data-k="series" value="${esc(d.series)}" placeholder="1228" ${dis}></div>
           <div class="field"><label for="f-length">Panjang (saat)</label><input class="input" type="number" min="0" id="f-length" data-k="length" value="${esc(d.length ?? "")}" ${dis}></div></div>
         <div class="field"><label for="f-review">Link semakan (video-review)</label><div class="copy-line"><input class="input" id="f-review" data-k="review" value="${esc(d.review)}" placeholder="https://claude.ai/artifact/..." style="flex:1;min-width:0" ${dis}>${d.review && /^https:\/\/claude\.ai\//.test(d.review) ? `<a class="btn small" href="${esc(d.review)}" target="_blank" rel="noopener">${svg("eye", 14)} Buka</a>` : ""}</div></div>
@@ -2106,6 +2125,7 @@ ${base}
 Kolam footage Susun Klip: library/${d.susun || "(belum disediakan)"}.
 Video yang aku pilih:
 ${sgList(d).filter((x) => x.on && !made.has(String(x.id))).map((x) => `- ${x.id} "${x.title}" (${x.style || "-"}, ${x.length || "-"})`).join("\n")}
+${warnaText(d)}
 Langkah (ikut tools/susun-klip/PECAH.md dan EDITOR.md): edit penuh yang PERTAMA dulu sebagai sampel (susunan, teks, subtitle, lagu), render, simpan dalam format editor (timelines/${d.susun || "<key>"}-rNN, edit 1) dan buat kad projects/${d.id}-rNN (parent, reel, susun, preview, stage "semak"). Lepas aku lulus sampel, baru buat yang lain. Balas ringkas di sini.`;
     }
     if (kind === "susun") {
@@ -2746,7 +2766,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     if (el.dataset.tk) { const [ri, i, f] = el.dataset.tk.split("."); const row = draft.teks?.reels?.[+ri]?.rows?.[+i]; if (row && (f === "small" || f === "big")) { row[f] = el.value; teksDirty = true; } return; }
     if (el.dataset.k) {
       draft[el.dataset.k] = el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
-      if (el.dataset.k === "stage") return renderDrawer();
+      if (el.dataset.k === "stage" || el.dataset.k === "warna") return renderDrawer();
       const pb = $("#prompt"); if (pb) pb.textContent = promptFor(draft);
     } else if (el.dataset.stat) draft.stats = { ...(draft.stats || {}), [el.dataset.stat]: el.value === "" ? "" : Number(el.value) };
   });

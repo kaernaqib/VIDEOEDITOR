@@ -2,7 +2,7 @@
 
 > **Aliran baru (24 Dis 2026), menang atas langkah di bawah bila bercanggah:**
 > 1. `[Agent Studio · Cadang video]`: sediakan footage kalau belum, tengok semua klip, tulis `projects/<id>.suggest = [{id, title, style, length, why, on}]`. Berhenti di situ.
-> 2. `[Agent Studio · Buat video]`: dia dah tanda. Edit penuh + render SATU sampel dalam format editor ([EDITOR.md](EDITOR.md)), tulis `library/<key>-rNN` alias, `timelines/<key>-rNN` (`edit: 1`, `draft`) dan kad `projects/<id>-rNN` (stage "semak"). Yang lain selepas sampel lulus.
+> 2. `[Agent Studio · Buat video]`: dia dah tanda. Edit penuh + render SATU sampel dalam format editor ([EDITOR.md](EDITOR.md)), tulis `library/<key>-rNN` alias, `timelines/<key>-rNN` (`edit: 1`, `draft`, `grade` ikut baris Warna: `docs/claude/agent-studio.md`) dan kad `projects/<id>-rNN` (stage "semak"). Yang lain selepas sampel lulus.
 > 3. Dia pinda dalam editor → `[Susun Klip · Pindaan]` → EDITOR.md.
 
 Satu kolam footage, banyak reel. Setiap reel ada projek Susun Klip sendiri (timeline dah disusun Claude) dan kad Agent Studio sendiri.
