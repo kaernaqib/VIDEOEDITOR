@@ -21,15 +21,15 @@
    "vo": [
     {
      "at": 0.2,
-     "text": "Ada satu air terjun tersorok dalam hutan ni... lokasi dia? Rahsia.",
-     "dur": 4.96
+     "text": "Nak sampai air terjun ni... kena bangun pagi buta, redah hutan, dan kene hiking macam roller coaster.",
+     "dur": 7.76
     }
    ]
   },
   {
    "c": "3610",
    "in": 0,
-   "out": 6,
+   "out": 7.44,
    "vol": 0.4,
    "look": "film",
    "flash": "film",
@@ -43,8 +43,8 @@
    ],
    "vo": [
     {
-     "at": 1.0,
-     "text": "Pagi buta, belum pukul tujuh. Misi pertama? Isi perut dulu, bro.",
+     "at": 3.2,
+     "text": "Pagi buta, belum pukul tujuh. Misi pertama? Carbo loading dulu.",
      "dur": 3.89
     }
    ]
@@ -68,31 +68,24 @@
    "vo": []
   },
   {
-   "c": "map",
-   "anim": "anim/route_p1.mp4",
-   "in": 0,
-   "out": 7.5,
-   "vol": 0,
+   "c": "3622",
+   "in": 0.5,
+   "out": 7,
+   "vol": 0.3,
    "vo": [
     {
-     "at": 0.5,
-     "text": "Okay, gerak! Titik mula ke air terjun pertama... satu koma empat kilometer.",
-     "dur": 5.88
+     "at": 0.3,
+     "text": "Masuk je hutan... terus lain dunia. Redup, sejuk, bunyi serangga je.",
+     "dur": 5.25
     }
    ]
   },
   {
    "c": "3624",
-   "in": 2,
-   "out": 9,
-   "vol": 0.3,
-   "vo": [
-    {
-     "at": 0.2,
-     "text": "Makin dalam, makin redup... makin sejuk.",
-     "dur": 2.95
-    }
-   ]
+   "in": 3,
+   "out": 6,
+   "vol": 0.4,
+   "vo": []
   },
   {
    "c": "3625",
@@ -102,8 +95,8 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Hampir sejam jalan... akhirnya dengar bunyi air. Fuhh.",
-     "dur": 4.08
+     "text": "Hampir dua jam berjalan... tiba-tiba dengar bunyi air. Fuhh.",
+     "dur": 4.0
     }
    ]
   },
@@ -115,8 +108,8 @@
    "vo": [
     {
      "at": 0.5,
-     "text": "Haa, ni dia! Air terjun pertama.",
-     "dur": 2.35
+     "text": "Haa, ni dia. Air terjun pertama.",
+     "dur": 2.12
     }
    ]
   },
@@ -128,51 +121,45 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Jernih gila, sampai nampak dasar.",
-     "dur": 2.27
+     "text": "Jernih gila, sampai nampak batu kat dasar.",
+     "dur": 2.64
     }
    ]
   },
   {
    "c": "3641",
    "in": 9.5,
-   "out": 18.42,
+   "out": 15.73,
    "vol": 0,
    "freeze": true,
    "dim": true,
    "info": {
-    "title": "AIR TERJUN PERTAMA",
-    "big": "1.4 KM",
-    "unit": "DARI TITIK MULA",
-    "lines": [
-     "Hampir 1 jam jalan kaki",
-     "Kolam hijau jernih",
-     "Nampak batu sampai ke dasar"
-    ]
+    "big": "TERAPI",
+    "unit": "PALING MURAH"
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Tengok kolam dia. Hijau jernih, batu kat dasar pun nampak. Bunyi air jatuh tak berhenti... memang macam dalam lukisan.",
-     "dur": 8.07
+     "text": "Bunyi air terjun, angin sepoi-sepoi bahasa... semua stress terus hilang.",
+     "dur": 5.38
     }
    ]
   },
   {
    "c": "3640",
    "in": 0.3,
-   "out": 6.79,
+   "out": 7.34,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.3,
-     "text": "Tapi cerita sebenar... baru nak start.",
-     "dur": 2.64
+     "text": "Korang tahu tak lokasi ni kat mana? Cuba komen.",
+     "dur": 3.19
     }
    ],
    "text": [
     {
-     "at": 3.29,
+     "at": 3.84,
      "dur": 3.0,
      "small": "",
      "big": "PART 2: SALAH JALAN"
