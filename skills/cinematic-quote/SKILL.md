@@ -7,7 +7,7 @@ description: Reel hiking 9:16 gaya "hiking aesthetic" b-roll (rujukan 5 reel @hi
 
 Nama dipilih dia 4 Dis 2026 (dulu `trail-reel`). Gaya diluluskan 4 Dis: sampel q01, p01 dan versi 37 s L01 (Berekeh).
 
-Gaya dari 5 reel rujukan yang dia bagi (4 Dis 2026). Nota penuh analisis: `references/rujukan.md`. Fail rujukan: `D:\CLAUDE\kerja\_ref\hiking\` (ref1-5.mp4 + contact sheet).
+Gaya dari 5 reel rujukan yang dia bagi (4 Dis 2026). Nota penuh analisis: `references/rujukan.md`. Format 30 reel @hiking_aesthetics (28 Dis): `references/format-hiking-aesthetics-30.md`. Fail rujukan: `D:\CLAUDE\kerja\_ref\hiking\` (ref1-5.mp4 + contact sheet).
 
 Bezanya dengan skill lain: **beat-montage** = laju ikut beat, banyak shot. **cinematic-quote** = perlahan, satu idea, satu quote, 7-15 s, dibuat untuk ditonton berulang (loop).
 
