@@ -32,7 +32,7 @@ P = {   # 30 Dis: ayat VO ditulis / diluluskan oleh dia sendiri; tiada lokasi, t
     S("3625", 0, 5, 0.4, vo=[V(0.3, "Hampir dua jam berjalan... tiba-tiba dengar bunyi air. Fuhh.")]),
     S("3638", 0, 4, 0.4, vo=[V(0.5, "Haa, ni dia. Air terjun pertama.")]),
     S("3641", 2, 6, 0.4, vo=[V(0.3, "Jernih gila, sampai nampak batu kat dasar.")]),
-    S("3641", 9.5, 10.5, 0, freeze=True, dim=True, info={"big": "TERAPI", "unit": "PALING MURAH"},
+    S("3641", 9.5, 10.5, 0, freeze=True, dim=True, info={"big": "TEMPAT HEALING", "unit": "PALING BERBALOI"},
       vo=[V(0.5, "Bunyi air terjun, angin sepoi-sepoi bahasa... semua stress terus hilang.")]),
     S("3640", 0.3, 4, 0.4, vo=[V(0.3, "Korang tahu tak lokasi ni kat mana? Cuba komen.")], endtext="PART 2: SALAH JALAN"),
  ]),
