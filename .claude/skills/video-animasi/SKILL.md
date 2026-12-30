@@ -19,7 +19,7 @@ Gaya ni lahir dari sampel takaful (25 Dis 2026), kemudian probiotic v5 dan Bio C
 `S` = folder skill ni, `J` = folder kerja (PC: `D:\CLAUDE\kerja\<projek>\`, cloud: scratchpad). Di Windows jalankan dalam Git Bash.
 
 1. **Fakta.** Baca page rasmi produk. Angka dan claim mesti ada sumber. Jangan reka.
-2. **Skrip** → `J/skrip.txt`. Baca `social-video-scripts` (niche + `compliance.md`) dulu. BM santai macam borak: "you / I", "je", "tu", "takda". Hook soalan, satu idea satu babak, satu bahagian jujur ("Tapi jujur eh..."), CTA tanya dulu. Tulis nombor dengan perkataan ("lima ratus miligram").
+2. **Skrip** → `J/skrip.txt`. Baca `social-video-scripts` (niche + `compliance.md`) dulu, lepas tulis jalankan `humanizer`. BM santai macam borak: "you / I", "je", "tu", "takda". Hook soalan, satu idea satu babak, satu bahagian jujur ("Tapi jujur eh..."), CTA tanya dulu. Tulis nombor dengan perkataan ("lima ratus miligram").
 3. **Mula folder**: `bash $S/scripts/setup.sh $J`, salin `scenes.js` + `job.json` dari contoh paling dekat:
    - `contoh-bio-c`: senarai sebab, foto produk, carta masa, bar perbandingan. Permulaan paling senang.
    - `contoh-probiotic`: foto makanan, senarai pagi / tengah hari / malam, bakteria.

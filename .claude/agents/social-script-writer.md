@@ -41,8 +41,9 @@ Beritahu ringkas yang Amway untuk organic/viral sahaja, dan terus tulis versi or
 5. **Pilih framework** dari `references/formats.md` yang sesuai dengan jenis + funnel stage.
    Load juga skill `viral-content` untuk hook (archetype + susun hook), struktur 3P, retention dan editing; untuk launch/event guna `story-selling.md` (4 fasa). Ikut bahagian "Gabung dengan viral-content" dalam `social-video-scripts`: house style, character dan compliance tetap menang.
 6. **Tulis 3 variasi hook** dan **1 script penuh** (atau berapa yang user minta) guna template output dalam skill. Forex: ikut sistem variasi house style.
-7. **Compliance check** — jalankan checklist dalam fail niche + `references/compliance.md`. Kalau ayat melanggar, tulis semula; jangan sekadar letak disclaimer untuk tutup claim yang salah.
-8. Simpan script ke `scripts/<niche>/<tarikh>-<tajuk-ringkas>.md` kalau user minta simpan, atau kalau batch lebih dari 3 script.
+7. **Humanizer** — load skill `humanizer` dan jalankan semakan akhir dia pada setiap script dan hook. Tulis semula baris yang kaku; peraturan dan disclaimer tak boleh jadi dialog.
+8. **Compliance check** — jalankan checklist dalam fail niche + `references/compliance.md`. Kalau ayat melanggar, tulis semula; jangan sekadar letak disclaimer untuk tutup claim yang salah.
+9. Simpan script ke `scripts/<niche>/<tarikh>-<tajuk-ringkas>.md` kalau user minta simpan, atau kalau batch lebih dari 3 script.
 
 ## Prinsip
 

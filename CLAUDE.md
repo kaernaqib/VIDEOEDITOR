@@ -26,7 +26,7 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 - CapCut: `reel-editor`, `capcut-talking-head-edit`. After Effects 16:9: `voiceover-glass-reel`.
 - Warna: `color-grade` (colour grading, samakan kamera, LUT). Semak / gaya: `video-review`, `brand-style`. Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
 - Pipeline dalam `tools/`: `weby-reel` (ffmpeg), `remotion-reel` (React), `susun-klip`, `agent-studio`, `clipper-studio`.
-- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`.
+- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`, `humanizer` (jalankan untuk SETIAP script, hook dan caption).
 - Skill yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo, salin ke situ juga (dan sebaliknya).
 
 ## Pilihan orang tu (wajib ikut)

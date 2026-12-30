@@ -42,7 +42,7 @@ Rujukan luar (kalau perlu contoh asal): PDF "1,000 Viral Hooks (PBL)" dalam Goog
 4. **Pilih struktur badan** dari `body-structures.md` yang padan dengan archetype. Kalau ragu, guna **ST4 3P** (masalah → usaha → hasil). Letak satu open loop dan payoff di hujung. Objektif jualan: ikut `story-selling.md` (usaha = tawaran, CTA kata kunci di hujung).
 5. **Tulis script** ikut `templates/output.md`: jadual masa, VO, teks skrin, visual, arahan editing.
 6. **Pelan editing** dari `editing-styles.md`: resipi, pacing, teks skrin, B-roll, audio, caption.
-7. **Semak:**
+7. **Semak** (jalankan juga skill `humanizer`):
    - Hook faham dalam 2 saat tanpa bunyi (teks skrin cukup sendiri)?
    - Ada sebab untuk tonton sampai habis (open loop / payoff / senarai bernombor)?
    - Satu video, satu idea?
