@@ -30,3 +30,7 @@ Cara pasang, supaya **tak kena grade dua kali**:
 - Projek lama kekal dengan warna dia (`default` / `cinematic` / `none`) kecuali dia minta tukar.
 
 Look baru dari `learn` yang dia dah lulus: commit `looks/<nama>.json`, kemudian tulis supaya ia muncul dalam dua-dua senarai: Agent Studio `settings/main.looks` (tambah `{id: "<nama>", name: "<tajuk>"}`, kekalkan yang sedia ada) dan Susun Klip `looks/<nama>` = `{title: "<tajuk>"}`.
+
+## Script Agent: pilihan skill (30 Dis 2026)
+
+Borang tugas script ada medan `skills` (senarai id skill, boleh lebih dari satu): `viral-content`, `content-jadyn`, `growth-hooks`, `growth-video`, `first-million`. Bila arahan kata "skill yang aku pilih", load yang tu sahaja, gabung jadi satu script. Kosong = `viral-content` macam biasa. `social-video-scripts` (forex / Amway) dan `humanizer` sentiasa jalan. Tambah skill script baru: satu baris dalam `SCRIPT_SKILLS` (`tools/agent-studio/index.html`), kemudian terbitkan semula.

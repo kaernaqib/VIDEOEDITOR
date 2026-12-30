@@ -817,12 +817,23 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
   const LINKS = { styleBoard: "https://claude.ai/artifact/UBvTaFfTaMEPtfgyaft1oJ", susun: "https://claude.ai/artifact/U4ZW7AYfZRFRzamG6KkYKN" };
   const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
+  // Script Agent: skills the user can pick. [id, name, hint, line for the prompt]. social-video-scripts (forex / Amway) and humanizer always run.
+  const SCRIPT_SKILLS = [
+    ["viral-content", "Storytelling & hook viral", "40 archetype hook, struktur 3P, story selling, launch 4 fasa", "hook, struktur cerita, retention; leads / launch ikut story-selling.md"],
+    ["content-jadyn", "Format Jadyn", "6 format (siri mengajar, day in the life, skit POV…), susunan masa, shot list dan angle", "pilih satu format A-F, susunan masa, cara bercakap, shot list. Isi sahaja, bukan gaya edit"],
+    ["growth-hooks", "Bank hook dari data", "Hook ikut video pesaing yang meletup. Perlu data Growth Studio untuk niche tu", "hook dari growth/<slug>/hooks.md; kalau niche ni tiada bank, beritahu aku dan guna archetype viral-content, jangan scrape tanpa tanya"],
+    ["growth-video", "Topik → script (Kallaway)", "Brain dump, research pesaing, 3 hook dan 2 versi script. Paling teliti, satu topik satu masa", "ikut langkah brain dump, research, substance sheet, hook, script; kalau tiada data growth atau brain dump, tanya aku dulu"],
+    ["first-million", "Tawaran & jualan", "Hormozi + Kallaway: offer, lead magnet, positioning", "sudut tawaran, lead magnet dan CTA jualan. Tiada janji pendapatan"],
+  ];
+  const pickedSkills = (t) => SCRIPT_SKILLS.filter(([k]) => (t.skills || []).includes(k));
+
   const AGENTS = {
     script: {
-      name: "Script Agent", short: "Script", color: "var(--c-script)", icon: "script", skill: "viral-content + social-video-scripts", live: true,
+      name: "Script Agent", short: "Script", color: "var(--c-script)", icon: "script", skill: "skill script pilihan + social-video-scripts", live: true,
       desc: "Script video siap shoot (hook, VO, teks skrin, visual, editing) untuk apa-apa brand. Forex & Amway ikut house style + compliance.",
       fields: [
         { k: "niche", label: "Niche", type: "seg", options: [["lain", "Brand / niche lain"], ["forex-trading", "Forex trading"], ["forex-academy", "Academy forex"], ["amway", "Amway"]], def: "lain" },
+        { k: "skills", label: "Skill script (boleh pilih lebih dari satu)", type: "multi", options: SCRIPT_SKILLS, none: "Tiada dipilih: agent guna Storytelling & hook viral.", always: "Humanizer sentiasa jalan. Forex & Amway sentiasa ikut house style dan compliance." },
         { k: "product", label: "Brand / produk / servis", type: "text", ph: "Kek rumahan, klinik gigi, FIRA ONE…" },
         { k: "character", label: "Jurucakap / character", type: "text", ph: "Fira, Abang G, Arif, tuan kedai, atau suara neutral" },
         { k: "jenis", label: "Jenis", type: "seg", options: [["organic", "Organic / viral"], ["ads", "Ads (forex sahaja)"]], def: "organic" },
@@ -836,20 +847,25 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
       prompt: (t) => {
         const regulated = t.niche === "forex-trading" || t.niche === "forex-academy" || t.niche === "amway";
         const ads = t.jenis === "ads" && (t.niche === "forex-trading" || t.niche === "forex-academy");
+        const picked = pickedSkills(t), ids = picked.map(([k]) => k).join(" + ");
         const lines = [
-          regulated
+          picked.length
+            ? (regulated
+              ? `Guna agent social-script-writer: skill social-video-scripts (house style, character, kempen, compliance) bersama skill yang aku pilih: ${ids}. Kalau bercanggah, peraturan niche menang.`
+              : `Guna skill yang aku pilih: ${ids}.`) + ` Jangan tambah skill script lain${picked.length > 1 ? "; gabungkan jadi satu script, jangan buat versi berasingan" : ""}. Akhir sekali jalankan humanizer.\n` + picked.map(([k, , , how]) => `- ${k}: ${how}`).join("\n")
+            : regulated
             ? "Guna agent social-script-writer: skill social-video-scripts (house style, character, kempen, compliance) bersama skill viral-content (hook, 3P, retention, editing). Kalau bercanggah, peraturan niche menang."
             : "Guna skill viral-content.",
           `Tulis ${t.count || 5} script ${ads ? "ads (3 level agresif LOW / MODERATE / HIGH, tag Risiko Meta)" : "organic / viral"} untuk "${t.product || t.title}".`,
           `Niche: ${lab("script", "niche", t.niche)}${t.jenis === "ads" && !ads ? " (ads hanya untuk forex: tulis versi organic)" : ""}`,
           `Jurucakap: ${t.character || "suara neutral"}`,
           `Audience: ${t.audience || "-"}`,
-          `Objektif: ${lab("script", "objective", t.objective)}${t.objective === "leads" || t.objective === "launch" ? " (ikut story-selling.md: 3P tawaran, CTA kata kunci, launch 4 fasa)" : ""}`,
+          `Objektif: ${lab("script", "objective", t.objective)}${(!picked.length || (t.skills || []).includes("viral-content")) && (t.objective === "leads" || t.objective === "launch") ? " (ikut story-selling.md: 3P tawaran, CTA kata kunci, launch 4 fasa)" : ""}`,
           `Platform: ${lab("script", "platform", t.platform)}`,
           `Setting shoot: ${t.shoot || "tanya aku dulu"}`,
         ];
         if (t.hook) lines.push(`Hook untuk diguna: ${t.hook}`);
-        lines.push("Setiap script: 3 variasi hook, jadual masa, VO, teks skrin, visual, pelan editing. Tiada angka, testimoni atau cerita rekaan: guna [ISI SEBENAR]. Simpan ke scripts/<niche>/ dalam repo Script-video bila aku approve.");
+        lines.push("Setiap script: 3 variasi hook, jadual masa, VO, teks skrin, visual, pelan editing. Tiada angka, testimoni atau cerita rekaan: guna [ISI SEBENAR]. Simpan ke scripts/<niche>/ dalam repo VIDEOEDITOR bila aku approve.");
         return lines.join("\n");
       },
       checks: [["hook", "Hook faham dalam 2 saat tanpa bunyi", "Teks skrin cukup sendiri"], ["masalah", "Buka dengan masalah, bukan flex", ""], ["one", "Satu video, satu idea", ""], ["loop", "Ada open loop / payoff di hujung", ""], ["real", "Tiada angka, testimoni atau cerita rekaan", "[ISI SEBENAR] diisi dengan fakta betul"], ["policy", "Compliance niche lulus", "Forex: tiada janji profit. Amway: tiada ads, tiada claim kesihatan"], ["cta", "CTA ikut saluran sebenar brand", "Telegram / WhatsApp / link bio"]],
@@ -1985,6 +2001,10 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
       for (const f of a.fields) {
         const v = d[f.k] ?? "";
         if (f.type === "seg") left += `<div class="field"><span class="lbl">${esc(f.label)}</span><div class="seg">${f.options.map(([k, n]) => `<button type="button" data-seg="${f.k}" data-val="${k}" aria-pressed="${v === k}" ${dis}>${esc(n)}</button>`).join("")}</div></div>`;
+        else if (f.type === "multi") {
+          const on = Array.isArray(v) ? v : [], sel = f.options.filter(([k]) => on.includes(k));
+          left += `<div class="field"><span class="lbl">${esc(f.label)}</span><div class="seg" role="group" aria-label="${esc(f.label)}">${f.options.map(([k, n, hint]) => `<button type="button" data-multi="${f.k}" data-val="${k}" aria-pressed="${on.includes(k)}" title="${esc(hint)}" ${dis}>${esc(n)}</button>`).join("")}</div>${sel.length ? sel.map(([, n, hint]) => `<span class="note"><b>${esc(n)}:</b> ${esc(hint)}</span>`).join("") : `<span class="note">${esc(f.none)}</span>`}<span class="note">${esc(f.always)}</span></div>`;
+        }
         else if (f.type === "number") left += `<div class="field"><label for="f-${f.k}">${esc(f.label)}</label><input class="input" type="number" min="0" id="f-${f.k}" data-k="${f.k}" value="${esc(v)}" ${dis}></div>`;
         else if (f.type === "creative") {
           const opts = [...projects.map((p) => `Video: ${p.title}`), ...tasks.filter((t) => t.agent === "poster").map((t) => `Poster: ${t.title}`)];
