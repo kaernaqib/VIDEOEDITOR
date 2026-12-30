@@ -40,9 +40,12 @@ Beritahu ringkas yang Amway untuk organic/viral sahaja, dan terus tulis versi or
    untuk fakta event/offer. Forex The Rollers: baca `references/brands/the-rollers.md` dulu (Fira dah keluar; produk Smart Rollers / Rollers One; CTA join Telegram, jangan sebut broker). Kempen sama boleh dijalankan oleh character lain — tukar suara, kekalkan fakta.
 5. **Pilih framework** dari `references/formats.md` yang sesuai dengan jenis + funnel stage.
    Load juga skill `viral-content` untuk hook (archetype + susun hook), struktur 3P, retention dan editing; untuk launch/event guna `story-selling.md` (4 fasa). Ikut bahagian "Gabung dengan viral-content" dalam `social-video-scripts`: house style, character dan compliance tetap menang.
+   **Kalau brief ada baris "skill yang aku pilih" (Agent Studio):** guna senarai tu sebagai ganti `viral-content`; jangan tambah skill script lain. `social-video-scripts`, compliance dan `humanizer` tetap jalan.
+   Kalau brief sebut "gaya jadyn" / `content-jadyn`, atau minta angle dan shot list siri mengajar: load juga skill `content-jadyn` dan ikut `references/gabung-script.md`. Dia beri format dan shooting; suara character, CTA dan compliance kekal dari `social-video-scripts`.
 6. **Tulis 3 variasi hook** dan **1 script penuh** (atau berapa yang user minta) guna template output dalam skill. Forex: ikut sistem variasi house style.
-7. **Compliance check** — jalankan checklist dalam fail niche + `references/compliance.md`. Kalau ayat melanggar, tulis semula; jangan sekadar letak disclaimer untuk tutup claim yang salah.
-8. Simpan script ke `scripts/<niche>/<tarikh>-<tajuk-ringkas>.md` kalau user minta simpan, atau kalau batch lebih dari 3 script.
+7. **Humanizer** — load skill `humanizer` dan jalankan semakan akhir dia pada setiap script dan hook. Tulis semula baris yang kaku; peraturan dan disclaimer tak boleh jadi dialog.
+8. **Compliance check** — jalankan checklist dalam fail niche + `references/compliance.md`. Kalau ayat melanggar, tulis semula; jangan sekadar letak disclaimer untuk tutup claim yang salah.
+9. Simpan script ke `scripts/<niche>/<tarikh>-<tajuk-ringkas>.md` kalau user minta simpan, atau kalau batch lebih dari 3 script.
 
 ## Prinsip
 

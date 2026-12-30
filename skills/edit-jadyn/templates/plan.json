@@ -1,0 +1,14 @@
+{
+  "video": "input.mp4",
+  "out": "output.mp4",
+  "words": "words.json",
+  "caption": {"y": 0.74, "size": 72, "color": "#FFFFFF"},
+  "emphasis": ["bukan", "sabar"],
+  "titles": [
+    {"start": 0.2, "end": 4.0, "lines": [
+      {"text": "Cara buat", "style": "accent", "size": 64, "color": "#FFFFFF", "x": 0.36, "y": 0.165},
+      {"text": "VLOG CANTIK", "style": "title", "size": 150, "color": "#F6F3A1", "x": 0.5, "y": 0.225},
+      {"text": "tanpa studio", "style": "accent", "size": 76, "color": "#F3C6EE", "x": 0.66, "y": 0.295}
+    ]}
+  ]
+}

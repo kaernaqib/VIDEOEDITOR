@@ -1,0 +1,154 @@
+{
+ "slug": "amway-malaysia",
+ "name": "Amway Malaysia",
+ "updated": "2026-12-24",
+ "status": "5 akaun dari dia, 13 cadangan Claude",
+ "spent_usd": 2.51,
+ "accounts": [
+  {
+   "handle": "kakyaaamway",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kakyaaamway",
+   "followers": 58400,
+   "tier": "A",
+   "why": "dia bagi: cakap pasal bisnes, balas komen jadi video"
+  },
+  {
+   "handle": "tyrarieff",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tyrarieff",
+   "followers": 84000,
+   "tier": "A",
+   "why": "dia bagi: mompreneur, cerita bisnes dan keluarga"
+  },
+  {
+   "handle": "syzafrhna",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@syzafrhna",
+   "followers": 15400,
+   "tier": "A",
+   "why": "dia bagi: rutin supplement, video pendek 10 saat"
+  },
+  {
+   "handle": "nadia.adila",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nadia.adila",
+   "followers": 17000,
+   "tier": "A",
+   "why": "dia bagi: soy protein, rumah, bisnes"
+  },
+  {
+   "handle": "najahanasarath",
+   "platform": "ig",
+   "url": "https://www.instagram.com/najahanasarath/",
+   "followers": null,
+   "tier": "A",
+   "why": "dia bagi (IG): Kak Manja, kehidupan + produk"
+  },
+  {
+   "handle": "najahaamway",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@najahaamway",
+   "followers": 29100,
+   "tier": "A",
+   "why": "TikTok Kak Manja, orang sama dengan najahanasarath"
+  },
+  {
+   "handle": "amway101my",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@amway101my",
+   "followers": 1564,
+   "tier": "A",
+   "why": "siri 'Amway 101', soal jawab bernombor"
+  },
+  {
+   "handle": "syazaazln_",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@syazaazln_",
+   "followers": 4312,
+   "tier": "A",
+   "why": "rutin usus dan protein"
+  },
+  {
+   "handle": "amway_alyssa",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@amway_alyssa",
+   "followers": 3928,
+   "tier": "A",
+   "why": "dapur, kecantikan, produk baru"
+  },
+  {
+   "handle": "ai.schalisaa",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ai.schalisaa",
+   "followers": 9709,
+   "tier": "A",
+   "why": "talking head, supplement kegemaran"
+  },
+  {
+   "handle": "myliz_ymy",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@myliz_ymy",
+   "followers": 15300,
+   "tier": "A",
+   "why": "Gut Protein, soy protein, mesin kopi"
+  },
+  {
+   "handle": "milin.healthhub",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@milin.healthhub",
+   "followers": 12600,
+   "tier": "A",
+   "why": "jawab soalan kecil pasal supplement"
+  },
+  {
+   "handle": "thehakimzainal",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@thehakimzainal",
+   "followers": 22200,
+   "tier": "A",
+   "why": "teks skrin, bisnes dan omega-3"
+  },
+  {
+   "handle": "ramlymdpungut",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ramlymdpungut",
+   "followers": 127800,
+   "tier": "A",
+   "why": "leader senior, 50-an ke atas"
+  },
+  {
+   "handle": "kionzchan",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kionzchan",
+   "followers": 760400,
+   "tier": "A",
+   "why": "leader, tip kesihatan"
+  },
+  {
+   "handle": "pharmacistcho",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@pharmacistcho",
+   "followers": 510200,
+   "tier": "B",
+   "why": "farmasi, tip kesihatan umum"
+  },
+  {
+   "handle": "boss.ding",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@boss.ding",
+   "followers": 606200,
+   "tier": "B",
+   "why": "farmasi, senaman dan pemakanan"
+  },
+  {
+   "handle": "amway_my",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@amway_my",
+   "followers": 57000,
+   "tier": "B",
+   "why": "akaun rasmi, sumber fakta produk"
+  }
+ ],
+ "dropped": []
+}

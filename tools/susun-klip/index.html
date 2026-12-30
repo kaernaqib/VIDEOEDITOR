@@ -127,15 +127,17 @@ button { cursor: pointer; }
 .tl-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .zoom { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-size: 12px; }
 .zoom input { width: 110px; accent-color: var(--accent); }
-.track-wrap { overflow-x: auto; overflow-y: hidden; padding: 0 0 6px; }
+.zoom .btn { padding: 6px 10px; }
+.track-wrap { overflow-x: auto; overflow-y: hidden; padding: 0 0 6px; overscroll-behavior-x: contain; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .track-in { position: relative; min-width: 100%; padding: 0 14px; }
 .ruler { position: relative; height: 26px; cursor: pointer; border-bottom: 1px solid var(--stroke); touch-action: none; }
+.ruler * { pointer-events: none; }
 .ruler span { position: absolute; top: 4px; font-family: var(--font-mono); font-size: 10.5px; color: var(--dim); transform: translateX(3px); white-space: nowrap; }
 .ruler i { position: absolute; bottom: 0; width: 1px; background: var(--stroke-2); }
 .lane { position: relative; height: 84px; margin: 12px 0 4px; }
 .lane.drop { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 8px; }
 .lane .hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 13px; border: 1px dashed var(--stroke-2); border-radius: 10px; text-align: center; padding: 0 16px; }
-.clip { position: absolute; top: 0; height: 84px; border-radius: 9px; background: var(--clip); border: 2px solid rgba(255,255,255,.12); overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+.clip { position: absolute; top: 0; height: 84px; border-radius: 9px; background: var(--clip); border: 2px solid rgba(255,255,255,.12); overflow: hidden; cursor: grab; touch-action: pan-x pan-y; }
 .clip.sel { border-color: var(--accent); z-index: 2; }
 .clip.ghost { opacity: .35; }
 .clip .film { position: absolute; inset: 0 0 22px; display: flex; overflow: hidden; pointer-events: none; }
@@ -148,9 +150,15 @@ button { cursor: pointer; }
 .clip .h.l { left: 0; }
 .clip .h.r { right: 0; }
 .clip.sel .h { background: rgba(229, 142, 94, .35); }
+.clip.sel .h, .blk.sel .h { touch-action: none; }
+.clip.thin:not(.sel) .h { display: none; }
+.lift { filter: brightness(1.35); }
 .ins { position: absolute; top: -4px; width: 3px; height: 92px; margin-left: -1px; background: var(--mark); border-radius: 2px; z-index: 6; pointer-events: none; }
 .playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--fg); z-index: 5; pointer-events: none; }
+.playhead .grab { display: none; }
 .playhead::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top: 8px solid var(--fg); }
+.tl .clipbar { order: 1; border-top: 1px solid var(--stroke); border-bottom: 0; }
+.tl .tl-foot { order: 2; }
 .tl-foot { display: flex; gap: 14px; flex-wrap: wrap; padding: 4px 14px 12px; color: var(--dim); font-size: 12px; }
 .tl-foot kbd { font-family: var(--font-mono); font-size: 11px; color: var(--sub); border: 1px solid var(--stroke-2); border-radius: 5px; padding: 0 5px; }
 
@@ -230,6 +238,7 @@ button { cursor: pointer; }
 .stage { container-type: size; }
 .stage.g-cinematic video { filter: contrast(1.06) saturate(.88) brightness(.96); }
 .stage.g-default video { filter: contrast(1.06) saturate(1.12); }
+.stage.g-look video { filter: var(--gf, none); }
 .stage.g-cinematic::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.42)); }
 .txtov { position: absolute; inset: 0; z-index: 3; overflow: hidden; font-family: Montserrat, "Segoe UI", sans-serif; }
 .txtov .tx { position: absolute; left: 0; right: 0; text-align: center; cursor: ns-resize; touch-action: none; padding: 3.125cqh 0; }
@@ -261,12 +270,13 @@ button { cursor: pointer; }
 .song { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; border: 1px solid var(--stroke); background: var(--well); color: var(--fg); border-radius: 10px; padding: 9px 12px; }
 .song small { color: var(--dim); font-size: 12px; }
 .song[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.tlane { position: relative; height: 34px; margin: 5px 0; border-radius: 8px; background: rgba(255,255,255,.025); touch-action: none; }
+.tlane { position: relative; height: 34px; margin: 5px 0; border-radius: 8px; background: rgba(255,255,255,.025); touch-action: pan-x pan-y; }
 .tlane .ph0 { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--dim); pointer-events: none; }
-.blk { position: absolute; top: 0; height: 34px; border-radius: 7px; border: 1px solid rgba(255,255,255,.2); overflow: hidden; cursor: grab; touch-action: none; user-select: none; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; padding: 0 11px; white-space: nowrap; }
+.blk { position: absolute; top: 0; height: 34px; border-radius: 7px; border: 1px solid rgba(255,255,255,.2); overflow: hidden; cursor: grab; touch-action: pan-x pan-y; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; padding: 0 11px; white-space: nowrap; }
 .blk.texts { background: #6b5a10; } .blk.subs { background: #234e63; } .blk.music { background: #27543f; cursor: ew-resize; }
 .blk.sel { border: 2px solid var(--accent); }
 .blk .h { position: absolute; top: 0; bottom: 0; width: 9px; cursor: ew-resize; background: rgba(255,255,255,.18); }
+.blk .tt { pointer-events: none; }
 .blk .h.l { left: 0; } .blk .h.r { right: 0; }
 .blk .beats { position: absolute; inset: auto 0 0; height: 7px; pointer-events: none; }
 .clipbar { display: none; gap: 8px 18px; align-items: center; flex-wrap: wrap; padding: 9px 14px; border-bottom: 1px solid var(--stroke); font-size: 12.5px; color: var(--sub); min-height: 52px; }
@@ -278,7 +288,39 @@ button { cursor: pointer; }
 .ed .amend[data-ed] { display: grid; }
 .amend h2 { margin: 0; font-size: 14px; font-weight: 800; }
 .amend ul { margin: 0; padding-left: 18px; color: var(--sub); font-size: 13px; display: grid; gap: 3px; max-height: 190px; overflow-y: auto; }
-@media (max-width: 700px) { .input, .select, textarea { font-size: 16px; } .ed { --sh: 48vh; } .ed .bay .mon { order: -1; } }
+@media (max-width: 700px) { .input, .select, textarea { font-size: 16px; } .ed { --sh: 42vh; } }
+/* editor on a narrow screen: picture, then its timeline, then the footage / text panel */
+@media (max-width: 960px) {
+  .ed .bay { display: contents; }
+  .ed .top, .ed .home { order: -3; } .ed .mon { order: -2; } .ed .tl { order: -1; }
+  .wrap, .tl { grid-template-columns: minmax(0, 1fr); }
+  .ed .mon, .ed .bin, .tl > * { min-width: 0; }
+}
+/* phone toolbar: zoom beside the title, tools in one row that slides */
+@media (max-width: 700px) {
+  .tl .pane-head { gap: 10px 8px; padding: 10px 12px; }
+  .tl .pane-head h2 { font-size: 0; margin-right: -8px; }
+  .tl .pane-head small { flex: 1; min-width: 0; white-space: nowrap; font-size: 13.5px; font-weight: 700; color: var(--fg); }
+  .tl .pane-head .grow, .zoom input, .zoom .zl { display: none; }
+  .zoom { gap: 6px; }
+  .tl-tools { order: 2; flex: 0 0 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tl-tools > * { flex: none; }
+  #split, #del { order: -1; }
+}
+/* fingers: bigger handles, a playhead you can hold, no keyboard hints */
+.touch-hint { display: none; }
+@media (pointer: coarse) {
+  .btn kbd, .tl-foot span:not(.touch-hint) { display: none; }
+  .touch-hint { display: inline; }
+  .tl .btn { min-height: 40px; } .zoom .btn { min-width: 40px; justify-content: center; }
+  .ruler { height: 36px; } .ruler span { top: 8px; }
+  .clip.sel .h, .blk.sel .h { width: min(24px, 38%); }
+  .clip.sel .h::after { left: calc(50% - 1.5px); }
+  .tlane, .blk { height: 40px; } .tlane .ph0 { top: 11px; }
+  .playhead::before { left: -8px; border-width: 9px; border-top-width: 13px; }
+  .playhead .grab { display: block; position: absolute; top: 0; bottom: 0; left: -15px; width: 32px; pointer-events: auto; touch-action: none; }
+  .scrub::before { content: ""; position: absolute; inset: -9px 0; }
+}
 </style>
 
 <div class="wrap">
@@ -367,8 +409,12 @@ button { cursor: pointer; }
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
           Potong <kbd>S</kbd></button>
         <button class="btn" type="button" id="del" title="Buang klip dipilih (Delete)" disabled>Buang <kbd>Del</kbd></button>
-        <label class="zoom" for="zoom">Zum <input type="range" id="zoom" min="8" max="240" value="40"></label>
       </div>
+      <div class="zoom" role="group" aria-label="Zum garis masa"><span class="zl">Zum</span>
+        <button class="btn" type="button" id="z-out" aria-label="Zum keluar" title="Zum keluar">−</button>
+        <input type="range" id="zoom" min="0" max="100" step="0.5" aria-label="Zum">
+        <button class="btn" type="button" id="z-in" aria-label="Zum masuk" title="Zum masuk">+</button>
+        <button class="btn" type="button" id="z-fit" title="Nampak semua dari mula sampai hujung">Semua</button></div>
     </div>
     <div class="clipbar" id="clipbar" data-ed></div>
     <div class="track-wrap" id="trackwrap">
@@ -376,12 +422,13 @@ button { cursor: pointer; }
         <div class="ruler" id="ruler"></div>
         <div class="lane" id="lane"><div class="hint" id="hint">Seret klip dari Footage ke sini, atau tekan + pada klip.</div></div>
         <div data-ed><div class="tlane" id="lane-texts"></div><div class="tlane" id="lane-subs"></div><div class="tlane" id="lane-music"></div></div>
-        <div class="playhead" id="ph"></div>
+        <div class="playhead" id="ph"><span class="grab" id="phg"></span></div>
       </div>
     </div>
     <div class="tl-foot">
       <span><kbd>Space</kbd> main</span><span><kbd>S</kbd> potong</span><span><kbd>Del</kbd> buang</span>
       <span><kbd>←</kbd><kbd>→</kbd> satu frame</span><span>Seret tepi klip untuk trim, seret tengah untuk tukar urutan</span>
+      <span class="touch-hint">Leret untuk gerak, cubit dua jari untuk zum. Tekan klip untuk pilih, seret tepinya untuk trim. Tekan lama untuk alih.</span>
     </div>
   </section>
 
@@ -522,7 +569,7 @@ button { cursor: pointer; }
   function changed() {
     tlTime = clamp(tlTime, 0, total());
     renderTimeline(); renderBin(); renderButtons(); renderReq();
-    if (ed) { $("grade").value = grade; $("stage").classList.toggle("g-cinematic", grade === "cinematic" && mode === "prg"); $("stage").classList.toggle("g-default", grade === "default" && mode === "prg"); renderSide(); }
+    if (ed) { $("grade").value = grade; paintGrade(mode); renderSide(); }
     if (mode === "prg") seekProgram(tlTime, false);
     queueSave();
   }
@@ -597,7 +644,7 @@ button { cursor: pointer; }
     $("m-src").setAttribute("aria-pressed", m === "src"); $("m-prg").setAttribute("aria-pressed", m === "prg"); $("m-drf").setAttribute("aria-pressed", m === "drf");
     $("src-ctl").style.display = m === "src" ? "contents" : "none";
     screen.classList.toggle("reel", m === "drf" || (ed && m === "prg"));
-    $("stage").classList.remove("fill"); $("stage").classList.toggle("g-cinematic", ed && m === "prg" && grade === "cinematic"); $("stage").classList.toggle("g-default", ed && m === "prg" && grade === "default");
+    $("stage").classList.remove("fill"); paintGrade(m);
     if (m === "src") { va.volume = 1; va.defaultPlaybackRate = va.playbackRate = 1; }
     $("range").hidden = m !== "src" || !srcClip;
     vd.hidden = m !== "drf";
@@ -695,6 +742,7 @@ button { cursor: pointer; }
       }
       renderPlayhead();
     }
+    if (mode === "prg" && !drag) reveal(true);
     renderTransport();
     requestAnimationFrame(loop);
   }
@@ -729,7 +777,7 @@ button { cursor: pointer; }
   dragOn($("scrub"), (x, rect) => {
     const f = clamp((x - rect.left) / rect.width, 0, 1);
     if (mode === "src" && srcClip) { va.currentTime = snap(f * srcClip.dur); renderTransport(); }
-    else if (mode === "prg" && items.length) seekProgram(f * total(), true);
+    else if (mode === "prg" && items.length) { seekProgram(f * total(), true); reveal(); }
     else if (mode === "drf" && vd.duration) { vd.currentTime = f * vd.duration; renderTransport(); }
   });
 
@@ -741,10 +789,10 @@ button { cursor: pointer; }
 
   // ---------------------------------------------------------------- timeline
   const lane = $("lane"), ruler = $("ruler"), trackin = $("trackin");
-  const PAD = 14;
+  const PAD = 14, wrap = $("trackwrap");
   function renderTimeline() {
-    const T = total(), st = starts();
-    const width = Math.max(T * pxs + 260, $("trackwrap").clientWidth - 2);
+    const T = total(), st = starts(), cw = wrap.clientWidth;
+    const width = T * pxs + PAD * 2 <= cw ? cw : T * pxs + Math.min(260, cw / 2);
     trackin.style.width = width + "px";
     const steps = [0.5, 1, 2, 5, 10, 15, 30, 60, 120];
     const step = steps.find((s) => s * pxs >= 70) || 120;
@@ -752,26 +800,29 @@ button { cursor: pointer; }
     for (let t = 0; t * pxs <= width - PAD * 2; t += step) r += `<i style="left:${t * pxs}px;height:${Math.round(t / step) % 2 === 0 ? 10 : 6}px"></i><span style="left:${t * pxs}px">${fmt(t).replace(/\.\d+$/, "")}${t % 1 ? ".5" : ""}</span>`;
     ruler.innerHTML = r;
     $("hint").hidden = items.length > 0;
-    lane.querySelectorAll(".clip,.ins").forEach((n) => n.remove());
+    lane.querySelectorAll(".ins").forEach((n) => n.remove());
+    const had = new Map([...lane.querySelectorAll(".clip")].map((n) => [n.dataset.id, n]));
     if (lib) {
       const sp = lib.sprite, rows = Math.ceil(lib.clips.length / sp.cols), k = 62 / sp.h, tw = sp.w * k;
       items.forEach((it, i) => {
         const c = clips.get(it.clip); if (!c) return;
         const w = Math.max(4, segLen(it) * pxs);
-        const el = document.createElement("div");
-        el.className = "clip" + (it.id === selId ? " sel" : "");
-        el.dataset.id = it.id;
+        let el = had.get(it.id); had.delete(it.id);
+        if (!el) {
+          el = document.createElement("div"); el.dataset.id = it.id; el.tabIndex = 0;
+          el.innerHTML = `<div class="film"></div><div class="lbl"></div><div class="h l" data-h="l" title="Seret untuk trim mula"></div><div class="h r" data-h="r" title="Seret untuk trim akhir"></div>`;
+          lane.appendChild(el);
+        }
+        el.className = "clip" + (it.id === selId ? " sel" : "") + (w < 40 ? " thin" : ""); el.style.transform = "";
         el.style.left = (st[i] * pxs) + "px"; el.style.width = w + "px";
-        el.tabIndex = 0;
         el.setAttribute("aria-label", `${shortName(c.name)} ${fmt(it.in)} hingga ${fmt(it.out)}`);
         const vw = c.h > c.w ? Math.round(62 * c.w / c.h) : tw, ox = (tw - vw) / 2;   // portrait: tile only the picture, not the bars beside it
         const tile = `width:${vw}px;background-image:url(&quot;${sp.url}&quot;);background-size:${sp.cols * tw}px ${rows * 62}px;background-position:-${(c.i % sp.cols) * tw + ox}px -${Math.floor(c.i / sp.cols) * 62}px`;
-        el.innerHTML = `<div class="film">${`<i style="${tile}"></i>`.repeat(Math.ceil(w / vw))}</div>
-          <div class="lbl"><b>${esc(shortName(c.name))}</b><span>${segLen(it).toFixed(1)}s</span></div>
-          <div class="h l" data-h="l" title="Seret untuk trim mula"></div><div class="h r" data-h="r" title="Seret untuk trim akhir"></div>`;
-        lane.appendChild(el);
+        el.children[0].innerHTML = `<i style="${tile}"></i>`.repeat(Math.ceil(w / vw));
+        el.children[1].innerHTML = `<b>${esc(shortName(c.name))}</b><span>${segLen(it).toFixed(1)}s</span>`;
       });
     }
+    had.forEach((n) => n.remove());
     $("tl-sum").textContent = items.length ? `${items.length} klip · ${fmt(T)}` : "Kosong";
     renderLanes(); renderPlayhead();
   }
@@ -800,7 +851,91 @@ button { cursor: pointer; }
     if (!selId) return; pause(); commit(() => { items = items.filter((i) => i.id !== selId); selId = null; }); }
   $("split").onclick = split; $("del").onclick = delSel;
   $("undo").onclick = undo; $("redo").onclick = redo;
-  $("zoom").addEventListener("input", (e) => { pxs = +e.target.value; renderTimeline(); });
+
+  // ---- zoom: slider, buttons and pinch. The moment under the finger (or the playhead) stays where it is on screen.
+  const ZMAX = 240, fitPx = () => Math.max(1, (wrap.clientWidth - PAD * 2) / Math.max(0.5, total()));
+  const zMin = () => Math.min(8, fitPx());
+  const syncZoom = () => { const a = zMin(); $("zoom").value = 100 * Math.log(pxs / a) / Math.log(ZMAX / a); };
+  function zoomTo(p, x, t) {
+    const L = wrap.scrollLeft, ph = PAD + tlTime * pxs - L;
+    if (x == null) x = ph >= 0 && ph <= wrap.clientWidth ? ph : wrap.clientWidth / 2;
+    if (t == null) t = (L + x - PAD) / pxs;
+    pxs = clamp(p, zMin(), ZMAX); renderTimeline(); syncZoom();
+    wrap.scrollLeft = PAD + t * pxs - x;
+  }
+  $("zoom").addEventListener("input", (e) => { const a = zMin(); zoomTo(a * Math.pow(ZMAX / a, e.target.value / 100)); });
+  $("z-in").onclick = () => zoomTo(pxs * 1.5); $("z-out").onclick = () => zoomTo(pxs / 1.5);
+  $("z-fit").onclick = () => { zoomTo(fitPx()); wrap.scrollLeft = 0; };
+  syncZoom();
+  wrap.addEventListener("wheel", (e) => {
+    heldAt = performance.now(); if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); zoomTo(pxs * Math.exp(-e.deltaY * 0.01), e.clientX - wrap.getBoundingClientRect().left);
+  }, { passive: false });
+
+  // Bring the playhead into view; while playing, the timeline runs along with it unless the person just moved it.
+  let heldAt = -1e9;
+  function reveal(follow) {
+    const x = PAD + tlTime * pxs, L = wrap.scrollLeft, cw = wrap.clientWidth;
+    if (follow) { if (performance.now() - heldAt > 2500 && (x > L + cw / 2 || x < L)) wrap.scrollLeft = x - cw / 2; }
+    else if (x < L + 10 || x > L + cw - 10) wrap.scrollLeft = x - cw / 2;
+  }
+
+  // ---- drags on the timeline. begin() returns {mv(x, dx), up()}; dx counts the scrolling too, so holding a drag
+  // near the edge slides the timeline along until the end. Mouse: drag at once. Finger: swipe scrolls, tap picks,
+  // hold (or a handle of the picked clip, the ruler, the playhead) drags.
+  let drag = null, pend = null, pinch = null;
+  const EDGE = 48;
+  function startDrag(e, begin) {
+    if (drag) drag.end();
+    const id = e.pointerId, x0 = e.clientX, s0 = wrap.scrollLeft, d = begin();
+    let x = x0, seenX = x0, seenS = s0, raf = 0;
+    const step = () => { if (x !== seenX || wrap.scrollLeft !== seenS) { seenX = x; seenS = wrap.scrollLeft; d.mv(x, x - x0 + seenS - s0); } };
+    const tick = () => {
+      const r = wrap.getBoundingClientRect(), l = r.left + EDGE - x, g = x - (r.right - EDGE);
+      const v = l > 0 && x < x0 - 3 ? -Math.min(1, l / EDGE) : g > 0 && x > x0 + 3 ? Math.min(1, g / EDGE) : 0;
+      if (v) wrap.scrollLeft = clamp(wrap.scrollLeft + Math.sign(v) * Math.ceil(Math.abs(v) * 16), 0, Math.max(0, trackin.offsetWidth - wrap.clientWidth));
+      step(); raf = requestAnimationFrame(tick);
+    };
+    const mv = (ev) => { if (ev.pointerId === id) x = ev.clientX; };
+    const end = (ev) => {
+      if (ev && ev.pointerId !== id) return;
+      cancelAnimationFrame(raf); removeEventListener("pointermove", mv); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+      if (ev && ev.type === "pointerup") x = ev.clientX;
+      step(); drag = null; heldAt = performance.now(); d.up();
+    };
+    addEventListener("pointermove", mv); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+    drag = { end }; raf = requestAnimationFrame(tick);
+  }
+  function press(e, begin, now, onMove) {
+    if (e.button > 0 || pinch) return;
+    if (e.pointerType === "mouse" || now) { e.preventDefault(); startDrag(e, begin); return; }
+    if (pend) pend();
+    const id = e.pointerId, x0 = e.clientX, y0 = e.clientY;
+    const off = () => { clearTimeout(tm); pend = null; removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+    const tm = setTimeout(() => { off(); startDrag(e, begin); const n = lane.querySelector(".clip.sel") || trackin.querySelector(".blk.sel"); if (n) n.classList.add("lift"); try { navigator.vibrate && navigator.vibrate(12); } catch (_) {} }, 330);
+    const mv = (ev) => { if (ev.pointerId !== id || Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; off(); if (onMove) startDrag(e, onMove); };
+    const up = (ev) => { if (ev.pointerId !== id) return; off(); if (ev.type === "pointerup") begin().up(); };
+    pend = off;
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  }
+  const gap = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  wrap.addEventListener("touchstart", (e) => {
+    heldAt = performance.now(); if (e.touches.length !== 2) return;
+    if (pend) pend(); if (drag) drag.end();
+    const [a, b] = e.touches, x = (a.clientX + b.clientX) / 2 - wrap.getBoundingClientRect().left;
+    pinch = { d: Math.max(20, gap(a, b)), p: pxs, t: (wrap.scrollLeft + x - PAD) / pxs, raf: 0 };
+    e.preventDefault();
+  }, { passive: false });
+  wrap.addEventListener("touchmove", (e) => {
+    heldAt = performance.now();
+    if ((drag || pinch) && e.cancelable) e.preventDefault();
+    if (!pinch || e.touches.length < 2) return;
+    const [a, b] = e.touches; pinch.k = gap(a, b) / pinch.d; pinch.x = (a.clientX + b.clientX) / 2 - wrap.getBoundingClientRect().left;
+    if (!pinch.raf) pinch.raf = requestAnimationFrame(() => { if (!pinch) return; pinch.raf = 0; zoomTo(pinch.p * pinch.k, pinch.x, pinch.t); });
+  }, { passive: false });
+  ["touchend", "touchcancel"].forEach((n) => wrap.addEventListener(n, (e) => { heldAt = performance.now(); if (e.touches.length < 2) pinch = null; }));
+  wrap.addEventListener("gesturestart", (e) => e.preventDefault());
+  wrap.addEventListener("contextmenu", (e) => { if (matchMedia("(pointer: coarse)").matches) e.preventDefault(); });
 
   const laneT = (clientX) => (clientX - lane.getBoundingClientRect().left) / pxs;
   function insertIndexAt(t) { const st = starts(); for (let i = 0; i < items.length; i++) if (t < st[i] + segLen(items[i]) / 2) return i; return items.length; }
@@ -810,37 +945,49 @@ button { cursor: pointer; }
     const st = starts(), t = idx < items.length ? st[idx] : total();
     const m = document.createElement("div"); m.className = "ins"; m.style.left = (t * pxs) + "px"; lane.appendChild(m);
   }
-  function seekTo(t) { if (mode !== "prg") setMode("prg"); seekProgram(t, true); }
-  dragOn(ruler, (x) => seekTo(laneT(x)));
+  function seekTo(t, still) { if (mode !== "prg") setMode("prg"); seekProgram(t, true); if (!drag && !still) reveal(); }
+  const scrubTl = (x) => () => { seekTo(laneT(x), true); return { mv: (q) => seekTo(laneT(q), true), up() {} }; };
+  ruler.addEventListener("pointerdown", (e) => press(e, scrubTl(e.clientX), true));
+  // The playhead can be held anywhere along its line; a tap or a long hold goes to whatever is under it.
+  $("phg").addEventListener("pointerdown", (e) => {
+    const u = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n !== e.target && trackin.contains(n) && n !== trackin && n.id !== "ph");
+    const go = scrubTl(e.clientX);
+    if (!u || ruler.contains(u)) press(e, go, true);
+    else if (lane.contains(u)) laneDown(e, u, go);
+    else { const k = ["texts", "subs", "music"].find((q) => $("lane-" + q).contains(u)); if (k) tlaneDown(k, e, u, go); else press(e, go, true); }
+  });
 
-  lane.addEventListener("pointerdown", (e) => {
-    const el = e.target.closest(".clip");
-    if (!el) { if (e.target === lane || e.target.id === "hint") seekTo(laneT(e.clientX)); return; }
-    e.preventDefault(); pause();
-    const id = el.dataset.id, idx = items.findIndex((i) => i.id === id), it = items[idx], c = clips.get(it.clip);
+  const grip = (e, target, el) => (e.pointerType === "mouse" || el.classList.contains("sel") ? target.dataset.h : undefined);   // finger: only the picked one trims
+  function laneDown(e, target, onMove) {
+    const el = target.closest(".clip");
+    if (!el) { press(e, scrubTl(e.clientX), false, onMove); return; }
+    const h = grip(e, target, el); press(e, () => clipDrag(el, h, e.clientX), !!h, onMove);
+  }
+  lane.addEventListener("pointerdown", (e) => laneDown(e, e.target));
+  function clipDrag(el, h, x0) {
+    pause();
+    const id = el.dataset.id, idx = items.findIndex((i) => i.id === id), it = items[idx]; if (!it) return { mv() {}, up() {} };
+    const c = clips.get(it.clip);
     selId = id; selX = null; if (ed) renderLanes(); lane.querySelectorAll(".clip").forEach((n) => n.classList.toggle("sel", n.dataset.id === id)); renderButtons();
-    const h = e.target.dataset.h, x0 = e.clientX, orig = { in: it.in, out: it.out }, before = snapState();
+    const orig = { in: it.in, out: it.out }, before = snapState(), t0 = laneT(x0);
     let moved = false, insIdx = null;
-    el.setPointerCapture(e.pointerId);
-    const onMove = (ev) => {
-      const dx = ev.clientX - x0;
+    const mv = (x, dx) => {
       if (!moved && Math.abs(dx) < 4) return;
       moved = true;
       const dt = dx / pxs;
       if (h === "l") { it.in = snap(clamp(orig.in + dt, 0, orig.out - MIN)); if (onBeat()) it.in = +(orig.out - beatDur(orig.out - it.in, orig.out)).toFixed(4); renderTimeline(); previewFrame(c, it.in); }
       else if (h === "r") { const mx = (c.dur - orig.in) / spd(it); it.out = snap(clamp(orig.out + dt, orig.in + MIN, orig.in + mx)); if (onBeat()) it.out = +(orig.in + beatDur(it.out - orig.in, mx)).toFixed(4); renderTimeline(); previewFrame(c, it.out - 1 / FPS); }
-      else { el.classList.add("ghost"); el.style.transform = `translateX(${dx}px)`; insIdx = insertIndexAt(laneT(ev.clientX)); showIns(insIdx); }
+      else { el.classList.add("ghost"); el.style.transform = `translateX(${dx}px)`; insIdx = insertIndexAt(laneT(x)); showIns(insIdx); }
     };
-    const onUp = () => {
-      el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerup", onUp); el.removeEventListener("pointercancel", onUp);
-      if (!moved) { const st = starts()[idx]; seekTo(clamp(laneT(x0), st, st + segLen(it) - 1 / FPS)); renderTimeline(); return; }
-      if (h) { undoStack.push(before); redoStack = []; relink(before); changed(); if (ed) seekTo(starts()[idx]); return; }
+    const up = () => {
+      if (!moved) { const st = starts()[idx]; seekTo(clamp(t0, st, st + segLen(it) - 1 / FPS), true); renderTimeline(); return; }
+      if (h) { undoStack.push(before); redoStack = []; relink(before); changed(); if (ed) seekTo(starts()[idx], true); return; }
       showIns(null);
       if (insIdx != null && insIdx !== idx && insIdx !== idx + 1) commit(() => { const [m] = items.splice(idx, 1); items.splice(insIdx > idx ? insIdx - 1 : insIdx, 0, m); });
       else renderTimeline();
     };
-    el.addEventListener("pointermove", onMove); el.addEventListener("pointerup", onUp); el.addEventListener("pointercancel", onUp);
-  });
+    return { mv, up };
+  }
   function previewFrame(c, t) {
     if (mode !== "src" || !srcClip || srcClip.id !== c.id) { srcClip = c; srcIn = 0; srcOut = addLen(c); setMode("src"); }
     try { va.currentTime = t; } catch (_) {}
@@ -990,6 +1137,25 @@ button { cursor: pointer; }
   // with tools/susun-klip/render_edit.py. Text sizes below mirror that script (46 / 104 / 58 px on a 1920 px frame).
   const FXS = [["", "Tiada"], ["zin", "Zoom masuk"], ["zout", "Zoom keluar"], ["punch", "Punch-in"], ["flash", "Kilat putih"]];
   const GR = [["cinematic", "Warna: Cinematic"], ["default", "Warna: Cerah"], ["none", "Warna: Asal"]];
+  // Looks of the color-grade skill: every clip is corrected on its own first, then the look goes on. The filter is only a rough preview.
+  // Saved looks (copied from a reference video) are Claude's docs looks/<name> {title}. "forest@0.6" = the look at that strength.
+  const LK = [["natural", "Semula jadi", "contrast(1.05) saturate(1.08)"], ["clean", "Bersih (orang bercakap)", "brightness(1.05)"], ["forest", "Forest (hiking)", "contrast(1.04) saturate(.82) brightness(.97)"],
+    ["dense-film", "Dense film", "contrast(1.05) saturate(.78) brightness(.94)"], ["warm-film", "Warm film", "contrast(.92) saturate(.85) sepia(.14)"], ["golden", "Golden", "sepia(.18) saturate(1.08) brightness(1.03)"],
+    ["teal-orange", "Teal orange", "contrast(1.08) saturate(1.05)"], ["moody", "Moody", "saturate(.7) brightness(.88)"], ["bw", "Hitam putih", "grayscale(1) contrast(1.06)"]];
+  let myLooks = [];
+  const okGrade = (g) => typeof g === "string" && (GR.some((x) => x[0] === g) || /^[a-z0-9][a-z0-9-]{0,40}(@(0(\.\d+)?|1))?$/.test(g));
+  const gradeName = (g) => { const o = GR.find((x) => x[0] === g); if (o) return o[1]; const [k, s] = String(g).split("@"), l = LK.find((x) => x[0] === k) || myLooks.find((x) => x[0] === k); return `Warna: ${l ? l[1] : k}${s ? ` ${Math.round(s * 100)}%` : ""}`; };
+  function fillGrade() {
+    const opt = (k) => `<option value="${esc(k)}">${esc(gradeName(k))}</option>`, grp = (l, ks) => (ks.length ? `<optgroup label="${l}">${ks.map(opt).join("")}</optgroup>` : "");
+    const known = new Set([...GR, ...LK, ...myLooks].map((x) => x[0])), extra = [...new Set([grade, base && base.grade].filter((g) => g && okGrade(g) && !known.has(g)))];
+    $("grade").innerHTML = grp("Look (setiap klip dibetulkan)", LK.map((x) => x[0])) + grp("Look yang disimpan", [...myLooks.map((x) => x[0]), ...extra]) + grp("Warna lama", GR.map((x) => x[0]));
+    $("grade").value = grade;
+  }
+  function paintGrade(m) {
+    const s = $("stage"), on = ed && m === "prg", l = LK.find((x) => x[0] === String(grade).split("@")[0]);
+    s.classList.toggle("g-cinematic", on && grade === "cinematic"); s.classList.toggle("g-default", on && grade === "default");
+    s.classList.toggle("g-look", !!(on && l)); s.style.setProperty("--gf", l ? l[2] : "none");
+  }
   const songOf = (id) => songs.find((s) => s.id === id);
   const beatLen = () => { const s = music && songOf(music.id); return s && s.bpm ? 60 / s.bpm : 0; };
   const onBeat = () => ed && $("beat").checked && beatLen() > 0;
@@ -1110,32 +1276,45 @@ button { cursor: pointer; }
   function renderLanes() {
     if (!ed) return;
     ["texts", "subs"].forEach((k) => {
-      const L = listOf(k);
-      $("lane-" + k).innerHTML = (L.length ? "" : `<span class="ph0">${k === "texts" ? "Tiada teks. Tekan + Teks" : "Tiada subtitle. Tekan + Subtitle"}</span>`) + L.map((x) => `<div class="blk ${k}${selX && selX.id === x.id ? " sel" : ""}" data-k="${k}" data-id="${esc(x.id)}" style="left:${x.t * pxs}px;width:${Math.max(14, x.d * pxs)}px" title="${esc(x.text || x.big || x.small)}"><span class="h l" data-h="l"></span>${esc((x.text || x.big || x.small || "(kosong)").replace(/\n/g, " "))}<span class="h r" data-h="r"></span></div>`).join("");
+      const L = listOf(k), box = $("lane-" + k), had = new Map([...box.querySelectorAll(".blk")].map((n) => [n.dataset.id, n]));
+      const none = box.querySelector(".ph0"); if (none) none.remove();
+      if (!L.length) box.insertAdjacentHTML("afterbegin", `<span class="ph0">${k === "texts" ? "Tiada teks. Tekan + Teks" : "Tiada subtitle. Tekan + Subtitle"}</span>`);
+      L.forEach((x) => {
+        let el = had.get(x.id); had.delete(x.id);
+        if (!el) { el = document.createElement("div"); el.dataset.k = k; el.dataset.id = x.id; el.innerHTML = `<span class="h l" data-h="l"></span><span class="tt"></span><span class="h r" data-h="r"></span>`; box.appendChild(el); }
+        el.className = `blk ${k}${selX && selX.id === x.id ? " sel" : ""}`; el.title = x.text || x.big || x.small || "";
+        el.style.left = x.t * pxs + "px"; el.style.width = Math.max(14, x.d * pxs) + "px";
+        el.children[1].textContent = (x.text || x.big || x.small || "(kosong)").replace(/\n/g, " ");
+      });
+      had.forEach((n) => n.remove());
     });
     const s = music && songOf(music.id), b = beatLen();
     const ph = b ? ((((s.phase || 0) - music.start) % b) + b) % b : 0;
     $("lane-music").innerHTML = music ? `<div class="blk music" style="left:0;width:${total() * pxs}px" title="Seret untuk pilih bahagian lagu">♪ ${esc(s ? s.title : music.id)} · dari ${fmt(music.start)}${b * pxs > 5 ? `<span class="beats" style="background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px ${b * pxs}px);background-position-x:${ph * pxs}px"></span>` : ""}</div>` : `<span class="ph0">Tiada lagu. Buka tab Lagu</span>`;
   }
-  ["texts", "subs", "music"].forEach((k) => $("lane-" + k).addEventListener("pointerdown", (e) => {
-    const el = e.target.closest(".blk"); if (!el) { seekTo(Math.max(0, laneT(e.clientX))); return; }
-    e.preventDefault(); pause();
-    const before = snapState(), x0 = e.clientX, h = e.target.dataset.h; let moved = false;
+  ["texts", "subs", "music"].forEach((k) => $("lane-" + k).addEventListener("pointerdown", (e) => tlaneDown(k, e, e.target)));
+  function tlaneDown(k, e, target, onMove) {
+    const el = target.closest(".blk"); if (!el) { press(e, scrubTl(e.clientX), false, onMove); return; }
+    const h = grip(e, target, el); press(e, () => blkDrag(k, el, h), !!h, onMove);
+  }
+  function blkDrag(k, el, h) {
+    pause();
+    const before = snapState(); let moved = false;
     if (k === "music") setTab("music");
     const x = k === "music" ? null : listOf(k).find((q) => q.id === el.dataset.id), o = x ? { t: x.t, d: x.d } : { s: music.start };
     if (x) pick(k, x.id);
     const edges = [...starts(), total(), tlTime], near = (t) => { const q = edges.find((m) => Math.abs(m - t) * pxs < 7); return q == null ? snap(t) : q; };
-    const mv = (ev) => {
-      const dt = (ev.clientX - x0) / pxs; if (!moved && Math.abs(ev.clientX - x0) < 4) return; moved = true;
+    const mv = (_, dx) => {
+      const dt = dx / pxs; if (!moved && Math.abs(dx) < 4) return; moved = true;
       if (!x) music.start = +clamp(o.s - dt, 0, Math.max(0, ((songOf(music.id) || {}).duration || 600) - total())).toFixed(3);
       else if (h === "l") { const t = clamp(near(o.t + dt), 0, o.t + o.d - 0.2); x.d = +(o.t + o.d - t).toFixed(3); x.t = +t.toFixed(3); }
       else if (h === "r") x.d = +Math.max(0.2, near(o.t + o.d + dt) - o.t).toFixed(3);
       else x.t = +clamp(near(o.t + dt), 0, Math.max(0, total() - 0.2)).toFixed(3);
       renderLanes();
     };
-    const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); if (moved) { undoStack.push(before); redoStack = []; changed(); } else if (x) seekTo(Math.min(total(), x.t + Math.min(0.2, x.d / 2))); };
-    addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  }));
+    const up = () => { if (moved) { undoStack.push(before); redoStack = []; changed(); } else if (x) seekTo(Math.min(total(), x.t + Math.min(0.2, x.d / 2)), true); };
+    return { mv, up };
+  }
 
   // ---- left panel tabs
   let tab = "clips";
@@ -1222,8 +1401,8 @@ button { cursor: pointer; }
       edit(() => { it.clip = n.id; it.in = +a.toFixed(4); it.out = +(a + len).toFixed(4); }); warm(); seekTo(starts()[i]); toast(`Klip ${i + 1} diganti`);
     };
   }
-  $("grade").innerHTML = GR.map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
-  $("grade").addEventListener("change", (e) => edit(() => (grade = e.target.value)));
+  fillGrade();
+  $("grade").addEventListener("change", (e) => { edit(() => (grade = e.target.value)); if (!GR.some((g) => g[0] === grade)) toast("Dalam editor ni anggaran sahaja. Warna sebenar keluar lepas Claude render."); });
 
   // ---- what changed since Claude's last render, in words
   function changesList() {
@@ -1255,7 +1434,7 @@ button { cursor: pointer; }
     const bm = base.music, sn = (m) => (m ? (songOf(m.id) || {}).title || m.id : "tiada");
     if ((bm ? bm.id : "") !== (music ? music.id : "")) out.push(`Lagu: ${sn(bm)} jadi ${sn(music)}`);
     else if (music) { if (!near(bm.start, music.start)) out.push(`Lagu mula dari ${fmt(music.start)} (sebelum ni ${fmt(bm.start)})`); if (!near(bm.vol ?? 1, music.vol ?? 1)) out.push(`Kuat lagu ${pct(music.vol ?? 1)}`); }
-    if ((base.grade || "default") !== grade) out.push((GR.find((g) => g[0] === grade) || GR[0])[1]);
+    if ((base.grade || "default") !== grade) out.push(`${gradeName(grade)} (${grade}), sebelum ni ${gradeName(base.grade || "default").replace("Warna: ", "")}`);
     return out;
   }
   let cm = null;
@@ -1298,11 +1477,12 @@ button { cursor: pointer; }
     texts = (Array.isArray(d.texts) ? d.texts : []).map((x) => ({ id: String(x.id || uid()), t: +x.t || 0, d: +x.d || 1, small: x.small || "", big: x.big || "", y: x.y == null ? 0.135 : +x.y, size: +x.size || 1 }));
     subs = (Array.isArray(d.subs) ? d.subs : []).map((x) => ({ id: String(x.id || uid()), t: +x.t || 0, d: +x.d || 1, text: x.text || "" }));
     subY = +d.subY || 0.76; music = d.music && d.music.id ? { id: String(d.music.id), start: +d.music.start || 0, vol: d.music.vol == null ? 1 : +d.music.vol } : null;
-    grade = GR.some((g) => g[0] === d.grade) ? d.grade : "default"; base = d.base || null; rev = d.rev || 0;
-    $("grade").value = grade; $("am-note").value = meta.note; $("m-prg").textContent = "Editor"; $("m-drf").textContent = "Video siap";
+    grade = okGrade(d.grade) ? d.grade : "default"; base = d.base || null; rev = d.rev || 0;
+    fillGrade(); $("am-note").value = meta.note; $("m-prg").textContent = "Editor"; $("m-drf").textContent = "Video siap";
     $("steps").innerHTML = ["1 Claude edit", "2 Kau ubah", "3 Hantar pindaan", "4 Lulus"].map((x) => `<span>${x}</span>`).join("");
     setTab(tab); setMode("prg"); warm();
     if (document.fonts) document.fonts.load("800 40px Montserrat").then(() => { ovKey = ""; paint(); }).catch(() => {});
+    db.collection("looks").get().then((s) => { myLooks = s.docs.filter((x) => /^[a-z0-9][a-z0-9-]{1,40}$/.test(x.id)).map((x) => [x.id, String((x.data() || {}).title || x.id).slice(0, 40)]); fillGrade(); renderAmend(); }).catch(() => {});
     db.collection("music").get().then((s) => { songs = s.docs.map((x) => ({ id: x.id, ...x.data() })).filter((x) => /^\/_blob\/[0-9a-f]+$/.test(x.url || "")).sort((a, b) => String(a.title).localeCompare(b.title)); setMusic(); renderTimeline(); renderSide(); renderAmend(); }).catch(() => toast("Senarai lagu tak dapat dibaca"));
     if (!cm && window.claude && window.claude.use) window.claude.use("comments").then((c) => (cm = c)).catch(() => {});
   }
@@ -1324,11 +1504,11 @@ button { cursor: pointer; }
       e.preventDefault(); pause();
       const d = (k === "arrowleft" ? -1 : 1) / FPS * (e.shiftKey ? 10 : 1);
       if (mode === "src" && srcClip) { va.currentTime = snap(clamp(va.currentTime + d, 0, srcClip.dur)); renderTransport(); }
-      else if (mode === "prg") seekProgram(snap(tlTime + d), false);
+      else if (mode === "prg") { seekProgram(snap(tlTime + d), false); reveal(); }
       else if (mode === "drf" && vd.duration) { vd.currentTime = clamp(vd.currentTime + d, 0, vd.duration); renderTransport(); }
     }
   });
-  window.addEventListener("resize", () => lib && renderTimeline());
+  window.addEventListener("resize", () => { if (lib) { renderTimeline(); syncZoom(); } });
 
   // ---------------------------------------------------------------- boot
   function applyLibrary(data) {
@@ -1348,7 +1528,7 @@ button { cursor: pointer; }
     meta.opts = d.opts && typeof d.opts === "object" ? { ...d.opts } : {};
     meta.note = d.note || "";
     if (d.edit === 1) enterEdit(d);
-    renderStyles(); renderBin(); renderTimeline(); renderButtons(); renderReq();
+    renderStyles(); renderBin(); renderTimeline(); renderButtons(); renderReq(); syncZoom();
   }
   function applyRemote(d) {
     const had = remote.draft && remote.draft.url;

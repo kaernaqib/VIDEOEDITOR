@@ -1,0 +1,12 @@
+{
+  "brand": "jadyn",
+  "added": "2026-12-30",
+  "default_for": null,
+  "use_only_when": "dia sebut edit / rupa Jadyn",
+  "skill": "edit-jadyn",
+  "fonts": {"title": "Anton", "accent": "Montserrat Italic 500", "subtitle": "Inter 650", "number": "Montserrat 800", "quote": "Playfair Display"},
+  "colors": {"title": "#F6F3A1", "accent": "#F3C6EE", "number": "#2F7FE0", "mint": "#A8F5E3", "white": "#FFFFFF"},
+  "title": {"lines": 3, "y_frac": [0.15, 0.32], "max_words": 7},
+  "subtitle": {"words": 1, "y_frac": 0.74, "px": [60, 76]},
+  "shot_s": [0.9, 2.6]
+}

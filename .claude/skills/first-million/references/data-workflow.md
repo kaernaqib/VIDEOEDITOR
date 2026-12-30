@@ -4,10 +4,10 @@ Kallaway guna Sandcastles + Claude MCP. Dalam setup ni, guna:
 
 | Keperluan | Alat |
 |---|---|
-| Scrape video pesaing IG / TikTok + outlier score, kelas topik / hook / format | plugin skill `content-outlier-analyzer` (Apify, akaun `vivacious_zouave`, `APIFY_TOKEN`) |
+| Scrape video pesaing IG / TikTok + outlier score, kelas topik / hook / format | skill `growth-system` (langkah `growth-watchlist` → `growth-top50`); actor Apify dijalankan terus dengan `growth.py apify` (akaun `vivacious_zouave`; token disimpan dalam environment cloud, di PC `APIFY_TOKEN`). Plugin `content-outlier-analyzer` lama: hanya boleh guna actor yang ada dalam connector, jadi guna growth-system. |
 | Transkrip + metadata YouTube / Shorts | connector YTPuller (`ytpuller_get_transcript`, `ytpuller_get_metadata`, `ytpuller_get_channel`) |
 | Data post sendiri (IG / TikTok yang dah bersambung) | Zernio `analytics_get_analytics`, `analytics_get_post_timeline` (semak `accounts_list` dulu, ikut CLAUDE.md) |
-| Muat turun TikTok | Apify (lihat memori akaun Apify) |
+| Muat turun TikTok | Apify melalui `growth.py apify` |
 
 ## Langkah
 

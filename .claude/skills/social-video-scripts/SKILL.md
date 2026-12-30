@@ -58,7 +58,8 @@ Jangan guna bahasa ads dalam script Amway (contoh: "Shop Now", "klik link untuk 
    - Organic → Edu Tips, Myth vs Fact, Storytime, POV, Day-in-the-life, Listicle, Reply-to-comment, Series
    - Viral → format dalam playbook viral (`formats.md` bahagian 8, dan `amway/README.md` untuk Amway)
 6. **Tulis** ikut `templates/script-output.md`: 3 hook alternatif + script penuh (jadual masa / visual / VO / teks skrin) + caption + hashtag.
-7. **Compliance check** → jalankan checklist. Tulis semula mana-mana ayat yang gagal.
+7. **Humanizer** → jalankan skill `humanizer` pada setiap script (buang ayat kaku, peraturan yang bocor jadi dialog, hook yang tak ditunaikan).
+   **Compliance check** → jalankan checklist. Tulis semula mana-mana ayat yang gagal.
    Pengecualian: level 🔴 HIGH ads forex tidak terikat polisi Meta — cuma garis merah (bahagian 11 house style) dan tag risiko wajib.
 8. **Label** setiap script di atas: `[NICHE] › [SUB-KATEGORI] › [ADS/ORGANIC/VIRAL] › [PLATFORM] › [DURASI] › [FUNNEL]`.
 
@@ -74,6 +75,14 @@ Skill ni pegang **apa yang dikatakan** (suara character, house style forex, fakt
 | Batch / content calendar character | `creator-vision.md`: mesej, 3 tiang, lombong cerita, nisbah usaha 5:2 |
 
 Kalau bercanggah, **skill ni menang**: house style forex, CTA sedia ada character, peraturan Amway (tiada ads, tiada claim kesihatan) dan compliance tak boleh diubah oleh gaya viral.
+
+## Gabung dengan content-jadyn (format + shooting)
+
+Bila user sebut "gaya jadyn" / "content jadyn", atau minta siri mengajar, format, angle shooting atau shot list dalam gaya tu: load skill `content-jadyn` dan baca `references/gabung-script.md` di dalamnya.
+
+- Skill ni tulis **kandungan**: brand, suara character, CTA, compliance. `content-jadyn` beri **format A-F, hook 3 lapis dan shot list**. Editing berasingan: `highlight-pause` (V5, default) atau `edit-jadyn` bila dia sebut.
+- Guna template output `content-jadyn`; label dan compliance check skill ni kekal.
+- Suara character tak berubah: jangan tiru cara Jadyn bercakap. Bercanggah → **skill ni menang**.
 
 ## Batch / content calendar
 
