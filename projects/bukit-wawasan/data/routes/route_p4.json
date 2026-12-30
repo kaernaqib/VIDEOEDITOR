@@ -1,11 +1,64 @@
-{"dur": 9.0, "unit_title": "PERJALANAN PENUH", "profile": true,
+{
+ "dur": 9.0,
+ "unit_title": "PERJALANAN PENUH",
+ "profile": true,
  "points": [
-  {"lat": 3.0249, "lon": 101.6614, "alt": 94, "label": "MULA", "sub": "07:52", "below": true},
-  {"lat": 3.0233, "lon": 101.6490, "alt": 96, "label": "AIR TERJUN 1", "sub": "08:51"},
-  {"lat": 3.0234, "lon": 101.6482, "alt": 88, "label": "AIR TERJUN 2", "sub": "10:24", "below": true},
-  {"lat": 3.0231, "lon": 101.6484, "alt": 93},
-  {"lat": 3.0233, "lon": 101.6489, "alt": 94},
-  {"lat": 3.0261, "lon": 101.6587, "alt": 170, "label": "TITIK TERTINGGI", "sub": "12:38"},
-  {"lat": 3.0250, "lon": 101.6634, "alt": 63},
-  {"lat": 3.0254, "lon": 101.6670, "alt": 63, "label": "KELUAR", "sub": "13:11"}
- ]}
+  {
+   "lat": 3.0249,
+   "lon": 101.6614,
+   "alt": 94,
+   "label": "MULA",
+   "sub": "07:52",
+   "below": true
+  },
+  {
+   "lat": 3.0233,
+   "lon": 101.649,
+   "alt": 96,
+   "label": "AIR TERJUN 1",
+   "sub": "08:51",
+   "below": false
+  },
+  {
+   "lat": 3.0234,
+   "lon": 101.6482,
+   "alt": 88,
+   "label": "AIR TERJUN 2",
+   "sub": "10:24",
+   "below": true
+  },
+  {
+   "lat": 3.0231,
+   "lon": 101.6484,
+   "alt": 93
+  },
+  {
+   "lat": 3.0233,
+   "lon": 101.6489,
+   "alt": 94
+  },
+  {
+   "lat": 3.0261,
+   "lon": 101.6587,
+   "alt": 170,
+   "label": "TITIK TERTINGGI",
+   "sub": "12:38",
+   "below": false
+  },
+  {
+   "lat": 3.025,
+   "lon": 101.6634,
+   "alt": 63
+  },
+  {
+   "lat": 3.0254,
+   "lon": 101.667,
+   "alt": 63,
+   "label": "KELUAR",
+   "sub": "13:11",
+   "below": false
+  }
+ ],
+ "max_scale": 1.8,
+ "label_size": 50
+}

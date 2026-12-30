@@ -33,7 +33,7 @@ def main():
     P, dur = R["points"], R.get("dur", 7.5)
     base, ox, oy = mosaic(A.work)
     base = grade(base)
-    big = font("Anton-Regular.ttf", 64); mid_f = font("Anton-Regular.ttf", 110)
+    big = font("Anton-Regular.ttf", R.get("label_size", 64)); mid_f = font("Anton-Regular.ttf", 110)
     small = font("Montserrat-Black.ttf", 32); tiny = font("Montserrat-Black.ttf", 22)
     xy = [tuple(p - o for p, o in zip(px(q["lat"], q["lon"]), (ox, oy))) for q in P]
     seg = [hav(P[i], P[i + 1]) for i in range(len(P) - 1)]
