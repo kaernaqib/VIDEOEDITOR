@@ -14,9 +14,10 @@ Dirender dengan skill `highlight-pause`; nilai mesin: `style.json`. Rujukan siap
 
 ## Jangan
 - Cut-out / masking badan, suara dilajukan, potong tengah sebutan.
-- Campur dengan fon, tajuk 3 lapis atau subtitle satu perkataan dari `content-jadyn`.
+- Campur dengan fon, tajuk 3 lapis atau subtitle satu perkataan dari `edit-jadyn`.
 
 ## Hubungan dengan gaya lain
 - `content-jadyn` = **isi content** (idea, format, hook, script, angle, shot list). Siap tulis dan rakam, edit guna V5.
+- `brand/jadyn` (`edit-jadyn`) = rupa Jadyn, hanya bila dia sebut.
 - `brand/utama` (20 Nov) = elemen tambahan untuk reel poster-frame / vlog. Kekal, tapi bukan default orang bercakap.
 - Vlog tanpa cakap: `beat-montage` / `cinematic-quote`. Gaya lain hanya bila dia sebut namanya.

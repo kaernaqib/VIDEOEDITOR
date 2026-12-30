@@ -7,7 +7,7 @@ description: GAYA BRAND dia, default untuk edit semua reel orang bercakap, gaya 
 
 Rujukan siap: `D:\Video\content-jadyn\amcell-kopi-petang.mp4`. Config sebenar: `examples/amcell_v5.json` + `examples/amcell_v5.words.json`.
 
-**Ini gaya brand dia** (`skills/brand-style/brand/v5/STYLE.md`): rupa video. **Bukan `content-jadyn`**, yang untuk isi content (idea, hook, script, shot list). Kalau script datang dari `content-jadyn`, tetap edit guna skill ni; jangan pakai fon, tajuk 3 lapis atau subtitle Jadyn. Folder bernama `content-jadyn` dalam D: cuma lokasi fail lama.
+**Ini gaya brand dia** (`skills/brand-style/brand/v5/STYLE.md`): rupa video. **Bukan `edit-jadyn`** (rupa Jadyn, hanya bila dia sebut) dan bukan `content-jadyn` (cara buat content: format, script, shot list). Script dari `content-jadyn` tetap diedit guna skill ni; jangan campur fon, tajuk 3 lapis atau subtitle Jadyn. Folder bernama `content-jadyn` dalam D: cuma lokasi fail lama.
 
 ## Rupa
 

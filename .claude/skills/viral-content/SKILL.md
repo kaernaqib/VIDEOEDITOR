@@ -56,7 +56,7 @@ Rujukan luar (kalau perlu contoh asal): PDF "1,000 Viral Hooks (PBL)" dalam Goog
 
 ## Mod lain
 
-- **"Gaya jadyn" / siri mengajar dengan shot list dan angle** → load skill `content-jadyn`; skill ni bagi archetype hook dan struktur cerita. Kalau tak dipasang, guna `references/kajian-jadyncsmith.md`.
+- **"Gaya jadyn" / siri mengajar dengan shot list dan angle** → load skill `content-jadyn`; skill ni bagi archetype hook dan struktur cerita. Data asal: `references/kajian-jadyncsmith.md`.
 - **"Bagi idea / hook je"** → senarai hook (archetype + ayat + teks skrin + visual frame pertama), tanpa script penuh.
 - **Launch / event / produk baru** → `story-selling.md` bahagian 5: rancang content ikut 4 fasa (tunjuk → kunci → jual → skala) dengan tarikh, kemudian script untuk setiap fasa.
 - **"Grow account" / "naikkan follower"** → `grow-account.md`: ayat kredibiliti, satu signature series (10 episod), ujian trial reel, ukur follow ÷ 1,000 views.
