@@ -20,12 +20,12 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 
 ## Skill ikut keperluan (`skills/`)
 
-- Orang bercakap: `poster-frame-reel` (default klip pendek), `motion-broll-reel` (New Era), `cinematic-text` (omgadrian), `caption` (word behind head), `video-effect` (51 effect).
+- Orang bercakap: **`highlight-pause` = gaya brand dia (V5), default**; `poster-frame-reel` (vlog / klip podcast), `motion-broll-reel` (New Era), `cinematic-text` (omgadrian), `caption` (word behind head), `video-effect` (51 effect).
 - Tanpa cakap: `beat-montage` (laju ikut beat), `cinematic-quote` (hiking tenang + quote).
 - CapCut: `reel-editor`, `capcut-talking-head-edit`. After Effects 16:9: `voiceover-glass-reel`.
 - Semak / gaya: `video-review`, `brand-style`. Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
 - Pipeline dalam `tools/`: `weby-reel` (ffmpeg), `remotion-reel` (React), `susun-klip`, `agent-studio`, `clipper-studio`.
-- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`.
+- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`. `content-jadyn` (repo sendiri) = **isi content** sahaja: idea, format, hook, script, shot list. Jangan guna rupa / subtitle Jadyn untuk edit; edit guna `highlight-pause`.
 - Skill yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo, salin ke situ juga (dan sebaliknya).
 
 ## Pilihan orang tu (wajib ikut)

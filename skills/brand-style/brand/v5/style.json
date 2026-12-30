@@ -1,0 +1,15 @@
+{
+  "brand": "V5",
+  "locked": "2026-12-30",
+  "default_for": "talking-head",
+  "skill": "highlight-pause",
+  "canvas": {"w": 1080, "h": 1920},
+  "fonts": {"title": "Montserrat 900", "subtitle": "Montserrat 700"},
+  "colors": {"white": "#ffffff", "gold": ["#FFE59A", "#F2C14E", "#D9982F"], "dark": "#0A0907", "red": "#E5484D"},
+  "title": {"lines": 2, "y": [300, 492], "max_px": 190},
+  "subtitle": {"y": 1592, "px": 66, "words": [2, 4], "keyword": "gold"},
+  "zoom": {"scale": [1.09, 1.20], "in_s": 0.20},
+  "pause_s": [0.4, 1.0],
+  "audio": {"lufs": -14, "voice_tempo": 1.0, "cut": "silence-only"},
+  "rejected": ["person cut-out", "voice speed-up"]
+}

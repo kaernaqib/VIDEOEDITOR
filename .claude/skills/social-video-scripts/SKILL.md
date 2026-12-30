@@ -75,6 +75,15 @@ Skill ni pegang **apa yang dikatakan** (suara character, house style forex, fakt
 
 Kalau bercanggah, **skill ni menang**: house style forex, CTA sedia ada character, peraturan Amway (tiada ads, tiada claim kesihatan) dan compliance tak boleh diubah oleh gaya viral.
 
+## Gabung dengan content-jadyn (format + shooting)
+
+Bila user sebut "gaya jadyn" / "content jadyn", atau minta siri mengajar, angle shooting, shot list atau subtitle dalam gaya tu: load skill `content-jadyn` dan baca `references/gabung-script.md` di dalamnya.
+
+- Skill ni tulis **kandungan**: brand, suara character, CTA, compliance. `content-jadyn` beri **format A-F, hook 3 lapis dan shot list**. Lajur Edit ikut gaya brand dia (`highlight-pause` / V5), bukan fon atau subtitle Jadyn, kecuali dia minta.
+- Guna template output `content-jadyn`; label dan compliance check skill ni kekal.
+- Suara character tak berubah: jangan tiru cara Jadyn bercakap. Bercanggah → **skill ni menang**.
+- Skill tak dipasang (cth. sesi cloud) → guna `../viral-content/references/kajian-jadyncsmith.md` dan beritahu user.
+
 ## Batch / content calendar
 
 Kalau user minta banyak script (cth. "30 content sebulan"), seimbangkan content pillar dalam fail niche
