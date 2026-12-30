@@ -10,7 +10,8 @@ import cine_grade as cg, sam, score
 SRC, WORK, OUT = sys.argv[1:4]; os.makedirs(WORK, exist_ok=True)
 STILL = [float(x) for x in sys.argv[5:]] if "--still" in sys.argv else None
 W, H, FPS, BPM = 1080, 1920, 30, 86.0
-ST = 60 / BPM / 4; STEPS = 80; NF = round(STEPS * ST * FPS); F = lambda s: round(s * ST * FPS)
+LONG = os.environ.get("VERSI") == "30"  # VERSI=30: versi 30 saat (172 langkah), asal 14 saat
+ST = 60 / BPM / 4; STEPS = 172 if LONG else 80; NF = round(STEPS * ST * FPS); F = lambda s: round(s * ST * FPS)
 WHITE = np.array([232, 240, 243], np.float32); RED = np.array([22, 8, 112], np.float32); RED2 = np.array([30, 16, 190], np.float32)
 FD = os.environ.get("FONTS", os.path.join(HERE, "../../../skills/flash-cut-reel/fonts"))
 
@@ -20,6 +21,13 @@ SHOTS = [(0, "7369", 0.0, .80, "in"), (20, "7363", .72, .8, "whip"), (26, "7352"
          (48, "7362", 6.2, 0, "push"), (58, "7697", .2, 1, "in")]
 Q = [("7609", 2.0), ("7442", 2.0), ("7607", 19.0), ("7443", 1.0), ("7691", 2.4), ("7494", 5.0), ("7452", 14.0), ("7691", 11.4), ("7450", 4.2), ("7414", .8), ("7408", .5), ("7453", 6.0)]
 SHOTS += [(64 + 8 * i / len(Q), n, t, 1, "none") for i, (n, t) in enumerate(Q)] + [(72, "7450", 5.75, .5, "in")]
+if LONG:
+    burst = lambda a, b, q: [(a + (b - a) * i / len(q), n, t, 1, "none") for i, (n, t) in enumerate(q)]
+    SHOTS = SHOTS[:12] + burst(64, 72, [("7609", 2.0), ("7442", 2.0), ("7607", 19.0), ("7443", 1.0), ("7691", 2.4), ("7494", 5.0), ("7570", 1.0), ("7441", 1.0), ("7501", .4), ("7377", 17.0), ("7440", 4.2), ("7724", 5.6)])
+    SHOTS += [(72, "7724", 3.0, 1, "in"), (80, "7494", .7, 1, "whip"), (84, "7452", 12.0, 1.3, "cut"), (88, "7609", 2.7, 1.3, "whip"), (92, "7442", 3.0, 1.2, "cut"), (95, "7691", 11.3, 1, "cut"),
+              (98, "7552", .15, .9, "in"), (114, "7414", .2, 1, "whip")]
+    SHOTS += burst(120, 126, [("7725", 1.6), ("7379", 6.7), ("7724", 8.0), ("7443", 2.0), ("7501", 1.5), ("7440", 7.4), ("7570", 2.0), ("7441", 3.0), ("7609", 4.4)])
+    SHOTS += [(126, "7450", 3.75, .42, "in"), (140, "7450", 5.65, .6, "whip"), (146, "7450", 9.3, 1, "cut"), (149, "7450", 1.0, 1, "cut"), (152, "7453", 7.0, 1, "whip"), (155, "7408", .3, 1, "cut"), (158, "7498", .05, 1, "in")]
 
 
 def load(i):
@@ -49,22 +57,96 @@ def glow(im, a, col, g=.30):
     return fill(255 - (255 - im) * (1 - s * g * col / 255), a, col)
 
 
-def title():
-    """layer huruf: list (alpha penuh kanvas) + skrip tulisan tangan."""
-    L = []
-    for word, y, w in (("GUNUNG", 560, 800), ("IRAU", 830, 800)):
-        f = ImageFont.truetype(FD + "/ArchivoBlack-Regular.ttf", 400); tr = -8
-        k = w / (sum(f.getlength(c) + tr for c in word)); f = ImageFont.truetype(FD + "/ArchivoBlack-Regular.ttf", int(400 * k))
-        x = 46
+def title(rows=(("GUNUNG", 560), ("IRAU", 830)), w=800, x0=46, text="sehari di", pos=(62, 388)):
+    """layer huruf: list (alpha penuh kanvas) + skrip tulisan tangan. Baris kedua dirapatkan ke bawah baris pertama."""
+    L = []; FP = FD + "/ArchivoBlack-Regular.ttf"; prev = None
+    for word, y in rows:
+        f = ImageFont.truetype(FP, 400); tr = -8; k = w / (sum(f.getlength(c) + tr for c in word)); f = ImageFont.truetype(FP, int(400 * k)); x = x0; row = []
         for c in word:
             im = Image.new("L", (W, H)); ImageDraw.Draw(im).text((x, y), c, font=f, fill=255, anchor="ls")
-            L.append(np.asarray(im, np.float32) / 255); x += f.getlength(c) + tr * k
-    # baris kedua diturunkan supaya puncak huruf rapat bawah baris pertama
-    bot1 = max(np.where(a.max(1) > .5)[0].max() for a in L[:6]); top2 = min(np.where(a.max(1) > .5)[0].min() for a in L[6:])
-    d = bot1 + 34 - top2; L[6:] = [np.roll(a, d, 0) for a in L[6:]]
-    s = Image.new("L", (W, H)); ImageDraw.Draw(s).text((62, 388), "sehari di", font=ImageFont.truetype(FD + "/ReenieBeanie.ttf", 205), fill=255, anchor="ls")
-    s = s.rotate(4, center=(300, 380), resample=Image.BICUBIC)
+            row.append(np.asarray(im, np.float32) / 255); x += f.getlength(c) + tr * k
+        ys = np.where(sum(row).max(1) > .5)[0]
+        if prev is not None: d = prev + 34 - ys[0]; row = [np.roll(a, d, 0) for a in row]; ys = ys + d
+        prev = ys[-1]; L += row
+    s = Image.new("L", (W, H)); ImageDraw.Draw(s).text(pos, text, font=ImageFont.truetype(FD + "/ReenieBeanie.ttf", 205), fill=255, anchor="ls")
+    s = s.rotate(4, center=(300, pos[1] - 8), resample=Image.BICUBIC)
     return L, np.asarray(s, np.float32) / 255
+
+
+def seg_pts(f, pts): return solid(sam.mask(sam.embed(f), pts)[0])
+
+
+def flashes(fr, items):
+    """items: (langkah relatif, titik atau fungsi topeng)."""
+    for i, f in enumerate(fr):
+        im = f.astype(np.float32)
+        for st, m in items:
+            if st <= i / FPS / ST < st + .8: im = glow(im, m(f) if callable(m) else seg_pts(f, m), WHITE)
+        yield im
+
+
+def yellow(f):
+    h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV); m = cv2.inRange(h, (14, 120, 110), (34, 255, 255)); m[:300] = 0
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)); c = np.concatenate([c for c in cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0] if cv2.contourArea(c) > 25000])
+    return cv2.GaussianBlur(cv2.fillConvexPoly(np.zeros((H, W), np.float32), cv2.convexHull(c), 1.0), (0, 0), 2)
+
+
+def titled(fr, letters, script, tin, front, items, lit, lcol, scol=WHITE):
+    """Tajuk di langit yang ikut gerak kamera. front(i, f) = topeng benda di depan tajuk; lit = [(langkah, indeks huruf)]."""
+    full = np.clip(sum(letters), 0, 1); i0 = round(tin * ST * FPS); A = np.array([[1, 0, 0], [0, 1, 0]], np.float64); g0 = p0 = None
+    for i, f in enumerate(fr):
+        im = f.astype(np.float32); step = i / FPS / ST; t = (i - i0) / FPS; g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        if g0 is None: g0 = g; p0 = cv2.goodFeaturesToTrack(g0, 400, .01, 20)
+        elif i > i0:
+            p1, ok, _ = cv2.calcOpticalFlowPyrLK(g0, g, p0, None, winSize=(41, 41), maxLevel=4); ok = ok[:, 0] == 1
+            B = cv2.estimateAffinePartial2D(p0[ok], p1[ok])[0] if ok.sum() > 8 else None
+            if B is not None and .8 < np.hypot(B[0, 0], B[1, 0]) < 1.25: A = B
+        if i == i0: g0 = g; p0 = cv2.goodFeaturesToTrack(g0, 400, .01, 20)
+        if t >= 0:
+            fg = front(i, f); e = 1 - (1 - min(t / .28, 1)) ** 3
+            M = np.vstack([A, [0, 0, 1]]) @ np.array([[1, 0, 0], [0, 1, (1 - e) * 150], [0, 0, 1]], np.float64); a = cv2.warpAffine(full, M[:2], (W, H))
+            if e < .97: a = cv2.blur(a, (1, max(1, int((1 - e) * 90))))
+            im = fill(im, a * (1 - fg) * min(t / .1, 1) * .96, RED)
+            for st, q in lit:
+                if st <= step < st + .85: im = glow(im, cv2.warpAffine(letters[q], A, (W, H)) * (1 - fg), lcol)
+            s = cv2.warpAffine(script, A, (W, H)) * smooth((t - .12) / .5 - np.arange(W)[None] / W * 1.7 + .15, 0, .12).astype(np.float32); im = fill(im, s * (1 - fg), scol)
+        for st, m in items:
+            if st <= step < st + .8: im = glow(im, seg_pts(f, m), WHITE)
+        yield im
+
+
+G = lambda *a: [(x * 2.516, y * 2.516) for x, y in a]
+bright = lambda f, lo, hi: 1 - smooth(cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (0, 0), .8).astype(np.float32), lo, hi)
+
+
+def mini(fr):
+    L, sc = title((("MINI IRAU", 345),), 950, 62, "baru sampai", (66, 205)); y = smooth(np.arange(H)[:, None].astype(np.float32), 270, 300)
+    sky = np.percentile(cv2.cvtColor(fr[0], cv2.COLOR_BGR2GRAY)[:200, 300:900], 50)
+    return titled(fr, L, sc, 2, lambda i, f: bright(f, sky * .72, sky * .88) * y, [(6, G((225, 520), (170, 470), (300, 550))), (7, G((110, 640), (60, 690))), (8, G((75, 390), (60, 440), (40, 510)))],
+                  [(9 + j, q) for j, q in enumerate((0, 1, 5, 6, 7, 8))], RED2, np.array([40, 34, 30], np.float32))
+
+
+def summit(fr):
+    L, sc = title((("2110", 400),), 800, 130, "puncak", (140, 150)); M = {}
+    def man(i, f):
+        k = i - i % 2
+        if k not in M: M[k] = seg_pts(fr[k], MAN)
+        return M[k]
+    return titled(fr, L, sc, 2, man, [(6, MAN)], [(8 + j, j) for j in range(4)], WHITE)
+
+
+MAN = [(540, 500), (640, 1100), (600, 1500)]
+
+
+def closing(fr):
+    L, sc = title((("GUNUNG", 420), ("IRAU", 700)), 700, 60, "sehari di", (72, 215)); y = (np.arange(H)[:, None] > 560).astype(np.float32)
+    sky = np.percentile(cv2.cvtColor(fr[0], cv2.COLOR_BGR2GRAY)[:500], 50)
+    people = [G((92, 500), (85, 580)), G((157, 510), (157, 590)), G((237, 480), (237, 560)), G((337, 530), (335, 590)), G((382, 490), (382, 560))]
+    return titled(fr, L, sc, 7, lambda i, f: bright(f, sky * .5, sky * .72) * y, [(1.5 + j, p) for j, p in enumerate(people)], [], WHITE)
+
+
+LONG_FX = {80: lambda fr: flashes(fr, [(2, yellow)]), 95: lambda fr: flashes(fr, [(1, G((208, 290), (120, 270), (310, 280)))]), 98: mini, 126: summit, 158: closing,
+           114: lambda fr: flashes(fr, [(2, G((171, 425), (160, 520), (190, 640))), (3, G((331, 320), (330, 400), (325, 470))), (4, G((41, 370), (45, 450)))])}
 
 
 def man_masks(fr, pts, idx):
@@ -147,7 +229,7 @@ def move(im, i, kind):
 def shot(i):
     cv2.setNumThreads(2); sh = SHOTS[i]; a, b = F(sh[0]), F(SHOTS[i + 1][0]) if i + 1 < len(SHOTS) else NF
     fr = load(i); assert len(fr) == b - a, (sh, len(fr), b - a)
-    o = opener(fr) if i == 0 else truck(fr) if sh[1] == "7341" else letters_shot(fr, load(i + 1)[0]) if sh[1] == "7362" else fr
+    o = opener(fr) if i == 0 else truck(fr) if sh[1] == "7341" else letters_shot(fr, load(i + 1)[0]) if sh[1] == "7362" else LONG_FX[sh[0]](fr) if LONG and sh[0] in LONG_FX else fr
     seg = f"{WORK}/seg{i:02d}.mkv"
     if not STILL: e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264rgb", "-preset", "ultrafast", "-qp", "4", seg], stdin=subprocess.PIPE)
     for j, im in enumerate(o):
@@ -163,6 +245,10 @@ def main():
     if not STILL:
         ev = dict(impact=[2, 20, 58, 72], pop=[8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 34, 35, 36, 50, 51, 52, 53, 54], note=[0, 2, 4, 0, 1, 2, 3, 4, 5, 6, 2, 3, 4, 0, 1, 2, 3, 4],
                   cut=[26, 27, 28, 30, 38, 41, 44, 48], drop=[32, 48], roll=[64, 72, 12], sil=56)
+        if LONG:
+            pops = [82, 96, 104, 105, 106, 107, 108, 109, 110, 111, 112, 116, 117, 118, 132, 134, 135, 136, 137, 159.5, 160.5, 161.5, 162.5, 163.5]
+            ev.update(impact=[2, 20, 58, 72, 100, 128, 140, 165], pop=ev["pop"] + pops, note=ev["note"] + [2, 3, 0, 1, 2, 3, 4, 5, 6, 4, 6, 0, 2, 4, 1, 2, 3, 4, 6, 0, 2, 4, 5, 6], cut=ev["cut"] + [80, 84, 88, 92, 95, 98, 114, 146, 149, 152, 155, 158],
+                      drop=[[32, 48], [72, 98], [140, 158]], roll=[[64, 72, 12], [120, 126, 9]], sil=[56, 126])
         import wave
         x = score.make(ev, STEPS, BPM); x = x / abs(x).max() * .9; n = int(NF / FPS * 48000); x = np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n]
         x[-9600:] *= np.linspace(1, 0, 9600)[:, None]

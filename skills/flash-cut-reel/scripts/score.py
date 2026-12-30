@@ -84,26 +84,28 @@ def make(ev, steps, bpm=86.0):
     D = [146.83, 174.61, 220.0, 261.63, 329.63]; Bb = [116.54, 174.61, 220.0, 293.66, 349.23]
     for b in range(0, steps, 16):
         L = min(16, steps - b); put(pad(D if (b // 16) % 2 == 0 else Bb, L * s + .3), b, .20, 0, .5)
-    a, z = ev["drop"]
-    for i in range(a, z):
+    L = lambda v: v if isinstance(v[0], (list, tuple)) else [v]  # satu julat atau senarai julat
+    drops, busy = L(ev["drop"]), set()
+    for a, z in drops: busy |= set(range(a, z))
+    for a, i in [(a, i) for a, z in drops for i in range(a, z)]:
         k = (i - a) % 16
         if k in (0, 7, 10): put(kick(), i, .85)
         if k in (4, 12): put(snare(), i, .60, 0, .12)
         put(hat(.05 if k % 4 == 2 else .022), i, .22 if k % 2 == 0 else .13, .25)
         if k in (0, 7, 10): put(bass(36.71 * 2 if (i - a) // 16 % 2 == 0 else 58.27, 3 * s), i, .42)
-    for i in range(0, a, 2):
+    for i in [i for i in range(0, drops[-1][0], 2) if i not in busy]:
         put(hat(.018), i, .10, -.3)
     sc = [293.66, 349.23, 440, 523.25, 587.33, 698.46, 880, 1046.5]
     for n, st in enumerate(ev["pop"]):
         put(pluck(sc[ev.get("note", list(range(99)))[n] % 8]), st, .34, (-.35, .35)[n % 2], .45); put(shutter(), st, .30, 0, .1)
     for st in ev["cut"]: put(shutter(), st, .42, 0, .1); put(kick(), st, .32)
-    r0, r1, n = ev["roll"]
-    for i in range(n):
+    for r0, r1, n, i in [(*r, i) for r in L(ev["roll"]) for i in range(r[2])]:
         st = r0 + (r1 - r0) * i / n; put(snare(), st, .16 + .34 * i / n); put(shutter(), st, .30, (-.4, .4)[i % 2]); put(kick(), st, .35)
-    put(whoosh((r1 - r0) * s), r0, .30, 0, .2)
+    for r0, r1, n in L(ev["roll"]): put(whoosh((r1 - r0) * s), r0, .30, 0, .2)
     for st in ev["impact"]:
         put(boom(), st, .75, 0, .35); put(whoosh(.55), st, .32, 0, .1, off=-.55)
-    put(whoosh(.45), ev["sil"], .22, 0, .2, off=-.40); put(pluck(146.83, 1.2, .5), ev["sil"], .5, 0, .6)
+    for st in ev["sil"] if isinstance(ev["sil"], list) else [ev["sil"]]:
+        put(whoosh(.45), st, .22, 0, .2, off=-.40); put(pluck(146.83, 1.2, .5), st, .5, 0, .6)
     t = T(1.8); ir = np.stack([rng.normal(size=len(t)), rng.normal(size=len(t))], 1) * np.exp(-t / .38)[:, None]
     ir = np.stack([flt(ir[:, c], [250, 6000], "band") for c in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0))
     out = dry + .9 * np.stack([fftconvolve(wet[:, c], ir[:, c])[:N] for c in (0, 1)], 1)

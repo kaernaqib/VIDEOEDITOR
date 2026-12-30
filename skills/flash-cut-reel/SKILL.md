@@ -11,7 +11,10 @@ Status: sampel pertama Gunung Irau, menunggu semakan dia.
 - `scripts/score.py`: muzik 86 BPM + bunyi dijana kod (tiada isu hak cipta). `scripts/sam.py`: cut-out ikut titik (SlimSAM ONNX, `SAM_DIR` = folder `vision_encoder.onnx` + `prompt_encoder_mask_decoder.onnx` dari Hugging Face `Xenova/slimsam-77-uniform`).
 - Fon: Archivo Black (tajuk), Reenie Beanie (tulisan tangan), dua-dua OFL.
 
-## Susunan (langkah = 1/16 pada 86 BPM = 0.174 s, jumlah 80)
+- Versi 30 saat: `VERSI=30 ... flash_cut_irau.py` (172 langkah). Jangan regangkan shot; tambah bab: naik hutan (72-98), tajuk kedua (98-120), potongan laju (120-126), puncak dengan angka di belakang orang (126-146), makan (146-158), penutup dengan tajuk keluar semula (158-172).
+- Baca papan tanda dekat-dekat sebelum tulis tajuk: papan "Puncak Mini Irau" bukan puncak sebenar.
+
+## Susunan 14 saat (langkah = 1/16 pada 86 BPM = 0.174 s, jumlah 80)
 
 | Langkah | Isi |
 |---|---|
