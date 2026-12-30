@@ -46,8 +46,8 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Pukul sepuluh. Trail dah macam pasar malam, ramai gila orang.",
-     "dur": 4.13
+     "text": "Pukul sepuluh. Ramai gila orang, macam pasar malam.",
+     "dur": 3.42
     }
    ]
   },
@@ -78,25 +78,19 @@
   {
    "c": "3643",
    "in": 33,
-   "out": 50.7,
+   "out": 38.81,
    "vol": 0,
    "freeze": true,
    "dim": true,
    "info": {
-    "title": "PENGAJARAN HARI NI",
-    "big": "1 TRAIL",
-    "unit": "JE YANG SAH",
-    "lines": [
-     "Pintu A & B, puncak yang sama",
-     "Ikut nombor & penanda warna",
-     "Buka jalan baru: kompaun / mahkamah"
-    ]
+    "big": "DEKAT JE",
+    "unit": "RUPANYA..."
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Okay, pengajaran hari ni. Kat Bukit Wawasan, trail sah ada satu je. Masuk pintu A ke, pintu B ke, sampai puncak yang sama. Ikut nombor dengan penanda warna. Pandai-pandai buka jalan baru? Boleh kena kompaun, siap boleh naik mahkamah. Jangan buat hal.",
-     "dur": 16.85
+     "text": "Rupanya... air terjun kedua tu dekat je. Kitorang je yang laju sangat.",
+     "dur": 4.96
     }
    ]
   },
@@ -123,8 +117,8 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Haa, air terjun kedua. Lagi tinggi, lagi power.",
-     "dur": 3.47
+     "text": "Yang ni lagi tinggi... lagi best.",
+     "dur": 2.27
     }
    ]
   },
@@ -136,8 +130,8 @@
    "vo": [
     {
      "at": 0.5,
-     "text": "Masuk bawah dia... urut percuma, takyah bayar.",
-     "dur": 2.93
+     "text": "Duduk bawah air terjun... rasa macam dapat massage free.",
+     "dur": 3.76
     }
    ]
   },
@@ -172,18 +166,18 @@
   {
    "c": "3647",
    "in": 6,
-   "out": 14.03,
+   "out": 12.96,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.3,
      "text": "Tapi nak balik... kena redah bukit yang pacak gila.",
-     "dur": 4.18
+     "dur": 3.11
     }
    ],
    "text": [
     {
-     "at": 4.83,
+     "at": 3.76,
      "dur": 3.0,
      "small": "",
      "big": "PART 3: BUKIT PACAK"

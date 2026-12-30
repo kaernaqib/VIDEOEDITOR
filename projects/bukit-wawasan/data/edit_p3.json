@@ -41,13 +41,13 @@
   {
    "c": "3649",
    "in": 24,
-   "out": 30.32,
+   "out": 30,
    "vol": 0.35,
    "vo": [
     {
      "at": 0.3,
-     "text": "Tanah merah, akar kayu, batu licin. Silap pijak... selamat tinggal.",
-     "dur": 5.67
+     "text": "Tanah merah, akar kayu, batu licin. Silap pijak... memang gone.",
+     "dur": 4.62
     }
    ]
   },
@@ -72,20 +72,20 @@
   {
    "c": "3649",
    "in": 60,
-   "out": 63.05,
+   "out": 63,
    "vol": 0.35,
    "vo": [
     {
      "at": 0.3,
-     "text": "Penat? Memang. Tapi berbaloi.",
-     "dur": 2.4
+     "text": "Dah member kuat menekan. Memang penat lah.",
+     "dur": 2.32
     }
    ]
   },
   {
    "c": "3658",
    "in": 0,
-   "out": 6.47,
+   "out": 6,
    "vol": 0.4,
    "text": [
     {
@@ -98,8 +98,8 @@
    "vo": [
     {
      "at": 0.5,
-     "text": "Sebab hadiah dia... nasi lemak bungkus tepi air terjun. Lima bintang.",
-     "dur": 5.62
+     "text": "Dah habis kene tekan... kita carbo loading dulu gaiss.",
+     "dur": 3.42
     }
    ]
   },
@@ -111,51 +111,45 @@
    "vo": [
     {
      "at": 0.5,
-     "text": "Makan atas kayu, kaki rendam dalam air. Ni la nikmat hiking, bro.",
-     "dur": 4.31
+     "text": "Makan dalam sungai, kaki rendam dalam air sejuk. Nikmat dia lain macam.",
+     "dur": 4.96
     }
    ]
   },
   {
    "c": "3659",
    "in": 8,
-   "out": 22.22,
+   "out": 13.53,
    "vol": 0,
    "freeze": true,
    "dim": true,
    "info": {
-    "title": "ADAB DALAM HUTAN",
-    "big": "BAWAK BALIK",
-    "unit": "SAMPAH KORANG",
-    "lines": [
-     "Bungkus & plastik bawak keluar",
-     "Jangan buang sisa dalam sungai",
-     "Jangan bagi monyet makan"
-    ]
+    "big": "BAWAK MASUK",
+    "unit": "MAKE SURE BAWAK BALIK"
    },
    "vo": [
     {
      "at": 0.5,
-     "text": "Tapi satu je pesan. Dalam hutan takde tong sampah. Bungkus nasi lemak, botol, plastik... bawak balik semua. Monyet pun jangan bagi makan. Diorang pandai cari sendiri.",
-     "dur": 13.37
+     "text": "Satu je pesan: apa yang korang bawak masuk... make sure bawak balik.",
+     "dur": 4.68
     }
    ]
   },
   {
    "c": "3659",
    "in": 14,
-   "out": 20.54,
+   "out": 20.72,
    "vol": 0.4,
    "vo": [
     {
      "at": 0.3,
-     "text": "Perut kenyang, kaki dah sejuk. Jom balik.",
-     "dur": 2.69
+     "text": "Perut kenyang, hati pun dah senang. Jom balik.",
+     "dur": 2.87
     }
    ],
    "text": [
     {
-     "at": 3.34,
+     "at": 3.52,
      "dur": 3.0,
      "small": "",
      "big": "PART 4: KELUAR HUTAN"

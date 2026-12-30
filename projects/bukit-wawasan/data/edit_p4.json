@@ -47,7 +47,7 @@
     {
      "at": 0.5,
      "text": "Perjalanan balik. Dah dekat lima jam dalam hutan.",
-     "dur": 3.29
+     "dur": 3.16
     }
    ]
   },
@@ -60,7 +60,7 @@
     {
      "at": 0.3,
      "text": "Hutan makin terang... macam dah nak sampai je.",
-     "dur": 3.34
+     "dur": 2.87
     }
    ]
   },
@@ -89,38 +89,46 @@
    "vo": []
   },
   {
-   "c": "3664",
-   "in": 32,
-   "out": 48.08,
+   "c": "3643",
+   "in": 25.5,
+   "out": 34.64,
    "vol": 0,
-   "freeze": true,
-   "dim": true,
-   "info": {
-    "title": "HUTAN SIMPAN AYER HITAM",
-    "bars": [
-     {
-      "label": "SEBELUM 1996",
-      "val": 3500,
-      "text": "±3,500 ha",
-      "color": "#7FD36B"
-     },
-     {
-      "label": "SEKARANG",
-      "val": 1248,
-      "text": "1,248 ha"
-     }
-    ],
-    "lines": [
-     "Hampir 2/3 dah lesap"
-    ]
-   },
+   "flash": "film",
    "vo": [
     {
-     "at": 0.5,
-     "text": "Tapi ni yang buat kita terdiam. Sebelum tahun sembilan puluh enam, hutan ni besar lebih kurang tiga ribu lima ratus hektar. Sekarang? Seribu dua ratus empat puluh lapan je. Hampir dua pertiga dah lesap. Bandar makin lama makin dekat.",
-     "dur": 15.23
+     "at": 0.3,
+     "text": "Lima jam. Dua air terjun. Satu bukit pacak. Satu kali sesat. Dan satu bungkus nasi lemak paling sedap hari tu.",
+     "dur": 8.49
     }
    ]
+  },
+  {
+   "c": "3648",
+   "in": 3,
+   "out": 4.8,
+   "vol": 0,
+   "vo": []
+  },
+  {
+   "c": "3649",
+   "in": 8.5,
+   "out": 10.3,
+   "vol": 0,
+   "vo": []
+  },
+  {
+   "c": "3645",
+   "in": 14,
+   "out": 15.8,
+   "vol": 0,
+   "vo": []
+  },
+  {
+   "c": "3658",
+   "in": 1,
+   "out": 3.6,
+   "vol": 0,
+   "vo": []
   },
   {
    "c": "3641",
@@ -130,13 +138,13 @@
    "vo": [
     {
      "at": 0.3,
-     "text": "Jadi kalau korang datang sini, ikut trail, bawak balik sampah, jaga elok-elok. Sebab hutan ni, kalau dah hilang... takde restock.",
-     "dur": 9.27
+     "text": "Penat, sesat, basah... tapi bila tengok air terjun ni, semua berbaloi. Lokasi? Tu rahsia kita. Follow untuk trip seterusnya.",
+     "dur": 8.36
     }
    ],
    "text": [
     {
-     "at": 9.92,
+     "at": 9.01,
      "dur": 3.0,
      "small": "",
      "big": "FOLLOW UNTUK TRIP SETERUSNYA"
