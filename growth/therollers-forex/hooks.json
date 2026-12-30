@@ -1,0 +1,462 @@
+{
+ "updated": "2026-12-18",
+ "source": "637 caption tier A + 78 transkrip + voice note Big G",
+ "power_text": [
+  {
+   "phrase": "perlu",
+   "n": 9,
+   "accounts": 4,
+   "median_outlier": 1.24,
+   "lift": 3.18,
+   "hit1x": 0.56
+  },
+  {
+   "phrase": "forex",
+   "n": 6,
+   "accounts": 3,
+   "median_outlier": 1.29,
+   "lift": 3.31,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "mc",
+   "n": 7,
+   "accounts": 4,
+   "median_outlier": 1.2,
+   "lift": 3.08,
+   "hit1x": 0.57
+  },
+  {
+   "phrase": "macam mana",
+   "n": 7,
+   "accounts": 6,
+   "median_outlier": 1.18,
+   "lift": 3.03,
+   "hit1x": 0.71
+  },
+  {
+   "phrase": "pulak",
+   "n": 6,
+   "accounts": 4,
+   "median_outlier": 1.12,
+   "lift": 2.87,
+   "hit1x": 0.67
+  },
+  {
+   "phrase": "level",
+   "n": 6,
+   "accounts": 3,
+   "median_outlier": 1.07,
+   "lift": 2.74,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "besar",
+   "n": 8,
+   "accounts": 6,
+   "median_outlier": 0.89,
+   "lift": 2.28,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "indicator",
+   "n": 8,
+   "accounts": 3,
+   "median_outlier": 0.88,
+   "lift": 2.24,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "dekat",
+   "n": 8,
+   "accounts": 6,
+   "median_outlier": 0.81,
+   "lift": 2.08,
+   "hit1x": 0.38
+  },
+  {
+   "phrase": "circle",
+   "n": 6,
+   "accounts": 4,
+   "median_outlier": 0.87,
+   "lift": 2.23,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "hanya",
+   "n": 5,
+   "accounts": 4,
+   "median_outlier": 0.92,
+   "lift": 2.36,
+   "hit1x": 0.4
+  },
+  {
+   "phrase": "account",
+   "n": 4,
+   "accounts": 3,
+   "median_outlier": 1.0,
+   "lift": 2.58,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "part 2",
+   "n": 8,
+   "accounts": 5,
+   "median_outlier": 0.73,
+   "lift": 1.86,
+   "hit1x": 0.38
+  },
+  {
+   "phrase": "diri",
+   "n": 5,
+   "accounts": 5,
+   "median_outlier": 0.88,
+   "lift": 2.26,
+   "hit1x": 0.4
+  },
+  {
+   "phrase": "jalan",
+   "n": 8,
+   "accounts": 6,
+   "median_outlier": 0.72,
+   "lift": 1.83,
+   "hit1x": 0.25
+  },
+  {
+   "phrase": "buy",
+   "n": 7,
+   "accounts": 5,
+   "median_outlier": 0.75,
+   "lift": 1.92,
+   "hit1x": 0.14
+  },
+  {
+   "phrase": "jumaat",
+   "n": 4,
+   "accounts": 4,
+   "median_outlier": 0.89,
+   "lift": 2.27,
+   "hit1x": 0.5
+  },
+  {
+   "phrase": "tunjuk",
+   "n": 4,
+   "accounts": 4,
+   "median_outlier": 0.79,
+   "lift": 2.01,
+   "hit1x": 0.25
+  }
+ ],
+ "power_lose": [
+  {
+   "phrase": "sifu",
+   "n": 9,
+   "accounts": 5,
+   "median_outlier": 0.08,
+   "lift": 0.21,
+   "hit1x": 0.0
+  },
+  {
+   "phrase": "coaching",
+   "n": 24,
+   "accounts": 4,
+   "median_outlier": 0.15,
+   "lift": 0.38,
+   "hit1x": 0.12
+  },
+  {
+   "phrase": "personal",
+   "n": 22,
+   "accounts": 3,
+   "median_outlier": 0.15,
+   "lift": 0.38,
+   "hit1x": 0.09
+  },
+  {
+   "phrase": "personal coaching",
+   "n": 22,
+   "accounts": 3,
+   "median_outlier": 0.15,
+   "lift": 0.38,
+   "hit1x": 0.09
+  },
+  {
+   "phrase": "sampai",
+   "n": 16,
+   "accounts": 7,
+   "median_outlier": 0.16,
+   "lift": 0.41,
+   "hit1x": 0.19
+  },
+  {
+   "phrase": "setiap",
+   "n": 6,
+   "accounts": 3,
+   "median_outlier": 0.17,
+   "lift": 0.44,
+   "hit1x": 0.17
+  },
+  {
+   "phrase": "betul",
+   "n": 8,
+   "accounts": 7,
+   "median_outlier": 0.17,
+   "lift": 0.45,
+   "hit1x": 0.38
+  },
+  {
+   "phrase": "hati",
+   "n": 7,
+   "accounts": 5,
+   "median_outlier": 0.18,
+   "lift": 0.46,
+   "hit1x": 0.14
+  },
+  {
+   "phrase": "lepas",
+   "n": 9,
+   "accounts": 7,
+   "median_outlier": 0.2,
+   "lift": 0.51,
+   "hit1x": 0.11
+  },
+  {
+   "phrase": "tahun",
+   "n": 9,
+   "accounts": 6,
+   "median_outlier": 0.2,
+   "lift": 0.51,
+   "hit1x": 0.11
+  },
+  {
+   "phrase": "pov",
+   "n": 6,
+   "accounts": 4,
+   "median_outlier": 0.21,
+   "lift": 0.53,
+   "hit1x": 0.17
+  },
+  {
+   "phrase": "suka",
+   "n": 7,
+   "accounts": 4,
+   "median_outlier": 0.21,
+   "lift": 0.54,
+   "hit1x": 0.14
+  }
+ ],
+ "types": [
+  {
+   "hook_type": "**Negasi** (\"tak perlu\", \"berhenti\", \"salah\")",
+   "median": "7.8x",
+   "example": "\"Siapa cakap trading ni judi? Salah, salah, salah.\"",
+   "use": "**Big G. Paling kena dengan suara dia**"
+  },
+  {
+   "hook_type": "Soalan",
+   "median": "4.8x",
+   "example": "\"Difference between supply and DBD?\"",
+   "use": "Sir Arif"
+  },
+  {
+   "hook_type": "Rahsia",
+   "median": "4.7x",
+   "example": "\"Structure ni lah rahsia aku untuk selalu dapat zero floating entry\"",
+   "use": "hati-hati, jangan jadi \"holy grail\""
+  },
+  {
+   "hook_type": "Kesilapan",
+   "median": "3.0x",
+   "example": "\"Ramai trader yang sell akan letak SL atas resistance\"",
+   "use": "Sir Arif kat chart"
+  },
+  {
+   "hook_type": "Kontras",
+   "median": "2.7x",
+   "example": "\"Ramai sibuk cari strategy baru. Tapi bila loss, ulang mistake yang sama.\"",
+   "use": "Big G"
+  },
+  {
+   "hook_type": "Konfrontasi",
+   "median": "2.7x",
+   "example": "\"Kalau korang dah 3-5 tahun trade tapi masih stuck, stop dulu.\"",
+   "use": "Big G (lembut, macam abang tegur adik)"
+  },
+  {
+   "hook_type": "Suara penonton (slideshow)",
+   "median": "2.2x",
+   "example": "“asyik mc trade xauusd” “sekali entry, floating ratus pips”",
+   "use": "slot chaos"
+  }
+ ],
+ "spoken_frames": [
+  {
+   "id": "S1",
+   "frame": "\"Siapa cakap [kepercayaan biasa]? Salah.\"",
+   "type": "negasi",
+   "source": "\"Siapa cakap trading ni judi? Salah, salah, salah.\" (sirmalu.fx, 69x)"
+  },
+  {
+   "id": "S2",
+   "frame": "\"Abang kakak tak perlu [benda yang semua orang kejar]. [Benda kecil] pun cukup.\"",
+   "type": "negasi",
+   "source": "\"Kita tak perlu kejar banyak setup\" (cikgufx_, 5x)"
+  },
+  {
+   "id": "S3",
+   "frame": "\"Berhenti [buat X] dalam trading.\"",
+   "type": "negasi",
+   "source": "\"Berhenti buat benda bodoh dalam trading.\" (saufymasa, 4x)"
+  },
+  {
+   "id": "S4",
+   "frame": "\"Kalau akaun korang selalu [MC / floating], dengar video ni sampai habis.\"",
+   "type": "konfrontasi + open loop",
+   "source": "saufymasa (1.8x, 1.2x)"
+  },
+  {
+   "id": "S5",
+   "frame": "\"Dua trader. Modal sama, strategi sama. [Benda sama jadi]. Sorang [teruk], sorang relax je. Kenapa?\"",
+   "type": "kontras",
+   "source": "rahsiatrader (1.6x)"
+  },
+  {
+   "id": "S6",
+   "frame": "\"Kenapa [situasi] ramai akaun MC? Bukan sebab nasib. Ada [2] perangkap.\"",
+   "type": "soalan + negasi",
+   "source": "rahsiatrader (1.7x)"
+  },
+  {
+   "id": "S7",
+   "frame": "\"Korang mesti sayang kat [setup] ni kan? Tapi bila masuk, eh, kenapa pecah pulak?\"",
+   "type": "rahsia",
+   "source": "uotacademy (4.7x)"
+  },
+  {
+   "id": "S8",
+   "frame": "\"Ramai trader [buat X]. Tapi [Y].\"",
+   "type": "kesilapan",
+   "source": "danial.fx (3.1x), cikgufx_ (2.7x)"
+  },
+  {
+   "id": "S9",
+   "frame": "\"Bang, macam mana nak [konsisten / tak MC]?\" (soalan penonton dulu, lepas tu jawab)",
+   "type": "soalan",
+   "source": "kakisnrisbackboss (33x, 1.2x)"
+  },
+  {
+   "id": "S10",
+   "frame": "\"Kalau korang dah [3-5 tahun] trade tapi masih stuck, stop dulu.\"",
+   "type": "konfrontasi",
+   "source": "cikgufx_ (2.4x)"
+  },
+  {
+   "id": "S11",
+   "frame": "\"Perasan tak korang selalu [takut / gatal tangan] bila [situasi]?\"",
+   "type": "soalan",
+   "source": "saufymasa (1.3x)"
+  },
+  {
+   "id": "S12",
+   "frame": "\"Kau [buy], harga [jatuh]. Kau [sell], harga [naik]. Macam main pingpong.\"",
+   "type": "kesilapan (relatable)",
+   "source": "rahsiatrader (1.4x)"
+  }
+ ],
+ "text_frames": [
+  {
+   "id": "T1",
+   "frame": "\"[Kepercayaan]? SALAH.\"",
+   "source": "\"Siapa cakap trading ni judi? SALAH.\""
+  },
+  {
+   "id": "T2",
+   "frame": "\"Tak perlu [X]. [Y] pun cukup.\"",
+   "source": "\"Kita tak perlu kejar banyak setup\""
+  },
+  {
+   "id": "T3",
+   "frame": "\"Pastikan [2] benda ni dulu, baru [BUY]\"",
+   "source": "uotacademy (5.4x)"
+  },
+  {
+   "id": "T4",
+   "frame": "Ayat penonton dalam petikan, 2-3 baris, atas gambar",
+   "source": "“asyik mc trade xauusd” “sekali entry, floating ratus pips”"
+  },
+  {
+   "id": "T5",
+   "frame": "\"Kalau asyik [MC], maybe sebab [X]\"",
+   "source": "thetraderlondon (3.0x)"
+  },
+  {
+   "id": "T6",
+   "frame": "\"[Topik] Part 2\"",
+   "source": "siri, \"part 2\" naik 1.9x"
+  }
+ ],
+ "anti": [
+  "Buka dengan **\"sifu\"**: 0.2x. Kalau nak sindir sifu, jangan letak dalam ayat pertama.",
+  "**Promo kelas** dalam hook (\"Rugi kalau tak tahu pasal kelas personal coaching...\"): kalah.",
+  "**Pips / profit** sebagai hook (\"800 pips\", \"30 usd to 2,000\"): kadang menang untuk pesaing, tapi lawan mesej \"bertahan lama\" kita dan risiko Meta.",
+  "**\"Full margin\"**: muncul dalam hook yang menang. Jangan tiru, bercanggah dengan risk.",
+  "Hook **berbilang ayat panjang** sebelum sampai point (\"tahun\", \"sampai\", \"setiap\" dalam ayat pertama): kalah."
+ ],
+ "approved": [
+  {
+   "hook": "Setup ni cantik gila. Tapi kitorang tak entry! Sebab apa? Sebab takde confirmation.",
+   "by": "dia (contoh rasmi)",
+   "date": "2026-12-18",
+   "outlier": null
+  },
+  {
+   "hook": "SL nak kena cium, terus gatal tangan nak ubah SL. Tarik jauh sikit. Abang kakak sebenarnya takut apa?",
+   "by": "dia (contoh rasmi)",
+   "date": "2026-12-18",
+   "outlier": null
+  },
+  {
+   "hook": "Malam CPI semua orang FOMO nak entry. Kitorang relax je, bagi setup jalan dulu.",
+   "by": "dia (contoh rasmi)",
+   "date": "2026-12-18",
+   "outlier": null
+  }
+ ],
+ "ab_batch1": [
+  {
+   "day": "1",
+   "B": "\"Kalau akaun abang kakak baru MC, dengar video ni dulu. Jangan buka chart.\" (S4)",
+   "C": "\"Abang kakak tak perlu tengok chart lepas loss. Tutup je.\" (S2)"
+  },
+  {
+   "day": "2",
+   "B": "\"Korang tak perlu scalping kalau kerja 9 ke 5. Swing pun cukup.\" (S2)",
+   "C": "\"Perasan tak korang selalu loss masa curi-curi tengok chart kat office?\" (S11)"
+  },
+  {
+   "day": "3",
+   "B": "\"Korang mesti sayang setup ni kan? Tapi kitorang tak entry pun.\" (S7)",
+   "C": "\"Pastikan 2 benda ni dulu, baru entry.\" (T3, Arif)"
+  },
+  {
+   "day": "4",
+   "B": "\"Ramai trader letak SL atas resistance. Tapi tu lah tempat paling senang kena sapu.\" (S8)",
+   "C": "\"Dua trader kena SL. Sorang tarik SL jauh, sorang biar je. Sorang lagi MC. Kenapa?\" (S5)"
+  },
+  {
+   "day": "5",
+   "B": "\"Kalau korang kerja, berhenti tengok chart masa makan.\" (S3)",
+   "C": "\"Perasan tak, makin banyak tengok chart, makin banyak salah entry?\" (S11)"
+  },
+  {
+   "day": "6",
+   "B": "\"Berhenti kejar setup. Tunggu setup datang.\" (S3)",
+   "C": "\"Kenapa orang yang entry banyak selalu MC dulu? Bukan sebab nasib.\" (S6)"
+  },
+  {
+   "day": "7",
+   "B": "\"Trading ni judi ke? Bergantung macam mana abang kakak trade.\"",
+   "C": "\"Kalau abang kakak entry ikut rasa, takde SL, tu memang judi.\" (S8)"
+  }
+ ]
+}

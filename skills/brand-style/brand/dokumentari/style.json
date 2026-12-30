@@ -1,0 +1,16 @@
+{
+  "brand": "Dokumentari",
+  "locked": "2026-12-30",
+  "canvas": {"w": 1080, "h": 1920, "fps": 30},
+  "fonts": {"display": "Anton-Regular.ttf", "display_name": "Anton", "body": "Montserrat-ExtraBold.ttf", "body_name": "Montserrat ExtraBold", "map": "Krona One"},
+  "colors": {"accent": "#ca00ff", "highlight": "#a773f8", "number": "#ffd600", "white": "#ffffff", "card_bg": "#0e0c16", "map_line": "#78e1ff", "map_gold": "#ffcd5a"},
+  "headline": {"size": 150, "y": [200, 350], "badge_y": 95, "seconds": 3.2},
+  "subtitle": {"y_frac": 0.69, "size": 92, "max_words": 3, "one_word_highlight": true},
+  "card": {"width": 920, "dy": -170},
+  "voice": {"name": "DakStone - Warm Malaysian Storyteller", "id": "A25nd4FfvMM8RUpuDPmV", "model": "eleven_multilingual_v2",
+            "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true}},
+  "audio": {"lufs": -14, "music_under_voice_db": 17, "music_gap_db": 8},
+  "look": "natural",
+  "length_s": [50, 90],
+  "rejected": ["headline ungu kekal sepanjang video", "SFX banyak atau kuat", "muzik kuat", "grade pudar", "suara Daud M (diganti DakStone)", "sari kata rendah sangat"]
+}

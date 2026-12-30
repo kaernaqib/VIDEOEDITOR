@@ -1,0 +1,13 @@
+{
+  "brand": "Flash-cut",
+  "locked": "2026-12-30",
+  "canvas": {"w": 1080, "h": 1920, "fps": 30},
+  "fonts": {"display": "ArchivoBlack-Regular.ttf", "script": "ReenieBeanie.ttf"},
+  "colors": {"title": "#700816", "title_flash": "#be101e", "flash": "#f3f0e8"},
+  "rhythm": {"bpm": 86, "step": "1/16", "steps": {"14s": 80, "30s": 172}},
+  "title": {"behind_subject": true, "slide_in_s": 0.28},
+  "audio": {"lufs": -14, "music": "dijana kod (scripts/score.py)"},
+  "look": "cine",
+  "length_s": [14, 30],
+  "approved": "Sehari di Gunung Irau 30 saat, dipost 30 Dis 2026"
+}

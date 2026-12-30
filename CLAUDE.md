@@ -11,8 +11,9 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 | Komen `[Agent Studio · …]`, kad `projects/<id>`, preview, post, Pustaka Audio, ubah dashboard | `docs/claude/agent-studio.md` |
 | Jadual / post ke TikTok, IG, Threads; komen `Jadual Post` | `docs/claude/zernio.md` + skill `autopost-zernio` |
 | ClippersFarm, komen `[Clipper Studio · …]` | `docs/claude/clipper.md` + skill `clipper-agent` |
-| Susun Klip, pecah footage jadi reel, render dari editor | `docs/claude/susun-klip.md` (tunjuk ke `tools/susun-klip/EDITOR.md`, `PECAH.md`, `CLOUD.md`) |
+| Susun Klip, pecah footage jadi reel, render dari editor | `docs/claude/susun-klip.md` (tunjuk ke `tools/susun-klip/EDITOR.md`, `PECAH.md`, `FORMAT.md`, `CLOUD.md`) |
 | Script, hook, ads, caption forex / Amway / The Rollers, first-million | `docs/claude/script-video.md` |
+| Growth Studio, komen `[Growth Studio]`, pantau channel, outlier, skill `growth-*` | `docs/claude/growth.md` |
 | Render final, simpan atau serah video siap | `docs/claude/simpan-video.md` |
 | Reel gaya poster-frame | `docs/claude/poster-frame.md` + skill `poster-frame-reel` |
 | Pilih skill gaya, cari skrip, fon, icon atau lokasi projek (Berekeh, website) | `docs/claude/skills.md` |
@@ -21,11 +22,13 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 ## Skill ikut keperluan (`skills/`)
 
 - Orang bercakap: **`highlight-pause` = gaya brand dia (V5), default**; `poster-frame-reel` (vlog / klip podcast), `motion-broll-reel` (New Era), `cinematic-text` (omgadrian), `caption` (word behind head), `video-effect` (51 effect).
-- Tanpa cakap: `beat-montage` (laju ikut beat), `cinematic-quote` (hiking tenang + quote).
+- Vlog + suara AI: `documentary-reel` (siri doku, peta 3D; brand `dokumentari`).
+- Tanpa cakap: `flash-cut-reel` (tajuk belakang objek, menyala ikut beat; brand `flash-cut`), `beat-montage` (laju ikut beat), `cinematic-quote` (hiking tenang + quote).
+- Tanpa muka, tanpa footage: `video-animasi` (lukisan pen + foto produk + suara AI; dalam `.claude/skills/`).
 - CapCut: `reel-editor`, `capcut-talking-head-edit`. After Effects 16:9: `voiceover-glass-reel`.
-- Semak / gaya: `video-review`, `brand-style`. Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
-- Pipeline dalam `tools/`: `weby-reel` (ffmpeg), `remotion-reel` (React), `susun-klip`, `agent-studio`, `clipper-studio`.
-- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`. `content-jadyn` (repo sendiri) = **isi content** sahaja: idea, format, hook, script, shot list. Jangan guna rupa / subtitle Jadyn untuk edit; edit guna `highlight-pause`.
+- Warna: `color-grade` (colour grading, samakan kamera, LUT). Semak / gaya: `video-review`, `brand-style` (brand terkunci dalam `skills/brand-style/brand/`: **`v5`** (default orang bercakap), `utama`, `dokumentari`, `flash-cut`). Website: `website-studio`. Kempen: `clipper-agent`. Post: `autopost-zernio`.
+- Pipeline dalam `tools/`: `weby-reel` (ffmpeg), `remotion-reel` (React), `susun-klip`, `agent-studio`, `clipper-studio`, `growth-studio`.
+- Skill script dalam `.claude/skills/`: `social-video-scripts`, `viral-content`, `first-million`, `humanizer` (jalankan untuk SETIAP script, hook dan caption). `content-jadyn` (repo sendiri) = **isi content** sahaja: idea, format, hook, script, shot list. Jangan guna rupa / subtitle Jadyn untuk edit; edit guna `highlight-pause`. Data dan strategi: `growth-system` + langkah `growth-*`.
 - Skill yang dipakai sebenarnya disalin ke `~/.claude/skills/`. Kalau ubah skill dalam repo, salin ke situ juga (dan sebaliknya).
 
 ## Pilihan orang tu (wajib ikut)
@@ -44,7 +47,7 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 - **Satu reel = satu kad** Agent Studio (`projects/<id>-rNN`).
 - **Post / jadual ke media sosial:** sahkan akaun, caption dan masa dengan dia dulu (butang "Jadualkan guna Zernio" dikira pengesahan). Semak `accounts_list`, jangan guna ID tetap. Jangan post vlog peribadi ke @therollersmy tanpa dia sahkan.
 - **Footage di D: perlukan sesi local.** Sesi cloud tak boleh baca D:. Jangan mula kerja tu di cloud; cadangkan tugas local dengan prompt penuh. Pengecualian: sumber dari link Drive (Susun Klip, Clipper).
-- **Script:** tiada angka, testimoni atau cerita rekaan (guna `[ISI SEBENAR]`), tiada janji profit / win rate / pendapatan. Amway: organic sahaja, tiada ads. Brand forex sekarang **The Rollers**; `references/brands/the-rollers.md` menang atas fail Fira lama.
+- **Script:** tiada angka, testimoni, kesan produk atau pengalaman jurucakap yang direka (guna `[ISI SEBENAR]`); situasi harian dengan watak contoh boleh, tiada janji profit / win rate / pendapatan. Amway: organic sahaja, tiada ads. Brand forex sekarang **The Rollers**; `references/brands/the-rollers.md` menang atas fail Fira lama.
 - Angka bisnes dalaman dan API key tak masuk repo. Key guna env var (`PIXABAY_API_KEY`, `PEXELS_API_KEY`).
 - Output render (`renders/`, `*.mp4`, `*.mov`) tak masuk git. Projek CapCut ada dalam folder CapCut di PC, bukan dalam repo.
 

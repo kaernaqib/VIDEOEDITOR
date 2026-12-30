@@ -11,3 +11,22 @@
 - **Satu reel = satu kad.** Bila satu projek dipecah jadi beberapa reel, buat kad Agent Studio berasingan untuk setiap reel (`projects/<id>-rNN`, medan `parent`, `reel`, `file`, `preview`, `caption` sendiri, stage `semak`), supaya setiap reel boleh dilulus dan dipost guna Zernio sendiri. Kad induk jadi arkib. (4 Dis 2026, Berekeh.)
 
 - **Footage di D: perlukan sesi local.** Sesi awan (claude.ai/code, container Linux) tak boleh baca D:. Kalau brief perlukan fail di D: dan sesi ni sesi awan, JANGAN mula kerja video di awan: buat kad projek/nota dengan ArtifactData kalau perlu, kemudian terus cadangkan tugas local (spawn_task, prompt penuh berdiri sendiri: brief, folder, id kad, branch) dan minta dia mulakan di PC. Supaya video baru dari "Hantar ke Claude" terus jalan di PC, sesi yang memantau Agent Studio patut dibuka local dalam app desktop di folder VIDEOEDITOR.
+
+## Warna (25 Dis 2026)
+
+Kad video ada medan `warna` (dan `warnaRef`); arahan bawa satu baris "Warna: ...". Guna skill `color-grade`. Kad reel (`parent` + `susun`) tiada pilihan ni: warnanya ditukar dalam editor Susun Klip.
+
+| Baris Warna | Buat |
+|---|---|
+| auto | Reel lain dalam siri sama dah lulus: ikut warna dia. Kalau tak: hiking / alam `forest`, orang bercakap `clean`, lain-lain `natural`. Tulis nama look sebenar, bukan "auto", dan sebut pada dia. |
+| look <nama> | Guna look tu (termasuk yang disimpan dalam `skills/color-grade/looks/`). |
+| tiru reference <link> | `grade.py learn` ikut SKILL.md, hantar gambar banding, tunggu dia OK, baru render. |
+| kekalkan warna asal | Jangan grade. Susun Klip: `grade: "none"`. |
+
+Cara pasang, supaya **tak kena grade dua kali**:
+
+- **Editor Susun Klip** (`edit: 1`): tulis nama look dalam `timelines/<key>.grade` (cth. `forest`, `forest@0.6`). `render_edit.py` betulkan setiap klip dan pasang look sendiri. Jangan grade footage dulu.
+- **Skill lain** (poster-frame, New Era, omgadrian, beat-montage, cinematic-quote, CapCut): `grade.py run <klip> --shots --look <nama> --keep-name --out <kerja>/graded`, guna folder `graded` sebagai footage, dan matikan grade skill tu (`"grade": "none"` kalau ada). Teks dan subtitle dipasang lepas grade.
+- Projek lama kekal dengan warna dia (`default` / `cinematic` / `none`) kecuali dia minta tukar.
+
+Look baru dari `learn` yang dia dah lulus: commit `looks/<nama>.json`, kemudian tulis supaya ia muncul dalam dua-dua senarai: Agent Studio `settings/main.looks` (tambah `{id: "<nama>", name: "<tajuk>"}`, kekalkan yang sedia ada) dan Susun Klip `looks/<nama>` = `{title: "<tajuk>"}`.

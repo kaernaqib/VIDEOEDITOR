@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agent Studio</title>
+<meta name="claude:search" content="Dashboard pusat untuk kerja video dan content. Kad video bergerak dari footage ke semak, final dan post, dengan pilihan gaya dan warna, arahan untuk Claude, idea hook, pustaka audio dan jadual post. Gaya gelap, macam papan projek atau content studio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -916,7 +917,12 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
   const FORMATS = {
     education: { name: "Education", style: "authority", cmd: "education" }, vlog: { name: "Vlog / cerita", style: "utama", cmd: "vlog" },
     dos: { name: "Do & Don't", style: "authority", cmd: "dos-donts" }, ba: { name: "Before/After", style: "authority", cmd: "before-after" },
+    bts: { name: "Behind the scene", style: "utama", cmd: "bts" }, highlight: { name: "Highlight", style: "montage", cmd: "highlight" },
+    quote: { name: "Quote", style: "quote", cmd: "quote" }, meme: { name: "Meme", style: "utama", cmd: "meme" },
   };
+  // Formats "Cadang video" may propose from one footage pool. Recipes: tools/susun-klip/FORMAT.md. projects/<id>.sgFormats = the ones he ticked (missing = all).
+  const SGF = ["education", "bts", "highlight", "quote", "meme"];
+  const sgWant = (d) => { const w = Array.isArray(d.sgFormats) ? SGF.filter((k) => d.sgFormats.includes(k)) : []; return w.length ? w : SGF; };
   const PLATFORMS = { ig: "Instagram", tiktok: "TikTok", yt: "YouTube Shorts" };
   // Mirrors skills/reel-editor/modes/ and styles/. Adding a style pack there = one entry here.
   const MODES = {
@@ -1850,7 +1856,7 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     const list = projects.filter((p) => (fmtFilter === "all" || normMode(p.mode) === fmtFilter) && (!seriesFilter || p.series === seriesFilter)).map((p) => ({ ...p, kind: "video", agent: "video" }));
     $("#board").innerHTML = boardHtml(VSTAGES, list, (p) => {
       const f = FORMATS[p.format] || FORMATS.vlog;
-      return cardHtml(p, `${p.series ? `<span class="chip k" style="--kc:var(--c-poster)">${esc(p.series)}</span>` : ""}<span class="chip k" style="--kc:var(--c-video)">${esc(MODES[normMode(p.mode)].name)}</span><span class="chip">${esc(STYLES[normStyle(p.style, p.format)].name)}</span>${p.review ? '<span class="chip">Ada semakan</span>' : ""}${p.preview ? '<span class="chip">▶ Preview</span>' : ""}${p.approved && p.stage !== "posted" ? '<span class="chip k" style="--kc:var(--good)">Lulus</span>' : ""}`, vCheckPct(p), p.length ? `${p.length} s` : ((p.platforms || []).map((k) => ({ ig: "IG", tiktok: "TT", yt: "YT" }[k])).join(" · ") || "—"));
+      return cardHtml(p, `${p.series ? `<span class="chip k" style="--kc:var(--c-poster)">${esc(p.series)}</span>` : ""}<span class="chip k" style="--kc:var(--c-video)">${esc(MODES[normMode(p.mode)].name)}</span>${SGF.includes(p.format) ? `<span class="chip">${esc(FORMATS[p.format].name)}</span>` : ""}<span class="chip">${esc(STYLES[normStyle(p.style, p.format)].name)}</span>${p.review ? '<span class="chip">Ada semakan</span>' : ""}${p.preview ? '<span class="chip">▶ Preview</span>' : ""}${p.approved && p.stage !== "posted" ? '<span class="chip k" style="--kc:var(--good)">Lulus</span>' : ""}`, vCheckPct(p), p.length ? `${p.length} s` : ((p.platforms || []).map((k) => ({ ig: "IG", tiktok: "TT", yt: "YT" }[k])).join(" · ") || "—"));
     }, "Tekan “+ Video baru” untuk mula.", (p) => p.series || (String(p.title || "").includes(" · ") ? String(p.title).split(" · ")[0].trim() : ""));
     $("#board").classList.add("compact");
   }
@@ -1887,6 +1893,7 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
         posted: `Projek ${proj}, "${t}" dah dipost. Catat prestasi bila ada.`,
       }[p.stage] || "";
       const lines = [step];
+      if (SGF.includes(p.format)) lines.push(`Format: ${FORMATS[p.format].name} (resipi tools/susun-klip/FORMAT.md).`);
       if (p.hook) lines.push(`Hook: "${p.hook}".`);
       if (p.notes) lines.push(`Nota: ${p.notes}`);
       lines.push("Ikut CLAUDE.md dalam repo VIDEOEDITOR (subtitle bawah muka, satu sampel dulu, video siap ke D:\\Video).");
@@ -1903,6 +1910,7 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
         posted: `Projek ${proj}, "${t}" dah dipost. Catat prestasi bila ada.`,
       }[p.stage] || "";
       const lines = [step];
+      if (SGF.includes(p.format)) lines.push(`Format: ${FORMATS[p.format].name} (resipi tools/susun-klip/FORMAT.md).`);
       if (p.hook) lines.push(`Hook: "${p.hook}".`);
       if (p.notes) lines.push(`Nota: ${p.notes}`);
       lines.push("Ikut CLAUDE.md dalam repo VIDEOEDITOR (subtitle bawah muka, satu sampel dulu, video siap ke D:\\Video).");
@@ -1917,8 +1925,25 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     if ((p.platforms || []).length) lines.push(`Lepas aku approve, sediakan caption post untuk ${p.platforms.map((k) => PLATFORMS[k]).join(", ")}.`);
     return lines.join("\n");
   }
+  // Warna: "" = auto. Looks come from skills/color-grade; saved ones (copied from a reference) from settings/main.looks = [{id, name}].
+  const WARNA = { natural: "Semula jadi", clean: "Bersih (orang bercakap)", forest: "Forest (hiking)", "dense-film": "Dense film", "warm-film": "Warm film", golden: "Golden", "teal-orange": "Teal orange", moody: "Moody", bw: "Hitam putih" };
+  const savedLooks = () => (Array.isArray(settings.looks) ? settings.looks : []).filter((x) => x && /^[a-z0-9][a-z0-9-]{1,40}$/.test(x.id || "") && !WARNA[x.id]);
+  function warnaField(d, dis) {
+    if (d.parent && /^[a-z0-9-]{1,60}$/.test(d.susun || "")) return "";          // reel cards: colour is changed in the Susun Klip editor
+    const w = d.warna || "", S = savedLooks(), o = (k, l) => `<option value="${esc(k)}" ${w === k ? "selected" : ""}>${esc(l)}</option>`;
+    return `<div class="field"><label for="f-warna">Warna</label><select class="select" id="f-warna" data-k="warna" ${dis}>${o("", "Auto (Claude pilih ikut footage)")}<optgroup label="Look siap">${Object.entries(WARNA).map(([k, l]) => o(k, l)).join("")}</optgroup>${S.length ? `<optgroup label="Look yang disimpan">${S.map((x) => o(x.id, x.name || x.id)).join("")}</optgroup>` : ""}<optgroup label="Lain">${o("ref", "Tiru video reference")}${o("asal", "Kekalkan warna asal")}</optgroup></select>
+      ${w === "ref" ? `<input class="input" id="f-warnaref" data-k="warnaRef" type="url" value="${esc(d.warnaRef)}" placeholder="Link Drive video atau screenshot reference" aria-label="Link reference warna" ${dis}><span class="note">Tukar sharing ke "Anyone with the link". Pilih reference yang suasananya dekat dengan footage kau.</span>` : `<span class="note">Setiap klip dibetulkan dulu, baru look dipasang. Warna teks tak berubah.</span>`}</div>`;
+  }
+  function warnaText(d) {
+    const w = d.warna || "", how = "guna skill color-grade ikut docs/claude/agent-studio.md";
+    if (w === "asal") return "Warna: kekalkan warna asal, jangan grade.";
+    if (w === "ref") return `Warna: tiru reference ${(d.warnaRef || "").trim() || "(link belum diisi, tanya aku)"} dengan color-grade learn, ${how}. Tunjuk gambar banding pada aku dulu.`;
+    return w ? `Warna: look ${w}, ${how}.` : `Warna: auto, ${how}.`;
+  }
+  // Cards already past the first render keep their colour unless a look was picked.
+  const withWarna = (p, s) => (!p.parent && !["final", "posted"].includes(p.stage) && (p.warna || ["footage", "pecah"].includes(p.stage)) ? `${s}\n${warnaText(p)}` : s);
   const taskPrompt = (t) => { const a = AGENTS[t.agent]; let s = a.prompt(t); if (t.notes) s += `\nNota: ${t.notes}`; return s; };
-  const promptFor = (d) => (d.kind === "video" ? videoPrompt(d) : taskPrompt(d));
+  const promptFor = (d) => (d.kind === "video" ? withWarna(d, videoPrompt(d)) : taskPrompt(d));
 
   // A video that has been sent to Claude for editing (or already has a result) opens folded: result + edit box only.
   // The detail fields stay in the page (hidden), and "Tunjuk butiran" brings them back. Choice is per video, this visit.
@@ -1944,6 +1969,7 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
         <div class="field"><span class="lbl">Format</span><div class="seg">${Object.entries(FORMATS).map(([k, v]) => `<button type="button" data-fmt="${k}" aria-pressed="${d.format === k}" ${dis}>${esc(v.name)}</button>`).join("")}</div></div>
         <div class="row2"><div class="field"><label for="f-capcut">Nama project CapCut</label><input class="input" id="f-capcut" data-k="capcut" value="${esc(d.capcut)}" placeholder="claude test" ${dis}></div>
           <div class="field"><label for="f-style">Style</label><div class="copy-line"><select class="select" id="f-style" data-k="style" style="flex:1;min-width:0" ${dis}>${Object.entries(STYLES).map(([k, st]) => `<option value="${k}" ${sd === k ? "selected" : ""}>${esc(st.name)}</option>`).join("")}</select><button class="btn small" type="button" data-preview="@f-style" aria-label="Preview style dipilih">${svg("eye", 14)} Preview</button></div></div></div>
+        ${warnaField(d, dis)}
         <div class="row2"><div class="field"><label for="f-series">Siri / projek</label><input class="input" id="f-series" data-k="series" value="${esc(d.series)}" placeholder="1228" ${dis}></div>
           <div class="field"><label for="f-length">Panjang (saat)</label><input class="input" type="number" min="0" id="f-length" data-k="length" value="${esc(d.length ?? "")}" ${dis}></div></div>
         <div class="field"><label for="f-review">Link semakan (video-review)</label><div class="copy-line"><input class="input" id="f-review" data-k="review" value="${esc(d.review)}" placeholder="https://claude.ai/artifact/..." style="flex:1;min-width:0" ${dis}>${d.review && /^https:\/\/claude\.ai\//.test(d.review) ? `<a class="btn small" href="${esc(d.review)}" target="_blank" rel="noopener">${svg("eye", 14)} Buka</a>` : ""}</div></div>
@@ -2032,11 +2058,13 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
     const kids = kidsOf(d).filter((p) => okKey(p.susun)), made = new Set(kids.map((p) => String(p.reel))), L = sgList(d);
     const hasSrc = okKey(d.susun) || !!((d.srcType === "gd" || d.srcType === "url" ? d.srcUrl : d.source) || "").trim();
     const n = L.filter((x) => x.on && !made.has(String(x.id))).length;
+    const want = sgWant(d), fmts = `<div class="seg" role="group" aria-label="Format yang nak dicadangkan">${SGF.map((k) => `<button type="button" data-sgf="${k}" aria-pressed="${want.includes(k)}" ${dis}>${esc(FORMATS[k].name)}</button>`).join("")}</div>`;
     return `<div class="field"><span class="lbl">Video dari footage ni</span>
-      ${L.length ? `<div class="checks">${L.map((x, i) => { const m = made.has(String(x.id)); return `<label class="check"><input type="checkbox" data-sg="${i}" ${x.on || m ? "checked" : ""} ${m ? "disabled" : dis}><span><b>${esc(x.id)} · ${esc(x.title || "")}</b><small>${esc([STYLES[x.style]?.name || x.style, x.length, m ? "dah dibuat" : ""].filter(Boolean).join(" · "))}</small>${x.why ? `<small>${esc(x.why)}</small>` : ""}</span></label>`; }).join("")}</div>
+      ${L.length ? `<div class="checks">${L.map((x, i) => { const m = made.has(String(x.id)); return `<label class="check"><input type="checkbox" data-sg="${i}" ${x.on || m ? "checked" : ""} ${m ? "disabled" : dis}><span><b>${esc(x.id)} · ${esc(x.title || "")}</b><small>${FORMATS[x.format] ? `<span class="chip k" style="display:inline-block;margin-right:6px;--kc:var(--c-video)">${esc(FORMATS[x.format].name)}</span>` : ""}${esc([STYLES[x.style]?.name || x.style, x.length, m ? "dah dibuat" : ""].filter(Boolean).join(" · "))}</small>${x.why ? `<small>${esc(x.why)}</small>` : ""}</span></label>`; }).join("")}</div>
         <div class="copy-line"><button class="btn primary small" type="button" data-send="buat" ${dis || (n ? "" : "disabled")}>${svg("spark", 14)} Buat ${n || ""} video yang ditanda</button><button class="btn small" type="button" data-send="pecah" ${dis}>Cadang lagi</button></div>
+        <span class="note">Format untuk Cadang lagi:</span>${fmts}
         <span class="note">Claude siapkan satu dulu sebagai sampel. Lepas kau lulus, baru yang lain dibuat.</span>`
-        : `<div class="copy-line"><button class="btn small" type="button" data-send="pecah" ${dis || (hasSrc ? "" : "disabled")}>${svg("spark", 14)} Cadang video</button><span class="note">${hasSrc ? "Claude tengok semua footage dan senaraikan video yang boleh dibuat. Kau tanda mana yang nak." : "Pilih sumber footage dulu."}</span></div>`}
+        : `${fmts}<div class="copy-line"><button class="btn small" type="button" data-send="pecah" ${dis || (hasSrc ? "" : "disabled")}>${svg("spark", 14)} Cadang video</button><span class="note">${hasSrc ? "Pilih format, kemudian Claude tengok semua footage dan senaraikan video yang boleh dibuat. Kau tanda mana yang nak." : "Pilih sumber footage dulu."}</span></div>`}
       ${kids.length ? `<div class="list">${kids.map((p) => `<div class="li" style="--lc:var(--c-video)"><span class="li-ic">${svg("video", 16)}</span><div><b>${esc(p.title || p.id)}</b><small>${esc(stageName({ ...p, kind: "video" }))}${p.length ? " · " + esc(p.length) : ""}${p.susunStatus ? " · " + esc(p.susunStatus) : ""}</small></div>
         <div class="links"><button class="btn small ghost" type="button" data-open="video:${esc(p.id)}">Kad</button><a class="btn small primary" href="${LINKS.susun}#${esc(p.susun)}" target="_blank" rel="noopener">Editor ↗</a></div></div>`).join("")}</div>` : ""}</div>`;
   }
@@ -2097,7 +2125,8 @@ table.fa-tbl th { font-family: var(--font-mono); font-weight: 600; }
       return `[Agent Studio · Cadang video]
 ${base}
 ${src}${have.length ? `\nDah ada: ${have.join(", ")}. Tambah cadangan BARU sahaja, elak klip yang dah dipakai.` : ""}${d.notes ? `\nNota aku: ${d.notes}` : ""}
-Langkah (ikut tools/susun-klip/PECAH.md): tengok semua klip, putuskan berapa video boleh dibuat dan jenis apa. Tulis projects/${d.id}.suggest = [{id "01", title, style, length, why, on true}] (kekalkan yang sedia ada). Jangan buat video lagi: aku tanda mana yang nak, kemudian tekan Buat video yang ditanda. Balas ringkas di sini.`;
+Format yang aku nak: ${sgWant(d).map((k) => `${k} (${FORMATS[k].name})`).join(", ")}.
+Langkah (ikut tools/susun-klip/PECAH.md dan FORMAT.md): tengok semua klip, putuskan video apa boleh dibuat untuk setiap format di atas. Footage tak cukup untuk satu format: tinggalkan dan beritahu apa yang kurang. Tulis projects/${d.id}.suggest = [{id "01", title, format, style, length, why, on true}] (kekalkan yang sedia ada). Jangan buat video lagi: aku tanda mana yang nak, kemudian tekan Buat video yang ditanda. Balas ringkas di sini.`;
     }
     if (kind === "buat") {
       const made = new Set(kidsOf(d).filter((p) => okKey(p.susun)).map((p) => String(p.reel)));
@@ -2105,8 +2134,9 @@ Langkah (ikut tools/susun-klip/PECAH.md): tengok semua klip, putuskan berapa vid
 ${base}
 Kolam footage Susun Klip: library/${d.susun || "(belum disediakan)"}.
 Video yang aku pilih:
-${sgList(d).filter((x) => x.on && !made.has(String(x.id))).map((x) => `- ${x.id} "${x.title}" (${x.style || "-"}, ${x.length || "-"})`).join("\n")}
-Langkah (ikut tools/susun-klip/PECAH.md dan EDITOR.md): edit penuh yang PERTAMA dulu sebagai sampel (susunan, teks, subtitle, lagu), render, simpan dalam format editor (timelines/${d.susun || "<key>"}-rNN, edit 1) dan buat kad projects/${d.id}-rNN (parent, reel, susun, preview, stage "semak"). Lepas aku lulus sampel, baru buat yang lain. Balas ringkas di sini.`;
+${sgList(d).filter((x) => x.on && !made.has(String(x.id))).map((x) => `- ${x.id} "${x.title}" (${x.format ? `format ${x.format}, ` : ""}gaya ${x.style || "-"}, ${x.length || "-"})`).join("\n")}
+${warnaText(d)}
+Langkah (ikut tools/susun-klip/PECAH.md, FORMAT.md dan EDITOR.md): edit penuh yang PERTAMA dulu sebagai sampel (susunan, teks, subtitle, lagu), render, simpan dalam format editor (timelines/${d.susun || "<key>"}-rNN, edit 1) dan buat kad projects/${d.id}-rNN (parent, reel, susun, format, style, preview, stage "semak"). Lepas aku lulus sampel, baru buat yang lain. Balas ringkas di sini.`;
     }
     if (kind === "susun") {
       const st = SRC[d.srcType] ? d.srcType : "d";
@@ -2600,6 +2630,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
   const strip = (x) => { const o = { ...x }; for (const k of ["id", "isNew", "kind", "done", "inReview", "doneAt"]) delete o[k]; return o; };
   // ticking a suggestion writes only that field, so it cannot overwrite what Claude is writing on the card
   const saveSuggest = (d) => { if (db && !readOnly && d.id) db.doc(`projects/${d.id}`).update({ suggest: d.suggest }).catch(() => toast("Pilihan tak dapat disimpan")); };
+  const saveSgf = (d) => { if (db && !readOnly && d.id) db.doc(`projects/${d.id}`).update({ sgFormats: d.sgFormats }).catch(() => toast("Pilihan format tak dapat disimpan")); };
   async function saveItem(d) {
     if (d.kind === "video") teksDirty = false;
     const body = strip(d); body.updated = Date.now();
@@ -2721,6 +2752,11 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     if (await bulkClick(t, act)) return;
     if (await apClick(t, act)) return;
     if (!draft) return;
+    if (t.dataset.sgf) {
+      const k = t.dataset.sgf, w = sgWant(draft), nx = w.includes(k) ? w.filter((x) => x !== k) : SGF.filter((x) => x === k || w.includes(x));
+      if (!nx.length) return toast("Pilih sekurang-kurangnya satu format");
+      draft.sgFormats = nx; saveSgf(draft); renderDrawer(); $(`[data-sgf="${k}"]`)?.focus(); return;
+    }
     if (t.dataset.fmt) { draft.format = t.dataset.fmt; draft.style = FORMATS[t.dataset.fmt].style; return renderDrawer(); }
     if (t.dataset.capPick !== undefined) { const i = +t.dataset.capPick; draft.capPick = i; draft.caption = (draft.captions || [])[i] || ""; return renderDrawer(); }
     if (t.dataset.seg) { draft[t.dataset.seg] = t.dataset.val; return renderDrawer(); }
@@ -2746,7 +2782,7 @@ Langkah: ikut tools/susun-klip/CLOUD.md. Ringkas: bash tools/susun-klip/cloud_se
     if (el.dataset.tk) { const [ri, i, f] = el.dataset.tk.split("."); const row = draft.teks?.reels?.[+ri]?.rows?.[+i]; if (row && (f === "small" || f === "big")) { row[f] = el.value; teksDirty = true; } return; }
     if (el.dataset.k) {
       draft[el.dataset.k] = el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
-      if (el.dataset.k === "stage") return renderDrawer();
+      if (el.dataset.k === "stage" || el.dataset.k === "warna") return renderDrawer();
       const pb = $("#prompt"); if (pb) pb.textContent = promptFor(draft);
     } else if (el.dataset.stat) draft.stats = { ...(draft.stats || {}), [el.dataset.stat]: el.value === "" ? "" : Number(el.value) };
   });

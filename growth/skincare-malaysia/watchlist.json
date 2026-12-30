@@ -1,0 +1,250 @@
+{
+ "slug": "skincare-malaysia",
+ "name": "Skincare Malaysia",
+ "updated": "2026-12-25",
+ "status": "30 cadangan Claude",
+ "spent_usd": 3.9,
+ "accounts": [
+  {
+   "handle": "doctorwina",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@doctorwina",
+   "followers": 242400,
+   "tier": "A",
+   "why": "doktor, jerawat dan jeragat, jawab komen"
+  },
+  {
+   "handle": "helmiheals",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@helmiheals",
+   "followers": 136400,
+   "tier": "A",
+   "why": "cerita parut jerawat sendiri, founder"
+  },
+  {
+   "handle": "dr1share",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@dr1share",
+   "followers": 1400000,
+   "tier": "B",
+   "why": "doktor sains umum, bukan kulit je. Ambil gaya, bukan topik"
+  },
+  {
+   "handle": "faridzaesthetics",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@faridzaesthetics",
+   "followers": 183800,
+   "tier": "A",
+   "why": "betulkan salah faham bahan skincare, format paling konsisten"
+  },
+  {
+   "handle": "dr.sabrina.aesthetic",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@dr.sabrina.aesthetic",
+   "followers": 18200,
+   "tier": "A",
+   "why": "doktor aesthetic, soal jawab dan pilih produk di Guardian"
+  },
+  {
+   "handle": "onynurhusni",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@onynurhusni",
+   "followers": 120800,
+   "tier": "A",
+   "why": "farmasi, slideshow panjang"
+  },
+  {
+   "handle": "noori_ahlifarmasi",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@noori_ahlifarmasi",
+   "followers": 374300,
+   "tier": "A",
+   "why": "pharmacist senior, kira bahan aktif"
+  },
+  {
+   "handle": "klinikdrhasseenah",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@klinikdrhasseenah",
+   "followers": 154300,
+   "tier": "A",
+   "why": "doktor, lawan trend kulit"
+  },
+  {
+   "handle": "ahhlimpharmacist",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ahhlimpharmacist",
+   "followers": 13400,
+   "tier": "B",
+   "why": "pharmacist, rank produk"
+  },
+  {
+   "handle": "drharizzikri",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@drharizzikri",
+   "followers": 41800,
+   "tier": "B",
+   "why": "doktor GP, kesihatan umum"
+  },
+  {
+   "handle": "babahaz",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@babahaz",
+   "followers": 8499,
+   "tier": "B",
+   "why": "founder, eczema dan parut"
+  },
+  {
+   "handle": "troy_ling",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@troy_ling",
+   "followers": 474600,
+   "tier": "A",
+   "why": "review jujur makeup dan skincare local, views paling stabil"
+  },
+  {
+   "handle": "hollaface",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hollaface",
+   "followers": 56000,
+   "tier": "A",
+   "why": "brand local, jawab masalah parut"
+  },
+  {
+   "handle": "nofacosmeticchemist",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nofacosmeticchemist",
+   "followers": 57900,
+   "tier": "A",
+   "why": "cosmetic chemist, amaran produk KKM"
+  },
+  {
+   "handle": "eiyma.jalil",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@eiyma.jalil",
+   "followers": 446100,
+   "tier": "B",
+   "why": "owner kilang kosmetik, cerita industri"
+  },
+  {
+   "handle": "charmscosmeticskincarehq",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@charmscosmeticskincarehq",
+   "followers": 179300,
+   "tier": "B",
+   "why": "brand local, bandingkan skincare"
+  },
+  {
+   "handle": "syiracharms",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@syiracharms",
+   "followers": 45800,
+   "tier": "B",
+   "why": "founder Charms, cerita peribadi"
+  },
+  {
+   "handle": "famos.malaysia",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@famos.malaysia",
+   "followers": 216000,
+   "tier": "B",
+   "why": "brand formula doktor"
+  },
+  {
+   "handle": "wmsleepingmask",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@wmsleepingmask",
+   "followers": 74400,
+   "tier": "B",
+   "why": "brand local masuk Guardian"
+  },
+  {
+   "handle": "teamonskin",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@teamonskin",
+   "followers": 153300,
+   "tier": "B",
+   "why": "brand rawatan parut"
+  },
+  {
+   "handle": "theraw.official",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@theraw.official",
+   "followers": 362300,
+   "tier": "B",
+   "why": "brand besar, cerita founder"
+  },
+  {
+   "handle": "lfeeraa",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@lfeeraa",
+   "followers": 210400,
+   "tier": "B",
+   "why": "lifestyle, sesekali skincare. Ambil gaya cerita"
+  },
+  {
+   "handle": "nurulhannan_",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nurulhannan_",
+   "followers": 293100,
+   "tier": "B",
+   "why": "lifestyle dan study, sesekali skincare"
+  },
+  {
+   "handle": "ainshares",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ainshares",
+   "followers": 36800,
+   "tier": "A",
+   "why": "skin barrier, kongsi harian"
+  },
+  {
+   "handle": "flareywings",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@flareywings",
+   "followers": 72400,
+   "tier": "A",
+   "why": "rate produk, kulit kering, bahasa Inggeris"
+  },
+  {
+   "handle": "destriisya",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@destriisya",
+   "followers": 80800,
+   "tier": "B",
+   "why": "lifestyle dan affiliate"
+  },
+  {
+   "handle": "nnddddzzzz",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nnddddzzzz",
+   "followers": 23600,
+   "tier": "A",
+   "why": "teks penuh bahasa mulut, parut merah dan hydration"
+  },
+  {
+   "handle": "4insuhaila",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@4insuhaila",
+   "followers": 10800,
+   "tier": "B",
+   "why": "review berdasarkan jenis kulit"
+  },
+  {
+   "handle": "iffahaina",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@iffahaina",
+   "followers": 5507,
+   "tier": "A",
+   "why": "review jujur, produk pengganti dan empties"
+  },
+  {
+   "handle": "hawa.skinluxemy",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hawa.skinluxemy",
+   "followers": 11800,
+   "tier": "A",
+   "why": "slideshow local product, outlier paling tinggi"
+  }
+ ],
+ "dropped": []
+}

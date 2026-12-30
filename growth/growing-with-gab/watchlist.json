@@ -1,0 +1,195 @@
+{
+ "slug": "growing-with-gab",
+ "name": "Growing with Gab (forex IG + FB)",
+ "updated": "2026-12-28",
+ "status": "cadangan Claude dari kata kunci forex trading",
+ "spent_usd": 1.69,
+ "accounts": [
+  {
+   "handle": "asyraf_maza",
+   "platform": "ig",
+   "url": "https://www.instagram.com/asyraf_maza/",
+   "followers": 8481,
+   "tier": "A",
+   "why": "chart simulasi + teks merah, kenapa SL kena. Channel ni jugak yang pasang ads \"Trade like Mr Maza\""
+  },
+  {
+   "handle": "uotacademy",
+   "platform": "ig",
+   "url": "https://www.instagram.com/uotacademy/",
+   "followers": 3816,
+   "tier": "A",
+   "why": "pattern pada kertas putih, trendline dan zon"
+  },
+  {
+   "handle": "i_am_ridzuan",
+   "platform": "ig",
+   "url": "https://www.instagram.com/i_am_ridzuan/",
+   "followers": 6639,
+   "tier": "A",
+   "why": "jual indicator breakout, tunjuk trade hari demi hari"
+  },
+  {
+   "handle": "azsaef",
+   "platform": "ig",
+   "url": "https://www.instagram.com/azsaef/",
+   "followers": 4180,
+   "tier": "A",
+   "why": "kad debit forex, newbie dan stop loss, thumbnail kemas"
+  },
+  {
+   "handle": "intraday.my",
+   "platform": "ig",
+   "url": "https://www.instagram.com/intraday.my/",
+   "followers": 136832,
+   "tier": "A",
+   "why": "media kewangan, terangkan news dan emas, skit ofis"
+  },
+  {
+   "handle": "jagadesh.k",
+   "platform": "ig",
+   "url": "https://www.instagram.com/jagadesh.k/",
+   "followers": 8753,
+   "tier": "A",
+   "why": "trader KL, BM / Tamil / Inggeris, tips lot dan app"
+  },
+  {
+   "handle": "doctorgold_20pips",
+   "platform": "ig",
+   "url": "https://www.instagram.com/doctorgold_20pips/",
+   "followers": 5803,
+   "tier": "A",
+   "why": "coaching, Tamil dan BM, jawab podcast"
+  },
+  {
+   "handle": "keith_sweeptrader",
+   "platform": "ig",
+   "url": "https://www.instagram.com/keith_sweeptrader/",
+   "followers": 5793,
+   "tier": "A",
+   "why": "chart gelap 20 saat, Inggeris, views paling stabil"
+  },
+  {
+   "handle": "fariqthetraders",
+   "platform": "ig",
+   "url": "https://www.instagram.com/fariqthetraders/",
+   "followers": 553,
+   "tier": "A",
+   "why": "flip akaun kecil. Ambil gaya, bukan janji profit"
+  },
+  {
+   "handle": "realmactrades",
+   "platform": "ig",
+   "url": "https://www.instagram.com/realmactrades/",
+   "followers": 2102,
+   "tier": "A",
+   "why": "trader makan gaji Malaysia, market US, sangat relatable"
+  },
+  {
+   "handle": "muqhrisbukansifu",
+   "platform": "ig",
+   "url": "https://www.instagram.com/muqhrisbukansifu/",
+   "followers": 1422,
+   "tier": "A",
+   "why": "siri belajar dari kosong, views masih kecil"
+  },
+  {
+   "handle": "goldenlinefx",
+   "platform": "ig",
+   "url": "https://www.instagram.com/goldenlinefx/",
+   "followers": 23452,
+   "tier": "B",
+   "why": "jual indicator, review student"
+  },
+  {
+   "handle": "faizismael",
+   "platform": "ig",
+   "url": "https://www.instagram.com/faizismael/",
+   "followers": 29058,
+   "tier": "B",
+   "why": "full margin, akaun kecil. Rujukan apa yang tak patut ditiru"
+  },
+  {
+   "handle": "syazshukri__",
+   "platform": "ig",
+   "url": "https://www.instagram.com/syazshukri__/",
+   "followers": 1870,
+   "tier": "B",
+   "why": "gold dan minyak"
+  },
+  {
+   "handle": "vinnpresident",
+   "platform": "ig",
+   "url": "https://www.instagram.com/vinnpresident/",
+   "followers": 448,
+   "tier": "B",
+   "why": "gaya hidup trader, team dan kereta"
+  },
+  {
+   "handle": "geroazrul",
+   "platform": "ig",
+   "url": "https://www.instagram.com/geroazrul/",
+   "followers": 9719,
+   "tier": "B",
+   "why": "pasang banyak ads forex, organik IG perlahan"
+  },
+  {
+   "handle": "wan.owlfx",
+   "platform": "ig",
+   "url": "https://www.instagram.com/wan.owlfx/",
+   "followers": 20685,
+   "tier": "B",
+   "why": "FX dan supercar, viral sebab kereta"
+  },
+  {
+   "handle": "maskhan_",
+   "platform": "ig",
+   "url": "https://www.instagram.com/maskhan_/",
+   "followers": 252766,
+   "tier": "B",
+   "why": "creator besar, trading cuma sebahagian"
+  },
+  {
+   "handle": "Growing with Gab (FB)",
+   "platform": "fb",
+   "url": "https://www.facebook.com/61593979583589/",
+   "followers": 1562,
+   "tier": "A",
+   "why": "page yang dia bagi. 1 post organik je, semua ads (tab Ads)"
+  },
+  {
+   "handle": "GAB Real Trader (FB)",
+   "platform": "fb",
+   "url": "https://www.facebook.com/61596176812644/",
+   "followers": 718,
+   "tier": "A",
+   "why": "page kedua Gab, 50 ads aktif daripada 11 video (tab Ads)"
+  }
+ ],
+ "dropped": [
+  {
+   "handle": "daifuadmokhtar",
+   "why": "ustaz, bukan trader"
+  },
+  {
+   "handle": "wanowlacademy",
+   "why": "page Facebook takde video baru"
+  },
+  {
+   "handle": "GeroAzrulOfficial",
+   "why": "page Facebook takde video baru"
+  },
+  {
+   "handle": "EABudakUbat",
+   "why": "page Facebook takde video baru"
+  },
+  {
+   "handle": "majalahforexmalaysia",
+   "why": "page Facebook takde video baru"
+  },
+  {
+   "handle": "Journey Areman Education",
+   "why": "page Facebook takde video baru"
+  }
+ ]
+}
