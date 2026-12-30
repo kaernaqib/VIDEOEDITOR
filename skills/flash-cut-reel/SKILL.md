@@ -8,7 +8,7 @@ description: Reel pendek 14 atau 30 saat gaya "A day in LOS ANGELES" (rujukan 30
 Diluluskan dan dipost 30 Dis 2026 (versi 30 saat). Brand: `skills/brand-style/brand/flash-cut/STYLE.md` + `style.json` (warna dibaca terus oleh skrip).
 
 - Contoh penuh: `examples/irau.py <src> <work> <out.mp4>` (salin dan tukar `SHOTS`, titik cut-out dan tajuk untuk trip lain); `--still t1 t2` untuk semak bingkai dulu, `ONLY=16` untuk render semula satu shot.
-- `examples/berekeh.py` (30 saat, 30 Dis, menunggu semakan): guna semula enjin `irau.py`, cuma `SHOTS`, titik dan tajuk baru. Sumber boleh proxy 360p Susun Klip (draf) atau footage asal di D: (final), nombor IMG sama.
+- `examples/berekeh.py` (30 saat, sampel lulus 30 Dis): guna semula enjin `irau.py`, cuma `SHOTS`, titik dan tajuk baru. Sumber boleh proxy 360p Susun Klip (draf) atau footage asal di D: (final), nombor IMG sama.
 - Perlu skill `documentary-reel` (grade) dan `brand-style` bersebelahan.
 - `scripts/score.py`: muzik 86 BPM + bunyi dijana kod (tiada isu hak cipta). `scripts/sam.py`: cut-out ikut titik (SlimSAM ONNX, `SAM_DIR` = folder `vision_encoder.onnx` + `prompt_encoder_mask_decoder.onnx` dari Hugging Face `Xenova/slimsam-77-uniform`).
 - Fon: Archivo Black (tajuk), Reenie Beanie (tulisan tangan), dua-dua OFL.
