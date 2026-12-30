@@ -43,3 +43,6 @@ end    PAYOFF  one big title word ("FOREVER", "UP"), music hit on the last line
 ```
 - Talking-head shots are interleaved, not the base layer. Use B&W for reflective moments.
 - Whip/zoom-blur transitions between locations.
+
+## Behind the scene (`bts`), Highlight, Quote, Meme
+Recipes live in `tools/susun-klip/FORMAT.md` (made for reels cut from one footage pool). Same content rules here; the look still comes from the style pack.

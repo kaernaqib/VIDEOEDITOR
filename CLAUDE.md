@@ -11,7 +11,7 @@ Claude skills untuk edit video pendek (Reels / TikTok / Shorts), bahasa Melayu. 
 | Komen `[Agent Studio · …]`, kad `projects/<id>`, preview, post, Pustaka Audio, ubah dashboard | `docs/claude/agent-studio.md` |
 | Jadual / post ke TikTok, IG, Threads; komen `Jadual Post` | `docs/claude/zernio.md` + skill `autopost-zernio` |
 | ClippersFarm, komen `[Clipper Studio · …]` | `docs/claude/clipper.md` + skill `clipper-agent` |
-| Susun Klip, pecah footage jadi reel, render dari editor | `docs/claude/susun-klip.md` (tunjuk ke `tools/susun-klip/EDITOR.md`, `PECAH.md`, `CLOUD.md`) |
+| Susun Klip, pecah footage jadi reel, render dari editor | `docs/claude/susun-klip.md` (tunjuk ke `tools/susun-klip/EDITOR.md`, `PECAH.md`, `FORMAT.md`, `CLOUD.md`) |
 | Script, hook, ads, caption forex / Amway / The Rollers, first-million | `docs/claude/script-video.md` |
 | Growth Studio, komen `[Growth Studio]`, pantau channel, outlier, skill `growth-*` | `docs/claude/growth.md` |
 | Render final, simpan atau serah video siap | `docs/claude/simpan-video.md` |
