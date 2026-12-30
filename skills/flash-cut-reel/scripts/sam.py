@@ -1,7 +1,7 @@
 import numpy as np,cv2,onnxruntime as ort
 import os
 M=os.environ.get('SAM_DIR','.')
-o=ort.SessionOptions(); o.intra_op_num_threads=2
+o=ort.SessionOptions(); o.intra_op_num_threads=2; o.enable_cpu_mem_arena=False; o.enable_mem_pattern=False  # arena makan ~4 GB setiap proses
 _e=ort.InferenceSession(os.path.join(M,'vision_encoder.onnx'),o); _d=ort.InferenceSession(os.path.join(M,'prompt_encoder_mask_decoder.onnx'),o)
 def embed(im):  # BGR
     h,w=im.shape[:2]; s=1024/max(h,w); r=cv2.resize(im,(round(w*s),round(h*s)))[:,:,::-1].astype(np.float32)

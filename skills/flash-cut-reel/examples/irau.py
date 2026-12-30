@@ -114,7 +114,7 @@ def titled(fr, letters, script, tin, front, items, lit, lcol, scol=WHITE):
                 if st <= step < st + .85: im = glow(im, cv2.warpAffine(letters[q], A, (W, H)) * (1 - fg), lcol)
             s = cv2.warpAffine(script, A, (W, H)) * smooth((t - .12) / .5 - np.arange(W)[None] / W * 1.7 + .15, 0, .12).astype(np.float32); im = fill(im, s * (1 - fg), scol)
         for st, m in items:
-            if st <= step < st + .8: im = glow(im, seg_pts(f, m), WHITE)
+            if st <= step < st + .8: im = glow(im, m(f) if callable(m) else seg_pts(f, m), WHITE)
         yield im
 
 
